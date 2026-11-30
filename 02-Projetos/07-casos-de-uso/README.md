@@ -6,7 +6,7 @@
 
 > **Arquivo único com todos os casos:** [`Diagrama-Casos-de-Uso-Completo.png`](Diagrama-Casos-de-Uso-Completo.png) (também em [`.svg`](Diagrama-Casos-de-Uso-Completo.svg) e [`.puml`](Diagrama-Casos-de-Uso-Completo.puml)).
 >
-> No SVG/PNG deste arquivo único, as conexões foram simplificadas para **segmentos retos**, a legenda de rodapé foi removida, os rótulos `<<include>>` foram omitidos e as linhas estão escuras para facilitar a leitura. Os atores comuns herdam de **Usuário autenticado**, reduzindo as associações duplicadas. O `.puml` mantém o modelo lógico para edição.
+> No SVG/PNG deste arquivo único, o **Usuário autenticado** aparece no **topo**, acima das demais entidades. As conexões são retas, sem rótulos `<<include>>` e sem legenda de rodapé. Os atores comuns herdam de **Usuário autenticado**. O `.puml` mantém o modelo lógico para edição.
 
 ![Visão geral dos casos de uso](Diagrama-Casos-de-Uso-Visao-Geral.png)
 
@@ -17,6 +17,7 @@
 | Arquivo | Visão | Atores principais |
 |---|---|---|
 | [`Diagrama-Casos-de-Uso-Completo`](Diagrama-Casos-de-Uso-Completo.svg) | **Todos os 42 casos + 6 atores humanos + 1 ator abstrato (herança) + 8 sistemas externos em um único diagrama** | Todos |
+| [`Diagrama-Casos-de-Uso-Completo-Mermaid`](Diagrama-Casos-de-Uso-Completo-Mermaid.md) | **Versão Mermaid.js** (flowchart com módulos, atores e sistemas) | Todos |
 | [`Diagrama-Casos-de-Uso-Visao-Geral`](Diagrama-Casos-de-Uso-Visao-Geral.svg) | Contexto: 6 módulos e sistemas externos | Todos |
 | [`Diagrama-Casos-de-Uso-Conta`](detalhados/Diagrama-Casos-de-Uso-Conta.svg) | Conta e acesso (UC01–UC08) | Visitante, Passageiro, Motorista, Admin |
 | [`Diagrama-Casos-de-Uso-Caronas`](detalhados/Diagrama-Casos-de-Uso-Caronas.svg) | Caronas e reservas (UC09–UC15) | Passageiro, Motorista |
@@ -26,6 +27,8 @@
 | [`Diagrama-Casos-de-Uso-Notificacoes`](detalhados/Diagrama-Casos-de-Uso-Notificacoes.svg) | Notificações e administração (UC39–UC42) | Passageiro, Motorista, Admin |
 
 Cada `.puml` é a fonte editável; `.svg` é a versão vetorial para documentação; `.png` é a versão para slides. Os seis diagramas detalhados ficam em [`detalhados/`](detalhados/).
+
+> **Versão Mermaid:** [`Diagrama-Casos-de-Uso-Completo-Mermaid.md`](Diagrama-Casos-de-Uso-Completo-Mermaid.md) contém o código `flowchart` completo (também em `.mmd`, `.svg` e `.png`). O Mermaid não tem notação UML nativa de casos de uso; por isso a versão usa subgrafos por módulo, atores, herança e `include`/`extend` aproximados. Abra o `.svg`/`.mmd` no Mermaid Live para zoom.
 
 ---
 
