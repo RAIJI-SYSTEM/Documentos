@@ -7,7 +7,7 @@ Este diretório reúne a documentação do Projeto Integrador, separada por fina
 
 | Pasta/arquivo | Conteúdo |
 |---|---|
-| [`qualidade/`](qualidade/README.md) | **17 documentos de qualidade** (plano, casos, cobertura, E2E, mensageria, carga, mutação, regressão, incidentes, resumo, CI/CD, custos, RACI, avaliação técnica, visão/requisitos) |
+| [`qualidade/`](qualidade/README.md) | **21 documentos de qualidade** (plano, casos, cobertura, E2E, mensageria, carga, mutação, regressão, incidentes, resumo, CI/CD, custos, RACI, avaliação técnica, visão/requisitos) |
 | [`qualidade/14-matriz-raci-por-etapa.md`](qualidade/14-matriz-raci-por-etapa.md) | Matriz RACI por etapa, baseada nos serviços e commits |
 | [`qualidade/16-avaliacao-tecnica-do-projeto.md`](qualidade/16-avaliacao-tecnica-do-projeto.md) | Diagnóstico técnico com notas e backlog priorizado |
 | [`qualidade/17-visao-requisitos-arquitetura.md`](qualidade/17-visao-requisitos-arquitetura.md) | Visão, requisitos e arquitetura consolidados |

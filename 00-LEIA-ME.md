@@ -2,7 +2,7 @@
 
 **Pasta única com toda a documentação do projeto** (cópia fiel dos originais).
 **Consolidado em:** 30/11/2026
-**Total:** 378 arquivos (377 copiados + este índice) · ~48 MB
+**Total:** 382 arquivos (381 copiados + este índice) · ~48 MB
 
 > Os arquivos originais **permanecem intactos** em `Documentos/`, `projetos/`,
 > `AVXAE-CORE-MONOLITH/`, `FRONT-PWA/` e `MESSAGE-SERVICE/`.
@@ -29,7 +29,7 @@ Documentos-Consolidados/
 
 | Pasta | Arquivos | Conteúdo |
 |---|---:|---|
-| `01-Documentos/` | 280 | 17 docs de qualidade, evidências de testes, C4 (.drawio), C4 Mermaid (HTML interativo), 31 diagramas de sequência, modelo de dados ER |
+| `01-Documentos/` | 284 | 21 docs de qualidade, evidências de testes, C4 (.drawio), C4 Mermaid (HTML interativo), 31 diagramas de sequência, modelo de dados ER |
 | `02-Projetos/` | 82 | Modelo C4 completo (29 `.drawio`), 42 casos de uso (PlantUML/SVG/PNG), análise geral do sistema |
 | `03-Repositorios/` | 15 | READMEs, API, arquitetura, deploy, observabilidade, testes de carga e guias de agentes de cada repo |
 
@@ -43,7 +43,7 @@ Documentos-Consolidados/
 |---|---|
 | `README.md` | Porta de entrada da documentação, números principais e reprodução rápida |
 | `RELATORIO-TESTES.md` | Relatório técnico da 1ª rodada de qualidade |
-| `qualidade/` | **17 documentos**: plano de teste, casos, cobertura, E2E, mensageria/resiliência, carga, mutação, regressão, incidentes, resumos, CI/CD, custos/riscos, RACI, avaliação técnica, visão/requisitos |
+| `qualidade/` | **21 documentos**: plano de teste, casos, cobertura, E2E, mensageria/resiliência, carga, mutação, regressão, incidentes, resumos, CI/CD, custos/riscos, RACI, avaliação técnica, visão/requisitos, técnicas por nível, comparativo 1×N, gargalos Grafana, governança/Git Flow/Kanban |
 | `evidencias/` | Logs e relatórios reais: cobertura (JSON/log), mutação (HTML/JSON), E2E (HTML/XML/JSON), Java IT, mensageria/DLQ, regressão, carga/escalabilidade, workflows de CI |
 | `Modelo-C4/` | **Versão mais recente (30/11, 00:56)** do modelo C4: 38 `.drawio` + análise do sistema + fontes Mermaid |
 | `Modelo-C4-Mermaid/` | Versão navegável em HTML (abre no navegador, sem instalar nada): `index.html`, `todos.html`, `C4-Por-Nivel.html` e páginas por nível |

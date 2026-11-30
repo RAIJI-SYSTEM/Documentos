@@ -30,6 +30,10 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 15 | [Resultados Parciais, Lições e Demonstração](15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
 | 16 | [Avaliação Técnica do Projeto](16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
 | 17 | [Visão, Requisitos e Arquitetura](17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
+| 18 | [Técnicas de Teste por Nível](18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
+| 19 | [Comparativo 1×N](19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
+| 20 | [Análise de Gargalos (Grafana)](20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
+| 21 | [Governança, Git Flow e Kanban](21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
 
 > As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](../evidencias/README.md).
 
@@ -50,11 +54,16 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | Relatório de incidentes | Doc 09 |
 | Relatório resumo de teste | Doc 10 |
 | Teste de sistema (Playwright) | Doc 04 |
+| Relatório de carga/desempenho | Doc 06 |
+| Comparativo de escalabilidade (1×N) | Doc 19 |
+| Análise de gargalos (Grafana) | Doc 20 |
+| Técnicas de teste por nível | Doc 18 |
 | Teste de mutação e escore | Doc 07 |
 | Quebra proposital + regressão + % | Doc 08 |
 | Pipeline CI/CD com testes | Doc 12 |
 | Estimativa de custos e riscos | Doc 13 |
 | Gestão de pessoas (RACI) | Doc 14 |
+| Git Flow, Kanban e commits | Doc 21 |
 | Resumo executivo | Doc 11 |
 
 ---

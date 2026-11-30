@@ -15,7 +15,7 @@
 | Testes | **4,0** | 893 execuções, boa pirâmide; stubs de IT desatualizados |
 | Observabilidade | **4,0** | Prometheus/Grafana completos; falta tracing/logs centralizados |
 | DevOps | **4,5** | CI/CD, deploy, smoke, guardian e rollback acima da média |
-| Documentação | **4,5** | 17 documentos + evidências; ainda sem ADRs formais |
+| Documentação | **4,5** | 21 documentos + evidências; ainda sem ADRs formais |
 | **Média** | **4,1** | Projeto sólido, com lacunas conhecidas e endereçáveis |
 
 ---

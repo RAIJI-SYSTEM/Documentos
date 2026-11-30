@@ -38,7 +38,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 | Desempenho | **B+** | Curva 1×N medida, mas com gerador em host único |
 | Automação | **A−** | CI/CD completo; E2E/mutação manuais |
 | Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
-| Documentação | **A** | 17 documentos + evidências rastreáveis |
+| Documentação | **A** | 21 documentos + evidências rastreáveis |
 
 > Notas subjetivas da equipe, ancoradas nas métricas dos documentos 03–10.
 
