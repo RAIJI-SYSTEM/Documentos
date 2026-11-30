@@ -1,0 +1,37 @@
+sequenceDiagram
+  actor S as Remetente / Empresa
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+
+  S->>F: GET /api/raiji/deliveries/mine
+  F->>K: GET /api/deliveries/mine
+  K->>M: encaminha com JWT
+  M->>DB: busca por senderSub e empresas ativas
+  M-->>S: encomendas e status
+
+  D->>F: GET /api/raiji/deliveries/driving
+  F->>K: GET /api/deliveries/driving
+  K->>M: encaminha
+  M->>DB: busca encomendas das caronas do motorista
+  M-->>D: encomendas em transporte
+
+  D->>F: GET /api/raiji/rides/{rideId}/deliveries
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida dono da carona e lista encomendas
+  M-->>D: lista sem códigos de coleta/entrega
+
+  S->>F: GET /api/raiji/deliveries/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: carrega Delivery e Ride
+  alt Remetente ou membro da empresa
+    M-->>S: detalhe com pickupCode e keyword
+  else Motorista da carona
+    M-->>D: detalhe sem os códigos
+  else Outro usuário
+    M-->>S: 404 para não revelar a encomenda
+  end

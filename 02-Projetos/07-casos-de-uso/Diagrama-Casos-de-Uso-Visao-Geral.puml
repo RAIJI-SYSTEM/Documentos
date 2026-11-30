@@ -1,0 +1,91 @@
+@startuml Diagrama-Casos-de-Uso-Visao-Geral
+' ============================================================================
+' Raiji — Casos de Uso: visão geral (contexto)
+' Atores humanos, sistemas externos e os seis módulos funcionais do sistema.
+' ============================================================================
+!pragma layout smetana
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4858
+  BorderThickness 1.2
+  ArrowColor #2F4858
+  FontColor #1F2D3D
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4858
+  BorderThickness 1.6
+  FontColor #1F2D3D
+}
+skinparam actor {
+  BackgroundColor #E8F0F8
+  BorderColor #2F4858
+  FontColor #1F2D3D
+}
+
+title Raiji — Casos de Uso: visão geral
+
+actor "Visitante" as Visitante
+actor "Passageiro" as Passageiro
+actor "Motorista" as Motorista
+actor "Remetente" as Remetente
+actor "Empresa (PJ)" as Empresa
+actor "Administrador" as Admin
+
+actor "Keycloak" as KC <<sistema>>
+actor "Stripe" as Stripe <<sistema>>
+actor "Mapbox" as Mapbox <<sistema>>
+actor "FCM" as FCM <<sistema>>
+actor "S3 / RustFS" as S3 <<sistema>>
+actor "RabbitMQ" as MQ <<sistema>>
+actor "Infosimples /\nBrasilAPI" as OCR <<sistema>>
+
+rectangle "Raiji — Plataforma de Caronas e Entregas" {
+  usecase "Gerir conta\ne acesso" as UC_CONTA
+  usecase "Gerir caronas\ne reservas" as UC_CARONAS
+  usecase "Processar\npagamentos" as UC_PAG
+  usecase "Gerir entregas\ne fretes" as UC_ENTREGAS
+  usecase "Conversar e\nnotificar" as UC_CHAT
+  usecase "Administrar\na plataforma" as UC_ADMIN
+}
+
+Visitante --> UC_CONTA
+Passageiro --> UC_CONTA
+Motorista --> UC_CONTA
+Remetente --> UC_CONTA
+Empresa --> UC_CONTA
+
+Passageiro --> UC_CARONAS
+Motorista --> UC_CARONAS
+Passageiro --> UC_PAG
+Motorista --> UC_PAG
+Empresa --> UC_PAG
+
+Remetente --> UC_ENTREGAS
+Empresa --> UC_ENTREGAS
+Motorista --> UC_ENTREGAS
+
+Passageiro --> UC_CHAT
+Motorista --> UC_CHAT
+Remetente --> UC_CHAT
+Empresa --> UC_CHAT
+
+Admin --> UC_ADMIN
+Admin --> UC_PAG
+
+UC_CONTA ..> KC : <<include>>
+UC_CARONAS ..> Mapbox : <<include>>
+UC_ENTREGAS ..> Mapbox : <<include>>
+UC_ENTREGAS ..> OCR : <<include>>
+UC_PAG ..> Stripe : <<include>>
+UC_CHAT ..> S3 : <<include>>
+UC_CHAT ..> FCM : <<include>>
+UC_CHAT ..> MQ : <<include>>
+
+@enduml

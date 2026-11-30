@@ -1,0 +1,43 @@
+sequenceDiagram
+  actor D as Motorista
+  actor P as Passageiro
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+
+  D->>F: GET /api/raiji/rides/mine?status=PLANNED
+  F->>K: GET /api/rides/mine
+  K->>M: encaminha com JWT
+  M->>DB: findByDriverSub e status
+  M-->>D: caronas do motorista
+
+  P->>F: GET /api/raiji/rides/bookings/mine
+  F->>K: GET /api/rides/bookings/mine
+  K->>M: encaminha
+  M->>DB: reservas por passengerSub
+  M-->>P: histórico de reservas
+
+  P->>F: GET /api/raiji/rides/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: carrega Ride, reservas e rota
+  alt Motorista ou passageiro da carona
+    M-->>P: detalhe da carona
+  else Outro usuário
+    M-->>P: 404
+  end
+
+  D->>F: GET /api/raiji/rides?from=...&to=...&date=...
+  F->>K: GET /api/rides
+  K->>M: encaminha
+  M->>DB: filtros e paginação
+  M-->>D: página de caronas
+
+  D->>F: GET /api/raiji/rides/{rideId}/requests
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: reservas da carona com bagagem
+  M-->>D: solicitações para decisão
+
+  Note over M,DB: todas as operações são somente leitura

@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant KC@{ "type": "control" } as Keycloak
+  participant A@{ "type": "control" } as Monolito / Chat
+
+  U->>F: abre /login
+  F-->>U: redirect com code_challenge e state
+  U->>K: GET /realms/raiji/protocol/openid-connect/auth
+  K->>KC: encaminha para o Keycloak
+  KC-->>U: login, cadastro ou Google
+  U->>KC: credenciais ou provedor Google
+  KC-->>U: redirect /auth/callback?code=...&state=...
+  U->>F: POST /api/auth/token com code e code_verifier
+  F->>K: POST /realms/raiji/protocol/openid-connect/token
+  K->>KC: valida code e PKCE
+  KC-->>F: access, refresh e id token
+  F-->>U: sessão no localStorage
+  U->>F: GET /api/raiji/me com Bearer
+  F->>K: GET /api/me
+  K->>A: JWT validado e encaminhado
+  A-->>K: perfil e roles
+  K-->>F: 200
+  F-->>U: perfil
+
+  opt App Android
+    U->>U: abre Custom Tab do Chrome
+    KC-->>U: deep link com.raiji.app://auth/callback
+  end

@@ -1,0 +1,162 @@
+erDiagram
+  KC_REALM ||--o{ KC_USER : "contém"
+  KC_REALM ||--o{ KC_ROLE : "define"
+  KC_REALM ||--o{ KC_CLIENT : "registra"
+  KC_USER ||--o{ KC_USER_ROLE : "recebe"
+  KC_ROLE ||--o{ KC_USER_ROLE : "atribuída"
+  KC_USER ||--|| APP_USER : "sub = id"
+
+  APP_USER ||--o| MGO_USER : "keycloakId"
+  APP_USER ||--o{ MGO_CONVERSATION_MEMBER : "userId"
+  APP_USER ||--o{ MGO_GROUP : "createdBy"
+  APP_USER ||--o{ MGO_MESSAGE : "senderId"
+  APP_USER ||--o{ MGO_PENDING_ATTACHMENT : "uploaderId"
+
+  MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : "conversationId"
+  MGO_CONVERSATION ||--o| MGO_GROUP : "conversationId"
+  MGO_CONVERSATION ||--o{ MGO_MESSAGE : "conversationId"
+  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
+  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
+  MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : "key"
+  MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : "key"
+
+  MGO_CONVERSATION ||--o| PG_RIDE : "rideId lógico"
+  MGO_CONVERSATION ||--o| PG_DELIVERY : "contextRefId lógico"
+
+  KC_REALM {
+    string id PK
+    string name UK
+    boolean enabled
+  }
+
+  KC_CLIENT {
+    string id PK
+    string client_id UK
+    string name
+    boolean public_client
+    boolean service_accounts_enabled
+    text redirect_uris
+  }
+
+  KC_ROLE {
+    string id PK
+    string name UK
+    string description
+  }
+
+  KC_USER {
+    string id PK
+    string username UK
+    string email
+    boolean email_verified
+    string first_name
+    string last_name
+    boolean enabled
+    text attributes
+  }
+
+  KC_USER_ROLE {
+    string user_id PK
+    string role_id PK
+  }
+
+  APP_USER {
+    string sub PK
+  }
+
+  PG_RIDE {
+    uuid id PK
+    varchar status
+  }
+
+  PG_DELIVERY {
+    uuid id PK
+    varchar status
+  }
+
+  MGO_USER {
+    ObjectId id PK
+    string keycloakId UK
+    string name
+    date createdAt
+    date updatedAt
+  }
+
+  MGO_CONVERSATION {
+    ObjectId id PK
+    string type
+    string directKey UK
+    string rideId UK
+    date expiresAt
+    string contextKind
+    string contextRefId
+    string contextLabel
+    string contextOrigin
+    string contextDestination
+    string contextSubId
+    date createdAt
+    date updatedAt
+  }
+
+  MGO_CONVERSATION_MEMBER {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string userId FK
+    date joinedAt
+    string name
+    string role
+    date lastReadAt
+    date createdAt
+    date updatedAt
+  }
+
+  MGO_GROUP {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string name
+    string createdBy FK
+    date createdAt
+    date updatedAt
+  }
+
+  MGO_MESSAGE {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string senderId FK
+    string text
+    date createdAt
+    date updatedAt
+  }
+
+  MGO_MESSAGE_ATTACHMENT {
+    ObjectId id PK
+    string type
+    string name
+    string mimeType
+    int sizeBytes
+    int durationSeconds
+    string key FK
+    date expiresAt
+  }
+
+  MGO_PENDING_ATTACHMENT {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string uploaderId FK
+    string type
+    string name
+    string mimeType
+    int sizeBytes
+    int durationSeconds
+    string key FK
+    date expiresAt
+    date createdAt
+    date updatedAt
+  }
+
+  S3_OBJECT {
+    string bucket PK
+    string key PK
+    string contentType
+    date expiresAt
+  }

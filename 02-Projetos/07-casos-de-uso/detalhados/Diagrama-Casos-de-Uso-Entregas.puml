@@ -1,0 +1,75 @@
+@startuml Diagrama-Casos-de-Uso-Entregas
+' ============================================================================
+' Raiji — Casos de Uso: Entregas, Fretes e Empresa
+' Serviços: PWA/BFF, Monólito (raiji-deliveries), Mapbox, BrasilAPI
+' ============================================================================
+!pragma layout smetana
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4858
+  ArrowColor #2F4858
+  FontColor #1F2D3D
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4858
+  BorderThickness 1.6
+  FontColor #1F2D3D
+}
+skinparam actor {
+  BackgroundColor #E8F0F8
+  BorderColor #2F4858
+  FontColor #1F2D3D
+}
+
+title Raiji — Casos de Uso: Entregas, Fretes e Empresa
+
+actor "Remetente" as Remetente
+actor "Empresa (PJ)" as Empresa
+actor "Motorista" as Motorista
+actor "Mapbox" as Mapbox <<sistema>>
+actor "BrasilAPI" as Brasil <<sistema>>
+
+rectangle "Raiji — Entregas e Fretes" {
+  usecase "Criar encomenda" as UC21
+  usecase "Publicar no mural" as UC22
+  usecase "Ofertar frete" as UC23
+  usecase "Aceitar oferta/frete" as UC24
+  usecase "Coletar encomenda" as UC25
+  usecase "Validar código\nde coleta" as UC26
+  usecase "Entregar encomenda" as UC27
+  usecase "Validar\npalavra-chave" as UC28
+  usecase "Cancelar encomenda" as UC29
+  usecase "Gerenciar empresa" as UC30
+  usecase "Consultar CNPJ" as UC31
+}
+
+Remetente --> UC21
+Remetente --> UC22
+Remetente --> UC27
+Remetente --> UC29
+
+Empresa --> UC21
+Empresa --> UC22
+Empresa --> UC23
+Empresa --> UC24
+Empresa --> UC30
+Empresa --> UC31
+
+Motorista --> UC23
+Motorista --> UC24
+Motorista --> UC25
+Motorista --> UC27
+
+UC21 ..> Mapbox : <<include>>
+UC23 ..> Mapbox : <<include>>
+UC25 ..> UC26 : <<include>>
+UC27 ..> UC28 : <<include>>
+UC31 ..> Brasil : <<include>>
+
+@enduml

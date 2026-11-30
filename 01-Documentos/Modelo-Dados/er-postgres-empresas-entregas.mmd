@@ -1,0 +1,253 @@
+erDiagram
+  COMPANY ||--o{ COMPANY_MEMBER : "company_id"
+  COMPANY ||--o{ DELIVERY : "company_id"
+  COMPANY ||--o{ FREIGHT_REQUEST : "company_id"
+  COMPANY ||--o{ BOARD_REQUEST : "company_id"
+
+  RIDE ||--o{ DELIVERY : "ride_id"
+  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
+  RIDE ||--o{ FREIGHT_REQUEST : "ride_id"
+  RIDE ||--o{ BOARD_REQUEST : "ride_id"
+
+  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : "request_id"
+  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : "accepted_offer_id lógico"
+  FREIGHT_REQUEST ||--o| DELIVERY : "delivery_id"
+  FREIGHT_REQUEST ||--o{ DELIVERY : "freight_request_id lógico"
+  FREIGHT_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+
+  BOARD_REQUEST ||--o{ BOARD_OFFER : "request_id"
+  BOARD_REQUEST ||--o| BOARD_OFFER : "accepted_offer_id lógico"
+  BOARD_REQUEST ||--o| RIDE_PASSENGER : "booking_id"
+  BOARD_REQUEST ||--o| DELIVERY : "delivery_id"
+  BOARD_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+  BOARD_OFFER ||--o| RIDE : "ride_id"
+
+  DELIVERY ||--o| COUPON : "coupon_id lógico"
+  DELIVERY ||--o| DRIVER_PAYOUT : "payout_id"
+  DRIVER_APPLICATION ||--o| S3_OBJECT : "image_key"
+
+  COMPANY {
+    uuid id PK
+    varchar cnpj UK
+    varchar legal_name
+    varchar trade_name
+    varchar kind
+    varchar registration_status
+    varchar main_activity
+    varchar city
+    varchar state
+    timestamptz verified_at
+  }
+
+  COMPANY_MEMBER {
+    uuid id PK
+    uuid company_id FK
+    varchar user_sub
+    varchar email
+    varchar display_name
+    varchar role
+    varchar status
+    varchar invited_by
+    timestamptz invited_at
+    timestamptz joined_at
+  }
+
+  USER_BUSINESS_PROFILE {
+    varchar sub PK
+    varchar phone
+    varchar photo_url
+    timestamptz update_at
+  }
+
+  DRIVER_APPLICATION {
+    uuid id PK
+    varchar sub
+    varchar status
+    varchar account_name
+    varchar image_key FK
+    varchar cnh_name
+    varchar cpf
+    varchar registro
+    varchar categoria
+    date validade
+    varchar reason
+    int ocr_code
+    int validation_code
+    timestamptz created_at
+    timestamptz updated_at
+    timestamptz decided_at
+  }
+
+  DELIVERY {
+    uuid id PK
+    uuid ride_id FK
+    varchar sender_sub
+    varchar sender_name
+    uuid company_id FK
+    varchar status
+    varchar package_size
+    varchar description
+    numeric weight_kg
+    int length_cm
+    int width_cm
+    int height_cm
+    boolean fragile
+    numeric declared_value
+    varchar recipient_name
+    varchar recipient_phone
+    geography pickup_location
+    varchar pickup_address
+    geography dropoff_location
+    varchar dropoff_address
+    boolean full_route
+    numeric price
+    numeric platform_fee_percent
+    varchar pickup_code
+    varchar delivery_keyword
+    int failed_code_attempts
+    uuid freight_request_id FK
+    varchar payment_intent_id
+    varchar payment_status
+    bigint paid_amount_cents
+    timestamptz paid_at
+    uuid coupon_id FK
+    bigint discount_cents
+    timestamptz requested_at
+    timestamptz confirmed_at
+    timestamptz picked_up_at
+    timestamptz delivered_at
+    timestamptz cancelled_at
+    text cancellation_reason
+    uuid payout_id FK
+  }
+
+  FREIGHT_REQUEST {
+    uuid id PK
+    uuid company_id FK
+    varchar created_by_sub
+    varchar target_driver_sub
+    varchar status
+    varchar origin_city
+    varchar origin_state
+    geography origin_location
+    varchar origin_address
+    varchar destination_city
+    varchar destination_state
+    geography destination_location
+    varchar destination_address
+    timestamp desired_date
+    varchar package_size
+    varchar description
+    numeric weight_kg
+    int length_cm
+    int width_cm
+    int height_cm
+    boolean fragile
+    numeric declared_value
+    varchar recipient_name
+    varchar recipient_phone
+    numeric offered_price
+    varchar notes
+    uuid accepted_offer_id FK
+    uuid ride_id FK
+    uuid delivery_id FK
+    varchar decline_reason
+    timestamptz closed_at
+  }
+
+  FREIGHT_OFFER {
+    uuid id PK
+    uuid request_id FK
+    varchar driver_sub
+    varchar driver_name
+    uuid vehicle_id
+    numeric price
+    varchar message
+    varchar status
+  }
+
+  BOARD_REQUEST {
+    uuid id PK
+    varchar kind
+    varchar requester_sub
+    varchar requester_name
+    uuid company_id FK
+    varchar status
+    varchar origin_city
+    varchar origin_state
+    geography origin_location
+    varchar origin_address
+    varchar destination_city
+    varchar destination_state
+    geography destination_location
+    varchar destination_address
+    timestamp desired_at
+    varchar notes
+    varchar package_size
+    varchar description
+    numeric weight_kg
+    int length_cm
+    int width_cm
+    int height_cm
+    boolean fragile
+    numeric declared_value
+    varchar recipient_name
+    varchar recipient_phone
+    uuid accepted_offer_id FK
+    uuid ride_id FK
+    uuid booking_id FK
+    uuid delivery_id FK
+    timestamptz closed_at
+  }
+
+  BOARD_OFFER {
+    uuid id PK
+    uuid request_id FK
+    varchar driver_sub
+    varchar driver_name
+    numeric price
+    varchar message
+    uuid ride_id FK
+    uuid vehicle_id
+    varchar status
+  }
+
+  RIDE {
+    uuid id PK
+    varchar status
+    varchar driver_sub
+    uuid vehicle_id
+    varchar origin_city
+    varchar destination_city
+  }
+
+  RIDE_PASSENGER {
+    uuid id PK
+    uuid ride_id FK
+    varchar passenger_sub
+    varchar status
+  }
+
+  VEHICLE {
+    uuid id PK
+    varchar owner_sub
+    varchar plate UK
+  }
+
+  COUPON {
+    uuid id PK
+    varchar user_sub
+    varchar code UK
+    bigint discount_cents
+  }
+
+  DRIVER_PAYOUT {
+    uuid id PK
+    varchar driver_sub
+    bigint amount_cents
+  }
+
+  S3_OBJECT {
+    varchar bucket PK
+    varchar key PK
+  }

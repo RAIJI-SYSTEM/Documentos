@@ -1,0 +1,21 @@
+flowchart LR
+  GH[GitHub Actions] --> ECR[ECR]
+  GH --> EC2
+  subgraph EC2["EC2 · t3.small"]
+    K["Kong · porta pública"]
+    M[Monólito]
+    C[Chat]
+    KC[Keycloak]
+    PG[(PostgreSQL)]
+    MG[(MongoDB)]
+    MQ[[RabbitMQ]]
+  end
+  K --> M
+  K --> C
+  K --> KC
+  M --> PG
+  M --> MQ
+  C --> MG
+  C --> MQ
+  M --> S3[(S3 AWS)]
+  C --> S3

@@ -1,0 +1,48 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant S3@{ "type": "collections" } as S3 / RustFS
+  participant INFO@{ "type": "control" } as Infosimples
+  participant KC@{ "type": "control" } as Keycloak
+  participant MAIL@{ "type": "control" } as Resend
+
+  U->>F: POST /api/users/me/driver/cnh em multipart
+  F->>K: encaminha
+  K->>M: encaminha com JWT
+  M->>S3: guarda a foto temporariamente
+  M->>DB: INSERT driver_applications PROCESSING
+  M-->>U: 202 PROCESSING
+
+  Note over M,DB: processamento começa após o commit, em outra thread
+  M->>S3: lê a foto
+  M->>INFO: OCR da CNH
+  alt Verificação SENATRAN habilitada
+    M->>INFO: validar-cnh com CPF, registro e código
+  end
+  INFO-->>M: dados da CNH e código de retorno
+  M->>M: CnhDecision valida nome, validade e categoria
+
+  alt Aprovado
+    M->>KC: Admin API atribui a role DRIVER
+    M->>MAIL: e-mail de aprovação
+    M->>S3: apaga a foto
+    M->>DB: driver_applications APPROVED
+    U->>F: GET /api/users/me/driver/cnh
+    F->>K: encaminha
+    K->>M: encaminha
+    M-->>U: APPROVED
+    U->>F: renova o token para enxergar DRIVER
+  else Rejeitado
+    M->>DB: REJECTED com motivo
+    M-->>U: permite reenviar
+  else Erro técnico
+    M->>DB: ERROR
+    M-->>U: permite tentar novamente
+  end
+
+  opt Modo de testes
+    Note over M: RAIJI_DRIVER_VERIFICATION_SKIP=true aprova sem chamar a Infosimples
+  end

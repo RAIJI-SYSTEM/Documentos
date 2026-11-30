@@ -1,0 +1,52 @@
+sequenceDiagram
+  actor U as Membro
+  actor OWN as OWNER
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant MAIL@{ "type": "control" } as Resend
+
+  U->>F: GET /api/raiji/companies/mine
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: empresas com membership ACTIVE
+  M-->>U: lista de empresas
+
+  U->>F: GET /api/raiji/companies/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: empresa e membros
+  M-->>U: detalhe e papéis
+
+  OWN->>F: POST /api/raiji/companies/{id}/members com e-mail
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida OWNER/MEMBER ativo e e-mail
+  M->>DB: INSERT company_members INVITED
+  M->>MAIL: envia convite
+  M-->>OWN: membro convidado
+
+  U->>F: POST /api/companies/invites/{memberId}/decline
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: company_members DECLINED
+  M-->>U: 204
+
+  OWN->>F: DELETE /api/companies/{id}/members/{memberId}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida OWNER e remove/cancela convite
+  M->>DB: company_members REMOVED
+  M-->>OWN: 204
+
+  alt Membro quer sair
+    U->>F: DELETE /api/companies/{id}/members/{userId}
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>DB: valida que é o próprio membro
+    M->>DB: status REMOVED
+    M-->>U: 204
+  else OWNER tenta sair
+    M-->>OWN: 409, o OWNER não pode sair da empresa
+  end

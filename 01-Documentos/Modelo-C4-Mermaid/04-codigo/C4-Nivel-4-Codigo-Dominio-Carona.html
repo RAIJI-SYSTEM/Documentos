@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C4 Nível 4 — Domínio de Carona — modelo C4 da plataforma Raiji">
+  <title>C4 Nível 4 — Domínio de Carona · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: false, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#ffffff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:12px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .badge { background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; padding:4px 10px; border-radius:999px; font-size:.8rem; font-weight:700; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    h1 { font-size:clamp(1.35rem, 2.3vw, 2rem); margin:.4rem 0 .3rem; }
+    .meta { color:var(--muted); margin:0 0 22px; font-size:.92rem; }
+    .meta a { color:var(--accent); }
+    .diagram { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; overflow:auto; box-shadow:0 2px 10px rgba(20,40,80,.05); }
+    .tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 10px; }
+    .tools button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font:inherit; font-size:.82rem; cursor:pointer; }
+    .tools button:hover { border-color:var(--accent); color:var(--accent); }
+    #zoom-label { color:var(--muted); font-size:.8rem; min-width:64px; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; min-height:160px; }
+    pre.mermaid svg { max-width:none !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.85rem; }
+    @media print {
+      header, footer, .meta { display:none; }
+      body { background:#fff; }
+      main { padding:0; }
+      .diagram { border:0; box-shadow:none; padding:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a href="../index.html">← Índice</a>
+      <span class="badge">Nível 4 — Código</span>
+      <a href="C4-Nivel-4-Codigo-Dominio-Carona.mmd" download>Baixar .mmd</a>
+      <a href="../../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.drawio">Versão draw.io</a>
+    </div>
+  </header>
+  <main>
+    <h1>C4 Nível 4 — Domínio de Carona</h1>
+    <p class="meta">Fonte Mermaid: <a href="C4-Nivel-4-Codigo-Dominio-Carona.mmd">C4-Nivel-4-Codigo-Dominio-Carona.mmd</a> · renderizado com Mermaid JS</p>
+    <div class="tools">
+      <button id="fit" type="button">Ajustar</button>
+      <button id="actual" type="button">100%</button>
+      <button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+      <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+      <span id="zoom-label">Ajustado</span>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph agregado["Agregado Carona"]
+    RIDE["«aggregate»&lt;br/&gt;Ride&lt;br/&gt;id · type · driverSub · vehicleId&lt;br/&gt;origin/destination · departureDate&lt;br/&gt;pricePerPassenger · pricePerPackage&lt;br/&gt;totalSeats · availableSeats&lt;br/&gt;status · cargoDetails · geo&lt;br/&gt;bookingsClosed · timestamps"]
+    PASS["«aggregate»&lt;br/&gt;RidePassenger&lt;br/&gt;id · rideId · passengerSub&lt;br/&gt;status · price · fullRoute&lt;br/&gt;paymentStatus · paymentIntentId&lt;br/&gt;couponId · discountCents&lt;br/&gt;pickup/dropoff · completedAt"]
+    BAG["«value object»&lt;br/&gt;Baggage&lt;br/&gt;id · ridePassengerId&lt;br/&gt;type · quantity&lt;br/&gt;dimensões · weightKg&lt;br/&gt;pendingApproval"]
+  end
+
+  subgraph intencao["Intenção de viagem"]
+    INTENT["«value object»&lt;br/&gt;RideIntent&lt;br/&gt;id · userSub&lt;br/&gt;type · mode · status&lt;br/&gt;origem/destino · geo&lt;br/&gt;desiredAt · expiresAt"]
+  end
+
+  subgraph base["Base e valores"]
+    AUD["«value object»&lt;br/&gt;AuditableEntity&lt;br/&gt;createdBy · createdAt&lt;br/&gt;updatedBy · updatedAt&lt;br/&gt;deletedAt · version"]
+    CARGO["«value object»&lt;br/&gt;CargoDetails&lt;br/&gt;maxWeightKg · maxLengthCm&lt;br/&gt;maxWidthCm · maxHeightCm&lt;br/&gt;observation"]
+    PRICE["«component»&lt;br/&gt;SegmentPricing&lt;br/&gt;preço do trecho"]
+  end
+
+  subgraph enums["Enumerações"]
+    RT["«enumeration»&lt;br/&gt;RideType&lt;br/&gt;PASSENGER · CARGO · MIXED"]
+    RS["«enumeration»&lt;br/&gt;RideStatus&lt;br/&gt;PLANNED · IN_PROGRESS&lt;br/&gt;COMPLETED · CANCELLED"]
+    RV["«enumeration»&lt;br/&gt;RideVisibility&lt;br/&gt;PUBLIC · PRIVATE"]
+    RPS["«enumeration»&lt;br/&gt;RidePassengerStatus&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;CANCELLED · COMPLETED"]
+    PS["«enumeration»&lt;br/&gt;PaymentStatus&lt;br/&gt;NOT_REQUIRED · UNPAID&lt;br/&gt;PROCESSING · PAID · REFUNDED"]
+    BT["«enumeration»&lt;br/&gt;BaggageType&lt;br/&gt;MOCHILA · SACOLA · MALA · CAIXA"]
+    RI["«enumeration»&lt;br/&gt;RideIntentType / Mode / Status&lt;br/&gt;PASSENGER_REQUEST · DRIVER_OFFER&lt;br/&gt;ROUTE · FREE&lt;br/&gt;ACTIVE · MATCHED · CANCELLED · EXPIRED"]
+  end
+
+  subgraph servicos["Serviços e repositórios"]
+    S1["«service»&lt;br/&gt;RideService"]
+    S2["«service»&lt;br/&gt;RidePassengerService"]
+    S3["«service»&lt;br/&gt;RideLifecycleService"]
+    S4["«service»&lt;br/&gt;CargoCapacityService"]
+    S5["«service»&lt;br/&gt;RideStatusScheduler"]
+    R1["«repository»&lt;br/&gt;RideRepository"]
+    R2["«repository»&lt;br/&gt;RidePassengerRepository"]
+    R3["«repository»&lt;br/&gt;RideIntentRepository"]
+    R4["«repository»&lt;br/&gt;AuditLogRepository"]
+  end
+
+  RIDE --&gt;|"1:N"| PASS
+  PASS --&gt;|"1:N"| BAG
+  INTENT -.-&gt;|"pode casar com"| RIDE
+  RIDE --&gt; CARGO
+  RIDE --&gt; RV
+  RIDE --&gt; RS
+  PASS --&gt; RPS
+  PASS --&gt; PS
+  BAG --&gt; BT
+  INTENT --&gt; RI
+  AUD -.-&gt;|"herda"| RIDE
+  AUD -.-&gt;|"herda"| PASS
+  AUD -.-&gt;|"herda"| INTENT
+  AUD -.-&gt;|"herda"| BAG
+  S1 --&gt; RIDE
+  S1 --&gt; PRICE
+  S2 --&gt; RIDE
+  S2 --&gt; PASS
+  S2 --&gt; S4
+  S3 --&gt; S2
+  S5 --&gt; S3
+  S1 --&gt; R1
+  S2 --&gt; R2
+  S5 --&gt; R1
+  R3 --&gt; INTENT
+  R4 --&gt; AUD
+  PS -.-&gt;|"estado do pagamento"| PASS
+
+  class RIDE,PASS aggregate
+  class BAG,INTENT,CARGO,AUD value
+  class RT,RS,RV,RPS,PS,BT,RI enum
+  class S1,S2,S3,S4,S5 service
+  class R1,R2,R3,R4 repo
+
+  style agregado fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style intencao fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style base fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+    </div>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026.</footer>
+  <script>
+    (async () => {
+      await mermaid.run({ querySelector: ".mermaid" });
+      const svg = document.querySelector(".diagram svg");
+      const box = document.querySelector(".diagram");
+      if (!svg || !box) return;
+      const vb = svg.viewBox.baseVal;
+      const naturalW = vb && vb.width ? vb.width : svg.getBoundingClientRect().width;
+      let fit = naturalW <= 3500;
+      let zoom = 1;
+      const label = document.getElementById("zoom-label");
+      function apply() {
+        svg.style.maxWidth = "none";
+        svg.style.width = fit
+          ? Math.min(naturalW, Math.max(320, box.clientWidth - 44)) + "px"
+          : (naturalW * zoom) + "px";
+        svg.style.height = "auto";
+        label.textContent = fit ? "Ajustado" : Math.round(zoom * 100) + "%";
+      }
+      document.getElementById("fit").onclick = () => { fit = true; apply(); };
+      document.getElementById("actual").onclick = () => { fit = false; zoom = 1; apply(); };
+      document.getElementById("zoom-in").onclick = () => { fit = false; zoom = Math.min(3, zoom + 0.25); apply(); };
+      document.getElementById("zoom-out").onclick = () => { fit = false; zoom = Math.max(0.25, zoom - 0.25); apply(); };
+      apply();
+    })();
+  </script>
+</body>
+</html>

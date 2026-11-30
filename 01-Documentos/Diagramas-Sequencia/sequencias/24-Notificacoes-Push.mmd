@@ -1,0 +1,56 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant FCM@{ "type": "control" } as Firebase FCM
+  participant BFF@{ "type": "entity" } as Preferências do BFF
+
+  U->>F: GET /api/raiji/notifications?audience=DRIVER
+  F->>K: GET /api/notifications
+  K->>M: encaminha com JWT
+  M->>DB: top 100 por recipientSub e audience
+  M-->>U: notificações
+
+  U->>F: GET /api/raiji/notifications/unread-count
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: count readAt is null
+  M-->>U: contador
+
+  U->>F: POST /api/raiji/notifications/read
+  F->>K: encaminha
+  K->>M: encaminha
+  alt ids informados
+    M->>DB: marca apenas os ids
+  else lista vazia
+    M->>DB: marca todas da audience
+  end
+  M-->>U: quantidade atualizada
+
+  U->>F: GET /api/raiji/push/devices/status
+  F->>K: encaminha
+  K->>M: encaminha
+  M-->>U: push habilitado ou desligado
+
+  U->>F: PUT /api/raiji/push/devices com token e platform
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: upsert push_devices por token
+  M-->>U: 204
+
+  M->>FCM: envia push para os tokens do usuário
+  alt FCM responde UNREGISTERED ou token inválido
+    FCM-->>M: token inválido
+    M->>DB: remove o token de push_devices
+  end
+
+  U->>F: DELETE /api/raiji/push/devices
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: remove token do usuário
+  M-->>U: 204
+
+  U->>BFF: GET/PATCH /api/notifications/preferences
+  Note over BFF: preferências ainda em memória, não persistidas por usuário

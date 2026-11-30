@@ -1,0 +1,70 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph host["Máquina de desenvolvimento"]
+    FRONT["«container»<br/>FRONT-PWA<br/>npm run dev ou start · :3000"]
+    OBS["«container»<br/>Observabilidade<br/>docker compose separado"]
+  end
+
+  subgraph docker["docker compose · rede interna"]
+    KONG["«container»<br/>kong :8000 · admin :8001"]
+    APP["«container»<br/>app :8080 interno"]
+    CHAT["«container»<br/>chat :3000 interno<br/>profile chat"]
+    KC["«container»<br/>keycloak :8180 → 8080"]
+    PG["«container»<br/>postgres :5433 → 5432<br/>raiji_app e raiji_keycloak"]
+    MGO["«container»<br/>mongo :27017 interno<br/>profile chat"]
+    RMQ["«container»<br/>rabbitmq :15672<br/>painel local"]
+    RUST["«container»<br/>rustfs :9010 e :9001<br/>S3 local"]
+    INIT["«container»<br/>kong-init e rustfs-init<br/>containers de inicialização"]
+  end
+
+  subgraph volumes["Volumes"]
+    V1[("«database»<br/>postgres-data")]
+    V2[("«database»<br/>mongo-data")]
+    V3[("«database»<br/>rabbitmq-data")]
+    V4[("«database»<br/>rustfs-data")]
+    V5[("«database»<br/>kong-config")]
+  end
+
+  FRONT -->|"BFF"| KONG
+  KONG --> APP
+  KONG --> CHAT
+  KONG --> KC
+  KONG --> RUST
+  APP --> PG
+  APP --> RMQ
+  APP --> RUST
+  APP --> KC
+  CHAT --> MGO
+  CHAT --> RMQ
+  CHAT --> RUST
+  CHAT --> KC
+  KC --> PG
+  KC --> RMQ
+  INIT --> KONG
+  INIT --> RUST
+  OBS -.->|"sondas"| APP
+  OBS -.->|"sondas"| CHAT
+  PG --- V1
+  MGO --- V2
+  RMQ --- V3
+  RUST --- V4
+  KONG --- V5
+
+  class FRONT,KONG,APP,CHAT,KC,PG,MGO,RMQ,RUST,INIT,OBS container
+  class V1,V2,V3,V4,V5 store
+
+
+  style host fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style docker fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

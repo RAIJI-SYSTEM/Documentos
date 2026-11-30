@@ -1,0 +1,64 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph cliente["Cliente"]
+    WEB["«container»<br/>Navegador / PWA"]
+    AND["«container»<br/>App Android"]
+  end
+
+  KONG["«container»<br/>Kong 3.7<br/>declarativo · DB-less<br/>proxy :8000 · admin :8001 local"]
+
+  subgraph rotas["Rotas declarativas"]
+    R_PUB["«component»<br/>raiji-app-public<br/>/api/public<br/>/actuator/health"]
+    R_API["«component»<br/>raiji-app-api<br/>/api"]
+    R_CHAT["«component»<br/>raiji-chat-api<br/>/chat<br/>strip_path"]
+    R_MEDIA["«component»<br/>raiji-media-bucket<br/>/raiji-media<br/>preserve_host"]
+    R_KC["«component»<br/>raiji-keycloak<br/>/realms · /resources · /js"]
+  end
+
+  subgraph plugins["Plugins"]
+    P_JWT["«note»<br/>jwt<br/>key_claim_name = iss<br/>RS256 · exp"]
+    P_CORS["«note»<br/>cors<br/>chat: localhost:3000 e localhost"]
+    P_HOST["«note»<br/>preserve_host<br/>assinatura SigV4"]
+  end
+
+  subgraph upstream["Upstreams"]
+    MON["«container»<br/>Monolito :8080"]
+    CHAT["«container»<br/>Chat :3000"]
+    RUSTFS["«container»<br/>RustFS :9000"]
+    KC["«container»<br/>Keycloak :8080"]
+  end
+
+  WEB --> KONG
+  AND --> KONG
+  KONG --> R_PUB --> MON
+  KONG --> R_API --> P_JWT
+  P_JWT --> MON
+  KONG --> R_CHAT --> P_JWT
+  P_JWT --> P_CORS
+  P_CORS --> CHAT
+  KONG --> R_MEDIA --> P_HOST
+  P_HOST --> RUSTFS
+  KONG --> R_KC --> KC
+
+  class WEB,AND container
+  class KONG container
+  class R_PUB,R_API,R_CHAT,R_MEDIA,R_KC component
+  class P_JWT,P_CORS,P_HOST note
+  class MON,CHAT,RUSTFS,KC container
+
+  style rotas fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style plugins fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style cliente fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

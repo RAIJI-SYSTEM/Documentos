@@ -1,0 +1,187 @@
+erDiagram
+  VEHICLE ||--o{ RIDE : "vehicle_id lógico"
+  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
+  RIDE_PASSENGER ||--o{ BAGGAGE : "ride_passenger_id"
+  RIDE ||--o{ NOTIFICATION : "ride_id lógico"
+  RIDE ||--o{ RIDE_INTENT : "match lógico"
+  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : "payout_id"
+  COUPON ||--o{ RIDE_PASSENGER : "coupon_id"
+
+  VEHICLE {
+    uuid id PK
+    varchar owner_sub
+    varchar plate UK
+    varchar type
+    varchar model
+    varchar color
+    int year
+    int passenger_seats
+    int cargo_volume_liters
+    boolean active
+  }
+
+  RIDE {
+    uuid id PK
+    varchar ride_type
+    varchar driver_sub
+    varchar driver_name
+    uuid vehicle_id
+    varchar origin_city
+    varchar origin_state
+    varchar destination_city
+    varchar destination_state
+    timestamp departure_date
+    numeric price_per_passenger
+    numeric platform_fee_percent
+    int total_seats
+    int available_seats
+    varchar status
+    numeric cargo_max_weight_kg
+    numeric cargo_max_length_cm
+    numeric cargo_max_width_cm
+    numeric cargo_max_height_cm
+    text cargo_observation
+    geography origin_location
+    geography destination_location
+    varchar origin_address
+    varchar destination_address
+    numeric price_per_package
+    varchar meeting_point
+    geography route
+    int route_distance_meters
+    varchar visibility
+    boolean bookings_closed
+    timestamptz started_at
+    timestamptz completed_at
+    timestamptz cancelled_at
+    text cancellation_reason
+  }
+
+  RIDE_PASSENGER {
+    uuid id PK
+    uuid ride_id FK
+    varchar passenger_sub
+    varchar passenger_name
+    varchar status
+    timestamptz joined_at
+    timestamptz confirmed_at
+    text cancellation_reason
+    timestamptz cancelled_at
+    varchar payment_intent_id
+    varchar payment_status
+    bigint paid_amount_cents
+    timestamptz paid_at
+    uuid coupon_id FK
+    bigint discount_cents
+    geography pickup_location
+    geography dropoff_location
+    varchar pickup_address
+    varchar dropoff_address
+    boolean full_route
+    numeric price
+    timestamptz completed_at
+    uuid payout_id FK
+  }
+
+  BAGGAGE {
+    uuid id PK
+    uuid ride_passenger_id FK
+    varchar type
+    int quantity
+    int length_cm
+    int width_cm
+    int height_cm
+    text description
+    numeric weight_kg
+    boolean pending_approval
+  }
+
+  RIDE_INTENT {
+    uuid id PK
+    varchar user_sub
+    varchar type
+    varchar mode
+    varchar status
+    varchar origin_city
+    varchar origin_state
+    varchar destination_city
+    varchar destination_state
+    geography origin_location
+    geography destination_location
+    timestamptz desired_at
+    timestamptz expires_at
+  }
+
+  NOTIFICATION {
+    uuid id PK
+    varchar recipient_sub
+    uuid ride_id
+    varchar kind
+    uuid reference_id
+    timestamptz read_at
+    varchar message
+    varchar audience
+  }
+
+  AUDIT_LOG {
+    uuid id PK
+    varchar entity_type
+    uuid entity_id
+    varchar action
+    varchar actor_sub
+    text details
+    timestamptz created_at
+  }
+
+  DRIVER_PAYOUT {
+    uuid id PK
+    varchar driver_sub
+    bigint amount_cents
+    int item_count
+    varchar pix_key
+    varchar note
+    varchar paid_by
+    timestamptz paid_at
+  }
+
+  DRIVER_PIX_KEY {
+    varchar driver_sub PK
+    varchar pix_key
+    timestamptz updated_at
+  }
+
+  PUSH_DEVICE {
+    varchar token PK
+    varchar user_sub
+    varchar platform
+    timestamptz created_at
+    timestamptz updated_at
+  }
+
+  COUPON {
+    uuid id PK
+    varchar user_sub
+    varchar code UK
+    varchar title
+    varchar description
+    bigint discount_cents
+    varchar source
+    timestamptz expires_at
+    timestamptz used_at
+    timestamptz created_at
+  }
+
+  REWARD_PROGRESS {
+    varchar user_sub PK
+    int points
+    boolean completed
+    timestamptz updated_at
+  }
+
+  REWARD_AD_CREDIT {
+    varchar transaction_id PK
+    varchar user_sub
+    varchar ad_kind
+    int points
+    timestamptz created_at
+  }

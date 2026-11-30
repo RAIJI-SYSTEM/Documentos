@@ -1,0 +1,72 @@
+@startuml Diagrama-Casos-de-Uso-Conta
+' ============================================================================
+' Raiji — Casos de Uso: Conta e Acesso
+' Serviços: PWA/BFF, Monólito (raiji-users, raiji-security), Keycloak, Infosimples
+' ============================================================================
+!pragma layout smetana
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4858
+  ArrowColor #2F4858
+  FontColor #1F2D3D
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4858
+  BorderThickness 1.6
+  FontColor #1F2D3D
+}
+skinparam actor {
+  BackgroundColor #E8F0F8
+  BorderColor #2F4858
+  FontColor #1F2D3D
+}
+
+title Raiji — Casos de Uso: Conta e Acesso
+
+actor "Visitante" as Visitante
+actor "Passageiro" as Passageiro
+actor "Motorista" as Motorista
+actor "Usuário\nautenticado" as Usuario
+actor "Administrador" as Admin
+actor "Keycloak" as KC <<sistema>>
+actor "Infosimples" as OCR <<sistema>>
+
+rectangle "Raiji — Conta e Acesso" {
+  usecase "Autenticar\n(OIDC + PKCE)" as UC01
+  usecase "Cadastrar-se" as UC02
+  usecase "Completar perfil\n(PF/PJ, passageiro/motorista)" as UC03
+  usecase "Gerenciar veículo" as UC04
+  usecase "Enviar CNH" as UC05
+  usecase "Aprovar CNH" as UC06
+  usecase "Gerenciar contato" as UC07
+  usecase "Gerenciar conta\n(nome, e-mail, senha)" as UC08
+}
+
+Visitante --> UC01
+Visitante --> UC02
+
+Passageiro -|> Usuario
+Motorista -|> Usuario
+
+Usuario --> UC03
+Usuario --> UC07
+Usuario --> UC08
+Motorista --> UC04
+Motorista --> UC05
+
+Admin --> UC06
+
+UC01 ..> KC : <<include>>
+UC02 ..> KC : <<include>>
+UC08 ..> KC : <<include>>
+UC03 ..> KC : <<include>>\nsincroniza papéis
+UC05 ..> OCR : <<include>>
+UC06 ..> OCR : <<include>>
+
+@enduml

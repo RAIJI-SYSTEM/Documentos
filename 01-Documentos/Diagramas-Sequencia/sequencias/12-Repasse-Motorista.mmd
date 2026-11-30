@@ -1,0 +1,38 @@
+sequenceDiagram
+  actor D as Motorista
+  actor ADM as Administrador
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  D->>F: PUT /api/drivers/me/pix-key
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: upsert driver_pix_keys
+  M-->>D: chave salva
+
+  ADM->>F: GET /api/admin/payouts/balances
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: itens pagos de viagem COMPLETED ou encomenda DELIVERED
+  DB-->>M: itens ainda sem payout_id
+  M->>M: PayoutMath calcula pago - comissão
+  M-->>ADM: saldo por motorista
+
+  ADM->>F: POST /api/admin/payouts com driverSub e expectedCents
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: SELECT itens FOR UPDATE
+  alt Saldo mudou
+    M-->>ADM: 409, atualize a lista
+  else Saldo confere
+    M->>DB: INSERT driver_payouts
+    M->>DB: marca payout_id nos itens
+    M->>R: DRIVER_PAYOUT_SENT
+    R->>FCM: push para o motorista
+    FCM-->>D: repasse enviado
+    M-->>ADM: 201 DriverPayout
+  end

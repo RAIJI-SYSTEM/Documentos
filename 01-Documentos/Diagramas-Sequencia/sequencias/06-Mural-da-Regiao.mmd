@@ -1,0 +1,51 @@
+sequenceDiagram
+  actor O as Passageiro / Empresa
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  O->>F: POST /api/raiji/board com kind, origem, destino e desiredAt
+  F->>K: POST /api/board
+  K->>M: encaminha com JWT
+  M->>M: exige desiredAt com mais de 1 hora
+  M->>DB: INSERT board_requests OPEN
+  M-->>O: 201 BoardResponse
+
+  D->>F: GET /api/raiji/board/region?lat=...&lng=...
+  F->>K: GET /api/board/region
+  K->>M: encaminha
+  M->>DB: PostGIS 30 km ou rota de carona publicada
+  DB-->>M: pedidos compatíveis
+  M-->>D: lista de pedidos
+
+  D->>F: POST /api/raiji/board/{id}/offers com preço, rideId ou vehicleId
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida carona/veículo e capacidade
+  M->>DB: INSERT board_offers PENDING
+  M->>R: BOARD_OFFER
+  R->>FCM: push para o dono do pedido
+  FCM-->>O: nova oferta
+
+  O->>F: POST /api/board/{id}/offers/{offerId}/accept
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: SELECT board_request FOR UPDATE
+  alt Oferta em carona existente
+    M->>DB: confere rota, horário e capacidade
+  else Oferta em veículo novo
+    M->>M: cria viagem privada com RideService
+  end
+  alt Pedido SEAT
+    M->>DB: cria RidePassenger CONFIRMED
+  else Pedido PACKAGE
+    M->>DB: cria Delivery CONFIRMED
+  end
+  M->>DB: board_request ACCEPTED e demais ofertas DECLINED
+  M->>R: BOARD_OFFER_ACCEPTED
+  R->>FCM: push para o motorista
+  Note over O,M: pagamento, chat e códigos seguem o fluxo normal

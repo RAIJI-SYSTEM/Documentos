@@ -1,0 +1,49 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph cliente["Cliente"]
+    A["«person»<br/>1. Abrir /login"]
+  end
+  subgraph front["FRONT-PWA e BFF"]
+    B["«step»<br/>2. oidc-client-ts monta<br/>Authorization Code + PKCE"]
+    F["«step»<br/>6. POST /api/auth/token<br/>code + code_verifier"]
+    I["«step»<br/>9. grava sessão no localStorage<br/>renova 30 s antes de expirar"]
+  end
+  subgraph kong["Kong"]
+    C["«step»<br/>3. /realms/raiji/.../auth"]
+    G["«step»<br/>7. /realms/raiji/.../token"]
+  end
+  subgraph kc["Keycloak"]
+    D["«step»<br/>4. login, cadastro ou Google"]
+    H["«step»<br/>8. access · refresh · id token"]
+  end
+  subgraph api["APIs"]
+    J["«step»<br/>10. Authorization: Bearer JWT<br/>/api e /chat"]
+  end
+  subgraph android["App Android"]
+    K["«step»<br/>Browser Custom Tab<br/>volta por com.raiji.app://auth/callback"]
+  end
+
+  A --> B --> C --> D -->|"redirect com code"| F
+  K -.->|"mesmo fluxo no app"| D
+  F --> G --> H --> I --> J
+
+  class A actor
+  class B,F,I,C,G,D,H,J,K step
+
+  style cliente fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style front fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style kong fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style kc fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style api fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

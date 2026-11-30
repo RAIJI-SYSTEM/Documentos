@@ -1,0 +1,69 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph carona["RideStatus"]
+    R0(["«state»<br/>PLANNED"])
+    R1(["«state»<br/>IN_PROGRESS"])
+    R2(["«final state»<br/>COMPLETED"])
+    R3(["«failure»<br/>CANCELLED"])
+    R0 -->|"iniciar até 1 h antes"| R1
+    R0 -->|"scheduler no horário"| R1
+    R1 -->|"finalizar"| R2
+    R0 -->|"cancelar"| R3
+  end
+
+  subgraph reserva["RidePassengerStatus"]
+    B0(["«state»<br/>PENDING"])
+    B1(["«state»<br/>CONFIRMED"])
+    B2(["«final state»<br/>COMPLETED"])
+    B3(["«failure»<br/>CANCELLED"])
+    B0 -->|"aceite do motorista"| B1
+    B0 -->|"recusa / encerrar reservas"| B3
+    B1 -->|"fim da viagem"| B2
+    B1 -->|"cancelamento + estorno"| B3
+  end
+
+  subgraph pagamento["PaymentStatus"]
+    P0(["«state»<br/>UNPAID"])
+    P1(["«state»<br/>PROCESSING"])
+    P2(["«final state»<br/>PAID"])
+    P3(["«failure»<br/>REFUNDED"])
+    PN(["«note»<br/>NOT_REQUIRED"])
+    P0 -->|"Pix gerado"| P1
+    P0 -->|"cartão confirmado"| P2
+    P1 -->|"Pix pago"| P2
+    P2 -->|"cancelou depois de pagar"| P3
+  end
+
+  subgraph guardas["Guardas de negócio"]
+    G1["«note»<br/>lock pessimista na carona<br/>1 vaga por vez"]
+    G2["«note»<br/>preço e pagamento no servidor<br/>app nunca informa valor"]
+    G3["«note»<br/>cupom só consome no PAID<br/>volta no REFUNDED"]
+    G4["«note»<br/>carona gratuita não chama Stripe"]
+  end
+
+  R0 -.->|"aceite exige PLANNED"| B1
+  B1 -.->|"pagamento só em CONFIRMED"| P0
+  B2 -.->|"gera saldo de repasse"| P2
+  B3 -.->|"dispara estorno"| P3
+  G1 -.-> B1
+  G2 -.-> P0
+  G3 -.-> P2
+  G4 -.-> P0
+
+  class R0,R1,B0,B1,P0,P1 state
+  class R2,B2,P2 final
+  class R3,B3,P3 bad
+  class PN note
+  class G1,G2,G3,G4 note

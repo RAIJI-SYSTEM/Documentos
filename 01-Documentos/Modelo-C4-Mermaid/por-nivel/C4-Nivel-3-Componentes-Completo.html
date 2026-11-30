@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nível 3 — Componentes — completo · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:10px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .levels { display:flex; gap:6px; flex-wrap:wrap; }
+    .levels a { font-size:.78rem; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+    .levels a.current { background:#0b5cad; color:#fff; border-color:#0b5cad; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    .hero { background:linear-gradient(135deg,#083b66,#0b5cad); color:#fff; border-radius:16px; padding:28px; margin-bottom:24px; }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.5rem,2.8vw,2.2rem); }
+    .hero p { margin:0; color:#d8e8fb; max-width:900px; }
+    .toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:26px; }
+    .toc h2 { margin:0 0 8px; font-size:.95rem; }
+    .toc ol { margin:0; padding-left:22px; columns:2; column-gap:34px; }
+    .toc li { margin:4px 0; break-inside:avoid; }
+    .toc a { color:var(--accent); text-decoration:none; font-size:.9rem; }
+    .diagram-block { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 22px; margin:0 0 22px; box-shadow:0 2px 10px rgba(20,40,80,.04); break-inside:avoid; }
+    .diagram-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+    .diagram-head h2 { margin:4px 0 0; font-size:1.05rem; }
+    .badge { display:inline-block; background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:700; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; font-size:.8rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .diagram { overflow:auto; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; }
+    pre.mermaid svg { max-width:100% !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.84rem; }
+    @media print {
+      header, .toc, footer, .links { display:none; }
+      body { background:#fff; }
+      main { max-width:none; padding:0; }
+      .hero { background:#fff; color:#000; padding:0 0 12px; }
+      .hero p { color:#333; }
+      .diagram-block { border:0; box-shadow:none; padding:0; margin:0 0 18px; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="../index.html">← Índice</a>
+    <nav class="levels"><a href="C4-Nivel-1-Contexto-Completo.html">Nível 1 — Contexto</a><a href="C4-Nivel-2-Containers-Completo.html">Nível 2 — Containers</a><a href="C4-Nivel-3-Componentes-Completo.html" class="current">Nível 3 — Componentes</a><a href="C4-Nivel-4-Codigo-Completo.html">Nível 4 — Código</a><a href="C4-Dinamicas-Completo.html">Dinâmicas</a><a href="C4-Implantacao-Completo.html">Implantação</a></nav>
+    <a href="../todos.html">Ver todos</a>
+  </div></header>
+  <main>
+    <div class="hero">
+      <h1>Nível 3 — Componentes — documento completo</h1>
+      <p>Componentes internos de cada container. Este documento reúne os 11 diagramas do nível, na ordem do modelo.</p>
+    </div>
+    <div class="toc">
+      <h2>Neste documento</h2>
+      <ol><li><a href="#C4-Nivel-3-Componentes-Front-PWA-BFF">C4 Nível 3 — Componentes do FRONT-PWA e BFF</a></li><li><a href="#C4-Nivel-3-Componentes-Kong-Gateway">C4 Nível 3 — Componentes do Kong Gateway</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Modulos">C4 Nível 3 — Módulos do Monólito</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Caronas">C4 Nível 3 — Componentes de Caronas</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH">C4 Nível 3 — Usuários, Empresas e CNH</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete">C4 Nível 3 — Entregas, Mural e Frete</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos">C4 Nível 3 — Pagamentos e Estornos</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas">C4 Nível 3 — Repasses e Recompensas</a></li><li><a href="#C4-Nivel-3-Componentes-Monolito-Notificacoes-Push">C4 Nível 3 — Notificações e Push</a></li><li><a href="#C4-Nivel-3-Componentes-Chat">C4 Nível 3 — Componentes do Chat</a></li><li><a href="#C4-Nivel-3-Componentes-Keycloak-Listener">C4 Nível 3 — Keycloak e Listener</a></li></ol>
+    </div>
+    <section class="diagram-block" id="C4-Nivel-3-Componentes-Front-PWA-BFF">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">01</span>
+      <h2>C4 Nível 3 — Componentes do FRONT-PWA e BFF</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph paginas["App Router · 45 páginas"]
+    P_AUTH["«component»&lt;br/&gt;Auth&lt;br/&gt;login · callback"]
+    P_MAIN["«component»&lt;br/&gt;Main&lt;br/&gt;homepage · corridas · encomendas · mais"]
+    P_FLOW["«component»&lt;br/&gt;Flow&lt;br/&gt;buscar · viagem · encomenda · mural&lt;br/&gt;empresa · mensagens · perfil&lt;br/&gt;recompensas · notificações · configurações&lt;br/&gt;motorista · admin/repasses"]
+    P_DRIVER["«component»&lt;br/&gt;Driver&lt;br/&gt;início · pedidos · rotas · fretes · perfil"]
+    P_LEGAL["«component»&lt;br/&gt;Legal&lt;br/&gt;termos · privacidade"]
+  end
+
+  subgraph features["Features de domínio"]
+    F_AUTH["«component»&lt;br/&gt;auth"]
+    F_HOME["«component»&lt;br/&gt;home · search"]
+    F_RIDE["«component»&lt;br/&gt;ride · baggage · map"]
+    F_DELIVERY["«component»&lt;br/&gt;delivery · board · company"]
+    F_DRIVER["«component»&lt;br/&gt;driver · history"]
+    F_CHAT["«component»&lt;br/&gt;messages · notifications"]
+    F_MONEY["«component»&lt;br/&gt;payment · payouts · rewards"]
+    F_PROFILE["«component»&lt;br/&gt;profile · settings · more"]
+    F_PUSH["«component»&lt;br/&gt;push · ads"]
+  end
+
+  subgraph servicos["Camada de serviços"]
+    S_API["«component»&lt;br/&gt;api.ts&lt;br/&gt;ApiError · apiUrl"]
+    S_BACKEND["«component»&lt;br/&gt;backend/client.ts&lt;br/&gt;backend&amp;lt;T&amp;gt; e /api/raiji"]
+    S_DOMAIN["«component»&lt;br/&gt;rides · rideSearch · deliveries&lt;br/&gt;board · companies · drivers&lt;br/&gt;payouts · payments · rewards&lt;br/&gt;profile · history · notifications"]
+    S_CHAT["«component»&lt;br/&gt;chat.ts&lt;br/&gt;/api/chat"]
+    S_AUTH["«component»&lt;br/&gt;auth.ts&lt;br/&gt;OIDC Authorization Code + PKCE"]
+    S_MAP["«component»&lt;br/&gt;mapbox.ts&lt;br/&gt;geocoding · directions"]
+    S_UPLOAD["«component»&lt;br/&gt;uploads.ts&lt;br/&gt;presigned POST no S3"]
+  end
+
+  subgraph bff["BFF e servidor Next.js"]
+    B_RAIJI["«component»&lt;br/&gt;/api/raiji/[...path]&lt;br/&gt;repassa para /api"]
+    B_CHAT["«component»&lt;br/&gt;/api/chat/[...path]&lt;br/&gt;repassa para /chat"]
+    B_AUTH["«component»&lt;br/&gt;/api/auth/token&lt;br/&gt;/api/auth/logout"]
+    B_PREFS["«component»&lt;br/&gt;/api/notifications/preferences&lt;br/&gt;em memória"]
+    B_GW["«component»&lt;br/&gt;server/gateway.ts&lt;br/&gt;forwardToGateway"]
+    B_PROXY["«component»&lt;br/&gt;proxy.ts&lt;br/&gt;CORS de /api"]
+    B_NOTIF["«component»&lt;br/&gt;server/notifications.ts&lt;br/&gt;simulação em memória"]
+  end
+
+  subgraph nativo["Capacitor 8 · Android"]
+    N_BROWSER["«component»&lt;br/&gt;Browser&lt;br/&gt;login em Custom Tab"]
+    N_APP["«component»&lt;br/&gt;App&lt;br/&gt;deep link com.raiji.app://"]
+    N_PUSH["«component»&lt;br/&gt;PushNotifications&lt;br/&gt;token FCM"]
+    N_ADMOB["«component»&lt;br/&gt;AdMob&lt;br/&gt;rewarded ads"]
+  end
+
+  P_AUTH --&gt; F_AUTH
+  P_MAIN --&gt; F_HOME
+  P_FLOW --&gt; F_RIDE
+  P_FLOW --&gt; F_DELIVERY
+  P_FLOW --&gt; F_CHAT
+  P_FLOW --&gt; F_MONEY
+  P_FLOW --&gt; F_PROFILE
+  P_DRIVER --&gt; F_DRIVER
+  P_LEGAL --&gt; F_PROFILE
+
+  F_AUTH --&gt; S_AUTH
+  F_HOME --&gt; S_DOMAIN
+  F_RIDE --&gt; S_DOMAIN
+  F_DELIVERY --&gt; S_DOMAIN
+  F_DRIVER --&gt; S_DOMAIN
+  F_CHAT --&gt; S_CHAT
+  F_MONEY --&gt; S_DOMAIN
+  F_PROFILE --&gt; S_DOMAIN
+  F_PUSH --&gt; S_BACKEND
+
+  S_DOMAIN --&gt; S_BACKEND
+  S_DOMAIN --&gt; S_API
+  S_CHAT --&gt; S_API
+  S_AUTH --&gt; S_API
+  S_MAP --&gt; S_API
+  S_UPLOAD --&gt; S_CHAT
+
+  S_BACKEND --&gt; B_RAIJI
+  S_CHAT --&gt; B_CHAT
+  S_AUTH --&gt; B_AUTH
+  F_PROFILE --&gt; B_PREFS
+  B_RAIJI --&gt; B_GW
+  B_CHAT --&gt; B_GW
+  B_AUTH --&gt; B_GW
+  B_GW --&gt;|"HTTP + JWT"| KONG["«container»&lt;br/&gt;Kong :8000"]
+  B_PROXY -.-&gt;|"protege"| B_RAIJI
+  B_PROXY -.-&gt;|"protege"| B_CHAT
+  B_PREFS --&gt; B_NOTIF
+
+  N_BROWSER --&gt; S_AUTH
+  N_APP --&gt; S_AUTH
+  N_PUSH --&gt; S_BACKEND
+  N_ADMOB --&gt; S_DOMAIN
+  S_MAP --&gt;|"HTTPS"| MAPBOX["«external system»&lt;br/&gt;Mapbox API"]
+  S_UPLOAD --&gt;|"upload direto"| S3["«external system»&lt;br/&gt;S3 / RustFS"]
+
+  class P_AUTH,P_MAIN,P_FLOW,P_DRIVER,P_LEGAL component
+  class F_AUTH,F_HOME,F_RIDE,F_DELIVERY,F_DRIVER,F_CHAT,F_MONEY,F_PROFILE,F_PUSH component
+  class S_API,S_BACKEND,S_DOMAIN,S_CHAT,S_AUTH,S_MAP,S_UPLOAD component
+  class B_RAIJI,B_CHAT,B_AUTH,B_PREFS,B_GW,B_PROXY,B_NOTIF component
+  class N_BROWSER,N_APP,N_PUSH,N_ADMOB component
+  class KONG container
+  class MAPBOX,S3 external
+
+  style paginas fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style features fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style bff fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style nativo fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Kong-Gateway">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">02</span>
+      <h2>C4 Nível 3 — Componentes do Kong Gateway</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph cliente["Cliente"]
+    WEB["«container»&lt;br/&gt;Navegador / PWA"]
+    AND["«container»&lt;br/&gt;App Android"]
+  end
+
+  KONG["«container»&lt;br/&gt;Kong 3.7&lt;br/&gt;declarativo · DB-less&lt;br/&gt;proxy :8000 · admin :8001 local"]
+
+  subgraph rotas["Rotas declarativas"]
+    R_PUB["«component»&lt;br/&gt;raiji-app-public&lt;br/&gt;/api/public&lt;br/&gt;/actuator/health"]
+    R_API["«component»&lt;br/&gt;raiji-app-api&lt;br/&gt;/api"]
+    R_CHAT["«component»&lt;br/&gt;raiji-chat-api&lt;br/&gt;/chat&lt;br/&gt;strip_path"]
+    R_MEDIA["«component»&lt;br/&gt;raiji-media-bucket&lt;br/&gt;/raiji-media&lt;br/&gt;preserve_host"]
+    R_KC["«component»&lt;br/&gt;raiji-keycloak&lt;br/&gt;/realms · /resources · /js"]
+  end
+
+  subgraph plugins["Plugins"]
+    P_JWT["«note»&lt;br/&gt;jwt&lt;br/&gt;key_claim_name = iss&lt;br/&gt;RS256 · exp"]
+    P_CORS["«note»&lt;br/&gt;cors&lt;br/&gt;chat: localhost:3000 e localhost"]
+    P_HOST["«note»&lt;br/&gt;preserve_host&lt;br/&gt;assinatura SigV4"]
+  end
+
+  subgraph upstream["Upstreams"]
+    MON["«container»&lt;br/&gt;Monolito :8080"]
+    CHAT["«container»&lt;br/&gt;Chat :3000"]
+    RUSTFS["«container»&lt;br/&gt;RustFS :9000"]
+    KC["«container»&lt;br/&gt;Keycloak :8080"]
+  end
+
+  WEB --&gt; KONG
+  AND --&gt; KONG
+  KONG --&gt; R_PUB --&gt; MON
+  KONG --&gt; R_API --&gt; P_JWT
+  P_JWT --&gt; MON
+  KONG --&gt; R_CHAT --&gt; P_JWT
+  P_JWT --&gt; P_CORS
+  P_CORS --&gt; CHAT
+  KONG --&gt; R_MEDIA --&gt; P_HOST
+  P_HOST --&gt; RUSTFS
+  KONG --&gt; R_KC --&gt; KC
+
+  class WEB,AND container
+  class KONG container
+  class R_PUB,R_API,R_CHAT,R_MEDIA,R_KC component
+  class P_JWT,P_CORS,P_HOST note
+  class MON,CHAT,RUSTFS,KC container
+
+  style rotas fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style plugins fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style cliente fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Modulos">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">03</span>
+      <h2>C4 Nível 3 — Módulos do Monólito</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph modulos["Módulos Maven"]
+    APP["«component»&lt;br/&gt;raiji-app&lt;br/&gt;bootstrap Spring Boot&lt;br/&gt;MeController · ApiErrorHandler"]
+    SEC["«component»&lt;br/&gt;raiji-security&lt;br/&gt;SecurityConfig&lt;br/&gt;KeycloakAuthoritiesConverter&lt;br/&gt;JWT resource server · CORS"]
+    USERS["«component»&lt;br/&gt;raiji-users&lt;br/&gt;perfil · veículos · CNH&lt;br/&gt;empresas · Keycloak Admin&lt;br/&gt;Resend · BrasilAPI · S3"]
+    RIDES["«component»&lt;br/&gt;raiji-rides&lt;br/&gt;caronas · reservas · bagagem&lt;br/&gt;intenções · pagamentos · estornos&lt;br/&gt;repasses · notificações · push&lt;br/&gt;recompensas · chat sync"]
+    DELIV["«component»&lt;br/&gt;raiji-deliveries&lt;br/&gt;encomendas · mural · frete"]
+    COMMON["«component»&lt;br/&gt;raiji-common&lt;br/&gt;AuditableEntity · enums&lt;br/&gt;CargoDetails · Roles&lt;br/&gt;NotificationRequested"]
+  end
+
+  subgraph portas["Portas entre módulos"]
+    P1["«note»&lt;br/&gt;DriverActivityChecker&lt;br/&gt;users pergunta a rides"]
+    P2["«note»&lt;br/&gt;RidePackageBookings&lt;br/&gt;rides pergunta a deliveries"]
+    P3["«note»&lt;br/&gt;CompanyMembership&lt;br/&gt;deliveries consulta users"]
+    P4["«note»&lt;br/&gt;Payable&lt;br/&gt;rides e deliveries pagam igual"]
+  end
+
+  subgraph externos["Adapters externos"]
+    E1["«external system»&lt;br/&gt;Keycloak Admin API"]
+    E2["«external system»&lt;br/&gt;Stripe SDK"]
+    E3["«external system»&lt;br/&gt;Firebase Admin / FCM"]
+    E4["«external system»&lt;br/&gt;Infosimples"]
+    E5["«external system»&lt;br/&gt;BrasilAPI"]
+    E6["«external system»&lt;br/&gt;Resend"]
+    E7["«external system»&lt;br/&gt;S3 / RustFS"]
+    E8["«external system»&lt;br/&gt;RabbitMQ"]
+  end
+
+  APP --&gt; SEC
+  APP --&gt; USERS
+  APP --&gt; RIDES
+  APP --&gt; DELIV
+  SEC --&gt; COMMON
+  USERS --&gt; SEC
+  USERS --&gt; COMMON
+  RIDES --&gt; SEC
+  RIDES --&gt; USERS
+  RIDES --&gt; COMMON
+  DELIV --&gt; SEC
+  DELIV --&gt; USERS
+  DELIV --&gt; RIDES
+  DELIV --&gt; COMMON
+
+  USERS -.-&gt; P1
+  P1 -.-&gt; RIDES
+  RIDES -.-&gt; P2
+  P2 -.-&gt; DELIV
+  DELIV -.-&gt; P3
+  P3 -.-&gt; USERS
+  RIDES -.-&gt; P4
+  DELIV -.-&gt; P4
+
+  USERS --&gt; E1
+  USERS --&gt; E4
+  USERS --&gt; E5
+  USERS --&gt; E6
+  USERS --&gt; E7
+  RIDES --&gt; E2
+  RIDES --&gt; E3
+  RIDES --&gt; E7
+  RIDES --&gt; E8
+  DELIV --&gt; E2
+  DELIV --&gt; E8
+
+  class APP,SEC,USERS,RIDES,DELIV,COMMON component
+  class P1,P2,P3,P4 note
+  class E1,E2,E3,E4,E5,E6,E7,E8 external
+
+  style modulos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Caronas">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">04</span>
+      <h2>C4 Nível 3 — Componentes de Caronas</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    RC["«component»&lt;br/&gt;RideController&lt;br/&gt;/api/rides"]
+    RRC["«component»&lt;br/&gt;RideRequestController&lt;br/&gt;/api/rides/{id}/requests"]
+    RPC["«component»&lt;br/&gt;RidePassengerController&lt;br/&gt;aceite · bagagem · cancelamento"]
+    RIC["«component»&lt;br/&gt;RideIntentController&lt;br/&gt;/api/ride-intents"]
+    DCC["«component»&lt;br/&gt;DriverCodeController&lt;br/&gt;código de 8 dígitos"]
+    MBC["«component»&lt;br/&gt;MyBookingsController&lt;br/&gt;/api/rides/bookings/mine"]
+  end
+
+  subgraph services["Serviços de domínio"]
+    RS["«component»&lt;br/&gt;RideService&lt;br/&gt;publicação · busca por rota&lt;br/&gt;preço · regra intermunicipal"]
+    RPS["«component»&lt;br/&gt;RidePassengerService&lt;br/&gt;pedido · aceite · bagagem&lt;br/&gt;lock pessimista · capacidade"]
+    RLS["«component»&lt;br/&gt;RideLifecycleService&lt;br/&gt;encerrar · iniciar · finalizar&lt;br/&gt;cancelar"]
+    CCS["«component»&lt;br/&gt;CargoCapacityService&lt;br/&gt;peso e volume"]
+    RIS["«component»&lt;br/&gt;RideIntentService&lt;br/&gt;intenções ACTIVE por 30/60 min"]
+    PRICE["«component»&lt;br/&gt;SegmentPricing&lt;br/&gt;preço proporcional ao trecho"]
+    SCHED["«component»&lt;br/&gt;RideStatusScheduler&lt;br/&gt;PLANNED → IN_PROGRESS a cada 60 s"]
+    ACT["«component»&lt;br/&gt;RideDriverActivityChecker&lt;br/&gt;porta para raiji-users"]
+    CODE["«component»&lt;br/&gt;DriverCodes&lt;br/&gt;SHA-256 do sub"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    RIDE["«aggregate»&lt;br/&gt;Ride"]
+    PASS["«aggregate»&lt;br/&gt;RidePassenger"]
+    BAG["«entity»&lt;br/&gt;Baggage"]
+    INTENT["«entity»&lt;br/&gt;RideIntent"]
+    AUDIT["«entity»&lt;br/&gt;AuditLog"]
+    REPOS["«repository»&lt;br/&gt;RideRepository&lt;br/&gt;RidePassengerRepository&lt;br/&gt;RideIntentRepository&lt;br/&gt;AuditLogRepository"]
+  end
+
+  subgraph eventos["Eventos e integrações"]
+    EV_REQ["«component»&lt;br/&gt;RideRequestCreatedEvent"]
+    EV_DEC["«component»&lt;br/&gt;RideDecisionEvent"]
+    EV_CANC["«component»&lt;br/&gt;RideCancelledEvent"]
+    EV_CHAT["«component»&lt;br/&gt;RideChatChanged"]
+    NOTIF["«component»&lt;br/&gt;NotificationService"]
+    SYNC["«component»&lt;br/&gt;RideChatSync&lt;br/&gt;ride.synced"]
+    RMQ["«queue»&lt;br/&gt;RabbitMQ raiji.rides"]
+    DB[("«database»&lt;br/&gt;PostgreSQL raiji_app")]
+  end
+
+  RC --&gt; RS
+  RC --&gt; RLS
+  RRC --&gt; RPS
+  RPC --&gt; RPS
+  RIC --&gt; RIS
+  DCC --&gt; CODE
+  MBC --&gt; RPS
+
+  RS --&gt; RIDE
+  RS --&gt; PRICE
+  RPS --&gt; RIDE
+  RPS --&gt; PASS
+  RPS --&gt; BAG
+  RPS --&gt; CCS
+  RPS --&gt; REPOS
+  RLS --&gt; RPS
+  RLS --&gt; EV_CHAT
+  RIS --&gt; INTENT
+  SCHED --&gt; RLS
+  ACT --&gt; RIDE
+  RPS --&gt; EV_REQ
+  RPS --&gt; EV_DEC
+  RPS --&gt; EV_CANC
+  EV_REQ --&gt; NOTIF
+  EV_DEC --&gt; NOTIF
+  EV_CANC --&gt; NOTIF
+  EV_DEC --&gt; SYNC
+  EV_CANC --&gt; SYNC
+  EV_CHAT --&gt; SYNC
+  SYNC --&gt; RMQ
+  REPOS --&gt; DB
+  NOTIF --&gt; DB
+
+  class RC,RRC,RPC,RIC,DCC,MBC component
+  class RS,RPS,RLS,CCS,RIS,PRICE,SCHED,ACT,CODE component
+  class RIDE,PASS aggregate
+  class BAG,INTENT,AUDIT entity
+  class REPOS repo
+  class EV_REQ,EV_DEC,EV_CANC,EV_CHAT,NOTIF,SYNC component
+  class RMQ queue
+  class DB store
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style eventos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">05</span>
+      <h2>C4 Nível 3 — Usuários, Empresas e CNH</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    UPC["«component»&lt;br/&gt;UserProfileController&lt;br/&gt;/api/users/me"]
+    VC["«component»&lt;br/&gt;VehicleController&lt;br/&gt;/api/vehicles"]
+    DVC["«component»&lt;br/&gt;DriverVerificationController&lt;br/&gt;/api/users/me/driver/cnh"]
+    CC["«component»&lt;br/&gt;CompanyController&lt;br/&gt;/api/companies"]
+  end
+
+  subgraph services["Serviços"]
+    UCS["«component»&lt;br/&gt;UserCapabilitiesService&lt;br/&gt;PASSENGER + DRIVER&lt;br/&gt;PF/PJ exclusivo"]
+    UBS["«component»&lt;br/&gt;UserBusinessProfileService&lt;br/&gt;telefone e foto"]
+    VS["«component»&lt;br/&gt;VehicleService&lt;br/&gt;placa · capacidade"]
+    DVS["«component»&lt;br/&gt;DriverVerificationService&lt;br/&gt;submissão e decisão"]
+    DAP["«component»&lt;br/&gt;DriverApplicationProcessor&lt;br/&gt;AFTER_COMMIT em thread"]
+    CNH["«component»&lt;br/&gt;CnhDecision&lt;br/&gt;OCR + SENATRAN"]
+    INS["«component»&lt;br/&gt;InfosimplesClient&lt;br/&gt;OCR e validar-cnh"]
+    S3C["«component»&lt;br/&gt;S3CnhImageStorage&lt;br/&gt;foto temporária"]
+    KAS["«component»&lt;br/&gt;KeycloakAdminService&lt;br/&gt;roles · attributes · contato"]
+    MAIL["«component»&lt;br/&gt;DriverApprovalMailer"]
+    CS["«component»&lt;br/&gt;CompanyService&lt;br/&gt;CNPJ · convites · membros"]
+    CM["«component»&lt;br/&gt;CompanyMembership&lt;br/&gt;porta para outros módulos"]
+    CNPJ["«component»&lt;br/&gt;BrasilApiCnpjLookup"]
+    INV["«component»&lt;br/&gt;CompanyInviteMailer"]
+    RES["«component»&lt;br/&gt;ResendEmailSender"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    UBP["«entity»&lt;br/&gt;UserBusinessProfile"]
+    VEH["«entity»&lt;br/&gt;Vehicle"]
+    APP["«entity»&lt;br/&gt;DriverApplication"]
+    COMP["«entity»&lt;br/&gt;Company"]
+    MEM["«entity»&lt;br/&gt;CompanyMember"]
+    REPOS["«repository»&lt;br/&gt;Repositories JPA"]
+  end
+
+  subgraph integracoes["Integrações"]
+    KC["«external system»&lt;br/&gt;Keycloak Admin API"]
+    INFO["«external system»&lt;br/&gt;Infosimples"]
+    BR["«external system»&lt;br/&gt;BrasilAPI"]
+    RS["«external system»&lt;br/&gt;Resend"]
+    S3["«external system»&lt;br/&gt;S3 / RustFS"]
+    EVT["«note»&lt;br/&gt;DriverApplicationSubmittedEvent"]
+  end
+
+  UPC --&gt; UCS
+  UPC --&gt; UBS
+  VC --&gt; VS
+  DVC --&gt; DVS
+  CC --&gt; CS
+  CS --&gt; CNPJ
+  CS --&gt; INV
+  DVS --&gt; CNH
+  DVS --&gt; INS
+  DVS --&gt; S3C
+  DVS --&gt; UCS
+  DVS --&gt; MAIL
+  DVS --&gt; EVT
+  EVT --&gt; DAP
+  DAP --&gt; DVS
+  UCS --&gt; KAS
+  CNH --&gt; INS
+  VS --&gt; VEH
+  UBS --&gt; UBP
+  DVS --&gt; APP
+  CS --&gt; COMP
+  CS --&gt; MEM
+  VS --&gt; REPOS
+  UBP --&gt; REPOS
+  APP --&gt; REPOS
+  COMP --&gt; REPOS
+  MEM --&gt; REPOS
+  KAS --&gt; KC
+  INS --&gt; INFO
+  CNPJ --&gt; BR
+  MAIL --&gt; RES
+  INV --&gt; RES
+  S3C --&gt; S3
+
+  class UPC,VC,DVC,CC component
+  class UCS,UBS,VS,DVS,DAP,CNH,INS,S3C,KAS,MAIL,CS,CM,CNPJ,INV,RES component
+  class UBP,VEH,APP,COMP,MEM entity
+  class REPOS repo
+  class KC,INFO,BR,RS,S3 external
+  class EVT note
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style integracoes fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">06</span>
+      <h2>C4 Nível 3 — Entregas, Mural e Frete</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    DC["«component»&lt;br/&gt;DeliveryController&lt;br/&gt;/api/deliveries e /api/rides/{id}/deliveries"]
+    BC["«component»&lt;br/&gt;BoardController&lt;br/&gt;/api/board"]
+    FC["«component»&lt;br/&gt;FreightController&lt;br/&gt;/api/freight-requests e /api/companies/{id}/freight-requests"]
+  end
+
+  subgraph services["Serviços"]
+    DS["«component»&lt;br/&gt;DeliveryService&lt;br/&gt;pedido · aceite · coleta · entrega"]
+    DPS["«component»&lt;br/&gt;DeliveryPaymentService&lt;br/&gt;Stripe após CONFIRMED"]
+    DR["«component»&lt;br/&gt;DeliveryRefunds&lt;br/&gt;estorno após pagamento"]
+    DRB["«component»&lt;br/&gt;DeliveryRideBookings&lt;br/&gt;porta RidePackageBookings"]
+    DCODES["«component»&lt;br/&gt;DeliveryCodes&lt;br/&gt;código de 4 dígitos + palavra-chave"]
+    DNOT["«component»&lt;br/&gt;DeliveryNotifier&lt;br/&gt;NotificationRequested"]
+    PKG["«component»&lt;br/&gt;Packages&lt;br/&gt;peso · medidas · carga"]
+    BS["«component»&lt;br/&gt;BoardService&lt;br/&gt;mural · ofertas · aceite"]
+    FS["«component»&lt;br/&gt;FreightService&lt;br/&gt;frete direto e público"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    DEL["«aggregate»&lt;br/&gt;Delivery"]
+    PD["«value object»&lt;br/&gt;PackageDetails"]
+    BRQ["«aggregate»&lt;br/&gt;BoardRequest"]
+    BRO["«value object»&lt;br/&gt;BoardOffer"]
+    FRQ["«aggregate»&lt;br/&gt;FreightRequest"]
+    FRO["«value object»&lt;br/&gt;FreightOffer"]
+    REPOS["«repository»&lt;br/&gt;Repositories JPA"]
+  end
+
+  subgraph colaboradores["Colaboradores de outros módulos"]
+    CCS["«component»&lt;br/&gt;CargoCapacityService"]
+    RS["«component»&lt;br/&gt;RideService"]
+    RPS["«component»&lt;br/&gt;RidePassengerService"]
+    CM["«component»&lt;br/&gt;CompanyMembership"]
+    KAS["«component»&lt;br/&gt;KeycloakAdminService"]
+    PAY["«component»&lt;br/&gt;PaymentService"]
+    NOTIF["«component»&lt;br/&gt;NotificationRequested"]
+  end
+
+  DC --&gt; DS
+  DC --&gt; DPS
+  BC --&gt; BS
+  FC --&gt; FS
+  DS --&gt; DEL
+  DS --&gt; PD
+  DS --&gt; PKG
+  DS --&gt; DCODES
+  DS --&gt; DNOT
+  DS --&gt; CCS
+  DS --&gt; CM
+  DPS --&gt; PAY
+  DPS --&gt; DEL
+  DR --&gt; DEL
+  DRB --&gt; DEL
+  BS --&gt; BRQ
+  BS --&gt; BRO
+  BS --&gt; RS
+  BS --&gt; RPS
+  BS --&gt; CCS
+  BS --&gt; CM
+  FS --&gt; FRQ
+  FS --&gt; FRO
+  FS --&gt; RS
+  FS --&gt; CM
+  FS --&gt; KAS
+  FS --&gt; DEL
+  DS --&gt; REPOS
+  BS --&gt; REPOS
+  FS --&gt; REPOS
+  DNOT --&gt; NOTIF
+  DEL --&gt;|"payment_status"| PAY
+
+  class DC,BC,FC component
+  class DS,DPS,DR,DRB,DCODES,DNOT,PKG,BS,FS component
+  class DEL,BRQ,FRQ aggregate
+  class PD,BRO,FRO value
+  class REPOS repo
+  class CCS,RS,RPS,CM,KAS,PAY,NOTIF component
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">07</span>
+      <h2>C4 Nível 3 — Pagamentos e Estornos</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    RPC["«component»&lt;br/&gt;RidePaymentController&lt;br/&gt;/api/rides/{rideId}/requests/{requestId}/payment"]
+    SWC["«component»&lt;br/&gt;StripeWebhookController&lt;br/&gt;/api/public/stripe/webhook"]
+    DPC["«component»&lt;br/&gt;DeliveryController&lt;br/&gt;/api/deliveries/{id}/payment"]
+  end
+
+  subgraph services["Serviços de pagamento"]
+    PS["«component»&lt;br/&gt;PaymentService&lt;br/&gt;start · refresh · apply · view"]
+    RPS["«component»&lt;br/&gt;RidePaymentService&lt;br/&gt;reserva CONFIRMED"]
+    DPS["«component»&lt;br/&gt;DeliveryPaymentService&lt;br/&gt;encomenda CONFIRMED"]
+    SS["«component»&lt;br/&gt;StripeService&lt;br/&gt;fachada de estorno"]
+    SPG["«component»&lt;br/&gt;StripePaymentGatewayImpl&lt;br/&gt;PaymentIntent card + Pix"]
+    SRG["«component»&lt;br/&gt;StripeRefundGatewayImpl&lt;br/&gt;Refund"]
+    RRS["«component»&lt;br/&gt;RideRefundService&lt;br/&gt;estorno + AuditLog"]
+    DR["«component»&lt;br/&gt;DeliveryRefunds"]
+    CS["«component»&lt;br/&gt;CouponService&lt;br/&gt;desconto e reativação"]
+  end
+
+  subgraph domain["Domínio"]
+    PAY["«aggregate»&lt;br/&gt;Payable"]
+    RP["«entity»&lt;br/&gt;RidePassenger"]
+    DEL["«entity»&lt;br/&gt;Delivery"]
+    COUP["«entity»&lt;br/&gt;Coupon"]
+    AUDIT["«entity»&lt;br/&gt;AuditLog"]
+    ENUM["«enumeration»&lt;br/&gt;PaymentStatus&lt;br/&gt;NOT_REQUIRED · UNPAID&lt;br/&gt;PROCESSING · PAID · REFUNDED"]
+  end
+
+  subgraph externos["Externos"]
+    STRIPE["«external system»&lt;br/&gt;Stripe API"]
+    NOTIF["«component»&lt;br/&gt;NotificationRequested"]
+  end
+
+  RPC --&gt; RPS
+  DPC --&gt; DPS
+  SWC --&gt;|"PaymentIntentChanged"| RPS
+  SWC --&gt;|"PaymentIntentChanged"| DPS
+  RPS --&gt; PS
+  DPS --&gt; PS
+  PS --&gt; SPG
+  PS --&gt; CS
+  RPS --&gt; CS
+  DPS --&gt; CS
+  RPS --&gt; RP
+  DPS --&gt; DEL
+  RP --&gt; PAY
+  DEL --&gt; PAY
+  PAY --&gt; ENUM
+  RRS --&gt; SS
+  SS --&gt; SRG
+  RRS --&gt; AUDIT
+  RRS --&gt; CS
+  DR --&gt; RRS
+  RPS --&gt; NOTIF
+  DPS --&gt; NOTIF
+  SPG --&gt; STRIPE
+  SRG --&gt; STRIPE
+
+  class RPC,SWC,DPC component
+  class PS,RPS,DPS,SS,SPG,SRG,RRS,DR,CS component
+  class PAY aggregate
+  class RP,DEL,COUP,AUDIT entity
+  class ENUM enum
+  class STRIPE external
+  class NOTIF component
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">08</span>
+      <h2>C4 Nível 3 — Repasses e Recompensas</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    PC["«component»&lt;br/&gt;DriverPayoutController&lt;br/&gt;motorista e admin"]
+    RC["«component»&lt;br/&gt;RewardsController&lt;br/&gt;/api/rewards e SSV"]
+  end
+
+  subgraph services["Serviços"]
+    DPS["«component»&lt;br/&gt;DriverPayoutService&lt;br/&gt;saldo · Pix · histórico"]
+    PM["«component»&lt;br/&gt;PayoutMath&lt;br/&gt;valor pago menos comissão"]
+    RWS["«component»&lt;br/&gt;RewardsService&lt;br/&gt;boas-vindas e missão"]
+    CSV["«component»&lt;br/&gt;CouponService&lt;br/&gt;aplicação e uso"]
+    AMV["«component»&lt;br/&gt;AdMobVerifier&lt;br/&gt;ECDSA P-256"]
+    NOTIF["«component»&lt;br/&gt;NotificationRequested"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    PAYOUT["«entity»&lt;br/&gt;DriverPayout"]
+    PIX["«value object»&lt;br/&gt;DriverPixKey"]
+    COUP["«entity»&lt;br/&gt;Coupon"]
+    PROG["«entity»&lt;br/&gt;RewardProgress"]
+    CRED["«entity»&lt;br/&gt;RewardAdCredit"]
+    ITEM["«entity»&lt;br/&gt;PayoutItem"]
+    REPO["«repository»&lt;br/&gt;PayoutRepository&lt;br/&gt;CouponRepository"]
+  end
+
+  subgraph externos["Externos"]
+    ADMOB["«external system»&lt;br/&gt;Google AdMob SSV"]
+    STRIPE["«external system»&lt;br/&gt;Stripe"]
+  end
+
+  PC --&gt; DPS
+  RC --&gt; RWS
+  RC --&gt; AMV
+  DPS --&gt; PM
+  DPS --&gt; PAYOUT
+  DPS --&gt; PIX
+  DPS --&gt; ITEM
+  DPS --&gt; REPO
+  RWS --&gt; COUP
+  RWS --&gt; PROG
+  RWS --&gt; CRED
+  RWS --&gt; REPO
+  CSV --&gt; COUP
+  AMV --&gt; ADMOB
+  AMV --&gt; RWS
+  PAYOUT --&gt; NOTIF
+  COUP --&gt;|"aplicado em"| STRIPE
+
+  class PC,RC component
+  class DPS,PM,RWS,CSV,AMV,NOTIF component
+  class PAYOUT,COUP,PROG,CRED,ITEM entity
+  class PIX value
+  class REPO repo
+  class ADMOB,STRIPE external
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Monolito-Notificacoes-Push">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">09</span>
+      <h2>C4 Nível 3 — Notificações e Push</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    NC["«component»&lt;br/&gt;NotificationController&lt;br/&gt;/api/notifications"]
+    PDC["«component»&lt;br/&gt;PushDeviceController&lt;br/&gt;/api/push/devices"]
+  end
+
+  subgraph fontes["Fontes de eventos"]
+    E1["«note»&lt;br/&gt;RideRequestCreatedEvent"]
+    E2["«note»&lt;br/&gt;RideDecisionEvent"]
+    E3["«note»&lt;br/&gt;RideCancelledEvent"]
+    E4["«note»&lt;br/&gt;NotificationRequested&lt;br/&gt;deliveries · board · freight · payouts"]
+    E5["«note»&lt;br/&gt;NotificationSaved"]
+    E6["«note»&lt;br/&gt;message.created&lt;br/&gt;RabbitMQ raiji.chat"]
+  end
+
+  subgraph services["Serviços"]
+    NS["«component»&lt;br/&gt;NotificationService&lt;br/&gt;grava · lista · marca lida"]
+    PS["«component»&lt;br/&gt;PushService&lt;br/&gt;@Async"]
+    FCM["«component»&lt;br/&gt;FcmSender&lt;br/&gt;HTTP v1"]
+    NP["«component»&lt;br/&gt;NotificationPush&lt;br/&gt;após commit"]
+    CMP["«component»&lt;br/&gt;ChatMessagePush&lt;br/&gt;consumer da fila"]
+    PDR["«component»&lt;br/&gt;PushDeviceRepository&lt;br/&gt;JDBC"]
+  end
+
+  subgraph dados["Dados e externos"]
+    DB[("«database»&lt;br/&gt;notifications")]
+    PDB[("«database»&lt;br/&gt;push_devices")]
+    FIREBASE["«external system»&lt;br/&gt;Firebase Cloud Messaging"]
+    RMQ["«queue»&lt;br/&gt;fila monolith.chat-messages"]
+  end
+
+  NC --&gt; NS
+  PDC --&gt; PDR
+  E1 --&gt; NS
+  E2 --&gt; NS
+  E3 --&gt; NS
+  E4 --&gt; NS
+  NS --&gt; DB
+  NS --&gt; E5
+  E5 --&gt; NP
+  NP --&gt; PS
+  CMP --&gt; PS
+  RMQ --&gt; CMP
+  PS --&gt; PDR
+  PDR --&gt; PDB
+  PS --&gt; FCM
+  FCM --&gt; FIREBASE
+
+  class NC,PDC component
+  class E1,E2,E3,E4,E5,E6 note
+  class NS,PS,FCM,NP,CMP,PDR component
+  class DB,PDB store
+  class FIREBASE external
+  class RMQ queue
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style dados fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Chat">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">10</span>
+      <h2>C4 Nível 3 — Componentes do Chat</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Chat.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Chat.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Chat.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph entrada["Entrada"]
+    KONG["«container»&lt;br/&gt;Kong /chat&lt;br/&gt;JWT e CORS"]
+    AUTH["«component»&lt;br/&gt;plugin auth&lt;br/&gt;jose · JWKS do Keycloak"]
+  end
+
+  subgraph modulos["Módulos Fastify"]
+    USERS["«component»&lt;br/&gt;users&lt;br/&gt;GET/POST /users&lt;br/&gt;ensureUser · cascade"]
+    CONV["«component»&lt;br/&gt;conversations&lt;br/&gt;direct · list · read · members"]
+    GROUPS["«component»&lt;br/&gt;groups&lt;br/&gt;create · rename · delete"]
+    MSGS["«component»&lt;br/&gt;messages&lt;br/&gt;send · list · attachments"]
+    RIDES["«component»&lt;br/&gt;rides&lt;br/&gt;eventos de carona"]
+  end
+
+  subgraph apoio["Apoio"]
+    MONGO["«component»&lt;br/&gt;plugin mongo&lt;br/&gt;Mongoose 9"]
+    RMQ["«component»&lt;br/&gt;plugin rabbitmq&lt;br/&gt;consumers + publisher"]
+    STORAGE["«component»&lt;br/&gt;config/storage.ts&lt;br/&gt;S3 client e signer"]
+    JOB["«component»&lt;br/&gt;expiration.job&lt;br/&gt;purge a cada 60 s"]
+    ERR["«component»&lt;br/&gt;shared/errors · schemas"]
+  end
+
+  subgraph dados["Dados e integrações"]
+    DB[("«database»&lt;br/&gt;MongoDB raiji&lt;br/&gt;users · conversations · members&lt;br/&gt;groups · messages · pendingattachments")]
+    UEX["«queue»&lt;br/&gt;raiji.users&lt;br/&gt;user.*"]
+    REX["«queue»&lt;br/&gt;raiji.rides&lt;br/&gt;ride.*"]
+    CEX["«queue»&lt;br/&gt;raiji.chat&lt;br/&gt;message.created"]
+    S3["«external system»&lt;br/&gt;S3 / RustFS&lt;br/&gt;raiji-media"]
+    KC["«external system»&lt;br/&gt;Keycloak&lt;br/&gt;JWKS"]
+  end
+
+  KONG --&gt; AUTH
+  AUTH --&gt; USERS
+  AUTH --&gt; CONV
+  AUTH --&gt; GROUPS
+  AUTH --&gt; MSGS
+  USERS --&gt; MONGO
+  CONV --&gt; MONGO
+  GROUPS --&gt; MONGO
+  MSGS --&gt; MONGO
+  MSGS --&gt; STORAGE
+  CONV --&gt; JOB
+  JOB --&gt; MONGO
+  MONGO --&gt; DB
+  RMQ --&gt; USERS
+  RMQ --&gt; RIDES
+  UEX --&gt; RMQ
+  REX --&gt; RMQ
+  MSGS --&gt; CEX
+  CEX --&gt; RMQ
+  STORAGE --&gt; S3
+  AUTH --&gt; KC
+  USERS --&gt; ERR
+  MSGS --&gt; ERR
+
+  class KONG container
+  class AUTH,USERS,CONV,GROUPS,MSGS,RIDES,MONGO,RMQ,STORAGE,JOB,ERR component
+  class DB store
+  class UEX,REX,CEX queue
+  class S3,KC external
+
+  style modulos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style dados fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-3-Componentes-Keycloak-Listener">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">11</span>
+      <h2>C4 Nível 3 — Keycloak e Listener</h2>
+    </div>
+    <div class="links">
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.html">Página individual</a>
+      <a href="../03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph realm["Realm raiji"]
+    ROLES["«component»&lt;br/&gt;Roles&lt;br/&gt;PF · PJ · DRIVER · PASSENGER&lt;br/&gt;admin · chat-admin"]
+    API["«component»&lt;br/&gt;Client raiji-api&lt;br/&gt;public · PKCE&lt;br/&gt;redirects web e com.raiji.app"]
+    ADMIN["«component»&lt;br/&gt;Client raiji-admin&lt;br/&gt;confidential&lt;br/&gt;service account"]
+    EVENTS["«component»&lt;br/&gt;Eventos&lt;br/&gt;REGISTER · DELETE_ACCOUNT&lt;br/&gt;admin CREATE/DELETE user"]
+    FACTORY["«component»&lt;br/&gt;RaijiEventListenerProviderFactory&lt;br/&gt;id raiji-rabbitmq"]
+    PROVIDER["«component»&lt;br/&gt;RaijiEventListenerProvider&lt;br/&gt;enfileira após commit"]
+    PUB["«component»&lt;br/&gt;RabbitEventPublisher&lt;br/&gt;thread única · publisher confirms"]
+  end
+
+  subgraph consumidores["Consumidores"]
+    MON["«container»&lt;br/&gt;Monolito&lt;br/&gt;KeycloakAdminService"]
+    CHAT["«container»&lt;br/&gt;Chat&lt;br/&gt;user-events"]
+    RMQ["«queue»&lt;br/&gt;exchange raiji.users&lt;br/&gt;topic"]
+  end
+
+  API --&gt;|"login e tokens"| CLIENT["«person»&lt;br/&gt;Navegador / App"]
+  CLIENT --&gt;|"JWT"| MON
+  CLIENT --&gt;|"JWT"| CHAT
+  MON --&gt;|"Admin API&lt;br/&gt;roles e attributes"| ADMIN
+  EVENTS --&gt; FACTORY --&gt; PROVIDER --&gt; PUB
+  PUB --&gt;|"user.created / user.deleted"| RMQ
+  RMQ --&gt;|"chat.user-events"| CHAT
+
+  class ROLES,API,ADMIN,EVENTS,FACTORY,PROVIDER,PUB component
+  class MON,CHAT container
+  class CLIENT person
+  class RMQ queue</pre>
+  </div>
+</section>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026 · 11 diagramas.</footer>
+</body>
+</html>

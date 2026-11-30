@@ -1,0 +1,28 @@
+sequenceDiagram
+  actor U as Usuário / Admin
+  participant KC@{ "type": "control" } as Keycloak
+  participant LIS@{ "type": "queue" } as Listener raiji-rabbitmq
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant CH@{ "type": "control" } as Chat
+  participant MGO@{ "type": "database" } as MongoDB
+  participant S3@{ "type": "collections" } as S3 / RustFS
+  participant M@{ "type": "control" } as Monolito
+
+  U->>KC: exclui a própria conta ou admin remove o usuário
+  KC->>LIS: DELETE_ACCOUNT ou admin DELETE user
+  LIS->>LIS: enfileira após o commit da transação
+  LIS->>R: user.deleted na exchange raiji.users
+  R->>CH: fila chat.user-events
+  CH->>MGO: deleteUserCascade
+  CH->>MGO: apaga grupos que o usuário criou
+  CH->>MGO: apaga conversas diretas e memberships
+  CH->>S3: apaga mídia das conversas removidas
+  CH->>MGO: apaga o documento User
+  Note over CH,MGO: operação idempotente — reentrega não causa erro
+
+  alt Payload inválido
+    CH->>R: nack sem requeue para a DLQ
+  end
+
+  Note over M: o monólito não consome user.deleted
+  Note over M: perfil, veículos, caronas, empresas, CNH e repasses continuam no PostgreSQL pelo sub

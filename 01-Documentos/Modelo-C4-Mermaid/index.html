@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modelo C4 — Mermaid JS · Raiji</title>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { background:linear-gradient(135deg,#083b66,#0b5cad); color:#fff; padding:42px 22px 34px; }
+    .wrap { max-width:1400px; margin:0 auto; }
+    header h1 { margin:0 0 8px; font-size:clamp(1.6rem, 3vw, 2.4rem); }
+    header p { margin:0; max-width:900px; color:#d8e8fb; }
+    .stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    .stats span { background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.25); padding:5px 11px; border-radius:999px; font-size:.82rem; }
+    .legend { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; color:#e5f0ff; font-size:.8rem; }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .sw { display:inline-block; width:12px; height:12px; border-radius:3px; border:1px solid rgba(255,255,255,.5); }
+    .sw.person { background:#08427B; }
+    .sw.system { background:#1168BD; }
+    .sw.container { background:#438DD5; }
+    .sw.component { background:#85BBF0; }
+    .sw.database { background:#F5DA81; }
+    .sw.queue { background:#E8A87C; }
+    .sw.external { background:#8C8C8C; }
+    main { max-width:1400px; margin:0 auto; padding:26px 22px 60px; }
+    .toolbar { display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:18px; }
+    input { width:min(440px,100%); padding:11px 14px; border:1px solid var(--line); border-radius:10px; font:inherit; background:#fff; }
+    .toolbar a { color:var(--accent); font-weight:700; text-decoration:none; }
+    .group { margin:26px 0 34px; }
+    .group h2 { font-size:1.15rem; margin:0 0 14px; padding-bottom:8px; border-bottom:1px solid var(--line); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:13px; padding:16px; box-shadow:0 2px 8px rgba(20,40,80,.04); display:flex; flex-direction:column; }
+    .card h3 { margin:10px 0 4px; font-size:1rem; line-height:1.35; }
+    .file { color:var(--muted); font-family:ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.76rem; margin:0 0 14px; word-break:break-all; }
+    .badge { align-self:flex-start; background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; padding:3px 9px; border-radius:999px; font-size:.72rem; font-weight:700; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; margin-top:auto; font-size:.85rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .links .primary { font-weight:700; }
+    .leveldocs { display:flex; gap:10px; flex-wrap:wrap; align-items:center; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin:0 0 22px; font-size:.86rem; }
+    .leveldocs strong { color:var(--ink); }
+    .leveldocs a { color:var(--accent); text-decoration:none; padding:3px 8px; border-radius:7px; background:#f1f6fd; }
+    .leveldocs a:hover { text-decoration:underline; }
+    .empty { display:none; color:var(--muted); padding:30px 0; }
+    footer { max-width:1400px; margin:0 auto; padding:0 22px 34px; color:var(--muted); font-size:.84rem; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <h1>Modelo C4 — versão Mermaid JS</h1>
+    <p>38 diagramas da plataforma Raiji em Mermaid, com uma página independente para cada um. As fontes <code>.mmd</code> e as versões draw.io também estão disponíveis.</p>
+    <div class="stats"><span>38 diagramas</span><span>1 contexto</span><span>2 containers</span><span>11 componentes</span><span>10 código</span><span>10 dinâmicas</span><span>4 implantação</span></div>
+    <div class="legend">
+      <span><i class="sw person"></i>«person»</span>
+      <span><i class="sw system"></i>«system»</span>
+      <span><i class="sw container"></i>«container»</span>
+      <span><i class="sw component"></i>«component»</span>
+      <span><i class="sw database"></i>«database»</span>
+      <span><i class="sw queue"></i>«queue»</span>
+      <span><i class="sw external"></i>«external system»</span>
+    </div>
+  </div></header>
+  <main>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Filtrar por título ou arquivo..." aria-label="Filtrar diagramas">
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="C4-Por-Nivel.html">Arquivo único por nível →</a>
+        <a href="todos.html">Galeria de diagramas individuais →</a>
+      </div>
+    </div>
+    <div class="leveldocs">
+      <strong>Documentos completos por nível:</strong>
+      <a href="por-nivel/C4-Nivel-1-Contexto-Completo.html">Contexto</a>
+      <a href="por-nivel/C4-Nivel-2-Containers-Completo.html">Containers</a>
+      <a href="por-nivel/C4-Nivel-3-Componentes-Completo.html">Componentes</a>
+      <a href="por-nivel/C4-Nivel-4-Codigo-Completo.html">Código</a>
+      <a href="por-nivel/C4-Dinamicas-Completo.html">Dinâmicas</a>
+      <a href="por-nivel/C4-Implantacao-Completo.html">Implantação</a>
+    </div>
+    <section class="group"><h2>Nível 1 — Contexto</h2><div class="grid"><article class="card" data-search="c4 nível 1 — contexto do sistema c4-nivel-1-contexto-sistema">
+  <span class="badge">Nível 1 — Contexto</span>
+  <h3>C4 Nível 1 — Contexto do Sistema</h3>
+  <p class="file">C4-Nivel-1-Contexto-Sistema</p>
+  <div class="links">
+    <a class="primary" href="01-contexto/C4-Nivel-1-Contexto-Sistema.html">Abrir diagrama</a>
+    <a href="01-contexto/C4-Nivel-1-Contexto-Sistema.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/01-contexto/C4-Nivel-1-Contexto-Sistema.drawio">.drawio</a>
+  </div>
+</article></div></section><section class="group"><h2>Nível 2 — Containers</h2><div class="grid"><article class="card" data-search="c4 nível 2 — containers de aplicação c4-nivel-2-containers-aplicacao">
+  <span class="badge">Nível 2 — Containers</span>
+  <h3>C4 Nível 2 — Containers de Aplicação</h3>
+  <p class="file">C4-Nivel-2-Containers-Aplicacao</p>
+  <div class="links">
+    <a class="primary" href="02-containers/C4-Nivel-2-Containers-Aplicacao.html">Abrir diagrama</a>
+    <a href="02-containers/C4-Nivel-2-Containers-Aplicacao.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/02-containers/C4-Nivel-2-Containers-Aplicacao.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 2 — containers de dados e eventos c4-nivel-2-containers-dados-eventos">
+  <span class="badge">Nível 2 — Containers</span>
+  <h3>C4 Nível 2 — Containers de Dados e Eventos</h3>
+  <p class="file">C4-Nivel-2-Containers-Dados-Eventos</p>
+  <div class="links">
+    <a class="primary" href="02-containers/C4-Nivel-2-Containers-Dados-Eventos.html">Abrir diagrama</a>
+    <a href="02-containers/C4-Nivel-2-Containers-Dados-Eventos.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/02-containers/C4-Nivel-2-Containers-Dados-Eventos.drawio">.drawio</a>
+  </div>
+</article></div></section><section class="group"><h2>Nível 3 — Componentes</h2><div class="grid"><article class="card" data-search="c4 nível 3 — componentes do front-pwa e bff c4-nivel-3-componentes-front-pwa-bff">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Componentes do FRONT-PWA e BFF</h3>
+  <p class="file">C4-Nivel-3-Componentes-Front-PWA-BFF</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — componentes do kong gateway c4-nivel-3-componentes-kong-gateway">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Componentes do Kong Gateway</h3>
+  <p class="file">C4-Nivel-3-Componentes-Kong-Gateway</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — módulos do monólito c4-nivel-3-componentes-monolito-modulos">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Módulos do Monólito</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Modulos</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — componentes de caronas c4-nivel-3-componentes-monolito-caronas">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Componentes de Caronas</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Caronas</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — usuários, empresas e cnh c4-nivel-3-componentes-monolito-usuarios-empresas-cnh">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Usuários, Empresas e CNH</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — entregas, mural e frete c4-nivel-3-componentes-monolito-entregas-mural-frete">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Entregas, Mural e Frete</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — pagamentos e estornos c4-nivel-3-componentes-monolito-pagamentos-estornos">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Pagamentos e Estornos</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — repasses e recompensas c4-nivel-3-componentes-monolito-repasses-recompensas">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Repasses e Recompensas</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — notificações e push c4-nivel-3-componentes-monolito-notificacoes-push">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Notificações e Push</h3>
+  <p class="file">C4-Nivel-3-Componentes-Monolito-Notificacoes-Push</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — componentes do chat c4-nivel-3-componentes-chat">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Componentes do Chat</h3>
+  <p class="file">C4-Nivel-3-Componentes-Chat</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Chat.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Chat.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Chat.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 3 — keycloak e listener c4-nivel-3-componentes-keycloak-listener">
+  <span class="badge">Nível 3 — Componentes</span>
+  <h3>C4 Nível 3 — Keycloak e Listener</h3>
+  <p class="file">C4-Nivel-3-Componentes-Keycloak-Listener</p>
+  <div class="links">
+    <a class="primary" href="03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.html">Abrir diagrama</a>
+    <a href="03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.drawio">.drawio</a>
+  </div>
+</article></div></section><section class="group"><h2>Nível 4 — Código</h2><div class="grid"><article class="card" data-search="c4 nível 4 — domínio de carona c4-nivel-4-codigo-dominio-carona">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Domínio de Carona</h3>
+  <p class="file">C4-Nivel-4-Codigo-Dominio-Carona</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — domínio de encomenda, frete e mural c4-nivel-4-codigo-dominio-encomenda-frete-mural">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Domínio de Encomenda, Frete e Mural</h3>
+  <p class="file">C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — domínio de usuário, empresa e cnh c4-nivel-4-codigo-dominio-usuario-empresa-cnh">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Domínio de Usuário, Empresa e CNH</h3>
+  <p class="file">C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — domínio de chat c4-nivel-4-codigo-dominio-chat">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Domínio de Chat</h3>
+  <p class="file">C4-Nivel-4-Codigo-Dominio-Chat</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — domínio de pagamento e repasse c4-nivel-4-codigo-dominio-pagamento-repasse">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Domínio de Pagamento e Repasse</h3>
+  <p class="file">C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — banco: caronas e dinheiro c4-nivel-4-codigo-banco-relacoes-caronas-dinheiro">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Banco: Caronas e Dinheiro</h3>
+  <p class="file">C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — banco: entregas e usuários c4-nivel-4-codigo-banco-relacoes-entregas-usuarios">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Banco: Entregas e Usuários</h3>
+  <p class="file">C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — estados de carona e pagamento c4-nivel-4-codigo-estados-carona-pagamento">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Estados de Carona e Pagamento</h3>
+  <p class="file">C4-Nivel-4-Codigo-Estados-Carona-Pagamento</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — estados de encomenda, mural e frete c4-nivel-4-codigo-estados-encomenda-mural-frete">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Estados de Encomenda, Mural e Frete</h3>
+  <p class="file">C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 nível 4 — estados de usuário, cnh e empresa c4-nivel-4-codigo-estados-usuario-cnh-empresa">
+  <span class="badge">Nível 4 — Código</span>
+  <h3>C4 Nível 4 — Estados de Usuário, CNH e Empresa</h3>
+  <p class="file">C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa</p>
+  <div class="links">
+    <a class="primary" href="04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.html">Abrir diagrama</a>
+    <a href="04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.drawio">.drawio</a>
+  </div>
+</article></div></section><section class="group"><h2>Dinâmicas</h2><div class="grid"><article class="card" data-search="c4 dinâmica 01 — login oidc + pkce c4-dinamica-01-login-oidc-pkce">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 01 — Login OIDC + PKCE</h3>
+  <p class="file">C4-Dinamica-01-Login-OIDC-PKCE</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 02 — busca, reserva, aceite e pagamento c4-dinamica-02-busca-reserva-aceite-pagamento">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 02 — Busca, Reserva, Aceite e Pagamento</h3>
+  <p class="file">C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 03 — ciclo da carona, grupo e push c4-dinamica-03-ciclo-carona-grupo-chat-push">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 03 — Ciclo da Carona, Grupo e Push</h3>
+  <p class="file">C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 04 — encomenda em carona c4-dinamica-04-encomenda-em-carona">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 04 — Encomenda em Carona</h3>
+  <p class="file">C4-Dinamica-04-Encomenda-em-Carona</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 05 — mural da região c4-dinamica-05-mural-da-regiao">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 05 — Mural da Região</h3>
+  <p class="file">C4-Dinamica-05-Mural-da-Regiao</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 06 — frete de empresa c4-dinamica-06-frete-empresa">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 06 — Frete de Empresa</h3>
+  <p class="file">C4-Dinamica-06-Frete-Empresa</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-06-Frete-Empresa.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-06-Frete-Empresa.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-06-Frete-Empresa.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 07 — chat, anexos no s3 e push c4-dinamica-07-chat-anexos-s3-push">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 07 — Chat, Anexos no S3 e Push</h3>
+  <p class="file">C4-Dinamica-07-Chat-Anexos-S3-Push</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 08 — cnh, empresa e roles c4-dinamica-08-cnh-empresa-roles">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 08 — CNH, Empresa e Roles</h3>
+  <p class="file">C4-Dinamica-08-CNH-Empresa-Roles</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 09 — estorno e repasse c4-dinamica-09-estorno-repasse">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 09 — Estorno e Repasse</h3>
+  <p class="file">C4-Dinamica-09-Estorno-Repasse</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-09-Estorno-Repasse.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-09-Estorno-Repasse.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-09-Estorno-Repasse.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 dinâmica 10 — exclusão de usuário c4-dinamica-10-exclusao-usuario">
+  <span class="badge">Dinâmicas</span>
+  <h3>C4 Dinâmica 10 — Exclusão de Usuário</h3>
+  <p class="file">C4-Dinamica-10-Exclusao-Usuario</p>
+  <div class="links">
+    <a class="primary" href="05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.html">Abrir diagrama</a>
+    <a href="05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.drawio">.drawio</a>
+  </div>
+</article></div></section><section class="group"><h2>Implantação</h2><div class="grid"><article class="card" data-search="c4 implantação 01 — ambiente local docker c4-implantacao-01-local-docker">
+  <span class="badge">Implantação</span>
+  <h3>C4 Implantação 01 — Ambiente Local Docker</h3>
+  <p class="file">C4-Implantacao-01-Local-Docker</p>
+  <div class="links">
+    <a class="primary" href="06-implantacao/C4-Implantacao-01-Local-Docker.html">Abrir diagrama</a>
+    <a href="06-implantacao/C4-Implantacao-01-Local-Docker.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/06-implantacao/C4-Implantacao-01-Local-Docker.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 implantação 02 — aws ec2 e ecr c4-implantacao-02-aws-ec2-ecr">
+  <span class="badge">Implantação</span>
+  <h3>C4 Implantação 02 — AWS EC2 e ECR</h3>
+  <p class="file">C4-Implantacao-02-AWS-EC2-ECR</p>
+  <div class="links">
+    <a class="primary" href="06-implantacao/C4-Implantacao-02-AWS-EC2-ECR.html">Abrir diagrama</a>
+    <a href="06-implantacao/C4-Implantacao-02-AWS-EC2-ECR.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/06-implantacao/C4-Implantacao-02-AWS-EC2-ECR.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 implantação 03 — ci/cd e guardian c4-implantacao-03-cicd-guardian">
+  <span class="badge">Implantação</span>
+  <h3>C4 Implantação 03 — CI/CD e Guardian</h3>
+  <p class="file">C4-Implantacao-03-CICD-Guardian</p>
+  <div class="links">
+    <a class="primary" href="06-implantacao/C4-Implantacao-03-CICD-Guardian.html">Abrir diagrama</a>
+    <a href="06-implantacao/C4-Implantacao-03-CICD-Guardian.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/06-implantacao/C4-Implantacao-03-CICD-Guardian.drawio">.drawio</a>
+  </div>
+</article><article class="card" data-search="c4 implantação 04 — observabilidade c4-implantacao-04-observabilidade">
+  <span class="badge">Implantação</span>
+  <h3>C4 Implantação 04 — Observabilidade</h3>
+  <p class="file">C4-Implantacao-04-Observabilidade</p>
+  <div class="links">
+    <a class="primary" href="06-implantacao/C4-Implantacao-04-Observabilidade.html">Abrir diagrama</a>
+    <a href="06-implantacao/C4-Implantacao-04-Observabilidade.mmd" download>.mmd</a>
+    <a href="../Modelo-C4/06-implantacao/C4-Implantacao-04-Observabilidade.drawio">.drawio</a>
+  </div>
+</article></div></section>
+    <p class="empty" id="empty">Nenhum diagrama encontrado.</p>
+  </main>
+  <footer>Fontes Mermaid em <code>_fontes/mermaid</code>. Versões draw.io em <code>../Modelo-C4</code>. Estado analisado em 29/11/2026.</footer>
+  <script>
+    const q = document.getElementById('q');
+    const cards = [...document.querySelectorAll('.card')];
+    const groups = [...document.querySelectorAll('.group')];
+    const empty = document.getElementById('empty');
+    function filter() {
+      const term = q.value.trim().toLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const ok = !term || card.dataset.search.includes(term);
+        card.style.display = ok ? '' : 'none';
+        if (ok) visible++;
+      }
+      for (const group of groups) {
+        group.style.display = [...group.querySelectorAll('.card')].some(c => c.style.display !== 'none') ? '' : 'none';
+      }
+      empty.style.display = visible ? 'none' : 'block';
+    }
+    q.addEventListener('input', filter);
+  </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+sequenceDiagram
+  actor P as Passageiro
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+
+  P->>F: POST /api/raiji/ride-intents com tipo PASSENGER_REQUEST
+  F->>K: POST /api/ride-intents
+  K->>M: encaminha com JWT
+  M->>M: valida tipo, modo, raio e expiresAt
+  M->>DB: INSERT ride_intents ACTIVE
+  M-->>P: 201 RideIntentResponse
+
+  D->>F: GET /api/raiji/ride-intents/nearby?lat=...&lng=...
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: consulta PostGIS por origem/destino e validade
+  DB-->>M: intenções ativas
+  M-->>D: pedidos próximos
+
+  D->>F: POST /api/raiji/ride-intents com tipo DRIVER_OFFER
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>M: valida modo ROUTE ou FREE
+  M->>DB: INSERT ride_intents ACTIVE
+  M-->>D: oferta publicada
+
+  P->>F: GET /api/raiji/ride-intents/me
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: findByUserSub
+  M-->>P: minhas intenções
+
+  P->>F: DELETE /api/raiji/ride-intents/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: status CANCELLED
+  M-->>P: 204
+
+  Note over M,DB: as consultas filtram expiresAt. ACTIVE, MATCHED, CANCELLED e EXPIRED são os estados previstos

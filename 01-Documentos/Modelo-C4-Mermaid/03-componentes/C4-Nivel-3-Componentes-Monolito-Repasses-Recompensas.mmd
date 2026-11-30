@@ -1,0 +1,72 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    PC["«component»<br/>DriverPayoutController<br/>motorista e admin"]
+    RC["«component»<br/>RewardsController<br/>/api/rewards e SSV"]
+  end
+
+  subgraph services["Serviços"]
+    DPS["«component»<br/>DriverPayoutService<br/>saldo · Pix · histórico"]
+    PM["«component»<br/>PayoutMath<br/>valor pago menos comissão"]
+    RWS["«component»<br/>RewardsService<br/>boas-vindas e missão"]
+    CSV["«component»<br/>CouponService<br/>aplicação e uso"]
+    AMV["«component»<br/>AdMobVerifier<br/>ECDSA P-256"]
+    NOTIF["«component»<br/>NotificationRequested"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    PAYOUT["«entity»<br/>DriverPayout"]
+    PIX["«value object»<br/>DriverPixKey"]
+    COUP["«entity»<br/>Coupon"]
+    PROG["«entity»<br/>RewardProgress"]
+    CRED["«entity»<br/>RewardAdCredit"]
+    ITEM["«entity»<br/>PayoutItem"]
+    REPO["«repository»<br/>PayoutRepository<br/>CouponRepository"]
+  end
+
+  subgraph externos["Externos"]
+    ADMOB["«external system»<br/>Google AdMob SSV"]
+    STRIPE["«external system»<br/>Stripe"]
+  end
+
+  PC --> DPS
+  RC --> RWS
+  RC --> AMV
+  DPS --> PM
+  DPS --> PAYOUT
+  DPS --> PIX
+  DPS --> ITEM
+  DPS --> REPO
+  RWS --> COUP
+  RWS --> PROG
+  RWS --> CRED
+  RWS --> REPO
+  CSV --> COUP
+  AMV --> ADMOB
+  AMV --> RWS
+  PAYOUT --> NOTIF
+  COUP -->|"aplicado em"| STRIPE
+
+  class PC,RC component
+  class DPS,PM,RWS,CSV,AMV,NOTIF component
+  class PAYOUT,COUP,PROG,CRED,ITEM entity
+  class PIX value
+  class REPO repo
+  class ADMOB,STRIPE external
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

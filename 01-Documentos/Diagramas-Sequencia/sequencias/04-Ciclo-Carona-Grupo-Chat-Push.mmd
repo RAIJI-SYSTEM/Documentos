@@ -1,0 +1,37 @@
+sequenceDiagram
+  actor D as Motorista
+  actor P as Passageiro
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant CH@{ "type": "control" } as Chat
+  participant MGO@{ "type": "database" } as MongoDB
+  participant S3@{ "type": "collections" } as S3 / RustFS
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  D->>M: POST /api/rides/{id}/start ou /finish ou /cancel
+  M->>DB: atualiza Ride e reservas
+  M->>R: RideChatChanged ou RideDecisionEvent
+  Note over M,R: RideChatSync envia ride.synced após o commit
+  R->>CH: fila chat.ride-events
+  CH->>MGO: upsert Conversation, Group e Members
+  CH->>MGO: contexto, papéis e expiresAt
+  alt Carona finalizada ou cancelada
+    CH->>MGO: expiresAt = occurredAt + 3 dias
+  else Carona ativa
+    CH->>MGO: expiresAt = null
+  end
+  Note over CH,MGO: operação idempotente — evento perdido se corrige no próximo
+
+  P->>CH: POST /conversations/{id}/messages
+  CH->>MGO: INSERT Message e anexos
+  CH->>R: message.created em raiji.chat
+  R->>M: fila monolith.chat-messages
+  M->>FCM: ChatMessagePush
+  FCM-->>P: push de nova mensagem
+
+  loop a cada 60 segundos
+    CH->>MGO: busca conversas com expiresAt <= now
+    CH->>S3: apaga mídia da conversa
+    CH->>MGO: apaga conversa, membros, grupo e mensagens
+  end

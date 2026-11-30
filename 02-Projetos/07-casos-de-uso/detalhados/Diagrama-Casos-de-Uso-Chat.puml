@@ -1,0 +1,64 @@
+@startuml Diagrama-Casos-de-Uso-Chat
+' ============================================================================
+' Raiji — Casos de Uso: Chat
+' Serviços: PWA/BFF, MESSAGE-SERVICE, RabbitMQ, S3/RustFS
+' ============================================================================
+!pragma layout smetana
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4858
+  ArrowColor #2F4858
+  FontColor #1F2D3D
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4858
+  BorderThickness 1.6
+  FontColor #1F2D3D
+}
+skinparam actor {
+  BackgroundColor #E8F0F8
+  BorderColor #2F4858
+  FontColor #1F2D3D
+}
+
+title Raiji — Casos de Uso: Chat
+
+actor "Passageiro" as Passageiro
+actor "Motorista" as Motorista
+actor "Empresa (PJ)" as Empresa
+actor "Usuário\nautenticado" as Usuario
+actor "RabbitMQ" as MQ <<sistema>>
+actor "S3 / RustFS" as S3 <<sistema>>
+
+rectangle "Raiji — Chat" {
+  usecase "Abrir conversa" as UC33
+  usecase "Gerenciar grupo" as UC34
+  usecase "Enviar mensagem" as UC35
+  usecase "Enviar anexo" as UC36
+  usecase "Marcar como lida" as UC37
+  usecase "Sincronizar grupo\nda carona (evento)" as UC38
+}
+
+Passageiro -|> Usuario
+Motorista -|> Usuario
+Empresa -|> Usuario
+
+Usuario --> UC33
+Usuario --> UC35
+Usuario --> UC36
+Usuario --> UC37
+Motorista --> UC34
+Empresa --> UC34
+
+MQ --> UC38
+UC38 ..> UC34 : <<include>>\ncria/atualiza grupo
+UC35 ..> MQ : <<include>>\nmessage.created
+UC36 ..> S3 : <<include>>
+
+@enduml

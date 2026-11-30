@@ -1,0 +1,16 @@
+classDiagram
+  class Delivery {
+    +UUID id
+    +DeliveryStatus status
+    +PaymentStatus paymentStatus
+    +String pickupCode
+    +String deliveryKeyword
+    +BigDecimal price
+  }
+  class PackageDetails {
+    +PackageSize size
+    +BigDecimal weightKg
+    +boolean fragile
+    +BigDecimal declaredValue
+  }
+  Delivery --> PackageDetails

@@ -1,0 +1,30 @@
+sequenceDiagram
+  actor A as Passageiro / Remetente
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant ST@{ "type": "control" } as Stripe
+  participant AUD@{ "type": "control" } as AuditLog
+  participant R@{ "type": "queue" } as RabbitMQ
+
+  A->>F: cancela reserva ou encomenda depois de paga
+  F->>K: DELETE ou POST de cancelamento
+  K->>M: encaminha
+  M->>DB: carrega pedido e payment_status
+  alt Não está PAID ou não tem paymentIntentId
+    M-->>A: nada a estornar
+  else Está PAID
+    M->>ST: Refund do PaymentIntent
+    alt Refund aceito
+      ST-->>M: refundId
+      M->>DB: payment_status REFUNDED
+      M->>DB: cupom volta a valer
+      M->>AUD: ESTORNO_SUCESSO com refundId e valor
+      M->>R: notificação de cancelamento
+    else Falha no Stripe
+      ST-->>M: erro
+      M->>AUD: ESTORNO_FALHOU com erro
+      Note over M,AUD: o cancelamento continua — a falha fica registrada
+    end
+  end

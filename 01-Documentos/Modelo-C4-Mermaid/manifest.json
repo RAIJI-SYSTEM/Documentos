@@ -1,0 +1,344 @@
+[
+  {
+    "stem": "C4-Nivel-1-Contexto-Sistema",
+    "title": "C4 Nível 1 — Contexto do Sistema",
+    "level": "01-contexto",
+    "level_label": "Nível 1 — Contexto",
+    "mmd": "01-contexto/C4-Nivel-1-Contexto-Sistema.mmd",
+    "html": "01-contexto/C4-Nivel-1-Contexto-Sistema.html",
+    "drawio": "../Modelo-C4/01-contexto/C4-Nivel-1-Contexto-Sistema.drawio"
+  },
+  {
+    "stem": "C4-Nivel-2-Containers-Aplicacao",
+    "title": "C4 Nível 2 — Containers de Aplicação",
+    "level": "02-containers",
+    "level_label": "Nível 2 — Containers",
+    "mmd": "02-containers/C4-Nivel-2-Containers-Aplicacao.mmd",
+    "html": "02-containers/C4-Nivel-2-Containers-Aplicacao.html",
+    "drawio": "../Modelo-C4/02-containers/C4-Nivel-2-Containers-Aplicacao.drawio"
+  },
+  {
+    "stem": "C4-Nivel-2-Containers-Dados-Eventos",
+    "title": "C4 Nível 2 — Containers de Dados e Eventos",
+    "level": "02-containers",
+    "level_label": "Nível 2 — Containers",
+    "mmd": "02-containers/C4-Nivel-2-Containers-Dados-Eventos.mmd",
+    "html": "02-containers/C4-Nivel-2-Containers-Dados-Eventos.html",
+    "drawio": "../Modelo-C4/02-containers/C4-Nivel-2-Containers-Dados-Eventos.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Front-PWA-BFF",
+    "title": "C4 Nível 3 — Componentes do FRONT-PWA e BFF",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Front-PWA-BFF.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Kong-Gateway",
+    "title": "C4 Nível 3 — Componentes do Kong Gateway",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Kong-Gateway.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Modulos",
+    "title": "C4 Nível 3 — Módulos do Monólito",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Modulos.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Caronas",
+    "title": "C4 Nível 3 — Componentes de Caronas",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Caronas.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH",
+    "title": "C4 Nível 3 — Usuários, Empresas e CNH",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Usuarios-Empresas-CNH.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete",
+    "title": "C4 Nível 3 — Entregas, Mural e Frete",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Entregas-Mural-Frete.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos",
+    "title": "C4 Nível 3 — Pagamentos e Estornos",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Pagamentos-Estornos.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas",
+    "title": "C4 Nível 3 — Repasses e Recompensas",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Repasses-Recompensas.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Monolito-Notificacoes-Push",
+    "title": "C4 Nível 3 — Notificações e Push",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Monolito-Notificacoes-Push.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Chat",
+    "title": "C4 Nível 3 — Componentes do Chat",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Chat.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Chat.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Chat.drawio"
+  },
+  {
+    "stem": "C4-Nivel-3-Componentes-Keycloak-Listener",
+    "title": "C4 Nível 3 — Keycloak e Listener",
+    "level": "03-componentes",
+    "level_label": "Nível 3 — Componentes",
+    "mmd": "03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.mmd",
+    "html": "03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.html",
+    "drawio": "../Modelo-C4/03-componentes/C4-Nivel-3-Componentes-Keycloak-Listener.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Dominio-Carona",
+    "title": "C4 Nível 4 — Domínio de Carona",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural",
+    "title": "C4 Nível 4 — Domínio de Encomenda, Frete e Mural",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH",
+    "title": "C4 Nível 4 — Domínio de Usuário, Empresa e CNH",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Dominio-Chat",
+    "title": "C4 Nível 4 — Domínio de Chat",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse",
+    "title": "C4 Nível 4 — Domínio de Pagamento e Repasse",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro",
+    "title": "C4 Nível 4 — Banco: Caronas e Dinheiro",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios",
+    "title": "C4 Nível 4 — Banco: Entregas e Usuários",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Estados-Carona-Pagamento",
+    "title": "C4 Nível 4 — Estados de Carona e Pagamento",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete",
+    "title": "C4 Nível 4 — Estados de Encomenda, Mural e Frete",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.drawio"
+  },
+  {
+    "stem": "C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa",
+    "title": "C4 Nível 4 — Estados de Usuário, CNH e Empresa",
+    "level": "04-codigo",
+    "level_label": "Nível 4 — Código",
+    "mmd": "04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.mmd",
+    "html": "04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.html",
+    "drawio": "../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-01-Login-OIDC-PKCE",
+    "title": "C4 Dinâmica 01 — Login OIDC + PKCE",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.mmd",
+    "html": "05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento",
+    "title": "C4 Dinâmica 02 — Busca, Reserva, Aceite e Pagamento",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.mmd",
+    "html": "05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push",
+    "title": "C4 Dinâmica 03 — Ciclo da Carona, Grupo e Push",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.mmd",
+    "html": "05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-04-Encomenda-em-Carona",
+    "title": "C4 Dinâmica 04 — Encomenda em Carona",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.mmd",
+    "html": "05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-05-Mural-da-Regiao",
+    "title": "C4 Dinâmica 05 — Mural da Região",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.mmd",
+    "html": "05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-06-Frete-Empresa",
+    "title": "C4 Dinâmica 06 — Frete de Empresa",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-06-Frete-Empresa.mmd",
+    "html": "05-dinamicas/C4-Dinamica-06-Frete-Empresa.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-06-Frete-Empresa.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-07-Chat-Anexos-S3-Push",
+    "title": "C4 Dinâmica 07 — Chat, Anexos no S3 e Push",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.mmd",
+    "html": "05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-08-CNH-Empresa-Roles",
+    "title": "C4 Dinâmica 08 — CNH, Empresa e Roles",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.mmd",
+    "html": "05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-09-Estorno-Repasse",
+    "title": "C4 Dinâmica 09 — Estorno e Repasse",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-09-Estorno-Repasse.mmd",
+    "html": "05-dinamicas/C4-Dinamica-09-Estorno-Repasse.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-09-Estorno-Repasse.drawio"
+  },
+  {
+    "stem": "C4-Dinamica-10-Exclusao-Usuario",
+    "title": "C4 Dinâmica 10 — Exclusão de Usuário",
+    "level": "05-dinamicas",
+    "level_label": "Dinâmicas",
+    "mmd": "05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.mmd",
+    "html": "05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.html",
+    "drawio": "../Modelo-C4/05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.drawio"
+  },
+  {
+    "stem": "C4-Implantacao-01-Local-Docker",
+    "title": "C4 Implantação 01 — Ambiente Local Docker",
+    "level": "06-implantacao",
+    "level_label": "Implantação",
+    "mmd": "06-implantacao/C4-Implantacao-01-Local-Docker.mmd",
+    "html": "06-implantacao/C4-Implantacao-01-Local-Docker.html",
+    "drawio": "../Modelo-C4/06-implantacao/C4-Implantacao-01-Local-Docker.drawio"
+  },
+  {
+    "stem": "C4-Implantacao-02-AWS-EC2-ECR",
+    "title": "C4 Implantação 02 — AWS EC2 e ECR",
+    "level": "06-implantacao",
+    "level_label": "Implantação",
+    "mmd": "06-implantacao/C4-Implantacao-02-AWS-EC2-ECR.mmd",
+    "html": "06-implantacao/C4-Implantacao-02-AWS-EC2-ECR.html",
+    "drawio": "../Modelo-C4/06-implantacao/C4-Implantacao-02-AWS-EC2-ECR.drawio"
+  },
+  {
+    "stem": "C4-Implantacao-03-CICD-Guardian",
+    "title": "C4 Implantação 03 — CI/CD e Guardian",
+    "level": "06-implantacao",
+    "level_label": "Implantação",
+    "mmd": "06-implantacao/C4-Implantacao-03-CICD-Guardian.mmd",
+    "html": "06-implantacao/C4-Implantacao-03-CICD-Guardian.html",
+    "drawio": "../Modelo-C4/06-implantacao/C4-Implantacao-03-CICD-Guardian.drawio"
+  },
+  {
+    "stem": "C4-Implantacao-04-Observabilidade",
+    "title": "C4 Implantação 04 — Observabilidade",
+    "level": "06-implantacao",
+    "level_label": "Implantação",
+    "mmd": "06-implantacao/C4-Implantacao-04-Observabilidade.mmd",
+    "html": "06-implantacao/C4-Implantacao-04-Observabilidade.html",
+    "drawio": "../Modelo-C4/06-implantacao/C4-Implantacao-04-Observabilidade.drawio"
+  }
+]

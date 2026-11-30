@@ -1,0 +1,71 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph passageiro["Passageiro"]
+    P1["«person»<br/>1. busca por origem/destino<br/>e data"]
+    P2["«person»<br/>4. escolhe carona e pede vaga<br/>com bagagem"]
+    P3["«person»<br/>9. abre pagamento"]
+    P4["«person»<br/>11. confirma cartão ou Pix<br/>no Stripe.js"]
+  end
+  subgraph front["FRONT-PWA / BFF"]
+    F1["«step»<br/>2. GET /api/raiji/rides/search"]
+    F2["«step»<br/>5. POST /api/raiji/rides/{id}/requests"]
+    F3["«step»<br/>10. POST .../payment"]
+    F4["«step»<br/>12. GET .../payment"]
+  end
+  subgraph kong["Kong"]
+    K1["«step»<br/>3. /api/rides/search + JWT"]
+    K2["«step»<br/>6. /api/rides/{id}/requests"]
+    K3["«step»<br/>11. /api/rides/.../payment"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»<br/>RideService.searchAlongRoute<br/>PostGIS: rota, raio e horário"]
+    M2["«step»<br/>RidePassengerService.request<br/>PENDING + bagagem + capacidade"]
+    M3["«step»<br/>Driver decide com lock pessimista<br/>CONFIRMED e availableSeats--"]
+    M4["«step»<br/>RidePaymentService.start<br/>valor do servidor + cupom"]
+    M5["«step»<br/>PaymentService.apply<br/>confere no Stripe"]
+  end
+  subgraph dados["Dados"]
+    DB[("«database»<br/>rides · ride_passengers<br/>baggage · notifications")]
+    ST["«external system»<br/>Stripe<br/>PaymentIntent card + Pix"]
+    RQ["«queue»<br/>RabbitMQ<br/>notificações e push"]
+  end
+  subgraph motorista["Motorista"]
+    D1["«person»<br/>7. recebe RIDE_REQUEST<br/>e notificação push"]
+    D2["«person»<br/>8. PATCH .../requests/{requestId}<br/>ACCEPT ou REJECT"]
+  end
+
+  P1 --> F1 --> K1 --> M1 --> DB
+  M1 -->|"resultados"| P2
+  P2 --> F2 --> K2 --> M2 --> DB
+  M2 --> RQ --> D1
+  D1 --> D2 --> K1
+  K1 --> M3 --> DB
+  M3 -->|"RIDE_REQUEST_ACCEPTED"| P3
+  P3 --> F3 --> K3 --> M4 --> ST
+  ST -->|"clientSecret"| P4
+  P4 --> ST
+  P4 --> F4 --> M5 --> ST
+  M5 -->|"PAID + paidAmountCents"| DB
+  M5 -->|"RIDE_PAYMENT_RECEIVED"| RQ
+
+  class P1,P2,P3,P4,D1,D2 actor
+  class F1,F2,F3,F4,K1,K2,K3,M1,M2,M3,M4,M5 step
+  class DB store
+  class ST external
+  class RQ queue
+
+  style front fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style kong fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style dados fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

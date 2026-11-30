@@ -1,0 +1,41 @@
+$ vitest run --coverage
+
+ RUN  v5.1.2 /home/pc/Documentos/integrador-raiji/MESSAGE-SERVICE
+      Coverage enabled with v8
+
+{"level":40,"time":1796001466229,"pid":166858,"hostname":"pc","msg":"RABBITMQ_URI não definido: grupos de carona, usuários e push desativados"}
+{"level":30,"time":1796001466257,"pid":166858,"hostname":"pc","reqId":"req-1","req":{"method":"GET","url":"/health","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796001466260,"pid":166858,"hostname":"pc","reqId":"req-1","res":{"statusCode":200},"responseTime":2.862886000000117,"msg":"request completed"}
+{"level":40,"time":1796001466261,"pid":166858,"hostname":"pc","routingKey":"message.created","msg":"rabbitmq indisponível: evento não publicado"}
+{"level":30,"time":1796001466262,"pid":166858,"hostname":"pc","reqId":"req-2","req":{"method":"GET","url":"/conversations","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796001466263,"pid":166858,"hostname":"pc","reqId":"req-2","res":{"statusCode":401},"responseTime":0.6631890000001022,"msg":"request completed"}
+
+ Test Files  13 passed (13)
+      Tests  134 passed (134)
+   Start at  22:17:32
+   Duration  14.29s (tests 84%, import 15%, transform 1%, worker 1%)
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   89.48 |    88.16 |   90.55 |   89.88 |                   
+ src               |   73.07 |       20 |     100 |   72.72 |                   
+  app.ts           |   73.07 |       20 |     100 |   72.72 | 18,21-26          
+ .../conversations |   98.55 |    93.82 |     100 |     100 |                   
+  ...ion.routes.ts |    97.4 |    86.36 |     100 |     100 | 134,140           
+  ...on.service.ts |     100 |    98.11 |     100 |     100 | 174               
+  group.routes.ts  |   96.55 |       75 |     100 |     100 | 50                
+ ...dules/messages |   97.36 |    93.33 |   96.96 |   97.56 |                   
+  ...age.routes.ts |   96.55 |      100 |   85.71 |   96.29 | 55                
+  ...ge.service.ts |    96.2 |    90.16 |     100 |   96.72 | 50-51             
+ src/plugins       |    40.5 |    58.62 |   35.29 |   41.66 |                   
+  rabbitmq.ts      |   20.33 |    33.33 |   15.38 |   22.22 | ...96-102,113-139 
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 89.48% ( 519/580 )
+Branches     : 88.16% ( 231/262 )
+Functions    : 90.55% ( 115/127 )
+Lines        : 89.88% ( 453/504 )
+================================================================================

@@ -1,0 +1,16 @@
+$ vitest run
+
+ RUN  v5.1.2 /home/pc/Documentos/integrador-raiji/MESSAGE-SERVICE
+
+{"level":40,"time":1796001880515,"pid":200679,"hostname":"pc","msg":"RABBITMQ_URI não definido: grupos de carona, usuários e push desativados"}
+{"level":30,"time":1796001880543,"pid":200679,"hostname":"pc","reqId":"req-1","req":{"method":"GET","url":"/health","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796001880546,"pid":200679,"hostname":"pc","reqId":"req-1","res":{"statusCode":200},"responseTime":2.2435270000000855,"msg":"request completed"}
+{"level":40,"time":1796001880547,"pid":200679,"hostname":"pc","routingKey":"message.created","msg":"rabbitmq indisponível: evento não publicado"}
+{"level":30,"time":1796001880547,"pid":200679,"hostname":"pc","reqId":"req-2","req":{"method":"GET","url":"/conversations","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796001880548,"pid":200679,"hostname":"pc","reqId":"req-2","res":{"statusCode":401},"responseTime":0.5464719999999943,"msg":"request completed"}
+
+ Test Files  13 passed (13)
+      Tests  134 passed (134)
+   Start at  22:24:29
+   Duration  11.13s (tests 84%, import 15%)
+

@@ -1,0 +1,48 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant ADM@{ "type": "control" } as Google AdMob
+  participant ST@{ "type": "control" } as Stripe
+
+  U->>F: GET /api/raiji/rewards
+  F->>K: GET /api/rewards
+  K->>M: encaminha
+  M->>DB: progresso e cupons do usuário
+  opt Primeiro acesso
+    M->>DB: cria cupom WELCOME de boas-vindas
+  end
+  M-->>U: RewardsState com cupons e missão
+
+  alt App nativo com anúncio premiado
+    U->>ADM: assiste anúncio recompensado
+    ADM->>K: GET /api/public/rewards/admob-ssv com assinatura
+    K->>M: rota pública
+    M->>M: AdMobVerifier valida ECDSA P-256
+    M->>DB: registra transactionId em reward_ad_credits
+    M->>DB: soma pontos em reward_progress
+    opt Missão concluída
+      M->>DB: cria cupom ADS
+    end
+    M-->>ADM: 200
+  else Modo de testes
+    U->>F: POST /api/raiji/rewards/ad-watched com transactionId
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>DB: credita o anúncio de forma idempotente
+    M-->>U: RewardsState atualizado
+  end
+
+  U->>F: inicia pagamento com cupom
+  F->>K: POST .../payment com cupom
+  K->>M: encaminha
+  M->>DB: CouponService calcula desconto mínimo de R$ 1,00
+  M->>ST: cria PaymentIntent com o valor descontado
+  ST-->>M: pagamento confirmado
+  M->>DB: marca cupom como usado apenas em PAID
+  alt Cancelamento depois do pagamento
+    M->>ST: Refund
+    M->>DB: cupom volta a valer
+  end

@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant KC@{ "type": "control" } as Keycloak
+  participant LIS@{ "type": "queue" } as Listener raiji-rabbitmq
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant CH@{ "type": "control" } as Chat
+  participant MGO@{ "type": "database" } as MongoDB
+
+  U->>F: abre /login e escolhe cadastro
+  F-->>U: redirect para /registrations do Keycloak
+  U->>K: GET /realms/raiji/protocol/openid-connect/registrations
+  K->>KC: proxy
+  KC-->>U: formulário de cadastro
+  U->>KC: envia nome, e-mail e senha
+  KC->>KC: cria usuário e dispara REGISTER
+  KC->>LIS: evento REGISTER após o commit
+  LIS->>R: user.created em raiji.users
+  R->>CH: fila chat.user-events
+  CH->>MGO: ensureUser(keycloakId)
+  Note over CH,MGO: operação idempotente
+  Note over CH,MGO: perfil no monólito é criado sob demanda no primeiro /api/users/me
+
+  alt Eventos desabilitados no realm
+    Note over KC,LIS: user.created não é emitido e o chat cria no primeiro acesso
+  end

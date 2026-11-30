@@ -1,0 +1,252 @@
+erDiagram
+  KC_REALM ||--o{ KC_USER : "contém"
+  KC_REALM ||--o{ KC_ROLE : "define"
+  KC_REALM ||--o{ KC_CLIENT : "registra"
+  KC_USER ||--o{ KC_USER_ROLE : "recebe"
+  KC_ROLE ||--o{ KC_USER_ROLE : "atribuída"
+  KC_USER ||--|| APP_USER : "sub = id"
+
+  APP_USER ||--o| USER_BUSINESS_PROFILE : "perfil"
+  APP_USER ||--o{ VEHICLE : "owner_sub"
+  APP_USER ||--o{ DRIVER_APPLICATION : "sub"
+  APP_USER ||--o{ RIDE : "driver_sub"
+  APP_USER ||--o{ RIDE_PASSENGER : "passenger_sub"
+  APP_USER ||--o{ RIDE_INTENT : "user_sub"
+  APP_USER ||--o{ NOTIFICATION : "recipient_sub"
+  APP_USER ||--o{ COMPANY_MEMBER : "user_sub"
+  APP_USER ||--o{ DELIVERY : "sender_sub"
+  APP_USER ||--o{ PUSH_DEVICE : "user_sub"
+  APP_USER ||--o{ COUPON : "user_sub"
+  APP_USER ||--o| REWARD_PROGRESS : "user_sub"
+  APP_USER ||--o{ REWARD_AD_CREDIT : "user_sub"
+  APP_USER ||--o{ DRIVER_PAYOUT : "driver_sub"
+  APP_USER ||--o| DRIVER_PIX_KEY : "driver_sub"
+  APP_USER ||--o| MGO_USER : "keycloakId"
+  APP_USER ||--o{ MGO_CONVERSATION_MEMBER : "userId"
+  APP_USER ||--o{ MGO_GROUP : "createdBy"
+  APP_USER ||--o{ MGO_MESSAGE : "senderId"
+  APP_USER ||--o{ MGO_PENDING_ATTACHMENT : "uploaderId"
+  APP_USER ||--o{ FREIGHT_REQUEST : "created_by_sub"
+  APP_USER ||--o{ FREIGHT_REQUEST : "target_driver_sub"
+  APP_USER ||--o{ FREIGHT_OFFER : "driver_sub"
+  APP_USER ||--o{ BOARD_REQUEST : "requester_sub"
+  APP_USER ||--o{ BOARD_OFFER : "driver_sub"
+  APP_USER ||--o{ AUDIT_LOG : "actor_sub lógico"
+
+  VEHICLE ||--o{ RIDE : "vehicle_id lógico"
+  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
+  RIDE_PASSENGER ||--o{ BAGGAGE : "ride_passenger_id"
+  RIDE ||--o{ DELIVERY : "ride_id"
+  RIDE ||--o{ NOTIFICATION : "ride_id lógico"
+  RIDE ||--o{ RIDE_INTENT : "match lógico"
+  RIDE ||--o{ MGO_CONVERSATION : "rideId lógico"
+
+  COMPANY ||--o{ COMPANY_MEMBER : "company_id"
+  COMPANY ||--o{ DELIVERY : "company_id"
+  COMPANY ||--o{ FREIGHT_REQUEST : "company_id"
+  COMPANY ||--o{ BOARD_REQUEST : "company_id"
+
+  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : "request_id"
+  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : "accepted_offer_id lógico"
+  FREIGHT_REQUEST ||--o| RIDE : "ride_id"
+  FREIGHT_REQUEST ||--o| DELIVERY : "delivery_id"
+  FREIGHT_REQUEST ||--o{ DELIVERY : "freight_request_id lógico"
+  FREIGHT_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+  BOARD_REQUEST ||--o{ BOARD_OFFER : "request_id"
+  BOARD_REQUEST ||--o| BOARD_OFFER : "accepted_offer_id lógico"
+  BOARD_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+  BOARD_REQUEST ||--o| RIDE : "ride_id"
+  BOARD_REQUEST ||--o| RIDE_PASSENGER : "booking_id"
+  BOARD_REQUEST ||--o| DELIVERY : "delivery_id"
+
+  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : "payout_id"
+  DRIVER_PAYOUT ||--o{ DELIVERY : "payout_id"
+  COUPON ||--o{ RIDE_PASSENGER : "coupon_id"
+  COUPON ||--o{ DELIVERY : "coupon_id"
+
+  MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : "conversationId"
+  MGO_CONVERSATION ||--o| MGO_GROUP : "conversationId"
+  MGO_CONVERSATION ||--o{ MGO_MESSAGE : "conversationId"
+  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
+  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
+  MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : "key"
+  MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : "key"
+  DRIVER_APPLICATION ||--o| S3_OBJECT : "image_key"
+
+  KC_REALM {
+    string id PK
+    string name UK
+  }
+  KC_CLIENT {
+    string id PK
+    string client_id UK
+  }
+  KC_ROLE {
+    string id PK
+    string name UK
+  }
+  KC_USER {
+    string id PK
+    string username UK
+  }
+  KC_USER_ROLE {
+    string user_id PK
+    string role_id PK
+  }
+
+  APP_USER {
+    string sub PK
+  }
+  USER_BUSINESS_PROFILE {
+    string sub PK
+  }
+
+  VEHICLE {
+    uuid id PK
+    string owner_sub FK
+    string plate UK
+  }
+  RIDE {
+    uuid id PK
+    string driver_sub FK
+    uuid vehicle_id FK
+  }
+  RIDE_PASSENGER {
+    uuid id PK
+    uuid ride_id FK
+    string passenger_sub FK
+    uuid coupon_id FK
+    uuid payout_id FK
+  }
+  BAGGAGE {
+    uuid id PK
+    uuid ride_passenger_id FK
+  }
+  RIDE_INTENT {
+    uuid id PK
+    string user_sub FK
+  }
+  NOTIFICATION {
+    uuid id PK
+    string recipient_sub FK
+  }
+  AUDIT_LOG {
+    uuid id PK
+    string actor_sub FK
+  }
+  DRIVER_APPLICATION {
+    uuid id PK
+    string sub FK
+    string image_key FK
+  }
+  COMPANY {
+    uuid id PK
+    string cnpj UK
+  }
+  COMPANY_MEMBER {
+    uuid id PK
+    uuid company_id FK
+    string user_sub FK
+  }
+  DELIVERY {
+    uuid id PK
+    uuid ride_id FK
+    string sender_sub FK
+    uuid company_id FK
+    uuid freight_request_id FK
+    uuid coupon_id FK
+    uuid payout_id FK
+  }
+  FREIGHT_REQUEST {
+    uuid id PK
+    uuid company_id FK
+    string created_by_sub FK
+    string target_driver_sub FK
+    uuid accepted_offer_id FK
+    uuid ride_id FK
+    uuid delivery_id FK
+  }
+  FREIGHT_OFFER {
+    uuid id PK
+    uuid request_id FK
+    string driver_sub FK
+    uuid vehicle_id FK
+  }
+  BOARD_REQUEST {
+    uuid id PK
+    string requester_sub FK
+    uuid company_id FK
+    uuid accepted_offer_id FK
+    uuid ride_id FK
+    uuid booking_id FK
+    uuid delivery_id FK
+  }
+  BOARD_OFFER {
+    uuid id PK
+    uuid request_id FK
+    string driver_sub FK
+    uuid ride_id FK
+    uuid vehicle_id FK
+  }
+  DRIVER_PAYOUT {
+    uuid id PK
+    string driver_sub FK
+  }
+  DRIVER_PIX_KEY {
+    string driver_sub PK
+  }
+  PUSH_DEVICE {
+    string token PK
+    string user_sub FK
+  }
+  COUPON {
+    uuid id PK
+    string user_sub FK
+    string code UK
+  }
+  REWARD_PROGRESS {
+    string user_sub PK
+  }
+  REWARD_AD_CREDIT {
+    string transaction_id PK
+    string user_sub FK
+  }
+
+  MGO_USER {
+    ObjectId id PK
+    string keycloakId UK
+  }
+  MGO_CONVERSATION {
+    ObjectId id PK
+    string directKey UK
+    string rideId UK
+  }
+  MGO_CONVERSATION_MEMBER {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string userId FK
+  }
+  MGO_GROUP {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string createdBy FK
+  }
+  MGO_MESSAGE {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string senderId FK
+  }
+  MGO_MESSAGE_ATTACHMENT {
+    ObjectId id PK
+    string key FK
+  }
+  MGO_PENDING_ATTACHMENT {
+    ObjectId id PK
+    ObjectId conversationId FK
+    string uploaderId FK
+    string key FK
+  }
+  S3_OBJECT {
+    string bucket PK
+    string key PK
+  }

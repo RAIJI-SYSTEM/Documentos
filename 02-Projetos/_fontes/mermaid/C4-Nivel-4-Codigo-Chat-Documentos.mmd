@@ -1,0 +1,31 @@
+classDiagram
+  class Conversation {
+    +ObjectId id
+    +String type
+    +String directKey
+    +String rideId
+    +Date expiresAt
+  }
+  class ConversationMember {
+    +String userId
+    +String role
+    +Date lastReadAt
+  }
+  class Group {
+    +String name
+    +String createdBy
+  }
+  class Message {
+    +String senderId
+    +String text
+    +Date createdAt
+  }
+  class Attachment {
+    +String type
+    +String key
+    +Date expiresAt
+  }
+  Conversation "1" --> "*" ConversationMember
+  Conversation "1" --> "0..1" Group
+  Conversation "1" --> "*" Message
+  Message "1" --> "*" Attachment

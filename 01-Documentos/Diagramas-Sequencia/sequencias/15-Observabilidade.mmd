@@ -1,0 +1,30 @@
+sequenceDiagram
+  participant PROBE@{ "type": "control" } as probe-exporter
+  participant APP@{ "type": "control" } as Monolito
+  participant CH@{ "type": "control" } as Chat
+  participant FRONT@{ "type": "control" } as Front
+  participant KONG@{ "type": "boundary" } as Kong
+  participant KC@{ "type": "control" } as Keycloak
+  participant RMQ@{ "type": "queue" } as RabbitMQ
+  participant NODE@{ "type": "control" } as node-exporter
+  participant PROM@{ "type": "database" } as Prometheus
+  participant GRAF@{ "type": "control" } as Grafana
+  participant ALERT@{ "type": "control" } as Alertas
+  actor OPS as Operação
+
+  loop a cada intervalo
+    PROBE->>APP: GET /actuator/health
+    PROBE->>CH: GET /health
+    PROBE->>FRONT: GET /
+    PROBE->>KONG: GET /realms/raiji
+    PROBE->>KC: GET /realms/raiji
+    PROBE->>PROBE: Docker Engine API dos containers raiji-*
+  end
+  RMQ-->>PROM: métricas nativas em :15692
+  NODE-->>PROM: CPU, RAM, disco e rede do host
+  PROBE-->>PROM: up, latência e status HTTP
+  PROM->>PROM: avalia alerts.yml
+  PROM-->>GRAF: séries temporais
+  GRAF-->>OPS: dashboard único
+  PROM-->>ALERT: serviço fora, latência > 500 ms, CPU > 85%, memória > 90%, fila acumulando
+  ALERT-->>OPS: disparo no Prometheus e no Grafana

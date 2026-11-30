@@ -1,0 +1,102 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    RC["«component»<br/>RideController<br/>/api/rides"]
+    RRC["«component»<br/>RideRequestController<br/>/api/rides/{id}/requests"]
+    RPC["«component»<br/>RidePassengerController<br/>aceite · bagagem · cancelamento"]
+    RIC["«component»<br/>RideIntentController<br/>/api/ride-intents"]
+    DCC["«component»<br/>DriverCodeController<br/>código de 8 dígitos"]
+    MBC["«component»<br/>MyBookingsController<br/>/api/rides/bookings/mine"]
+  end
+
+  subgraph services["Serviços de domínio"]
+    RS["«component»<br/>RideService<br/>publicação · busca por rota<br/>preço · regra intermunicipal"]
+    RPS["«component»<br/>RidePassengerService<br/>pedido · aceite · bagagem<br/>lock pessimista · capacidade"]
+    RLS["«component»<br/>RideLifecycleService<br/>encerrar · iniciar · finalizar<br/>cancelar"]
+    CCS["«component»<br/>CargoCapacityService<br/>peso e volume"]
+    RIS["«component»<br/>RideIntentService<br/>intenções ACTIVE por 30/60 min"]
+    PRICE["«component»<br/>SegmentPricing<br/>preço proporcional ao trecho"]
+    SCHED["«component»<br/>RideStatusScheduler<br/>PLANNED → IN_PROGRESS a cada 60 s"]
+    ACT["«component»<br/>RideDriverActivityChecker<br/>porta para raiji-users"]
+    CODE["«component»<br/>DriverCodes<br/>SHA-256 do sub"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    RIDE["«aggregate»<br/>Ride"]
+    PASS["«aggregate»<br/>RidePassenger"]
+    BAG["«entity»<br/>Baggage"]
+    INTENT["«entity»<br/>RideIntent"]
+    AUDIT["«entity»<br/>AuditLog"]
+    REPOS["«repository»<br/>RideRepository<br/>RidePassengerRepository<br/>RideIntentRepository<br/>AuditLogRepository"]
+  end
+
+  subgraph eventos["Eventos e integrações"]
+    EV_REQ["«component»<br/>RideRequestCreatedEvent"]
+    EV_DEC["«component»<br/>RideDecisionEvent"]
+    EV_CANC["«component»<br/>RideCancelledEvent"]
+    EV_CHAT["«component»<br/>RideChatChanged"]
+    NOTIF["«component»<br/>NotificationService"]
+    SYNC["«component»<br/>RideChatSync<br/>ride.synced"]
+    RMQ["«queue»<br/>RabbitMQ raiji.rides"]
+    DB[("«database»<br/>PostgreSQL raiji_app")]
+  end
+
+  RC --> RS
+  RC --> RLS
+  RRC --> RPS
+  RPC --> RPS
+  RIC --> RIS
+  DCC --> CODE
+  MBC --> RPS
+
+  RS --> RIDE
+  RS --> PRICE
+  RPS --> RIDE
+  RPS --> PASS
+  RPS --> BAG
+  RPS --> CCS
+  RPS --> REPOS
+  RLS --> RPS
+  RLS --> EV_CHAT
+  RIS --> INTENT
+  SCHED --> RLS
+  ACT --> RIDE
+  RPS --> EV_REQ
+  RPS --> EV_DEC
+  RPS --> EV_CANC
+  EV_REQ --> NOTIF
+  EV_DEC --> NOTIF
+  EV_CANC --> NOTIF
+  EV_DEC --> SYNC
+  EV_CANC --> SYNC
+  EV_CHAT --> SYNC
+  SYNC --> RMQ
+  REPOS --> DB
+  NOTIF --> DB
+
+  class RC,RRC,RPC,RIC,DCC,MBC component
+  class RS,RPS,RLS,CCS,RIS,PRICE,SCHED,ACT,CODE component
+  class RIDE,PASS aggregate
+  class BAG,INTENT,AUDIT entity
+  class REPOS repo
+  class EV_REQ,EV_DEC,EV_CANC,EV_CHAT,NOTIF,SYNC component
+  class RMQ queue
+  class DB store
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style eventos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

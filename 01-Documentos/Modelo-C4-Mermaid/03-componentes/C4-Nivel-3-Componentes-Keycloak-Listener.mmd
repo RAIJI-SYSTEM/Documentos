@@ -1,0 +1,43 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph realm["Realm raiji"]
+    ROLES["«component»<br/>Roles<br/>PF · PJ · DRIVER · PASSENGER<br/>admin · chat-admin"]
+    API["«component»<br/>Client raiji-api<br/>public · PKCE<br/>redirects web e com.raiji.app"]
+    ADMIN["«component»<br/>Client raiji-admin<br/>confidential<br/>service account"]
+    EVENTS["«component»<br/>Eventos<br/>REGISTER · DELETE_ACCOUNT<br/>admin CREATE/DELETE user"]
+    FACTORY["«component»<br/>RaijiEventListenerProviderFactory<br/>id raiji-rabbitmq"]
+    PROVIDER["«component»<br/>RaijiEventListenerProvider<br/>enfileira após commit"]
+    PUB["«component»<br/>RabbitEventPublisher<br/>thread única · publisher confirms"]
+  end
+
+  subgraph consumidores["Consumidores"]
+    MON["«container»<br/>Monolito<br/>KeycloakAdminService"]
+    CHAT["«container»<br/>Chat<br/>user-events"]
+    RMQ["«queue»<br/>exchange raiji.users<br/>topic"]
+  end
+
+  API -->|"login e tokens"| CLIENT["«person»<br/>Navegador / App"]
+  CLIENT -->|"JWT"| MON
+  CLIENT -->|"JWT"| CHAT
+  MON -->|"Admin API<br/>roles e attributes"| ADMIN
+  EVENTS --> FACTORY --> PROVIDER --> PUB
+  PUB -->|"user.created / user.deleted"| RMQ
+  RMQ -->|"chat.user-events"| CHAT
+
+  class ROLES,API,ADMIN,EVENTS,FACTORY,PROVIDER,PUB component
+  class MON,CHAT container
+  class CLIENT person
+  class RMQ queue

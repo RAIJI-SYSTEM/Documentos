@@ -1,0 +1,91 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph agregado["Agregado Carona"]
+    RIDE["«aggregate»<br/>Ride<br/>id · type · driverSub · vehicleId<br/>origin/destination · departureDate<br/>pricePerPassenger · pricePerPackage<br/>totalSeats · availableSeats<br/>status · cargoDetails · geo<br/>bookingsClosed · timestamps"]
+    PASS["«aggregate»<br/>RidePassenger<br/>id · rideId · passengerSub<br/>status · price · fullRoute<br/>paymentStatus · paymentIntentId<br/>couponId · discountCents<br/>pickup/dropoff · completedAt"]
+    BAG["«value object»<br/>Baggage<br/>id · ridePassengerId<br/>type · quantity<br/>dimensões · weightKg<br/>pendingApproval"]
+  end
+
+  subgraph intencao["Intenção de viagem"]
+    INTENT["«value object»<br/>RideIntent<br/>id · userSub<br/>type · mode · status<br/>origem/destino · geo<br/>desiredAt · expiresAt"]
+  end
+
+  subgraph base["Base e valores"]
+    AUD["«value object»<br/>AuditableEntity<br/>createdBy · createdAt<br/>updatedBy · updatedAt<br/>deletedAt · version"]
+    CARGO["«value object»<br/>CargoDetails<br/>maxWeightKg · maxLengthCm<br/>maxWidthCm · maxHeightCm<br/>observation"]
+    PRICE["«component»<br/>SegmentPricing<br/>preço do trecho"]
+  end
+
+  subgraph enums["Enumerações"]
+    RT["«enumeration»<br/>RideType<br/>PASSENGER · CARGO · MIXED"]
+    RS["«enumeration»<br/>RideStatus<br/>PLANNED · IN_PROGRESS<br/>COMPLETED · CANCELLED"]
+    RV["«enumeration»<br/>RideVisibility<br/>PUBLIC · PRIVATE"]
+    RPS["«enumeration»<br/>RidePassengerStatus<br/>PENDING · CONFIRMED<br/>CANCELLED · COMPLETED"]
+    PS["«enumeration»<br/>PaymentStatus<br/>NOT_REQUIRED · UNPAID<br/>PROCESSING · PAID · REFUNDED"]
+    BT["«enumeration»<br/>BaggageType<br/>MOCHILA · SACOLA · MALA · CAIXA"]
+    RI["«enumeration»<br/>RideIntentType / Mode / Status<br/>PASSENGER_REQUEST · DRIVER_OFFER<br/>ROUTE · FREE<br/>ACTIVE · MATCHED · CANCELLED · EXPIRED"]
+  end
+
+  subgraph servicos["Serviços e repositórios"]
+    S1["«service»<br/>RideService"]
+    S2["«service»<br/>RidePassengerService"]
+    S3["«service»<br/>RideLifecycleService"]
+    S4["«service»<br/>CargoCapacityService"]
+    S5["«service»<br/>RideStatusScheduler"]
+    R1["«repository»<br/>RideRepository"]
+    R2["«repository»<br/>RidePassengerRepository"]
+    R3["«repository»<br/>RideIntentRepository"]
+    R4["«repository»<br/>AuditLogRepository"]
+  end
+
+  RIDE -->|"1:N"| PASS
+  PASS -->|"1:N"| BAG
+  INTENT -.->|"pode casar com"| RIDE
+  RIDE --> CARGO
+  RIDE --> RV
+  RIDE --> RS
+  PASS --> RPS
+  PASS --> PS
+  BAG --> BT
+  INTENT --> RI
+  AUD -.->|"herda"| RIDE
+  AUD -.->|"herda"| PASS
+  AUD -.->|"herda"| INTENT
+  AUD -.->|"herda"| BAG
+  S1 --> RIDE
+  S1 --> PRICE
+  S2 --> RIDE
+  S2 --> PASS
+  S2 --> S4
+  S3 --> S2
+  S5 --> S3
+  S1 --> R1
+  S2 --> R2
+  S5 --> R1
+  R3 --> INTENT
+  R4 --> AUD
+  PS -.->|"estado do pagamento"| PASS
+
+  class RIDE,PASS aggregate
+  class BAG,INTENT,CARGO,AUD value
+  class RT,RS,RV,RPS,PS,BT,RI enum
+  class S1,S2,S3,S4,S5 service
+  class R1,R2,R3,R4 repo
+
+  style agregado fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style intencao fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style base fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

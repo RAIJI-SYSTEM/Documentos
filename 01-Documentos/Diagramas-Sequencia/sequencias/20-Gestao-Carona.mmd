@@ -1,0 +1,63 @@
+sequenceDiagram
+  actor D as Motorista
+  actor P as Passageiro
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  D->>F: GET /api/raiji/rides/price-preview?price=...
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>M: SegmentPricing calcula comissão e repasse
+  M-->>D: PriceBreakdown
+
+  D->>F: PATCH /api/raiji/rides/{id}/price
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida dono e status PLANNED
+  M->>DB: atualiza pricePerPassenger
+  M-->>D: RideResponse
+
+  D->>F: POST /api/raiji/rides/{id}/close-bookings
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: bookings_closed = true
+  M->>DB: rejeita pedidos PENDING
+  M->>R: notificações de recusa
+  M-->>D: RideResponse
+
+  D->>F: POST /api/raiji/rides/{id}/start
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>M: exige início até 1 hora antes da partida
+  M->>DB: status IN_PROGRESS e startedAt
+  M->>DB: rejeita pedidos PENDING
+  M->>R: RideChatChanged
+  M-->>D: RideResponse
+
+  D->>F: POST /api/raiji/rides/{id}/finish
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: status COMPLETED e completedAt
+  M->>DB: reservas CONFIRMED viram COMPLETED
+  M->>R: RideChatChanged
+  M-->>D: RideResponse
+
+  D->>F: POST /api/raiji/rides/{id}/requests/accept-all
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: SELECT carona FOR UPDATE
+  loop enquanto houver vaga e capacidade
+    M->>DB: confirma próximo pedido de viagem inteira
+    M->>R: RideDecisionEvent ACCEPT
+    R->>FCM: push para o passageiro
+  end
+  Note over M,DB: pedidos de trecho ficam para decisão individual
+  M-->>D: AcceptAllResponse com aceitos e restantes
+
+  alt Capacidade esgotada
+    M-->>D: restantes permanecem PENDING ou são recusados
+  end

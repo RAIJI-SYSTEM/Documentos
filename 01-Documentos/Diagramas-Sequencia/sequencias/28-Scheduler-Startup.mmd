@@ -1,0 +1,39 @@
+sequenceDiagram
+  participant BOOT@{ "type": "control" } as Spring Boot
+  participant FLY@{ "type": "control" } as Flyway
+  participant HIB@{ "type": "control" } as Hibernate
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant SCHED@{ "type": "control" } as RideStatusScheduler
+  participant LIFE@{ "type": "control" } as RideLifecycleService
+  participant SYNC@{ "type": "control" } as RideChatSync
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant CH@{ "type": "control" } as Chat
+
+  BOOT->>FLY: inicia com 26 migrações V1 a V27
+  FLY->>DB: valida e aplica migrações pendentes
+  DB-->>FLY: schema atualizado
+  BOOT->>HIB: ddl-auto validate
+  HIB->>DB: confere entidades e tabelas
+  alt Schema inválido
+    BOOT-->>BOOT: falha ao subir
+  else Schema válido
+    BOOT->>SCHED: agenda fixedDelay de 60 s
+    BOOT->>SYNC: ApplicationReadyEvent
+    SYNC->>DB: busca caronas PLANNED e IN_PROGRESS
+    SYNC->>R: reenvia ride.synced das caronas ativas
+    R->>CH: chat.ride-events
+    Note over SYNC,CH: corrige grupos perdidos enquanto o RabbitMQ estava fora
+  end
+
+  loop a cada 60 segundos
+    SCHED->>DB: findByStatus PLANNED e departureDate <= now
+    alt Existe carona vencida
+      SCHED->>LIFE: iniciar ride
+      LIFE->>DB: status IN_PROGRESS e startedAt
+      LIFE->>DB: rejeita pedidos PENDING
+      LIFE->>R: RideChatChanged
+      SCHED-->>SCHED: retorna quantidade promovida
+    else Nenhuma carona vencida
+      SCHED-->>SCHED: retorna 0, operação idempotente
+    end
+  end

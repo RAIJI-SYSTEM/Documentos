@@ -1,0 +1,1011 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Raiji :: Parent                                                    [pom]
+[INFO] Raiji :: Common                                                    [jar]
+[INFO] Raiji :: Security                                                  [jar]
+[INFO] Raiji :: Users                                                     [jar]
+[INFO] Raiji :: Rides                                                     [jar]
+[INFO] Raiji :: Deliveries                                                [jar]
+[INFO] Raiji :: App                                                       [jar]
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-parent >-----------------------
+[INFO] Building Raiji :: Parent 0.0.1-SNAPSHOT                            [1/7]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-common >-----------------------
+[INFO] Building Raiji :: Common 0.0.1-SNAPSHOT                            [2/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-common ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/main/resources
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-common ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-common ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-common ---
+[INFO] 
+[INFO] ----------------------< com.raiji:raiji-security >----------------------
+[INFO] Building Raiji :: Security 0.0.1-SNAPSHOT                          [3/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-security ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/main/resources
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-security ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-security ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-security ---
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-users >------------------------
+[INFO] Building Raiji :: Users 0.0.1-SNAPSHOT                             [4/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (agente) @ raiji-users ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] argLine set to empty
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-users ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-users ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-users ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-users ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-users ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-users ---
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-rides >------------------------
+[INFO] Building Raiji :: Rides 0.0.1-SNAPSHOT                             [5/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-rides ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 17 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-rides ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-rides ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-rides ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-rides ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-rides ---
+[INFO] 
+[INFO] ---------------------< com.raiji:raiji-deliveries >---------------------
+[INFO] Building Raiji :: Deliveries 0.0.1-SNAPSHOT                        [6/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-deliveries ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-deliveries ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-deliveries ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-deliveries ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-deliveries ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-deliveries ---
+[INFO] 
+[INFO] ------------------------< com.raiji:raiji-app >-------------------------
+[INFO] Building Raiji :: App 0.0.1-SNAPSHOT                               [7/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (agente) @ raiji-app ---
+[INFO] Skipping JaCoCo execution because property jacoco.skip is set.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-app ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-app ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-app ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-app ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-app ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-app ---
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.5.0:repackage (repackage) @ raiji-app ---
+[INFO] Replacing main artifact /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/raiji-app.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/raiji-app.jar.original
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.5.3:integration-test (default) @ raiji-app ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.raiji.it.RideStatusSchedulerIT
+23:03:49.858 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.raiji.it.RideStatusSchedulerIT]: RideStatusSchedulerIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+23:03:49.965 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideStatusSchedulerIT
+23:03:50.058 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+23:03:50.060 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+23:03:50.087 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.0
+23:03:50.241 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+23:03:50.429 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+23:03:50.430 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+23:03:50.443 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Linux Mint 22.3
+  Total Memory: 31453 MB
+23:03:50.597 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Creating container for image: testcontainers/ryuk:0.11.0
+23:03:50.619 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+23:03:50.884 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 is starting: bb90ae8e6ca716735c604894f28260d31bf661e0bd3cebdfcf62ce37a6d25319
+23:03:51.174 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 started in PT0.57683487S
+23:03:51.179 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+23:03:51.179 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+23:03:51.180 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+23:03:51.181 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Creating container for image: postgis/postgis:17-3.6-alpine
+23:03:51.529 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Container postgis/postgis:17-3.6-alpine is starting: 2215c2c03d31eb879cbf2d507b758e1f18586fbcfe8790c506d642939c061b7d
+23:03:58.448 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Container postgis/postgis:17-3.6-alpine started in PT7.267053507S
+23:03:58.448 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32774/raiji_app?loggerLevel=OFF)
+23:03:58.452 [main] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- Creating container for image: quay.io/keycloak/keycloak:26.0.5
+23:03:58.461 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+23:03:59.057 [main] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- Container quay.io/keycloak/keycloak:26.0.5 is starting: a0e42dd0937b8956ca379ae2dbd7e346e8204aeecc590ca2c8617259f12c8165
+23:03:59.351 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: JAVA_OPTS_KC_HEAP already set in environment; overriding default settings
+23:03:59.366 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /blissful_chandrasekhar: Waiting for 120 seconds for URL: http://localhost:32777/health/started (where port 32777 maps to container port 9000)
+23:04:00.428 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Updating the configuration and installing your custom providers, if any. Please wait.
+23:04:09.510 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:09,509 INFO  [io.qua.dep.QuarkusAugmentor] (main) Quarkus augmentation completed in 8425ms
+23:04:13.015 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:13,014 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Starting Infinispan embedded cache manager
+23:04:13.138 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:13,137 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for sessions to 10000 entries.
+23:04:13.139 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:13,138 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for clientSessions to 10000 entries.
+23:04:13.139 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:13,138 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for offlineSessions to 10000 entries.
+23:04:13.139 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:13,138 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for offlineClientSessions to 10000 entries.
+23:04:13.526 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:13,525 INFO  [org.infinispan.CONTAINER] (ForkJoinPool.commonPool-worker-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+23:04:14.888 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:14,888 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+23:04:16.783 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 
+23:04:16.783 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: UPDATE SUMMARY
+23:04:16.784 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Run:                        144
+23:04:16.784 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Previously run:               0
+23:04:16.784 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Filtered out:                 0
+23:04:16.784 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: -------------------------------
+23:04:16.784 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Total change sets:          144
+23:04:16.784 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 
+23:04:16.790 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:16,789 WARN  [io.agroal.pool] (main) Datasource '<default>': JDBC resources leaked: 1 ResultSet(s) and 0 Statement(s)
+23:04:17.310 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:17,309 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_842823, Site name: null
+23:04:17.415 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:17,415 INFO  [org.keycloak.broker.provider.AbstractIdentityProviderMapper] (main) Registering class org.keycloak.broker.provider.mappersync.ConfigSyncEventListener
+23:04:17.450 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:17,450 INFO  [org.keycloak.exportimport.dir.DirImportProvider] (main) Importing from directory /opt/keycloak/bin/../data/import
+23:04:17.453 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:17,453 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+23:04:18.466 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:18,466 INFO  [org.keycloak.services] (main) KC-SERVICES0030: Full model import requested. Strategy: OVERWRITE_EXISTING
+23:04:20.075 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,075 INFO  [org.keycloak.exportimport.util.ImportUtils] (main) Realm 'raiji' imported
+23:04:20.100 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,099 INFO  [org.keycloak.services] (main) KC-SERVICES0032: Import finished successfully
+23:04:20.170 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,170 INFO  [org.keycloak.services] (main) KC-SERVICES0077: Created temporary admin user with username admin
+23:04:20.207 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,207 WARN  [io.agroal.pool] (main) Datasource '<default>': JDBC resources leaked: 1 ResultSet(s) and 0 Statement(s)
+23:04:20.296 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,295 INFO  [io.quarkus] (main) Keycloak 26.0.5 on JVM (powered by Quarkus 3.15.1) started in 10.537s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+23:04:20.296 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,295 INFO  [io.quarkus] (main) Profile dev activated. 
+23:04:20.296 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,295 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, keycloak, narayana-jta, opentelemetry, reactive-routes, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+23:04:20.302 [docker-java-stream-2024741825] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 02:04:20,302 WARN  [org.keycloak.quarkus.runtime.KeycloakMain] (main) Running the server in development mode. DO NOT use this configuration in production.
+23:04:20.691 [main] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- Container quay.io/keycloak/keycloak:26.0.5 started in PT22.239306526S
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-29T23:04:20.986-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.RideStatusSchedulerIT       : Starting RideStatusSchedulerIT using Java 21.0.13.1 with PID 329435 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app)
+2026-11-29T23:04:20.987-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.RideStatusSchedulerIT       : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T23:04:21.890-03:00  INFO 329435 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T23:04:21.952-03:00  INFO 329435 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 55 ms. Found 15 JPA repository interfaces.
+2026-11-29T23:04:22.503-03:00  INFO 329435 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-29T23:04:22.513-03:00  INFO 329435 --- [raiji] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T23:04:22.514-03:00  INFO 329435 --- [raiji] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-11-29T23:04:22.549-03:00  INFO 329435 --- [raiji] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-29T23:04:22.550-03:00  INFO 329435 --- [raiji] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1431 ms
+2026-11-29T23:04:22.884-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T23:04:23.217-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@15e748b5
+2026-11-29T23:04:23.218-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T23:04:23.239-03:00  INFO 329435 --- [raiji] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32774/raiji_app?loggerLevel=OFF (PostgreSQL 17.11)
+2026-11-29T23:04:23.271-03:00  INFO 329435 --- [raiji] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-29T23:04:23.274-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 26 migrations (execution time 00:00.018s)
+2026-11-29T23:04:23.292-03:00  INFO 329435 --- [raiji] [           main] org.flywaydb.core.Flyway                 : All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended.
+2026-11-29T23:04:23.295-03:00  INFO 329435 --- [raiji] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-29T23:04:23.348-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-29T23:04:23.354-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users schema"
+2026-11-29T23:04:23.377-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create rides schema"
+2026-11-29T23:04:23.396-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create deliveries schema"
+2026-11-29T23:04:23.414-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - migrate to keycloak ids"
+2026-11-29T23:04:23.416-03:00  INFO 329435 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: table "user_profiles" does not exist, skipping
+2026-11-29T23:04:23.417-03:00  INFO 329435 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: table "users" does not exist, skipping
+2026-11-29T23:04:23.466-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - create user business profiles"
+2026-11-29T23:04:23.473-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - create notifications"
+2026-11-29T23:04:23.483-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - create baggage"
+2026-11-29T23:04:23.494-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - add baggage weight"
+2026-11-29T23:04:23.496-03:00  INFO 329435 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: constraint "chk_baggage_weight" of relation "baggage" does not exist, skipping
+2026-11-29T23:04:23.502-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - add ride passenger cancellation"
+2026-11-29T23:04:23.507-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - add payment intent id"
+2026-11-29T23:04:23.515-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - create audit log"
+2026-11-29T23:04:23.525-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - enable postgis"
+2026-11-29T23:04:23.526-03:00  WARN 329435 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-11-29T23:04:23.531-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "14 - create ride intents"
+2026-11-29T23:04:23.553-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "15 - fix ride intent state columns"
+2026-11-29T23:04:23.565-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "16 - add notification audience"
+2026-11-29T23:04:23.573-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "17 - create driver applications"
+2026-11-29T23:04:23.582-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "18 - add ride platform fee"
+2026-11-29T23:04:23.590-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "19 - rides geo lifecycle"
+2026-11-29T23:04:23.593-03:00  INFO 329435 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: constraint "chk_rides_visibility" of relation "rides" does not exist, skipping
+2026-11-29T23:04:23.606-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "20 - create companies"
+2026-11-29T23:04:23.625-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "21 - deliveries on rides"
+2026-11-29T23:04:23.660-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "22 - ride passenger payment status"
+2026-11-29T23:04:23.667-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "23 - delivery payment status"
+2026-11-29T23:04:23.675-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "24 - driver payouts"
+2026-11-29T23:04:23.689-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "25 - push devices"
+2026-11-29T23:04:23.696-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "26 - coupons rewards"
+2026-11-29T23:04:23.711-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "27 - board requests"
+2026-11-29T23:04:23.735-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 26 migrations to schema "public", now at version v27 (execution time 00:00.243s)
+2026-11-29T23:04:23.803-03:00  INFO 329435 --- [raiji] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T23:04:23.837-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-11-29T23:04:23.844-03:00  INFO 329435 --- [raiji] [           main] o.h.spatial.integration.SpatialService   : HHH80000001: hibernate-spatial integration enabled : true
+2026-11-29T23:04:23.862-03:00  INFO 329435 --- [raiji] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T23:04:23.965-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.11
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T23:04:23.973-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:04:24.100-03:00  INFO 329435 --- [raiji] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T23:04:24.113-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:04:24.447-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000004: hibernate-spatial adding function contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:04:25.034-03:00  INFO 329435 --- [raiji] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T23:04:25.071-03:00  INFO 329435 --- [raiji] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T23:04:25.402-03:00  INFO 329435 --- [raiji] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T23:04:25.881-03:00  WARN 329435 --- [raiji] [           main] c.r.u.d.DriverVerificationService        : Verificação de CNH SÓ PELA FOTO (sem SENATRAN): confere validade e nome, mas não a autenticidade nem suspensão/cassação.
+2026-11-29T23:04:26.774-03:00  INFO 329435 --- [raiji] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-29T23:04:27.229-03:00  INFO 329435 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 42633 (http) with context path '/'
+2026-11-29T23:04:27.241-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.RideStatusSchedulerIT       : Started RideStatusSchedulerIT in 6.527 seconds (process running for 38.048)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/pc/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.5/byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-11-29T23:04:29.613-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T23:04:29.613-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T23:04:29.614-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-29T23:04:30.817-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-8] c.r.rides.service.NotificationService    : Notificação criada para o motorista 39f4e564-5851-4bac-87bb-bd0a21258bb7 referente à carona d6682d9c-3121-4fdd-b9ef-97822b1aa327
+2026-11-29T23:04:31.100-03:00  INFO 329435 --- [raiji] [           main] c.r.rides.service.NotificationService    : Notificação de decisão (REJECT) criada para o passageiro cd0a5466-0bfd-4a14-a551-7fe9892455a4 na carona d6682d9c-3121-4fdd-b9ef-97822b1aa327
+2026-11-29T23:04:31.107-03:00  INFO 329435 --- [raiji] [           main] c.r.rides.scheduler.RideStatusScheduler  : RideStatusScheduler: 1 carona(s) PLANNED -> IN_PROGRESS (cutoff 2026-11-29T23:04:31.087739892)
+2026-11-29T23:04:31.674-03:00  INFO 329435 --- [raiji] [           main] c.r.rides.scheduler.RideStatusScheduler  : RideStatusScheduler: 1 carona(s) PLANNED -> IN_PROGRESS (cutoff 2026-11-29T23:04:31.668048099)
+2026-11-29T23:04:31.976-03:00  INFO 329435 --- [raiji] [           main] c.r.rides.scheduler.RideStatusScheduler  : RideStatusScheduler: 1 carona(s) PLANNED -> IN_PROGRESS (cutoff 2026-11-29T23:04:31.967187684)
+2026-11-29T23:04:32.286-03:00  INFO 329435 --- [raiji] [           main] c.r.rides.scheduler.RideStatusScheduler  : RideStatusScheduler: 1 carona(s) PLANNED -> IN_PROGRESS (cutoff 2026-11-29T23:04:32.279341599)
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.54 s -- in com.raiji.it.RideStatusSchedulerIT
+[INFO] Running com.raiji.it.CapacityLockApiIT
+2026-11-29T23:04:32.296-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.CapacityLockApiIT]: CapacityLockApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:32.298-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.CapacityLockApiIT
+2026-11-29T23:04:32.834-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista d34001b5-436d-4d02-9e81-4ad9ec3a4d14 referente à carona db3475fe-4bcd-4acc-b1d4-86683617e4e9
+2026-11-29T23:04:32.873-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 794c1480-9498-4f29-8061-cf6e92c62338 na carona db3475fe-4bcd-4acc-b1d4-86683617e4e9
+2026-11-29T23:04:33.407-03:00  INFO 329435 --- [raiji] [-auto-1-exec-10] c.r.rides.service.NotificationService    : Notificação criada para o motorista 46836eaa-2703-42be-baaf-28baae9e255f referente à carona b8b54b0e-8c46-40e3-9cbe-b6c19374901c
+2026-11-29T23:04:33.435-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 22477da8-654d-44a7-84f0-498d16a44164 na carona b8b54b0e-8c46-40e3-9cbe-b6c19374901c
+2026-11-29T23:04:33.992-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista 0e97ef18-09b4-484b-a43d-7547d5fc07b6 referente à carona ee490572-fc45-4563-b7c3-4a3f87ac1e5d
+2026-11-29T23:04:34.646-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação criada para o motorista 33913ca4-d9ae-433f-9f9a-12da1bdff52d referente à carona 20ad56b0-0a81-48ca-845b-d638eed048e6
+2026-11-29T23:04:34.671-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação criada para o motorista 33913ca4-d9ae-433f-9f9a-12da1bdff52d referente à carona 20ad56b0-0a81-48ca-845b-d638eed048e6
+2026-11-29T23:04:34.697-03:00  INFO 329435 --- [raiji] [pool-4-thread-2] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 791567eb-1126-4d23-aaa0-8280e7d3e9c6 na carona 20ad56b0-0a81-48ca-845b-d638eed048e6
+2026-11-29T23:04:35.162-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-7] c.r.rides.service.NotificationService    : Notificação criada para o motorista 3adba88a-d4df-4ece-b64b-4a920524adeb referente à carona dedfafc1-4884-4d07-8c4a-07af6f44f4dc
+2026-11-29T23:04:35.932-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] c.r.rides.service.NotificationService    : Notificação criada para o motorista 549825a8-f9e3-4235-810b-bf48f23988b2 referente à carona d70a52e6-db49-42d1-bd83-a52ccdc6be59
+2026-11-29T23:04:35.962-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro a75698bb-e6c0-4344-abb3-65c7aa4a499d na carona d70a52e6-db49-42d1-bd83-a52ccdc6be59
+2026-11-29T23:04:35.980-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista 549825a8-f9e3-4235-810b-bf48f23988b2 referente à carona d70a52e6-db49-42d1-bd83-a52ccdc6be59
+2026-11-29T23:04:36.475-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-6] c.r.rides.service.NotificationService    : Notificação criada para o motorista 2f159f47-e088-4bbb-870f-5ef170a449f9 referente à carona ceb7fb9b-a286-455f-a5e6-e54078fcf6e8
+2026-11-29T23:04:36.501-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro f22afc47-1915-4f08-9101-8bc8fc324aa4 na carona ceb7fb9b-a286-455f-a5e6-e54078fcf6e8
+2026-11-29T23:04:36.928-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação criada para o motorista 7b6052dc-afc1-4f2f-9ab9-28da13e117a0 referente à carona e8a370cf-3f3a-46d1-802c-3618c3b4c468
+2026-11-29T23:04:37.421-03:00  INFO 329435 --- [raiji] [-auto-1-exec-10] c.r.rides.service.NotificationService    : Notificação criada para o motorista ca0c317f-b5f8-4f39-bfc3-135f20b85d5e referente à carona f431ec4b-91e8-4d35-97b5-4f19dfafd0e8
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.137 s -- in com.raiji.it.CapacityLockApiIT
+[INFO] Running com.raiji.it.EmpresaFreteFluxoApiIT
+2026-11-29T23:04:37.434-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.EmpresaFreteFluxoApiIT]: EmpresaFreteFluxoApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:37.436-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.EmpresaFreteFluxoApiIT
+2026-11-29T23:04:38.588-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] c.r.deliveries.freight.FreightService    : Frete 3b339329-708a-404c-ba2a-27df3b57c084 fechado: viagem 371e953b-28d0-4b29-9a03-adfb71ffe761 encomenda 2027516f-e788-454c-95a5-1b77574f65c9
+2026-11-29T23:04:40.099-03:00  INFO 329435 --- [raiji] [-auto-1-exec-10] com.raiji.users.mail.ResendEmailSender   : E-mail "Convite: gerenciar Loja Teste 1203 no Raiji" enviado pelo Resend
+2026-11-29T23:04:40.739-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.deliveries.freight.FreightService    : Frete 40d07bb1-6c7e-4082-b5e8-338e5d56e48b fechado: viagem 05ef3e18-d685-4d10-bda8-6d180478d301 encomenda 34445fb3-c6bf-4ba2-a97e-441d653041db
+2026-11-29T23:04:41.896-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] com.raiji.users.mail.ResendEmailSender   : E-mail "Convite: gerenciar Loja Teste 1282 no Raiji" enviado pelo Resend
+2026-11-29T23:04:42.280-03:00  WARN 329435 --- [raiji] [o-auto-1-exec-3] c.r.users.company.BrasilApiCnpjLookup    : BrasilAPI indisponível: 500 Internal Server Error: "{"message":"erro"}"
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.137 s -- in com.raiji.it.EmpresaFreteFluxoApiIT
+[INFO] Running com.raiji.it.JornadaCompletaE2EIT
+2026-11-29T23:04:42.573-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.JornadaCompletaE2EIT]: JornadaCompletaE2EIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:42.574-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.JornadaCompletaE2EIT
+  [CT-023] passo 1/6 — cadastro do usuário (Admin REST, HTTP 201)
+  [CT-023] passo 2/6 — login (password grant) → access_token
+  [CT-023] passo 3/6 — GET /api/me → identidade do usuário autenticado
+  [CT-023] passo 4/6 — GET /api/users/me → 1º acesso, perfil ainda não configurado (RN20)
+  [CT-023] passo 5/6 — POST /api/users/me/profile → PASSENGER + PF (RN01/RF34)
+  [CT-023] passo 6/6 — novo login → token contém as roles sincronizadas (RF34)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.290 s -- in com.raiji.it.JornadaCompletaE2EIT
+[INFO] Running com.raiji.it.RideRequestApiIT
+2026-11-29T23:04:42.865-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.RideRequestApiIT]: RideRequestApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:42.867-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideRequestApiIT
+2026-11-29T23:04:43.694-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-6] c.r.rides.service.NotificationService    : Notificação criada para o motorista 96bd30f2-61ac-4752-9025-06b9aaafcf9b referente à carona 0f7f1c0e-9c83-4c35-99a0-2bbfff5ec166
+2026-11-29T23:04:44.595-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-6] c.r.rides.service.NotificationService    : Notificação criada para o motorista 35855d05-699b-426b-a41c-8d04e121b90c referente à carona 86f784b4-8a49-4f62-ad67-1c5b30adfa3b
+2026-11-29T23:04:45.443-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] c.r.rides.service.NotificationService    : Notificação criada para o motorista 1b777bc8-1134-4c26-9437-5e718d3e3f4d referente à carona 82e29889-2019-43cc-ab68-d7e3a26de5de
+2026-11-29T23:04:46.401-03:00  INFO 329435 --- [raiji] [-auto-1-exec-10] c.r.rides.service.NotificationService    : Notificação criada para o motorista c06c5d8a-c7aa-435c-9413-87148651cda6 referente à carona f37e0a2b-0125-4258-8ada-d32b2b98cb0d
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.561 s -- in com.raiji.it.RideRequestApiIT
+[INFO] Running com.raiji.it.StripeSandboxRefundIT
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in com.raiji.it.StripeSandboxRefundIT
+[INFO] Running com.raiji.it.TratamentoErrosApiIT
+2026-11-29T23:04:46.429-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.TratamentoErrosApiIT]: TratamentoErrosApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:46.430-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.TratamentoErrosApiIT
+2026-11-29T23:04:46.477-03:00  WARN 329435 --- [raiji] [o-auto-1-exec-1] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.HttpRequestMethodNotSupportedException: Request method 'DELETE' is not supported]
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.102 s -- in com.raiji.it.TratamentoErrosApiIT
+[INFO] Running com.raiji.it.AutenticacaoApiIT
+2026-11-29T23:04:46.531-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.AutenticacaoApiIT]: AutenticacaoApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:46.532-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.AutenticacaoApiIT
+2026-11-29T23:04:46.712-03:00  INFO 329435 --- [raiji] [ream-2024741825] tc.quay.io/keycloak/keycloak:26.0.5      : STDOUT: 2026-11-30 02:04:46,710 WARN  [org.keycloak.events] (executor-thread-1) type="LOGIN_ERROR", realmId="472becd5-1570-459a-a432-cf7ca7cbd03c", realmName="raiji", clientId="raiji-api", userId="139d9715-5965-4130-9775-e9fe39c0319e", ipAddress="172.17.0.1", error="invalid_user_credentials", auth_method="openid-connect", grant_type="password", client_auth_method="client-secret", username="teste"
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.264 s -- in com.raiji.it.AutenticacaoApiIT
+[INFO] Running com.raiji.it.BaggageApiIT
+2026-11-29T23:04:46.797-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.BaggageApiIT]: BaggageApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:46.800-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.BaggageApiIT
+2026-11-29T23:04:47.280-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-7] c.r.rides.service.NotificationService    : Notificação criada para o motorista 2a867c2c-9bdf-4b31-a28c-23ce5f440bd9 referente à carona c9050406-7ad7-4d95-8a6d-456e7df04475
+2026-11-29T23:04:48.030-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação criada para o motorista 795e81d1-f8f8-450d-8234-d9942cc9edcc referente à carona f3257492-9227-40c1-8215-b6938ae1fe4b
+2026-11-29T23:04:48.436-03:00  INFO 329435 --- [raiji] [-auto-1-exec-10] c.r.rides.service.NotificationService    : Notificação criada para o motorista 76ee53de-f5e4-4488-ab79-db24b747f8d5 referente à carona 4f1a3ef1-c2b8-41bf-ba6f-f01b6e81dd6f
+2026-11-29T23:04:48.913-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação criada para o motorista 6ec54a92-4110-44c7-b77d-e961a5e79293 referente à carona 998631f8-03c6-4854-9a00-b9640048bd11
+2026-11-29T23:04:49.724-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-8] c.r.rides.service.NotificationService    : Notificação criada para o motorista 876ac1ce-d6a3-4e8b-9eb0-c9740b049116 referente à carona d01a24a0-bf0b-43c9-b531-5243b64f7856
+2026-11-29T23:04:50.101-03:00  INFO 329435 --- [raiji] [-auto-1-exec-12] c.r.rides.service.NotificationService    : Notificação criada para o motorista 65ba0612-d733-484d-9ba1-9a7afaeb4f2a referente à carona 2ea8dcc4-c583-4ebb-8423-943866031999
+2026-11-29T23:04:50.447-03:00  WARN 329435 --- [raiji] [o-auto-1-exec-2] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot construct instance of `com.raiji.rides.domain.BaggageType`, problem: Tipo de bagagem inválido: 'geladeira'. Valores aceitos: mochila, sacola, mala, caixa.]
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.655 s -- in com.raiji.it.BaggageApiIT
+[INFO] Running com.raiji.it.CaronaMapaFluxoApiIT
+2026-11-29T23:04:50.453-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.CaronaMapaFluxoApiIT]: CaronaMapaFluxoApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:50.454-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.CaronaMapaFluxoApiIT
+2026-11-29T23:04:51.005-03:00  INFO 329435 --- [raiji] [-auto-1-exec-12] c.r.rides.service.NotificationService    : Notificação criada para o motorista 9ef87252-cd87-422d-ae74-c32803691816 referente à carona a3a97b29-06af-4d65-9939-e7ab30e5d9b7
+2026-11-29T23:04:51.029-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-9] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro ea012533-74b9-460b-ab79-521e2ecb0bc1 na carona a3a97b29-06af-4d65-9939-e7ab30e5d9b7
+2026-11-29T23:04:51.563-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação criada para o motorista d9b81fbe-5ad9-4792-8277-ea1eb2c6fb9c referente à carona 1cbc1575-0db2-4a7a-bbde-8c0c3e28676f
+2026-11-29T23:04:51.721-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação criada para o motorista d9b81fbe-5ad9-4792-8277-ea1eb2c6fb9c referente à carona 1cbc1575-0db2-4a7a-bbde-8c0c3e28676f
+2026-11-29T23:04:51.888-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista d9b81fbe-5ad9-4792-8277-ea1eb2c6fb9c referente à carona 1cbc1575-0db2-4a7a-bbde-8c0c3e28676f
+2026-11-29T23:04:51.906-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro b6c7805d-cb44-4e4b-b2b9-bdcac3ca3a2c na carona 1cbc1575-0db2-4a7a-bbde-8c0c3e28676f
+2026-11-29T23:04:51.913-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 6d2122a5-8af6-434b-a15c-d2235d2b8f91 na carona 1cbc1575-0db2-4a7a-bbde-8c0c3e28676f
+2026-11-29T23:04:52.237-03:00  INFO 329435 --- [raiji] [-auto-1-exec-13] c.r.rides.service.NotificationService    : Notificação criada para o motorista 599036da-7f36-4ddd-8132-a0ce3bf83ee4 referente à carona 28aaf65e-6653-459c-b692-e3167dbfb1d3
+2026-11-29T23:04:52.255-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-8] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 23fb4f72-1800-4176-8eae-4bfeb17d42f8 na carona 28aaf65e-6653-459c-b692-e3167dbfb1d3
+2026-11-29T23:04:52.771-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista 6ecdbe56-a120-48e4-9ce3-f80264227d13 referente à carona 228629d6-8110-466e-a517-9b9116c63fad
+2026-11-29T23:04:53.802-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] c.r.rides.service.NotificationService    : Notificação criada para o motorista a0985d47-4c7d-43a2-a6e1-eac0dbe88122 referente à carona 2e59525a-8152-4875-9523-7f175f5d069b
+2026-11-29T23:04:54.307-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-1] c.r.rides.service.NotificationService    : Notificação criada para o motorista a44eea9d-1626-498f-bf39-c584fa5a9566 referente à carona d899fd1b-ec40-48a7-96f5-8bac6bec6b36
+2026-11-29T23:04:54.320-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação criada para o motorista a44eea9d-1626-498f-bf39-c584fa5a9566 referente à carona d899fd1b-ec40-48a7-96f5-8bac6bec6b36
+2026-11-29T23:04:54.332-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro f5da571b-e7ce-49b4-80f5-c38b509a1bad na carona d899fd1b-ec40-48a7-96f5-8bac6bec6b36
+2026-11-29T23:04:54.344-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação de decisão (REJECT) criada para o passageiro 56291956-942b-4801-aec6-478cd1ad7534 na carona d899fd1b-ec40-48a7-96f5-8bac6bec6b36
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.939 s -- in com.raiji.it.CaronaMapaFluxoApiIT
+[INFO] Running com.raiji.it.RideApiIT
+2026-11-29T23:04:54.393-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.RideApiIT]: RideApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:54.394-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideApiIT
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.233 s -- in com.raiji.it.RideApiIT
+[INFO] Running com.raiji.it.RideSearchApiIT
+2026-11-29T23:04:56.627-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.RideSearchApiIT]: RideSearchApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:04:56.629-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideSearchApiIT
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.823 s -- in com.raiji.it.RideSearchApiIT
+[INFO] Running com.raiji.it.StripeRefundApiIT
+2026-11-29T23:04:58.453-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.StripeRefundApiIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-29T23:04:58.489-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.StripeRefundApiIT           : Starting StripeRefundApiIT using Java 21.0.13.1 with PID 329435 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app)
+2026-11-29T23:04:58.489-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.StripeRefundApiIT           : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T23:04:58.735-03:00  INFO 329435 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T23:04:58.749-03:00  INFO 329435 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 15 JPA repository interfaces.
+2026-11-29T23:04:58.821-03:00  INFO 329435 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-29T23:04:58.822-03:00  INFO 329435 --- [raiji] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T23:04:58.822-03:00  INFO 329435 --- [raiji] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-11-29T23:04:58.831-03:00  INFO 329435 --- [raiji] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-11-29T23:04:58.832-03:00  INFO 329435 --- [raiji] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 342 ms
+2026-11-29T23:04:58.884-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-29T23:04:59.222-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@4e08c94c
+2026-11-29T23:04:59.223-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-29T23:04:59.224-03:00  INFO 329435 --- [raiji] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32774/raiji_app?loggerLevel=OFF (PostgreSQL 17.11)
+2026-11-29T23:04:59.239-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 26 migrations (execution time 00:00.009s)
+2026-11-29T23:04:59.253-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 27
+2026-11-29T23:04:59.253-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-29T23:04:59.265-03:00  INFO 329435 --- [raiji] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T23:04:59.267-03:00  INFO 329435 --- [raiji] [           main] o.h.spatial.integration.SpatialService   : HHH80000001: hibernate-spatial integration enabled : true
+2026-11-29T23:04:59.267-03:00  INFO 329435 --- [raiji] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T23:04:59.272-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 17.11
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T23:04:59.272-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:04:59.280-03:00  INFO 329435 --- [raiji] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T23:04:59.281-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:04:59.355-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000004: hibernate-spatial adding function contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:04:59.405-03:00  INFO 329435 --- [raiji] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T23:04:59.431-03:00  INFO 329435 --- [raiji] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T23:04:59.498-03:00  WARN 329435 --- [raiji] [           main] c.r.u.d.DriverVerificationService        : Verificação de CNH SÓ PELA FOTO (sem SENATRAN): confere validade e nome, mas não a autenticidade nem suspensão/cassação.
+2026-11-29T23:04:59.822-03:00  INFO 329435 --- [raiji] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-29T23:04:59.944-03:00  INFO 329435 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 42243 (http) with context path '/'
+2026-11-29T23:04:59.958-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.StripeRefundApiIT           : Started StripeRefundApiIT in 1.502 seconds (process running for 70.765)
+2026-11-29T23:05:00.156-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T23:05:00.156-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T23:05:00.157-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-29T23:05:00.428-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-5] c.r.rides.service.NotificationService    : Notificação criada para o motorista 28d45b63-d847-48d5-b81a-c14a100269d2 referente à carona e0eaf296-2202-4c12-91f0-f7f10f31a61b
+2026-11-29T23:05:00.463-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-6] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro a7a75284-8e31-447f-9ed0-fbefb570167f na carona e0eaf296-2202-4c12-91f0-f7f10f31a61b
+2026-11-29T23:05:00.525-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-7] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista 28d45b63-d847-48d5-b81a-c14a100269d2 na carona e0eaf296-2202-4c12-91f0-f7f10f31a61b (vaga liberada: true)
+2026-11-29T23:05:00.995-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-2] c.r.rides.service.NotificationService    : Notificação criada para o motorista 8c06a54b-71f3-4002-92b5-562b4e5c40db referente à carona a65f83e2-f1ba-4501-bacd-646dcebc9a5a
+2026-11-29T23:05:01.021-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-3] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro e2ec29bd-2b18-446a-b737-09b80a205c56 na carona a65f83e2-f1ba-4501-bacd-646dcebc9a5a
+2026-11-29T23:05:01.042-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-4] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista 8c06a54b-71f3-4002-92b5-562b4e5c40db na carona a65f83e2-f1ba-4501-bacd-646dcebc9a5a (vaga liberada: true)
+2026-11-29T23:05:01.420-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-9] c.r.rides.service.NotificationService    : Notificação criada para o motorista 7c90d2d3-0a62-4270-a84b-33b8de90333d referente à carona 82c3e5de-0b84-4c10-b0dd-265eefcf8f37
+2026-11-29T23:05:01.441-03:00  INFO 329435 --- [raiji] [-auto-2-exec-10] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 6c178c65-2753-4afe-af65-bdbb894a6e50 na carona 82c3e5de-0b84-4c10-b0dd-265eefcf8f37
+2026-11-29T23:05:01.455-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-1] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista 7c90d2d3-0a62-4270-a84b-33b8de90333d na carona 82c3e5de-0b84-4c10-b0dd-265eefcf8f37 (vaga liberada: true)
+2026-11-29T23:05:01.827-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-6] c.r.rides.service.NotificationService    : Notificação criada para o motorista 750a94b2-2fcc-4a21-8348-926690cf03b6 referente à carona e6595e8b-6370-482e-90b2-5dec686dd578
+2026-11-29T23:05:01.845-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-7] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro d078ecdc-453c-4262-991d-244651af2924 na carona e6595e8b-6370-482e-90b2-5dec686dd578
+2026-11-29T23:05:01.860-03:00  INFO 329435 --- [raiji] [o-auto-2-exec-8] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista 750a94b2-2fcc-4a21-8348-926690cf03b6 na carona e6595e8b-6370-482e-90b2-5dec686dd578 (vaga liberada: true)
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 3.422 s <<< FAILURE! -- in com.raiji.it.StripeRefundApiIT
+[ERROR] com.raiji.it.StripeRefundApiIT.caronaPagaCanceladaGeraRefund -- Time elapsed: 0.581 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: deve estornar o valor exato (50.00 => 5000 centavos) ==> expected: <[pi_IT_pago_1:5000]> but was: <[]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.raiji.it.StripeRefundApiIT.caronaPagaCanceladaGeraRefund(StripeRefundApiIT.java:220)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.StripeRefundApiIT.falhaNoStripeNaoImpedeCancelamento -- Time elapsed: 0.507 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: a chamada foi tentada ==> expected: <[pi_IT_falha:2500]> but was: <[]>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at com.raiji.it.StripeRefundApiIT.falhaNoStripeNaoImpedeCancelamento(StripeRefundApiIT.java:265)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.raiji.it.PerfilUsuarioApiIT
+2026-11-29T23:05:01.875-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.PerfilUsuarioApiIT]: PerfilUsuarioApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:01.876-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.PerfilUsuarioApiIT
+2026-11-29T23:05:02.410-03:00  WARN 329435 --- [raiji] [o-auto-1-exec-5] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: Required request body is missing: public org.springframework.http.ResponseEntity<com.raiji.users.dto.UserProfileResponse> com.raiji.users.web.UserProfileController.setProfile(org.springframework.security.oauth2.jwt.Jwt,com.raiji.users.dto.SetProfileRequest)]
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.655 s -- in com.raiji.it.PerfilUsuarioApiIT
+[INFO] Running com.raiji.it.DriverVerificationApiIT
+2026-11-29T23:05:02.530-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.DriverVerificationApiIT]: DriverVerificationApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:02.531-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.DriverVerificationApiIT
+2026-11-29T23:05:02.700-03:00  INFO 329435 --- [raiji] [         task-3] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:02.700-03:00  INFO 329435 --- [raiji] [         task-3] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 8f87b16a-bca7-4483-84e2-b353ef2732db): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:02.705-03:00  INFO 329435 --- [raiji] [         task-3] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 8f87b16a-bca7-4483-84e2-b353ef2732db): REJECTED
+2026-11-29T23:05:03.072-03:00  INFO 329435 --- [raiji] [         task-5] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:03.072-03:00  INFO 329435 --- [raiji] [         task-5] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 6fc1239a-622a-406f-b1cd-59aba757b4b2): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:03.074-03:00  INFO 329435 --- [raiji] [         task-5] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 6fc1239a-622a-406f-b1cd-59aba757b4b2): REJECTED
+2026-11-29T23:05:03.335-03:00  INFO 329435 --- [raiji] [         task-4] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=611 (dados incompletos), cobrado=true
+2026-11-29T23:05:03.335-03:00  INFO 329435 --- [raiji] [         task-4] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 9710c3e3-d28f-4fe0-b5db-2a118d56fda8): campos []
+2026-11-29T23:05:03.337-03:00  INFO 329435 --- [raiji] [         task-4] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 9710c3e3-d28f-4fe0-b5db-2a118d56fda8): REJECTED
+2026-11-29T23:05:03.471-03:00  INFO 329435 --- [raiji] [         task-6] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:03.471-03:00  INFO 329435 --- [raiji] [         task-6] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 67c1df26-fa82-48e6-af0a-05647054b0cc): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:03.473-03:00  INFO 329435 --- [raiji] [         task-6] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 67c1df26-fa82-48e6-af0a-05647054b0cc): REJECTED
+2026-11-29T23:05:03.592-03:00  INFO 329435 --- [raiji] [         task-7] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:03.592-03:00  INFO 329435 --- [raiji] [         task-7] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 6408642d-c913-47a7-81ec-4ff9436c2faf): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:03.594-03:00  INFO 329435 --- [raiji] [         task-7] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 6408642d-c913-47a7-81ec-4ff9436c2faf): REJECTED
+2026-11-29T23:05:03.733-03:00  INFO 329435 --- [raiji] [         task-1] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:03.733-03:00  INFO 329435 --- [raiji] [         task-1] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 087712b8-e9be-47b5-84a3-8c9457990c40): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:03.735-03:00  INFO 329435 --- [raiji] [         task-1] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 087712b8-e9be-47b5-84a3-8c9457990c40): REJECTED
+2026-11-29T23:05:03.872-03:00  INFO 329435 --- [raiji] [         task-8] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:03.872-03:00  INFO 329435 --- [raiji] [         task-8] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido afebbaa9-3630-4007-8494-d21f3399d0f2): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:03.874-03:00  INFO 329435 --- [raiji] [         task-8] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido afebbaa9-3630-4007-8494-d21f3399d0f2): REJECTED
+[ERROR] Tests run: 9, Failures: 6, Errors: 0, Skipped: 0, Time elapsed: 1.353 s <<< FAILURE! -- in com.raiji.it.DriverVerificationApiIT
+[ERROR] com.raiji.it.DriverVerificationApiIT.suspensa -- Time elapsed: 0.178 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento."
+to contain:
+  "suspensa" 
+	at com.raiji.it.DriverVerificationApiIT.suspensa(DriverVerificationApiIT.java:134)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.DriverVerificationApiIT.indisponivel -- Time elapsed: 0.140 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting map:
+  {"categoria"=null, "createdAt"="2026-11-30T02:05:03.068211Z", "decidedAt"="2026-11-30T02:05:03.072571Z", "id"="6fc1239a-622a-406f-b1cd-59aba757b4b2", "reason"="Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.", "securityCodeRequired"=false, "status"="REJECTED", "testMode"=false, "validade"=null}
+to contain entries:
+  ["status"="ERROR"]
+but the following map entries had different values:
+  ["status"="REJECTED" (expected: "ERROR")]
+	at com.raiji.it.DriverVerificationApiIT.indisponivel(DriverVerificationApiIT.java:153)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.DriverVerificationApiIT.reativarMotorista -- Time elapsed: 0.135 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting map:
+  {"categoria"=null, "createdAt"="2026-11-30T02:05:03.468023Z", "decidedAt"="2026-11-30T02:05:03.471674Z", "id"="67c1df26-fa82-48e6-af0a-05647054b0cc", "reason"="Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.", "securityCodeRequired"=false, "status"="REJECTED", "testMode"=false, "validade"=null}
+to contain entries:
+  ["status"="APPROVED"]
+but the following map entries had different values:
+  ["status"="REJECTED" (expected: "APPROVED")]
+	at com.raiji.it.DriverVerificationApiIT.reativarMotorista(DriverVerificationApiIT.java:199)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.DriverVerificationApiIT.aprovada -- Time elapsed: 0.121 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting map:
+  {"categoria"=null, "createdAt"="2026-11-30T02:05:03.589383Z", "decidedAt"="2026-11-30T02:05:03.592998Z", "id"="6408642d-c913-47a7-81ec-4ff9436c2faf", "reason"="Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.", "securityCodeRequired"=false, "status"="REJECTED", "testMode"=false, "validade"=null}
+to contain entries:
+  ["status"="APPROVED"]
+but the following map entries had different values:
+  ["status"="REJECTED" (expected: "APPROVED")]
+	at com.raiji.it.DriverVerificationApiIT.aprovada(DriverVerificationApiIT.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.DriverVerificationApiIT.nomeDiferente -- Time elapsed: 0.141 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento."
+to contain:
+  "nome" 
+	at com.raiji.it.DriverVerificationApiIT.nomeDiferente(DriverVerificationApiIT.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.DriverVerificationApiIT.naoEncontrada -- Time elapsed: 0.138 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual:
+  "Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento."
+to contain:
+  "Não encontramos" 
+	at com.raiji.it.DriverVerificationApiIT.naoEncontrada(DriverVerificationApiIT.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.raiji.it.ApiCatalogIT
+2026-11-29T23:05:03.884-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.ApiCatalogIT]: ApiCatalogIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:03.885-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.ApiCatalogIT
+2026-11-29T23:05:04.174-03:00  INFO 329435 --- [raiji] [         task-2] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:04.174-03:00  INFO 329435 --- [raiji] [         task-2] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 126bb0b6-cba2-46b9-9626-d148c265a83e): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:04.177-03:00  INFO 329435 --- [raiji] [         task-2] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 126bb0b6-cba2-46b9-9626-d148c265a83e): REJECTED
+================================================================================
+RAIJI — CATÁLOGO VIVO DA API — 2026-11-29T23:05:03.987683900
+Gerado pelos testes (JUnit 5 + REST Assured + Testcontainers) contra a
+aplicação REAL. Cada bloco traz a RESPONSABILIDADE do endpoint e a
+resposta observada quando bem-sucedida.
+================================================================================
+
+[1] POST /realms/raiji/protocol/openid-connect/token
+    autenticação ....: pública (credenciais no corpo)
+    responsável por .: LOGIN — troca usuário/SENHA_NOVOS_USUARIOS por access_token (JWT RS256) e refresh_token (RN21)
+    sucesso .........: HTTP 200
+    resposta ........: {"access_token":"***mascarado***","expires_in":300,"refresh_expires_in":1800,"refresh_token":"***mascarado***","token_type":"Bearer","not-before-policy":0,"session_state":"1eb84f0a-ce4c-468a-9b3d-f1a3ee5d81a2","scope":"profile email"}
+
+[2] GET /realms/raiji
+    autenticação ....: pública
+    responsável por .: METADADOS DO REALM — emissor dos tokens; recursos habilitados (registro e recuperação de senha — RF35)
+    sucesso .........: HTTP 200
+    resposta ........: {"realm":"raiji","public_key":"MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArLLJUJtLCVripYCE14UsS6zRLfxFqPD8VueSCb6ax74XsyhSLQmflG54ShFrVRj/LRVoGibrgX/VtLdEwO7+nK2D1QofPScXnBExF6YZ7NhgVXYdffl4Ef/2jiz8b3wCxe9yLIIv1zczd94CSd463rDl7KJoUNDN1tWOYtnIv4fTISyX9ORODXVO5jjRL5Z1XsiJ57rWJtfnq …(truncado)
+
+[3] GET /realms/raiji/protocol/openid-connect/certs
+    autenticação ....: pública
+    responsável por .: JWKS — chaves públicas com que o monolito valida a assinatura de todo JWT localmente (RN21)
+    sucesso .........: HTTP 200
+    resposta ........: {"keys":[{"kid":"qOu3ud-VeiRiujzVlpTrxOZx0l-UZFDvQMMzpvI1bps","kty":"RSA","alg":"RS256","use":"sig","n":"rLLJUJtLCVripYCE14UsS6zRLfxFqPD8VueSCb6ax74XsyhSLQmflG54ShFrVRj_LRVoGibrgX_VtLdEwO7-nK2D1QofPScXnBExF6YZ7NhgVXYdffl4Ef_2jiz8b3wCxe9yLIIv1zczd94CSd463rDl7KJoUNDN1tWOYtnIv4fTISy …(truncado)
+
+[4] GET /actuator/health
+    autenticação ....: pública
+    responsável por .: HEALTHCHECK da aplicação — endereço usado pelo Docker Compose e por orquestradores
+    sucesso .........: HTTP 200
+    resposta ........: {"status":"UP"}
+
+[5] GET /api/me
+    autenticação ....: Bearer token (JWT)
+    responsável por .: IDENTIDADE — sub, e-mail, nome, realmRoles e atributos (cnh_*) lidos do token
+    sucesso .........: HTTP 200
+    resposta ........: {"driverVerified":null,"sub":"3343ca05-2080-4c1e-9969-b9b11ab4a582","realmRoles":["offline_access","uma_authorization","default-roles-raiji","PASSENGER"],"cnhCategory":null,"name":"Usuario Teste","cnhNumber":null,"email":"catalogo-1796004303887@raiji.com","cnhValidity":null}
+
+[6] GET /api/users/me
+    autenticação ....: Bearer token (JWT)
+    responsável por .: PERFIL DE NEGÓCIO — lê o perfil atual do JWT (sem banco local; RN20)
+    sucesso .........: HTTP 200
+    resposta ........: {"sub":"3343ca05-2080-4c1e-9969-b9b11ab4a582","email":"catalogo-1796004303887@raiji.com","fullName":"Usuario Teste","userType":null,"passenger":true,"driver":false,"realmRoles":["offline_access","uma_authorization","default-roles-raiji","PASSENGER"],"profileConfigured":false}
+
+[7] PUT /api/users/me/account-type
+    autenticação ....: Bearer token (JWT)
+    responsável por .: TIPO DA CONTA — PF ou PJ (exclusivos); não mexe em motorista/passageiro
+    sucesso .........: HTTP 200
+    resposta ........: {"sub":"3343ca05-2080-4c1e-9969-b9b11ab4a582","email":"catalogo-1796004303887@raiji.com","fullName":"Usuario Teste","userType":"PF","passenger":true,"driver":false,"realmRoles":["default-roles-raiji","offline_access","uma_authorization","PF","PASSENGER"],"profileConfigured":true}
+
+[8] POST /api/users/me/driver/cnh
+    autenticação ....: Bearer token (JWT) — multipart: image + securityCode
+    responsável por .: VERIFICAR CNH — foto + código de segurança; responde 202 e verifica em segundo plano (Infosimples: OCR + SENATRAN). Aprovado: a conta vira motorista (acumula com passageira)
+    sucesso .........: HTTP 202
+    resposta ........: {"id":"126bb0b6-cba2-46b9-9626-d148c265a83e","status":"PROCESSING","reason":null,"categoria":null,"validade":null,"createdAt":"2026-11-30T02:05:04.166791001Z","decidedAt":null,"testMode":false,"securityCodeRequired":false}
+
+[9] GET /api/users/me/driver/cnh
+    autenticação ....: Bearer token (JWT)
+    responsável por .: SITUAÇÃO DA VERIFICAÇÃO — NONE | PROCESSING | APPROVED | REJECTED | ERROR, com o motivo
+    sucesso .........: HTTP 200
+    resposta ........: {"id":"126bb0b6-cba2-46b9-9626-d148c265a83e","status":"REJECTED","reason":"Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.","categoria":null,"validade":null,"createdAt":"2026-11-30T02:05:04.166791Z","deci …(truncado)
+
+[10] POST /api/users/me/driver
+    autenticação ....: Bearer token (JWT)
+    responsável por .: VOLTAR A SER MOTORISTA — só com CNH já aprovada e válida (senão 409 pedindo a verificação)
+    sucesso .........: HTTP 409
+    resposta ........: {"timestamp":"2026-11-30T02:05:04.199522865Z","status":409,"error":"Conflict","message":"Para ser motorista, envie sua CNH para verificação (POST /api/users/me/driver/cnh).","path":"/api/users/me/driver"}
+
+[11] DELETE /api/users/me/driver
+    autenticação ....: Bearer token (JWT)
+    responsável por .: DEIXAR DE SER MOTORISTA — remove só DRIVER; 409 se houver carona planejada ou em andamento
+    sucesso .........: HTTP 200
+    resposta ........: {"sub":"3343ca05-2080-4c1e-9969-b9b11ab4a582","email":"catalogo-1796004303887@raiji.com","fullName":"Usuario Teste","userType":"PF","passenger":true,"driver":false,"realmRoles":["default-roles-raiji","offline_access","uma_authorization","PF","PASSENGER"],"profileConfigured":true}
+
+[12] POST /api/users/me/profile
+    autenticação ....: Bearer token (JWT)
+    responsável por .: LEGADO — PF/PJ + role; DRIVER é ACRESCENTADO (nunca remove PASSENGER). Prefira /account-type e /driver
+    sucesso .........: HTTP 200
+    resposta ........: {"sub":"3343ca05-2080-4c1e-9969-b9b11ab4a582","email":"catalogo-1796004303887@raiji.com","fullName":"Usuario Teste","userType":"PF","passenger":true,"driver":false,"realmRoles":["default-roles-raiji","offline_access","uma_authorization","PF","PASSENGER"],"profileConfigured":true}
+
+[13] GET /api/admin/ping
+    autenticação ....: Bearer token (JWT) + realm role admin
+    responsável por .: ÁREA ADMINISTRATIVA — protegida por autorização; sem a role admin responde 403 (RN22)
+    sucesso .........: HTTP 200
+    resposta ........: {"message":"Voce tem a role admin do realm raiji"}
+
+--------------------------------------------------------------------------------
+TOTAL: 13 endpoints | com sucesso (2xx): 12 | sem sucesso: 1
+
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.487 s <<< FAILURE! -- in com.raiji.it.ApiCatalogIT
+[ERROR] com.raiji.it.ApiCatalogIT.catalogoVivoDaApi -- Time elapsed: 0.483 s <<< FAILURE!
+java.lang.AssertionError: 
+[endpoints que não responderam com sucesso (2xx)] 
+Expecting empty but was: ["POST /api/users/me/driver → HTTP 409"]
+	at com.raiji.it.ApiCatalogIT.catalogoVivoDaApi(ApiCatalogIT.java:163)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.raiji.it.MuralFluxoApiIT
+2026-11-29T23:05:04.372-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.MuralFluxoApiIT]: MuralFluxoApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:04.373-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.MuralFluxoApiIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.698 s -- in com.raiji.it.MuralFluxoApiIT
+[INFO] Running com.raiji.it.RideDecisionApiIT
+2026-11-29T23:05:08.071-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.RideDecisionApiIT]: RideDecisionApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:08.072-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideDecisionApiIT
+2026-11-29T23:05:08.423-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista 63c8b562-f26f-4616-91a2-34aed1f0480b referente à carona 9e944916-6c4e-4c7f-b1da-1d1e7a669809
+2026-11-29T23:05:08.938-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação criada para o motorista dc15703a-4966-4d95-8dfc-392517de8e2a referente à carona ae9d7a89-87f9-4e00-acae-1a7c42630caf
+2026-11-29T23:05:09.289-03:00  INFO 329435 --- [raiji] [-auto-1-exec-13] c.r.rides.service.NotificationService    : Notificação criada para o motorista ffb29b3a-92e4-44d4-8af5-922eca1e6219 referente à carona 74cfe556-d3bf-4426-8ae4-d7c63f68d2ec
+2026-11-29T23:05:09.324-03:00  INFO 329435 --- [raiji] [-auto-1-exec-14] c.r.rides.service.NotificationService    : Notificação de decisão (REJECT) criada para o passageiro a9d5d432-1007-4b80-ac24-04a12e3d929b na carona 74cfe556-d3bf-4426-8ae4-d7c63f68d2ec
+2026-11-29T23:05:09.836-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-7] c.r.rides.service.NotificationService    : Notificação criada para o motorista 1f3f1c5b-a8e9-4fcb-8bb9-666a41be760b referente à carona 25dff175-22f6-4ccc-a841-60eab9fe1e71
+2026-11-29T23:05:10.190-03:00  INFO 329435 --- [raiji] [-auto-1-exec-14] c.r.rides.service.NotificationService    : Notificação criada para o motorista f95b72bb-5ba9-4b64-b2d4-ddb56ce42541 referente à carona 5fcf90df-b918-4ceb-82e5-2a756eed1f30
+2026-11-29T23:05:10.200-03:00  WARN 329435 --- [raiji] [o-auto-1-exec-6] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.http.converter.HttpMessageNotReadableException: JSON parse error: Cannot construct instance of `com.raiji.rides.domain.RideDecision`, problem: Decisão inválida: 'MAYBE'. Valores aceitos: ACCEPT, REJECT.]
+2026-11-29T23:05:10.875-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-7] c.r.rides.service.NotificationService    : Notificação criada para o motorista b6cb6e82-fe6f-44bf-a5a5-ff09d5e85b8f referente à carona e7beb527-c9b8-4133-83fa-5f701009a3a2
+2026-11-29T23:05:11.194-03:00  INFO 329435 --- [raiji] [-auto-1-exec-14] c.r.rides.service.NotificationService    : Notificação criada para o motorista b34f9012-6cf5-40a9-8ef8-19cea766b453 referente à carona ceb2fb4a-e954-4e31-9acd-aac28a16bc9d
+2026-11-29T23:05:11.809-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação criada para o motorista 4254eb15-d315-4275-b2e6-68396595d2a0 referente à carona cb887526-4c41-432c-84ba-4776d0c67557
+2026-11-29T23:05:11.824-03:00  INFO 329435 --- [raiji] [-auto-1-exec-15] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro e8d87a0c-658b-43c9-a31b-5c5da769e3f1 na carona cb887526-4c41-432c-84ba-4776d0c67557
+2026-11-29T23:05:12.178-03:00  INFO 329435 --- [raiji] [-auto-1-exec-13] c.r.rides.service.NotificationService    : Notificação criada para o motorista e116fab5-a016-4628-8d46-9c4edc461d91 referente à carona f0bef2fe-c2eb-4d38-a0d9-9cfaea78e7c6
+2026-11-29T23:05:12.192-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro e7296548-8cc9-43f9-b8d4-49fc2ff219b1 na carona f0bef2fe-c2eb-4d38-a0d9-9cfaea78e7c6
+2026-11-29T23:05:12.552-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] c.r.rides.service.NotificationService    : Notificação criada para o motorista 20cfd6a8-ecf0-4441-b181-aff671ee35d6 referente à carona 7b3d6bcd-deec-459d-9f61-3afd456a0c72
+2026-11-29T23:05:12.568-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro f4f93643-6fdf-4871-b15d-ff96af8477e9 na carona 7b3d6bcd-deec-459d-9f61-3afd456a0c72
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.503 s -- in com.raiji.it.RideDecisionApiIT
+[INFO] Running com.raiji.it.RideIntentApiIT
+2026-11-29T23:05:12.575-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.RideIntentApiIT]: RideIntentApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:12.576-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideIntentApiIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.428 s -- in com.raiji.it.RideIntentApiIT
+[INFO] Running com.raiji.it.RideCancelApiIT
+2026-11-29T23:05:17.004-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.RideCancelApiIT]: RideCancelApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:17.005-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.RideCancelApiIT
+2026-11-29T23:05:17.327-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-3] c.r.rides.service.NotificationService    : Notificação criada para o motorista e7432c61-d1f5-4398-ad51-15d55976a96e referente à carona e15f6342-0ad0-4daa-a1b3-ce9e8cf4e9f1
+2026-11-29T23:05:17.340-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro 3dc65bf3-473f-4aee-97fc-9edfb213eca9 na carona e15f6342-0ad0-4daa-a1b3-ce9e8cf4e9f1
+2026-11-29T23:05:17.353-03:00  INFO 329435 --- [raiji] [-auto-1-exec-16] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista e7432c61-d1f5-4398-ad51-15d55976a96e na carona e15f6342-0ad0-4daa-a1b3-ce9e8cf4e9f1 (vaga liberada: true)
+2026-11-29T23:05:17.821-03:00  INFO 329435 --- [raiji] [-auto-1-exec-13] c.r.rides.service.NotificationService    : Notificação criada para o motorista 258209b0-647d-43dd-95a4-378b901f4804 referente à carona 219ecabc-17fd-49a1-9c24-68dfb650caf2
+2026-11-29T23:05:17.831-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-9] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista 258209b0-647d-43dd-95a4-378b901f4804 na carona 219ecabc-17fd-49a1-9c24-68dfb650caf2 (vaga liberada: false)
+2026-11-29T23:05:18.377-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação criada para o motorista ca5199f5-9340-4fb7-8b9c-90caef57145e referente à carona da8f6bc2-b831-4c21-9747-d9ffd877aa10
+2026-11-29T23:05:18.393-03:00  INFO 329435 --- [raiji] [-auto-1-exec-16] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro ac19e3b4-f2fa-4c99-83df-ae494089e3df na carona da8f6bc2-b831-4c21-9747-d9ffd877aa10
+2026-11-29T23:05:18.742-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-4] c.r.rides.service.NotificationService    : Notificação criada para o motorista bca33f3d-cf44-4bea-8913-cfb2004272a1 referente à carona 5f2eb891-30f5-4735-8125-0b2224f0fb63
+2026-11-29T23:05:18.756-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-6] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro b37a53e0-5e5d-4eea-a3dd-780bbb823c46 na carona 5f2eb891-30f5-4735-8125-0b2224f0fb63
+2026-11-29T23:05:19.089-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-8] c.r.rides.service.NotificationService    : Notificação criada para o motorista a6faa1ae-9e7b-4f98-a5c7-231069fa0ddf referente à carona 6d411a20-a86e-4ed4-9381-15d4083c7cdf
+2026-11-29T23:05:19.100-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista a6faa1ae-9e7b-4f98-a5c7-231069fa0ddf na carona 6d411a20-a86e-4ed4-9381-15d4083c7cdf (vaga liberada: false)
+2026-11-29T23:05:19.759-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-6] c.r.rides.service.NotificationService    : Notificação criada para o motorista d4e4b2cf-f67a-4290-a482-e3086cf524c9 referente à carona eaca6f5a-8b73-4639-851a-e75ea6eaa477
+2026-11-29T23:05:19.792-03:00  INFO 329435 --- [raiji] [-auto-1-exec-13] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro cfb75f17-98fc-4d48-b219-5bce7e1fd4fc na carona eaca6f5a-8b73-4639-851a-e75ea6eaa477
+2026-11-29T23:05:19.812-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista d4e4b2cf-f67a-4290-a482-e3086cf524c9 na carona eaca6f5a-8b73-4639-851a-e75ea6eaa477 (vaga liberada: true)
+2026-11-29T23:05:20.160-03:00  INFO 329435 --- [raiji] [-auto-1-exec-12] c.r.rides.service.NotificationService    : Notificação criada para o motorista aa6b9f70-fc8e-4fad-9318-2805fb8c956f referente à carona 2e5d26a3-b296-4f56-a6f7-f21511466b98
+2026-11-29T23:05:20.173-03:00  INFO 329435 --- [raiji] [-auto-1-exec-10] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro e6cf7449-c4e0-41f1-a926-acb807948be0 na carona 2e5d26a3-b296-4f56-a6f7-f21511466b98
+2026-11-29T23:05:20.184-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-5] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista aa6b9f70-fc8e-4fad-9318-2805fb8c956f na carona 2e5d26a3-b296-4f56-a6f7-f21511466b98 (vaga liberada: true)
+2026-11-29T23:05:20.502-03:00  INFO 329435 --- [raiji] [-auto-1-exec-15] c.r.rides.service.NotificationService    : Notificação criada para o motorista be7c0285-df1c-4624-a2a6-8d73c25838c1 referente à carona e527ddab-d57e-4456-b02e-459e0955af58
+2026-11-29T23:05:20.514-03:00  INFO 329435 --- [raiji] [-auto-1-exec-16] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista be7c0285-df1c-4624-a2a6-8d73c25838c1 na carona e527ddab-d57e-4456-b02e-459e0955af58 (vaga liberada: false)
+2026-11-29T23:05:20.866-03:00  INFO 329435 --- [raiji] [-auto-1-exec-13] c.r.rides.service.NotificationService    : Notificação criada para o motorista 2d8eccf9-8e7a-43a1-936d-312433afb42b referente à carona b1e1dd15-d2fc-4141-87d0-04a003846255
+2026-11-29T23:05:20.881-03:00  INFO 329435 --- [raiji] [-auto-1-exec-11] c.r.rides.service.NotificationService    : Notificação de decisão (ACCEPT) criada para o passageiro fdd197bf-7f8e-42f0-a420-86bc17f8a833 na carona b1e1dd15-d2fc-4141-87d0-04a003846255
+2026-11-29T23:05:20.895-03:00  INFO 329435 --- [raiji] [o-auto-1-exec-2] c.r.rides.service.NotificationService    : Notificação de cancelamento criada para o motorista 2d8eccf9-8e7a-43a1-936d-312433afb42b na carona b1e1dd15-d2fc-4141-87d0-04a003846255 (vaga liberada: true)
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.898 s -- in com.raiji.it.RideCancelApiIT
+[INFO] Running com.raiji.it.ReservaE2EIT
+2026-11-29T23:05:20.903-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.ReservaE2EIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-29T23:05:20.922-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.ReservaE2EIT                : Starting ReservaE2EIT using Java 21.0.13.1 with PID 329435 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app)
+2026-11-29T23:05:20.922-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.ReservaE2EIT                : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T23:05:21.071-03:00  INFO 329435 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T23:05:21.082-03:00  INFO 329435 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 10 ms. Found 15 JPA repository interfaces.
+2026-11-29T23:05:21.146-03:00  INFO 329435 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-29T23:05:21.146-03:00  INFO 329435 --- [raiji] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T23:05:21.146-03:00  INFO 329435 --- [raiji] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-11-29T23:05:21.155-03:00  INFO 329435 --- [raiji] [           main] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-11-29T23:05:21.155-03:00  INFO 329435 --- [raiji] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 232 ms
+2026-11-29T23:05:21.200-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-11-29T23:05:21.209-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection org.postgresql.jdbc.PgConnection@54cf3a87
+2026-11-29T23:05:21.209-03:00  INFO 329435 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-11-29T23:05:21.210-03:00  INFO 329435 --- [raiji] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32774/raiji_app?loggerLevel=OFF (PostgreSQL 17.11)
+2026-11-29T23:05:21.224-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 26 migrations (execution time 00:00.008s)
+2026-11-29T23:05:21.236-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 27
+2026-11-29T23:05:21.236-03:00  INFO 329435 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-29T23:05:21.248-03:00  INFO 329435 --- [raiji] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T23:05:21.249-03:00  INFO 329435 --- [raiji] [           main] o.h.spatial.integration.SpatialService   : HHH80000001: hibernate-spatial integration enabled : true
+2026-11-29T23:05:21.249-03:00  INFO 329435 --- [raiji] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T23:05:21.254-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-3)']
+	Database driver: undefined/unknown
+	Database version: 17.11
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T23:05:21.254-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:05:21.258-03:00  INFO 329435 --- [raiji] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T23:05:21.259-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:05:21.303-03:00  INFO 329435 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000004: hibernate-spatial adding function contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T23:05:21.339-03:00  INFO 329435 --- [raiji] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T23:05:21.365-03:00  INFO 329435 --- [raiji] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T23:05:21.429-03:00  WARN 329435 --- [raiji] [           main] c.r.u.d.DriverVerificationService        : Verificação de CNH SÓ PELA FOTO (sem SENATRAN): confere validade e nome, mas não a autenticidade nem suspensão/cassação.
+2026-11-29T23:05:21.686-03:00  INFO 329435 --- [raiji] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-29T23:05:21.797-03:00  INFO 329435 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 44357 (http) with context path '/'
+2026-11-29T23:05:21.801-03:00  INFO 329435 --- [raiji] [           main] com.raiji.it.ReservaE2EIT                : Started ReservaE2EIT in 0.896 seconds (process running for 92.607)
+2026-11-29T23:05:21.913-03:00  INFO 329435 --- [raiji] [o-auto-3-exec-1] o.a.c.c.C.[Tomcat-2].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T23:05:21.913-03:00  INFO 329435 --- [raiji] [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T23:05:21.913-03:00  INFO 329435 --- [raiji] [o-auto-3-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-11-29T23:05:21.974-03:00  INFO 329435 --- [raiji] [         task-1] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:21.974-03:00  INFO 329435 --- [raiji] [         task-1] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido ca89c66e-a64e-49a6-a0ed-0470211ba445): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:21.976-03:00  INFO 329435 --- [raiji] [         task-1] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido ca89c66e-a64e-49a6-a0ed-0470211ba445): REJECTED
+  [S2-07] passo 1 — cadastro do motorista e do passageiro no Keycloak
+2026-11-29T23:05:22.241-03:00  INFO 329435 --- [raiji] [         task-2] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:22.241-03:00  INFO 329435 --- [raiji] [         task-2] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 63c6327b-d446-4e44-8fa3-0167663f5dde): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:22.242-03:00  INFO 329435 --- [raiji] [         task-2] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 63c6327b-d446-4e44-8fa3-0167663f5dde): REJECTED
+2026-11-29T23:05:22.502-03:00  INFO 329435 --- [raiji] [         task-3] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:22.502-03:00  INFO 329435 --- [raiji] [         task-3] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 4072f399-5ad0-4d38-8fd4-e6c61579eb6c): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:22.503-03:00  INFO 329435 --- [raiji] [         task-3] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 4072f399-5ad0-4d38-8fd4-e6c61579eb6c): REJECTED
+2026-11-29T23:05:22.757-03:00  INFO 329435 --- [raiji] [         task-4] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:22.757-03:00  INFO 329435 --- [raiji] [         task-4] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido b918d0f3-15c4-4502-980c-a4260aa604a4): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:22.759-03:00  INFO 329435 --- [raiji] [         task-4] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido b918d0f3-15c4-4502-980c-a4260aa604a4): REJECTED
+2026-11-29T23:05:23.011-03:00  INFO 329435 --- [raiji] [         task-5] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T23:05:23.011-03:00  INFO 329435 --- [raiji] [         task-5] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 7e8a5c2e-869e-47cf-972d-7c697cdb41f5): campos [categoria, cpf, nome, registro]
+2026-11-29T23:05:23.014-03:00  INFO 329435 --- [raiji] [         task-5] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 7e8a5c2e-869e-47cf-972d-7c697cdb41f5): REJECTED
+[ERROR] Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 2.218 s <<< FAILURE! -- in com.raiji.it.ReservaE2EIT
+[ERROR] com.raiji.it.ReservaE2EIT.estornoEmCaronaGratuitaNaoChamaStripe -- Time elapsed: 0.281 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.estornoEmCaronaGratuitaNaoChamaStripe(ReservaE2EIT.java:546)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.fluxoFelizReservaPontaAPonta -- Time elapsed: 0.262 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.fluxoFelizReservaPontaAPonta(ReservaE2EIT.java:304)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.cancelamentoAposInicioRetorna409 -- Time elapsed: 0.262 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.cancelamentoAposInicioRetorna409(ReservaE2EIT.java:494)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.aceiteEmCaronaLotadaRetorna409 -- Time elapsed: 0.254 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.aceiteEmCaronaLotadaRetorna409(ReservaE2EIT.java:443)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.solicitacaoSemBagagemEhAceita -- Time elapsed: 0.254 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.solicitacaoSemBagagemEhAceita(ReservaE2EIT.java:419)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.raiji.it.AutorizacaoAdminApiIT
+2026-11-29T23:05:23.122-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.AutorizacaoAdminApiIT]: AutorizacaoAdminApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:23.124-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.AutorizacaoAdminApiIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.219 s -- in com.raiji.it.AutorizacaoAdminApiIT
+[INFO] Running com.raiji.it.EncomendaFluxoApiIT
+2026-11-29T23:05:23.341-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.EncomendaFluxoApiIT]: EncomendaFluxoApiIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:23.342-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.EncomendaFluxoApiIT
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.170 s -- in com.raiji.it.EncomendaFluxoApiIT
+[INFO] Running com.raiji.it.InfraSaudeIT
+2026-11-29T23:05:25.513-03:00  INFO 329435 --- [raiji] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [com.raiji.it.InfraSaudeIT]: InfraSaudeIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-29T23:05:25.514-03:00  INFO 329435 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.InfraSaudeIT
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in com.raiji.it.InfraSaudeIT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ApiCatalogIT.catalogoVivoDaApi:163 [endpoints que não responderam com sucesso (2xx)] 
+Expecting empty but was: ["POST /api/users/me/driver → HTTP 409"]
+[ERROR]   DriverVerificationApiIT.aprovada:75 
+Expecting map:
+  {"categoria"=null, "createdAt"="2026-11-30T02:05:03.589383Z", "decidedAt"="2026-11-30T02:05:03.592998Z", "id"="6408642d-c913-47a7-81ec-4ff9436c2faf", "reason"="Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.", "securityCodeRequired"=false, "status"="REJECTED", "testMode"=false, "validade"=null}
+to contain entries:
+  ["status"="APPROVED"]
+but the following map entries had different values:
+  ["status"="REJECTED" (expected: "APPROVED")]
+[ERROR]   DriverVerificationApiIT.indisponivel:153 
+Expecting map:
+  {"categoria"=null, "createdAt"="2026-11-30T02:05:03.068211Z", "decidedAt"="2026-11-30T02:05:03.072571Z", "id"="6fc1239a-622a-406f-b1cd-59aba757b4b2", "reason"="Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.", "securityCodeRequired"=false, "status"="REJECTED", "testMode"=false, "validade"=null}
+to contain entries:
+  ["status"="ERROR"]
+but the following map entries had different values:
+  ["status"="REJECTED" (expected: "ERROR")]
+[ERROR]   DriverVerificationApiIT.naoEncontrada:118 
+Expecting actual:
+  "Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento."
+to contain:
+  "Não encontramos" 
+[ERROR]   DriverVerificationApiIT.nomeDiferente:143 
+Expecting actual:
+  "Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento."
+to contain:
+  "nome" 
+[ERROR]   DriverVerificationApiIT.reativarMotorista:199 
+Expecting map:
+  {"categoria"=null, "createdAt"="2026-11-30T02:05:03.468023Z", "decidedAt"="2026-11-30T02:05:03.471674Z", "id"="67c1df26-fa82-48e6-af0a-05647054b0cc", "reason"="Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento.", "securityCodeRequired"=false, "status"="REJECTED", "testMode"=false, "validade"=null}
+to contain entries:
+  ["status"="APPROVED"]
+but the following map entries had different values:
+  ["status"="REJECTED" (expected: "APPROVED")]
+[ERROR]   DriverVerificationApiIT.suspensa:134 
+Expecting actual:
+  "Não conseguimos ler a validade da CNH na foto. Envie uma foto nítida, sem reflexo, mostrando a frente inteira do documento."
+to contain:
+  "suspensa" 
+[ERROR]   ReservaE2EIT.aceiteEmCaronaLotadaRetorna409:443->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.cancelamentoAposInicioRetorna409:494->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.estornoEmCaronaGratuitaNaoChamaStripe:546->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.fluxoFelizReservaPontaAPonta:304->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.solicitacaoSemBagagemEhAceita:419->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   StripeRefundApiIT.caronaPagaCanceladaGeraRefund:220 deve estornar o valor exato (50.00 => 5000 centavos) ==> expected: <[pi_IT_pago_1:5000]> but was: <[]>
+[ERROR]   StripeRefundApiIT.falhaNoStripeNaoImpedeCancelamento:265 a chamada foi tentada ==> expected: <[pi_IT_falha:2500]> but was: <[]>
+[INFO] 
+[ERROR] Tests run: 155, Failures: 14, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.5.3:integration-test (testes-api-e2e) @ raiji-app ---
+[INFO] Skipping execution of surefire because it has already been run for this configuration
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.5.3:verify (default) @ raiji-app ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Raiji :: Parent 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] Raiji :: Parent .................................... SUCCESS [  0.001 s]
+[INFO] Raiji :: Common .................................... SUCCESS [  0.781 s]
+[INFO] Raiji :: Security .................................. SUCCESS [  0.079 s]
+[INFO] Raiji :: Users ..................................... SUCCESS [  0.391 s]
+[INFO] Raiji :: Rides ..................................... SUCCESS [  0.170 s]
+[INFO] Raiji :: Deliveries ................................ SUCCESS [  0.053 s]
+[INFO] Raiji :: App ....................................... FAILURE [01:37 min]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:39 min
+[INFO] Finished at: 2026-11-29T23:05:26-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.5.3:verify (default) on project raiji-app: There are test failures.
+[ERROR] 
+[ERROR] See /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/failsafe-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :raiji-app

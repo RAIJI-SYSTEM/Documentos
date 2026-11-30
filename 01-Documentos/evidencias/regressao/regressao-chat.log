@@ -1,0 +1,168 @@
+$ vitest run
+
+ RUN  v5.1.2 /home/pc/Documentos/integrador-raiji/MESSAGE-SERVICE
+
+ ❯ test/unit/attachment-rules.test.ts (6 tests | 2 failed) 10ms
+   ❯ attachment-rules (6)
+     × recusa tipos perigosos ou desconhecidos 4ms
+     × mantém os limites combinados com o app 2ms
+ ❯ test/integration/routes.test.ts (27 tests | 1 failed) 2464ms
+   ❯ rotas de mensagens (9)
+     × POST /attachments recusa tipo não permitido (415) 16ms
+ ❯ test/integration/message.service.test.ts (23 tests | 2 failed) 1843ms
+   ❯ createUpload (5)
+     × recusa tipo não permitido 498ms
+     × recusa arquivo acima de 10 MB 71ms
+{"level":40,"time":1796001864925,"pid":198268,"hostname":"pc","msg":"RABBITMQ_URI não definido: grupos de carona, usuários e push desativados"}
+{"level":30,"time":1796001864953,"pid":198268,"hostname":"pc","reqId":"req-1","req":{"method":"GET","url":"/health","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796001864956,"pid":198268,"hostname":"pc","reqId":"req-1","res":{"statusCode":200},"responseTime":2.6242339999998876,"msg":"request completed"}
+{"level":40,"time":1796001864957,"pid":198268,"hostname":"pc","routingKey":"message.created","msg":"rabbitmq indisponível: evento não publicado"}
+{"level":30,"time":1796001864958,"pid":198268,"hostname":"pc","reqId":"req-2","req":{"method":"GET","url":"/conversations","host":"localhost:80","remoteAddress":"127.0.0.1"},"msg":"incoming request"}
+{"level":30,"time":1796001864959,"pid":198268,"hostname":"pc","reqId":"req-2","res":{"statusCode":401},"responseTime":0.7150830000000497,"msg":"request completed"}
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/integration/message.service.test.ts > createUpload > recusa tipo não permitido
+AssertionError: promise resolved "{ attachment: { …(8) }, …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "attachment": {
++     "expired": false,
++     "expiresAt": "2026-12-01T01:24:19.852Z",
++     "id": "6b0cd0433316472f1e761b47",
++     "mimeType": "image/svg+xml",
++     "name": "x.svg",
++     "sizeBytes": 10,
++     "type": "image",
++     "url": null,
++   },
++   "upload": {
++     "expiresInSeconds": 300,
++     "fields": {
++       "key": "conversations/x/y",
++       "policy": "policy",
++     },
++     "method": "POST",
++     "url": "https://upload.example",
++   },
+  }
+
+ ❯ test/integration/message.service.test.ts:64:6
+     62|     await expect(
+     63|       createUpload(conversationId, uploaderId, { name: "x.svg", mimeTy…
+     64|     ).rejects.toMatchObject({ statusCode: 415, code: "unsupported_medi…
+       |      ^
+     65|     expect(await PendingAttachmentModel.countDocuments()).toBe(0);
+     66|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  test/integration/message.service.test.ts > createUpload > recusa arquivo acima de 10 MB
+AssertionError: promise resolved "{ attachment: { …(8) }, …(1) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "attachment": {
++     "expired": false,
++     "expiresAt": "2026-12-01T01:24:20.411Z",
++     "id": "6b0cd0443316472f1e761b49",
++     "mimeType": "application/pdf",
++     "name": "big.pdf",
++     "sizeBytes": 10485761,
++     "type": "document",
++     "url": null,
++   },
++   "upload": {
++     "expiresInSeconds": 300,
++     "fields": {
++       "key": "conversations/x/y",
++       "policy": "policy",
++     },
++     "method": "POST",
++     "url": "https://upload.example",
++   },
+  }
+
+ ❯ test/integration/message.service.test.ts:71:6
+     69|     await expect(
+     70|       createUpload(conversationId, uploaderId, { name: "big.pdf", mime…
+     71|     ).rejects.toMatchObject({ statusCode: 413, code: "file_too_large" …
+       |      ^
+     72|   });
+     73|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  test/integration/routes.test.ts > rotas de mensagens > POST /attachments recusa tipo não permitido (415)
+AssertionError: expected 201 to be 415 // Object.is equality
+
+- Expected
++ Received
+
+- 415
++ 201
+
+ ❯ test/integration/routes.test.ts:339:28
+    337|       payload: { name: "x.svg", mimeType: "image/svg+xml", sizeBytes: …
+    338|     });
+    339|     expect(res.statusCode).toBe(415);
+       |                            ^
+    340|   });
+    341|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  test/unit/attachment-rules.test.ts > attachment-rules > recusa tipos perigosos ou desconhecidos
+AssertionError: expected 'image' to be null
+
+- Expected:
+null
+
++ Received:
+"image"
+
+ ❯ test/unit/attachment-rules.test.ts:44:48
+     42|
+     43|   it("recusa tipos perigosos ou desconhecidos", () => {
+     44|     expect(attachmentTypeFor("image/svg+xml")).toBeNull();
+       |                                                ^
+     45|     expect(attachmentTypeFor("text/html")).toBeNull();
+     46|     expect(attachmentTypeFor("application/javascript")).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  test/unit/attachment-rules.test.ts > attachment-rules > mantém os limites combinados com o app
+AssertionError: expected 20971520 to be 10485760 // Object.is equality
+
+- Expected
++ Received
+
+- 10485760
++ 20971520
+
+ ❯ test/unit/attachment-rules.test.ts:51:34
+     49|
+     50|   it("mantém os limites combinados com o app", () => {
+     51|     expect(MAX_ATTACHMENT_BYTES).toBe(10 * 1024 * 1024);
+       |                                  ^
+     52|     expect(MAX_ATTACHMENTS_PER_MESSAGE).toBe(5);
+     53|     expect(MAX_VOICE_SECONDS).toBe(120);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  3 failed | 10 passed (13)
+      Tests  5 failed | 129 passed (134)
+   Start at  22:24:15
+   Duration  11.76s (tests 84%, import 14%, transform 1%)
+
+error: script "test" exited with code 1

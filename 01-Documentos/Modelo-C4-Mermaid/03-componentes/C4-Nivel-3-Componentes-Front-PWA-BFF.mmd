@@ -1,0 +1,121 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph paginas["App Router · 45 páginas"]
+    P_AUTH["«component»<br/>Auth<br/>login · callback"]
+    P_MAIN["«component»<br/>Main<br/>homepage · corridas · encomendas · mais"]
+    P_FLOW["«component»<br/>Flow<br/>buscar · viagem · encomenda · mural<br/>empresa · mensagens · perfil<br/>recompensas · notificações · configurações<br/>motorista · admin/repasses"]
+    P_DRIVER["«component»<br/>Driver<br/>início · pedidos · rotas · fretes · perfil"]
+    P_LEGAL["«component»<br/>Legal<br/>termos · privacidade"]
+  end
+
+  subgraph features["Features de domínio"]
+    F_AUTH["«component»<br/>auth"]
+    F_HOME["«component»<br/>home · search"]
+    F_RIDE["«component»<br/>ride · baggage · map"]
+    F_DELIVERY["«component»<br/>delivery · board · company"]
+    F_DRIVER["«component»<br/>driver · history"]
+    F_CHAT["«component»<br/>messages · notifications"]
+    F_MONEY["«component»<br/>payment · payouts · rewards"]
+    F_PROFILE["«component»<br/>profile · settings · more"]
+    F_PUSH["«component»<br/>push · ads"]
+  end
+
+  subgraph servicos["Camada de serviços"]
+    S_API["«component»<br/>api.ts<br/>ApiError · apiUrl"]
+    S_BACKEND["«component»<br/>backend/client.ts<br/>backend&lt;T&gt; e /api/raiji"]
+    S_DOMAIN["«component»<br/>rides · rideSearch · deliveries<br/>board · companies · drivers<br/>payouts · payments · rewards<br/>profile · history · notifications"]
+    S_CHAT["«component»<br/>chat.ts<br/>/api/chat"]
+    S_AUTH["«component»<br/>auth.ts<br/>OIDC Authorization Code + PKCE"]
+    S_MAP["«component»<br/>mapbox.ts<br/>geocoding · directions"]
+    S_UPLOAD["«component»<br/>uploads.ts<br/>presigned POST no S3"]
+  end
+
+  subgraph bff["BFF e servidor Next.js"]
+    B_RAIJI["«component»<br/>/api/raiji/[...path]<br/>repassa para /api"]
+    B_CHAT["«component»<br/>/api/chat/[...path]<br/>repassa para /chat"]
+    B_AUTH["«component»<br/>/api/auth/token<br/>/api/auth/logout"]
+    B_PREFS["«component»<br/>/api/notifications/preferences<br/>em memória"]
+    B_GW["«component»<br/>server/gateway.ts<br/>forwardToGateway"]
+    B_PROXY["«component»<br/>proxy.ts<br/>CORS de /api"]
+    B_NOTIF["«component»<br/>server/notifications.ts<br/>simulação em memória"]
+  end
+
+  subgraph nativo["Capacitor 8 · Android"]
+    N_BROWSER["«component»<br/>Browser<br/>login em Custom Tab"]
+    N_APP["«component»<br/>App<br/>deep link com.raiji.app://"]
+    N_PUSH["«component»<br/>PushNotifications<br/>token FCM"]
+    N_ADMOB["«component»<br/>AdMob<br/>rewarded ads"]
+  end
+
+  P_AUTH --> F_AUTH
+  P_MAIN --> F_HOME
+  P_FLOW --> F_RIDE
+  P_FLOW --> F_DELIVERY
+  P_FLOW --> F_CHAT
+  P_FLOW --> F_MONEY
+  P_FLOW --> F_PROFILE
+  P_DRIVER --> F_DRIVER
+  P_LEGAL --> F_PROFILE
+
+  F_AUTH --> S_AUTH
+  F_HOME --> S_DOMAIN
+  F_RIDE --> S_DOMAIN
+  F_DELIVERY --> S_DOMAIN
+  F_DRIVER --> S_DOMAIN
+  F_CHAT --> S_CHAT
+  F_MONEY --> S_DOMAIN
+  F_PROFILE --> S_DOMAIN
+  F_PUSH --> S_BACKEND
+
+  S_DOMAIN --> S_BACKEND
+  S_DOMAIN --> S_API
+  S_CHAT --> S_API
+  S_AUTH --> S_API
+  S_MAP --> S_API
+  S_UPLOAD --> S_CHAT
+
+  S_BACKEND --> B_RAIJI
+  S_CHAT --> B_CHAT
+  S_AUTH --> B_AUTH
+  F_PROFILE --> B_PREFS
+  B_RAIJI --> B_GW
+  B_CHAT --> B_GW
+  B_AUTH --> B_GW
+  B_GW -->|"HTTP + JWT"| KONG["«container»<br/>Kong :8000"]
+  B_PROXY -.->|"protege"| B_RAIJI
+  B_PROXY -.->|"protege"| B_CHAT
+  B_PREFS --> B_NOTIF
+
+  N_BROWSER --> S_AUTH
+  N_APP --> S_AUTH
+  N_PUSH --> S_BACKEND
+  N_ADMOB --> S_DOMAIN
+  S_MAP -->|"HTTPS"| MAPBOX["«external system»<br/>Mapbox API"]
+  S_UPLOAD -->|"upload direto"| S3["«external system»<br/>S3 / RustFS"]
+
+  class P_AUTH,P_MAIN,P_FLOW,P_DRIVER,P_LEGAL component
+  class F_AUTH,F_HOME,F_RIDE,F_DELIVERY,F_DRIVER,F_CHAT,F_MONEY,F_PROFILE,F_PUSH component
+  class S_API,S_BACKEND,S_DOMAIN,S_CHAT,S_AUTH,S_MAP,S_UPLOAD component
+  class B_RAIJI,B_CHAT,B_AUTH,B_PREFS,B_GW,B_PROXY,B_NOTIF component
+  class N_BROWSER,N_APP,N_PUSH,N_ADMOB component
+  class KONG container
+  class MAPBOX,S3 external
+
+  style paginas fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style features fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style bff fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style nativo fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

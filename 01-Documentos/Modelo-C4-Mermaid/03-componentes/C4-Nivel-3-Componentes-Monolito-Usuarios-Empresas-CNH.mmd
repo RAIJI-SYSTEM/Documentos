@@ -1,0 +1,103 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph controllers["Controllers REST"]
+    UPC["«component»<br/>UserProfileController<br/>/api/users/me"]
+    VC["«component»<br/>VehicleController<br/>/api/vehicles"]
+    DVC["«component»<br/>DriverVerificationController<br/>/api/users/me/driver/cnh"]
+    CC["«component»<br/>CompanyController<br/>/api/companies"]
+  end
+
+  subgraph services["Serviços"]
+    UCS["«component»<br/>UserCapabilitiesService<br/>PASSENGER + DRIVER<br/>PF/PJ exclusivo"]
+    UBS["«component»<br/>UserBusinessProfileService<br/>telefone e foto"]
+    VS["«component»<br/>VehicleService<br/>placa · capacidade"]
+    DVS["«component»<br/>DriverVerificationService<br/>submissão e decisão"]
+    DAP["«component»<br/>DriverApplicationProcessor<br/>AFTER_COMMIT em thread"]
+    CNH["«component»<br/>CnhDecision<br/>OCR + SENATRAN"]
+    INS["«component»<br/>InfosimplesClient<br/>OCR e validar-cnh"]
+    S3C["«component»<br/>S3CnhImageStorage<br/>foto temporária"]
+    KAS["«component»<br/>KeycloakAdminService<br/>roles · attributes · contato"]
+    MAIL["«component»<br/>DriverApprovalMailer"]
+    CS["«component»<br/>CompanyService<br/>CNPJ · convites · membros"]
+    CM["«component»<br/>CompanyMembership<br/>porta para outros módulos"]
+    CNPJ["«component»<br/>BrasilApiCnpjLookup"]
+    INV["«component»<br/>CompanyInviteMailer"]
+    RES["«component»<br/>ResendEmailSender"]
+  end
+
+  subgraph domain["Domínio e persistência"]
+    UBP["«entity»<br/>UserBusinessProfile"]
+    VEH["«entity»<br/>Vehicle"]
+    APP["«entity»<br/>DriverApplication"]
+    COMP["«entity»<br/>Company"]
+    MEM["«entity»<br/>CompanyMember"]
+    REPOS["«repository»<br/>Repositories JPA"]
+  end
+
+  subgraph integracoes["Integrações"]
+    KC["«external system»<br/>Keycloak Admin API"]
+    INFO["«external system»<br/>Infosimples"]
+    BR["«external system»<br/>BrasilAPI"]
+    RS["«external system»<br/>Resend"]
+    S3["«external system»<br/>S3 / RustFS"]
+    EVT["«note»<br/>DriverApplicationSubmittedEvent"]
+  end
+
+  UPC --> UCS
+  UPC --> UBS
+  VC --> VS
+  DVC --> DVS
+  CC --> CS
+  CS --> CNPJ
+  CS --> INV
+  DVS --> CNH
+  DVS --> INS
+  DVS --> S3C
+  DVS --> UCS
+  DVS --> MAIL
+  DVS --> EVT
+  EVT --> DAP
+  DAP --> DVS
+  UCS --> KAS
+  CNH --> INS
+  VS --> VEH
+  UBS --> UBP
+  DVS --> APP
+  CS --> COMP
+  CS --> MEM
+  VS --> REPOS
+  UBP --> REPOS
+  APP --> REPOS
+  COMP --> REPOS
+  MEM --> REPOS
+  KAS --> KC
+  INS --> INFO
+  CNPJ --> BR
+  MAIL --> RES
+  INV --> RES
+  S3C --> S3
+
+  class UPC,VC,DVC,CC component
+  class UCS,UBS,VS,DVS,DAP,CNH,INS,S3C,KAS,MAIL,CS,CM,CNPJ,INV,RES component
+  class UBP,VEH,APP,COMP,MEM entity
+  class REPOS repo
+  class KC,INFO,BR,RS,S3 external
+  class EVT note
+
+  style controllers fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style services fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style domain fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style integracoes fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

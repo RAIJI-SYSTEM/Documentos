@@ -1,0 +1,59 @@
+@startuml Diagrama-Casos-de-Uso-Caronas
+' ============================================================================
+' Raiji — Casos de Uso: Caronas e Reservas
+' Serviços: PWA/BFF, Monólito (raiji-rides), Mapbox
+' ============================================================================
+!pragma layout smetana
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam usecase {
+  BackgroundColor #F4F7FB
+  BorderColor #2F4858
+  ArrowColor #2F4858
+  FontColor #1F2D3D
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4858
+  BorderThickness 1.6
+  FontColor #1F2D3D
+}
+skinparam actor {
+  BackgroundColor #E8F0F8
+  BorderColor #2F4858
+  FontColor #1F2D3D
+}
+
+title Raiji — Casos de Uso: Caronas e Reservas
+
+actor "Passageiro" as Passageiro
+actor "Motorista" as Motorista
+actor "Mapbox" as Mapbox <<sistema>>
+
+rectangle "Raiji — Caronas e Reservas" {
+  usecase "Publicar carona" as UC09
+  usecase "Buscar carona" as UC10
+  usecase "Reservar vaga" as UC11
+  usecase "Aceitar/recusar\nsolicitação" as UC12
+  usecase "Cancelar reserva" as UC13
+  usecase "Iniciar/finalizar\ncarona" as UC14
+  usecase "Consultar histórico" as UC15
+}
+
+Motorista --> UC09
+Motorista --> UC12
+Motorista --> UC14
+Motorista --> UC15
+
+Passageiro --> UC10
+Passageiro --> UC11
+Passageiro --> UC13
+Passageiro --> UC15
+
+UC09 ..> Mapbox : <<include>>
+UC10 ..> Mapbox : <<include>>
+
+@enduml

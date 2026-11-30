@@ -1,0 +1,63 @@
+sequenceDiagram
+  actor O as Dono do pedido
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  O->>F: GET /api/raiji/board/mine
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: lista board_requests do solicitante
+  M-->>O: pedidos e status
+
+  O->>F: GET /api/raiji/board/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: carrega pedido, ofertas e compatibilidade
+  M-->>O: detalhe do pedido
+
+  O->>F: POST /api/raiji/board/{id}/cancel
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: board_request CANCELLED
+  M->>DB: ofertas PENDING viram DECLINED
+  M->>R: BOARD_CANCELLED
+  R->>FCM: push para os motoristas
+  M-->>O: BoardResponse
+
+  D->>F: DELETE /api/raiji/board/{id}/offers/{offerId}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: oferta WITHDRAWN
+  M-->>D: 204
+
+  O->>F: DELETE ou POST /api/freight-requests/{id}/cancel
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: freight_request CANCELLED
+  M->>R: FREIGHT_CANCELLED
+  R->>FCM: push para o motorista alvo
+  M-->>O: FreightResponse
+
+  D->>F: POST /api/freight-requests/{id}/decline
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: freight_request DECLINED com motivo
+  M->>R: FREIGHT_DECLINED
+  R->>FCM: push para a empresa
+
+  D->>F: DELETE /api/freight-requests/{id}/offers/{offerId}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: freight_offer WITHDRAWN
+  M-->>D: 204
+
+  D->>F: GET /api/freight-offers/mine
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: lista ofertas por motorista
+  M-->>D: ofertas e status

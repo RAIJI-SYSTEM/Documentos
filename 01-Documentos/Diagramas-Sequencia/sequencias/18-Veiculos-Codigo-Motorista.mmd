@@ -1,0 +1,50 @@
+sequenceDiagram
+  actor D as Motorista
+  actor P as Passageiro
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+
+  D->>F: POST /api/raiji/vehicles
+  F->>K: POST /api/vehicles
+  K->>M: encaminha com JWT
+  M->>M: normaliza placa e valida capacidade
+  M->>DB: INSERT vehicles
+  M-->>D: 201 VehicleResponse
+
+  D->>F: GET /api/raiji/vehicles
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: findByOwnerSub
+  M-->>D: lista de veículos
+
+  D->>F: PUT /api/vehicles/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida dono e atualiza
+  M-->>D: veículo atualizado
+
+  D->>F: DELETE /api/vehicles/{id}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: active = false, sem apagar o histórico
+  M-->>D: 204
+
+  D->>F: GET /api/raiji/rides/drivers/me/code
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>M: DriverCodes aplica SHA-256 no sub
+  M-->>D: código de 8 dígitos
+
+  P->>F: GET /api/raiji/rides/drivers/by-code/48213759
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: findDistinctDriverSubs
+  M->>M: calcula o hash de cada sub até encontrar
+  alt Código válido
+    M->>DB: próximas caronas públicas do motorista
+    M-->>P: motorista, nome e viagens
+  else Código inválido
+    M-->>P: 404
+  end

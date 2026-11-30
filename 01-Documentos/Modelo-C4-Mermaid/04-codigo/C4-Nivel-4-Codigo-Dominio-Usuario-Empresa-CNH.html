@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C4 Nível 4 — Domínio de Usuário, Empresa e CNH — modelo C4 da plataforma Raiji">
+  <title>C4 Nível 4 — Domínio de Usuário, Empresa e CNH · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: false, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#ffffff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:10; background:rgba(255,255,255,.94); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:12px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .badge { background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; padding:4px 10px; border-radius:999px; font-size:.8rem; font-weight:700; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    h1 { font-size:clamp(1.35rem, 2.3vw, 2rem); margin:.4rem 0 .3rem; }
+    .meta { color:var(--muted); margin:0 0 22px; font-size:.92rem; }
+    .meta a { color:var(--accent); }
+    .diagram { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:22px; overflow:auto; box-shadow:0 2px 10px rgba(20,40,80,.05); }
+    .tools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:0 0 10px; }
+    .tools button { border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:8px; padding:6px 11px; font:inherit; font-size:.82rem; cursor:pointer; }
+    .tools button:hover { border-color:var(--accent); color:var(--accent); }
+    #zoom-label { color:var(--muted); font-size:.8rem; min-width:64px; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; min-height:160px; }
+    pre.mermaid svg { max-width:none !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.85rem; }
+    @media print {
+      header, footer, .meta { display:none; }
+      body { background:#fff; }
+      main { padding:0; }
+      .diagram { border:0; box-shadow:none; padding:0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <a href="../index.html">← Índice</a>
+      <span class="badge">Nível 4 — Código</span>
+      <a href="C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.mmd" download>Baixar .mmd</a>
+      <a href="../../Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.drawio">Versão draw.io</a>
+    </div>
+  </header>
+  <main>
+    <h1>C4 Nível 4 — Domínio de Usuário, Empresa e CNH</h1>
+    <p class="meta">Fonte Mermaid: <a href="C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.mmd">C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.mmd</a> · renderizado com Mermaid JS</p>
+    <div class="tools">
+      <button id="fit" type="button">Ajustar</button>
+      <button id="actual" type="button">100%</button>
+      <button id="zoom-out" type="button" aria-label="Diminuir zoom">−</button>
+      <button id="zoom-in" type="button" aria-label="Aumentar zoom">+</button>
+      <span id="zoom-label">Ajustado</span>
+    </div>
+    <div class="diagram">
+      <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph usuario["Usuário"]
+    UBP["«value object»&lt;br/&gt;UserBusinessProfile&lt;br/&gt;sub · phone · photoUrl&lt;br/&gt;updateAt"]
+    VEH["«value object»&lt;br/&gt;Vehicle&lt;br/&gt;id · ownerSub · plate&lt;br/&gt;type · model · color · year&lt;br/&gt;passengerSeats&lt;br/&gt;cargoVolumeLiters · active"]
+  end
+
+  subgraph empresa["Empresa"]
+    COMP["«aggregate»&lt;br/&gt;Company&lt;br/&gt;id · cnpj · legalName&lt;br/&gt;tradeName · kind&lt;br/&gt;registrationStatus&lt;br/&gt;mainActivity · city/state&lt;br/&gt;verifiedAt"]
+    MEM["«value object»&lt;br/&gt;CompanyMember&lt;br/&gt;id · companyId · userSub&lt;br/&gt;email · displayName&lt;br/&gt;role · status&lt;br/&gt;invitedBy · invitedAt · joinedAt"]
+  end
+
+  subgraph cnh["Verificação de CNH"]
+    APP["«aggregate»&lt;br/&gt;DriverApplication&lt;br/&gt;id · sub · status&lt;br/&gt;accountName · imageKey&lt;br/&gt;cnhName · cpf · registro&lt;br/&gt;categoria · validade · reason&lt;br/&gt;ocrCode · validationCode&lt;br/&gt;createdAt · decidedAt"]
+  end
+
+  subgraph enums["Enumerações"]
+    CK["«enumeration»&lt;br/&gt;CompanyKind&lt;br/&gt;MEI · EMPRESA"]
+    MR["«enumeration»&lt;br/&gt;MemberRole&lt;br/&gt;OWNER · MEMBER"]
+    MS["«enumeration»&lt;br/&gt;MemberStatus&lt;br/&gt;INVITED · ACTIVE&lt;br/&gt;REMOVED · DECLINED"]
+    DAS["«enumeration»&lt;br/&gt;DriverApplicationStatus&lt;br/&gt;PROCESSING · APPROVED&lt;br/&gt;REJECTED · ERROR"]
+    ROLES["«enumeration»&lt;br/&gt;Roles Keycloak&lt;br/&gt;PF · PJ · PASSENGER&lt;br/&gt;DRIVER · admin · chat-admin"]
+  end
+
+  subgraph servicos["Serviços e repositórios"]
+    UCS["«service»&lt;br/&gt;UserCapabilitiesService"]
+    UBS["«service»&lt;br/&gt;UserBusinessProfileService"]
+    VS["«service»&lt;br/&gt;VehicleService"]
+    DVS["«service»&lt;br/&gt;DriverVerificationService"]
+    DAP["«service»&lt;br/&gt;DriverApplicationProcessor"]
+    CNH["«service»&lt;br/&gt;CnhDecision"]
+    CS["«service»&lt;br/&gt;CompanyService"]
+    CM["«service»&lt;br/&gt;CompanyMembership"]
+    KAS["«service»&lt;br/&gt;KeycloakAdminService"]
+    R1["«repository»&lt;br/&gt;VehicleRepository"]
+    R2["«repository»&lt;br/&gt;UserBusinessProfileRepository"]
+    R3["«repository»&lt;br/&gt;DriverApplicationRepository"]
+    R4["«repository»&lt;br/&gt;CompanyRepository"]
+    R5["«repository»&lt;br/&gt;CompanyMemberRepository"]
+  end
+
+  MERGE["«external system»&lt;br/&gt;Keycloak&lt;br/&gt;sub · email · name · roles"]
+  COMP --&gt;|"1:N"| MEM
+  MEM --&gt;|"userSub"| MERGE
+  UBP --&gt;|"sub"| MERGE
+  APP --&gt;|"sub"| MERGE
+  VEH --&gt;|"ownerSub"| MERGE
+  COMP --&gt; CK
+  MEM --&gt; MR
+  MEM --&gt; MS
+  APP --&gt; DAS
+  UCS --&gt; KAS
+  UBS --&gt; R2
+  VS --&gt; R1
+  DVS --&gt; CNH
+  DVS --&gt; R3
+  DAP --&gt; DVS
+  CS --&gt; R4
+  CS --&gt; R5
+  CM --&gt; R5
+  KAS --&gt; MERGE
+  R1 --&gt; VEH
+  R2 --&gt; UBP
+  R3 --&gt; APP
+  R4 --&gt; COMP
+  R5 --&gt; MEM
+
+  class COMP,APP aggregate
+  class UBP,VEH,MEM value
+  class CK,MR,MS,DAS,ROLES enum
+  class UCS,UBS,VS,DVS,DAP,CNH,CS,CM,KAS service
+  class R1,R2,R3,R4,R5 repo
+  class MERGE external
+
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style usuario fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style empresa fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style cnh fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+    </div>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026.</footer>
+  <script>
+    (async () => {
+      await mermaid.run({ querySelector: ".mermaid" });
+      const svg = document.querySelector(".diagram svg");
+      const box = document.querySelector(".diagram");
+      if (!svg || !box) return;
+      const vb = svg.viewBox.baseVal;
+      const naturalW = vb && vb.width ? vb.width : svg.getBoundingClientRect().width;
+      let fit = naturalW <= 3500;
+      let zoom = 1;
+      const label = document.getElementById("zoom-label");
+      function apply() {
+        svg.style.maxWidth = "none";
+        svg.style.width = fit
+          ? Math.min(naturalW, Math.max(320, box.clientWidth - 44)) + "px"
+          : (naturalW * zoom) + "px";
+        svg.style.height = "auto";
+        label.textContent = fit ? "Ajustado" : Math.round(zoom * 100) + "%";
+      }
+      document.getElementById("fit").onclick = () => { fit = true; apply(); };
+      document.getElementById("actual").onclick = () => { fit = false; zoom = 1; apply(); };
+      document.getElementById("zoom-in").onclick = () => { fit = false; zoom = Math.min(3, zoom + 0.25); apply(); };
+      document.getElementById("zoom-out").onclick = () => { fit = false; zoom = Math.max(0.25, zoom - 0.25); apply(); };
+      apply();
+    })();
+  </script>
+</body>
+</html>

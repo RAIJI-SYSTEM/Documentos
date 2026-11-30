@@ -1,0 +1,124 @@
+erDiagram
+  COMPANIES ||--o{ COMPANY_MEMBERS : "company_id"
+  COMPANIES ||--o{ DELIVERIES : "company_id"
+  COMPANIES ||--o{ FREIGHT_REQUESTS : "company_id"
+  COMPANIES ||--o{ BOARD_REQUESTS : "company_id"
+  RIDES ||--o{ DELIVERIES : "ride_id"
+  RIDES ||--o{ RIDE_PASSENGERS : "ride_id"
+  FREIGHT_REQUESTS ||--o{ FREIGHT_OFFERS : "request_id"
+  FREIGHT_REQUESTS ||--o| RIDES : "ride_id"
+  FREIGHT_REQUESTS ||--o| DELIVERIES : "delivery_id"
+  BOARD_REQUESTS ||--o{ BOARD_OFFERS : "request_id"
+  BOARD_REQUESTS ||--o| RIDES : "ride_id"
+  BOARD_REQUESTS ||--o| RIDE_PASSENGERS : "booking_id"
+  BOARD_REQUESTS ||--o| DELIVERIES : "delivery_id"
+
+  COMPANIES {
+    uuid id PK
+    varchar cnpj UK
+    varchar legal_name
+    varchar trade_name
+    varchar kind
+    varchar registration_status
+    varchar city
+    varchar state
+    timestamptz verified_at
+  }
+  COMPANY_MEMBERS {
+    uuid id PK
+    uuid company_id FK
+    varchar user_sub
+    varchar email
+    varchar display_name
+    varchar role
+    varchar status
+    timestamptz joined_at
+  }
+  USER_BUSINESS_PROFILES {
+    varchar sub PK
+    varchar phone
+    varchar photo_url
+    timestamptz update_at
+  }
+  DRIVER_APPLICATIONS {
+    uuid id PK
+    varchar sub
+    varchar status
+    varchar account_name
+    varchar image_key
+    varchar cpf
+    varchar registro
+    varchar categoria
+    date validade
+    int ocr_code
+    int validation_code
+  }
+  DELIVERIES {
+    uuid id PK
+    uuid ride_id FK
+    varchar sender_sub
+    uuid company_id FK
+    varchar status
+    varchar package_size
+    numeric weight_kg
+    varchar pickup_code
+    varchar delivery_keyword
+    varchar payment_status
+    uuid coupon_id FK
+    uuid payout_id FK
+  }
+  FREIGHT_REQUESTS {
+    uuid id PK
+    uuid company_id FK
+    varchar created_by_sub
+    varchar target_driver_sub
+    varchar status
+    varchar origin_city
+    varchar destination_city
+    timestamp desired_date
+    numeric offered_price
+    uuid ride_id FK
+    uuid delivery_id FK
+  }
+  FREIGHT_OFFERS {
+    uuid id PK
+    uuid request_id FK
+    varchar driver_sub
+    uuid vehicle_id
+    numeric price
+    varchar status
+  }
+  BOARD_REQUESTS {
+    uuid id PK
+    varchar kind
+    varchar requester_sub
+    uuid company_id FK
+    varchar status
+    varchar origin_city
+    varchar destination_city
+    timestamp desired_at
+    uuid ride_id FK
+    uuid booking_id FK
+    uuid delivery_id FK
+  }
+  BOARD_OFFERS {
+    uuid id PK
+    uuid request_id FK
+    varchar driver_sub
+    numeric price
+    uuid ride_id FK
+    uuid vehicle_id
+    varchar status
+  }
+  RIDES {
+    uuid id PK
+    varchar driver_sub
+    varchar status
+    int available_seats
+  }
+  RIDE_PASSENGERS {
+    uuid id PK
+    uuid ride_id FK
+    varchar passenger_sub
+    varchar status
+  }

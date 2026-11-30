@@ -1,0 +1,32 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant KC@{ "type": "control" } as Keycloak
+  participant BFF@{ "type": "entity" } as Preferências do BFF
+
+  U->>F: acessa uma tela autenticada
+  F->>F: getAccessToken verifica expiresAt
+  alt Token ainda válido
+    F-->>U: usa access token atual
+  else Token perto de expirar
+    F->>K: POST /api/auth/token com grant_type refresh_token
+    K->>KC: token endpoint
+    KC-->>F: novo access, refresh e id token
+    F->>F: atualiza localStorage
+    F-->>U: nova sessão
+  end
+
+  U->>F: clica em sair
+  F->>F: limpa localStorage
+  F->>K: POST /api/auth/logout com refresh token
+  K->>KC: encerra a sessão
+  KC-->>F: 204
+  F-->>U: volta para /login
+
+  U->>BFF: GET /api/notifications/preferences?modo=motorista
+  BFF-->>U: preferências em memória
+  U->>BFF: PATCH /api/notifications/preferences
+  BFF->>BFF: atualiza o objeto em memória
+  BFF-->>U: preferências atualizadas
+  Note over BFF: não persiste por usuário e reinicia com o servidor

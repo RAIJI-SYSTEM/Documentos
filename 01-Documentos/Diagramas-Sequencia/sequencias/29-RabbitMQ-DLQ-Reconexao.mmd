@@ -1,0 +1,39 @@
+sequenceDiagram
+  participant CH@{ "type": "control" } as Chat
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant DLQ@{ "type": "queue" } as DLX e DLQ
+  participant KC@{ "type": "control" } as Keycloak
+  participant M@{ "type": "control" } as Monolito
+  actor OPS as Operação
+
+  CH->>R: conecta com recovery e setup dos consumers
+  R-->>CH: conexão estabelecida
+  CH->>R: assertExchange raiji.users e raiji.rides
+  CH->>R: assertQueue chat.user-events e chat.ride-events com DLQ
+  KC->>R: publica user.created ou user.deleted
+  R->>CH: entrega evento
+
+  alt Evento processado
+    CH->>R: ack
+  else Payload inválido ou ZodError
+    CH->>R: nack sem requeue
+    R->>DLQ: mensagem vai para a DLQ
+    Note over CH,DLQ: erro permanente não bloqueia a fila
+  else Falha temporária, Mongo fora ou evento fora de ordem
+    CH->>CH: aguarda 5 segundos
+    CH->>R: nack com requeue
+    R->>CH: reentrega
+  end
+
+  alt Conexão cai
+    R-->>CH: disconnect
+    CH->>CH: publisher = null e log de reconexão
+    CH->>R: recovery tenta reconectar com backoff
+    R-->>CH: nova conexão
+    CH->>R: setup recria exchanges, filas, bindings e consumers
+  end
+
+  M->>R: consome message.created em monolith.chat-messages
+  Note over M,R: o monólito não tem DLQ própria — falhas viram log e o chat não reenvia
+  Note over KC,R: o listener do Keycloak não tem outbox — broker fora do ar perde o evento
+  OPS->>R: monitora filas, consumidores e mensagens não confirmadas

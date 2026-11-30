@@ -1,0 +1,68 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant CH@{ "type": "control" } as Chat
+  participant MGO@{ "type": "database" } as MongoDB
+  participant KC@{ "type": "control" } as Keycloak
+  actor ADM as chat-admin
+
+  U->>F: GET /api/chat/conversations?type=group
+  F->>K: GET /chat/conversations
+  K->>CH: JWT validado
+  CH->>MGO: memberships, conversas, última mensagem e unread
+  MGO-->>CH: dados agregados
+  CH-->>U: lista paginada
+
+  U->>F: GET /api/chat/conversations/{id}
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: requireConversation por membro
+  CH-->>U: detalhe e membros
+
+  U->>F: POST /api/chat/conversations/{id}/read
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: lastReadAt = now
+  CH-->>U: 204
+
+  U->>F: PATCH /api/chat/conversations/{id}
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: atualiza nome/contexto do grupo
+  CH-->>U: conversa atualizada
+
+  U->>F: POST /api/chat/conversations/{id}/members
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: addMembers idempotente
+  CH-->>U: membros atualizados
+
+  U->>F: POST /api/chat/groups
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: cria Conversation group + Group + membros
+  CH-->>U: grupo criado
+
+  U->>F: PATCH /api/chat/groups/{id}
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: valida criador ou admin e renomeia
+  CH-->>U: grupo atualizado
+
+  U->>F: DELETE /api/chat/conversations/{id}
+  F->>K: encaminha
+  K->>CH: encaminha
+  alt Dono do grupo ou admin
+    CH->>MGO: deleteConversation e mídia no S3
+    CH-->>U: 204
+  else Membro comum
+    CH-->>U: 403
+  end
+
+  ADM->>F: DELETE /api/chat/users/{id} ou conversa
+  F->>K: encaminha
+  K->>CH: JWT com role chat-admin
+  CH->>KC: confere chat-admin
+  CH->>MGO: cascata administrativa
+  CH-->>ADM: 204

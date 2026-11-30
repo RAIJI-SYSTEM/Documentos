@@ -1,0 +1,50 @@
+sequenceDiagram
+  actor U as Usuário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant KC@{ "type": "control" } as Keycloak
+  participant R@{ "type": "queue" } as RabbitMQ
+
+  U->>F: GET /api/raiji/users/me
+  F->>K: GET /api/users/me
+  K->>M: encaminha com JWT
+  M->>DB: busca UserBusinessProfile
+  M-->>U: perfil, tipo de conta e roles do token
+
+  U->>F: PATCH /api/users/me com telefone
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: upsert user_business_profiles
+  M-->>U: contato atualizado
+
+  U->>F: PUT /api/users/me/account-type com PJ
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>KC: Admin API remove PF e adiciona PJ
+  M-->>U: perfil atualizado
+  Note over U,M: o app precisa renovar o token para ver a nova role
+
+  U->>F: POST /api/users/me/driver
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: exige DriverApplication APPROVED e CNH válida
+  M->>KC: Admin API adiciona a role DRIVER
+  M-->>U: perfil com DRIVER
+
+  U->>F: DELETE /api/users/me/driver
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>M: RideDriverActivityChecker verifica caronas ativas
+  alt Existe carona PLANNED ou IN_PROGRESS
+    M-->>U: 409, finalize ou cancele as viagens antes
+  else Sem viagem ativa
+    M->>KC: Admin API remove a role DRIVER
+    M-->>U: perfil sem DRIVER
+  end
+
+  U->>F: GET /api/users/me/contact
+  F->>K: encaminha
+  K->>M: encaminha
+  M-->>U: e-mail e primeiro nome do Keycloak

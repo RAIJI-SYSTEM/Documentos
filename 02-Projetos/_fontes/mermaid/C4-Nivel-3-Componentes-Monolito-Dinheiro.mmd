@@ -1,0 +1,13 @@
+flowchart LR
+  PAY["PaymentService<br/>PaymentIntent · status"]
+  STR[Stripe]
+  REF["RideRefundService<br/>estorno"]
+  COU["CouponService<br/>cupom"]
+  POUT["DriverPayoutService<br/>repasse"]
+  DB[(PostgreSQL)]
+  PAY <--> STR
+  PAY --> COU
+  REF --> STR
+  REF --> COU
+  PAY --> DB
+  POUT --> DB

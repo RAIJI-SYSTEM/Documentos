@@ -1,0 +1,53 @@
+sequenceDiagram
+  actor U as Usuário
+  actor I as Convidado
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant BR@{ "type": "control" } as BrasilAPI
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant MAIL@{ "type": "control" } as Resend
+  participant KC@{ "type": "control" } as Keycloak
+
+  U->>F: GET /api/companies/cnpj/{cnpj}
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>BR: GET /api/cnpj/v1/{cnpj}
+  BR-->>M: razão social, situação e atividade
+  M-->>U: preview do CNPJ
+
+  U->>F: POST /api/companies com CNPJ
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>BR: confirma CNPJ ativo
+  M->>DB: INSERT companies
+  M->>DB: INSERT company_members OWNER ACTIVE
+  M-->>U: 201 CompanyResponse
+
+  U->>F: POST /api/companies/{id}/members com e-mail
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida membro ativo e e-mail
+  M->>DB: INSERT company_members INVITED
+  M->>MAIL: e-mail de convite
+  M-->>U: 201 MemberResponse
+
+  I->>F: GET /api/companies/invites
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: lista convites pelo e-mail verificado
+  M-->>I: convites pendentes
+
+  I->>F: POST /api/companies/invites/{memberId}/accept
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>KC: consulta e-mail verificado do token
+  M->>DB: company_members ACTIVE com userSub
+  M-->>I: 200 CompanyResponse
+
+  alt Recusa ou remoção
+    I->>F: POST /api/companies/invites/{memberId}/decline
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>DB: company_members DECLINED
+  end

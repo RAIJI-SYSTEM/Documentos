@@ -1,0 +1,16 @@
+flowchart LR
+  MON[Monólito]
+  CHAT[Chat]
+  KC[Keycloak]
+  PG[(PostgreSQL<br/>+ PostGIS)]
+  MG[(MongoDB)]
+  MQ[[RabbitMQ]]
+  S3[(S3 / RustFS)]
+  MON --> PG
+  MON --> MQ
+  MON --> S3
+  CHAT --> MG
+  CHAT --> MQ
+  CHAT --> S3
+  KC --> PG
+  KC --> MQ

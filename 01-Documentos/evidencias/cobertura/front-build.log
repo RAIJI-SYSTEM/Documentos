@@ -1,0 +1,79 @@
+
+> raiji-app@0.1.0 build
+> next build
+
+▲ Next.js 16.3.8 (Turbopack)
+- Environments: .env
+✓ Running next.config.ts took 235ms
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.0s
+  Running TypeScript ...
+  Finished TypeScript in 8.5s ...
+  Collecting page data using 15 workers ...
+  Generating static pages using 15 workers (0/51) ...
+  Generating static pages using 15 workers (12/51) 
+  Generating static pages using 15 workers (25/51) 
+  Generating static pages using 15 workers (38/51) 
+✓ Generating static pages using 15 workers (51/51) in 551ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin/repasses
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/token
+├ ƒ /api/chat/[...path]
+├ ƒ /api/notifications/preferences
+├ ƒ /api/raiji/[...path]
+├ ○ /auth/callback
+├ ○ /buscar
+├ ○ /configuracoes
+├ ○ /corridas
+├ ○ /empresa
+├ ○ /empresa/detalhe
+├ ○ /empresa/frete
+├ ○ /empresa/frete/novo
+├ ○ /encomenda
+├ ○ /encomenda/nova
+├ ○ /encomenda/pagamento
+├ ○ /encomenda/pagamento/status
+├ ○ /encomenda/produto
+├ ○ /encomendas
+├ ○ /homepage
+├ ○ /login
+├ ○ /mais
+├ ○ /mensagens
+├ ○ /mensagens/conversa
+├ ○ /motorista
+├ ○ /motorista/cadastro
+├ ○ /motorista/fretes
+├ ○ /motorista/mais
+├ ○ /motorista/mensagens
+├ ○ /motorista/notificacoes
+├ ○ /motorista/pedidos
+├ ○ /motorista/perfil
+├ ○ /motorista/repasses
+├ ○ /motorista/rotas
+├ ○ /motorista/rotas/gerenciar
+├ ○ /motorista/rotas/nova
+├ ○ /mural
+├ ○ /notificacoes
+├ ○ /perfil
+├ ○ /privacidade
+├ ○ /recompensas
+├ ○ /termos
+├ ○ /viagem/busca
+├ ○ /viagem/nova
+├ ○ /viagem/pagamento
+├ ○ /viagem/pagamento/status
+├ ○ /viagem/pedido
+└ ○ /viagem/reserva
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

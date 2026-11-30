@@ -1,0 +1,49 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#0B4884,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph clientes["Clientes"]
+    WEB["«container»<br/>Navegador / PWA<br/>Next.js client · HTTPS"]
+    AND["«container»<br/>App Android<br/>Capacitor 8 · WebView e plugins"]
+  end
+
+  subgraph borda["Borda"]
+    KONG["«container»<br/>Kong 3.7<br/>DB-less · porta 8000"]
+  end
+
+  subgraph nucleo["Núcleo da plataforma"]
+    FRONT["«container»<br/>FRONT-PWA<br/>Next.js 16.3.8 + BFF<br/>porta 3000"]
+    MON["«container»<br/>Monolito<br/>Spring Boot 3.5 · Java 21<br/>porta 8080 interna"]
+    CHAT["«container»<br/>Chat<br/>Bun + Fastify 5<br/>porta 3000 interna"]
+    KC["«container»<br/>Keycloak 26.0.5<br/>OIDC · porta 8080 interna"]
+    LIS["«container»<br/>Plugin raiji-rabbitmq<br/>listener de eventos"]
+  end
+
+  WEB -->|"HTTPS"| FRONT
+  AND -->|"HTTP(S) na LAN ou API"| FRONT
+  WEB -->|"páginas de login OIDC"| KONG
+  AND -->|"Custom Tab do login"| KONG
+  FRONT -->|"BFF server-side"| KONG
+
+  KONG -->|"/api + JWT"| MON
+  KONG -->|"/chat + JWT e CORS"| CHAT
+  KONG -->|"/realms /resources /js"| KC
+
+  MON -->|"JWKS e Admin API"| KC
+  CHAT -->|"JWKS"| KC
+  KC -->|"eventos de usuário"| LIS
+
+  style clientes fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style borda fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style nucleo fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+
+  class WEB,AND container
+  class KONG container
+  class FRONT,MON,CHAT,KC,LIS container

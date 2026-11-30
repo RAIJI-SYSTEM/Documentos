@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dinâmicas — completo · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:10px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .levels { display:flex; gap:6px; flex-wrap:wrap; }
+    .levels a { font-size:.78rem; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+    .levels a.current { background:#0b5cad; color:#fff; border-color:#0b5cad; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    .hero { background:linear-gradient(135deg,#083b66,#0b5cad); color:#fff; border-radius:16px; padding:28px; margin-bottom:24px; }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.5rem,2.8vw,2.2rem); }
+    .hero p { margin:0; color:#d8e8fb; max-width:900px; }
+    .toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:26px; }
+    .toc h2 { margin:0 0 8px; font-size:.95rem; }
+    .toc ol { margin:0; padding-left:22px; columns:2; column-gap:34px; }
+    .toc li { margin:4px 0; break-inside:avoid; }
+    .toc a { color:var(--accent); text-decoration:none; font-size:.9rem; }
+    .diagram-block { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 22px; margin:0 0 22px; box-shadow:0 2px 10px rgba(20,40,80,.04); break-inside:avoid; }
+    .diagram-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+    .diagram-head h2 { margin:4px 0 0; font-size:1.05rem; }
+    .badge { display:inline-block; background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:700; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; font-size:.8rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .diagram { overflow:auto; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; }
+    pre.mermaid svg { max-width:100% !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.84rem; }
+    @media print {
+      header, .toc, footer, .links { display:none; }
+      body { background:#fff; }
+      main { max-width:none; padding:0; }
+      .hero { background:#fff; color:#000; padding:0 0 12px; }
+      .hero p { color:#333; }
+      .diagram-block { border:0; box-shadow:none; padding:0; margin:0 0 18px; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="../index.html">← Índice</a>
+    <nav class="levels"><a href="C4-Nivel-1-Contexto-Completo.html">Nível 1 — Contexto</a><a href="C4-Nivel-2-Containers-Completo.html">Nível 2 — Containers</a><a href="C4-Nivel-3-Componentes-Completo.html">Nível 3 — Componentes</a><a href="C4-Nivel-4-Codigo-Completo.html">Nível 4 — Código</a><a href="C4-Dinamicas-Completo.html" class="current">Dinâmicas</a><a href="C4-Implantacao-Completo.html">Implantação</a></nav>
+    <a href="../todos.html">Ver todos</a>
+  </div></header>
+  <main>
+    <div class="hero">
+      <h1>Dinâmicas — documento completo</h1>
+      <p>Fluxos ponta a ponta do sistema. Este documento reúne os 10 diagramas do nível, na ordem do modelo.</p>
+    </div>
+    <div class="toc">
+      <h2>Neste documento</h2>
+      <ol><li><a href="#C4-Dinamica-01-Login-OIDC-PKCE">C4 Dinâmica 01 — Login OIDC + PKCE</a></li><li><a href="#C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento">C4 Dinâmica 02 — Busca, Reserva, Aceite e Pagamento</a></li><li><a href="#C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push">C4 Dinâmica 03 — Ciclo da Carona, Grupo e Push</a></li><li><a href="#C4-Dinamica-04-Encomenda-em-Carona">C4 Dinâmica 04 — Encomenda em Carona</a></li><li><a href="#C4-Dinamica-05-Mural-da-Regiao">C4 Dinâmica 05 — Mural da Região</a></li><li><a href="#C4-Dinamica-06-Frete-Empresa">C4 Dinâmica 06 — Frete de Empresa</a></li><li><a href="#C4-Dinamica-07-Chat-Anexos-S3-Push">C4 Dinâmica 07 — Chat, Anexos no S3 e Push</a></li><li><a href="#C4-Dinamica-08-CNH-Empresa-Roles">C4 Dinâmica 08 — CNH, Empresa e Roles</a></li><li><a href="#C4-Dinamica-09-Estorno-Repasse">C4 Dinâmica 09 — Estorno e Repasse</a></li><li><a href="#C4-Dinamica-10-Exclusao-Usuario">C4 Dinâmica 10 — Exclusão de Usuário</a></li></ol>
+    </div>
+    <section class="diagram-block" id="C4-Dinamica-01-Login-OIDC-PKCE">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">01</span>
+      <h2>C4 Dinâmica 01 — Login OIDC + PKCE</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-01-Login-OIDC-PKCE.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph cliente["Cliente"]
+    A["«person»&lt;br/&gt;1. Abrir /login"]
+  end
+  subgraph front["FRONT-PWA e BFF"]
+    B["«step»&lt;br/&gt;2. oidc-client-ts monta&lt;br/&gt;Authorization Code + PKCE"]
+    F["«step»&lt;br/&gt;6. POST /api/auth/token&lt;br/&gt;code + code_verifier"]
+    I["«step»&lt;br/&gt;9. grava sessão no localStorage&lt;br/&gt;renova 30 s antes de expirar"]
+  end
+  subgraph kong["Kong"]
+    C["«step»&lt;br/&gt;3. /realms/raiji/.../auth"]
+    G["«step»&lt;br/&gt;7. /realms/raiji/.../token"]
+  end
+  subgraph kc["Keycloak"]
+    D["«step»&lt;br/&gt;4. login, cadastro ou Google"]
+    H["«step»&lt;br/&gt;8. access · refresh · id token"]
+  end
+  subgraph api["APIs"]
+    J["«step»&lt;br/&gt;10. Authorization: Bearer JWT&lt;br/&gt;/api e /chat"]
+  end
+  subgraph android["App Android"]
+    K["«step»&lt;br/&gt;Browser Custom Tab&lt;br/&gt;volta por com.raiji.app://auth/callback"]
+  end
+
+  A --&gt; B --&gt; C --&gt; D --&gt;|"redirect com code"| F
+  K -.-&gt;|"mesmo fluxo no app"| D
+  F --&gt; G --&gt; H --&gt; I --&gt; J
+
+  class A actor
+  class B,F,I,C,G,D,H,J,K step
+
+  style cliente fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style front fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style kong fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style kc fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style api fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">02</span>
+      <h2>C4 Dinâmica 02 — Busca, Reserva, Aceite e Pagamento</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-02-Busca-Reserva-Aceite-Pagamento.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph passageiro["Passageiro"]
+    P1["«person»&lt;br/&gt;1. busca por origem/destino&lt;br/&gt;e data"]
+    P2["«person»&lt;br/&gt;4. escolhe carona e pede vaga&lt;br/&gt;com bagagem"]
+    P3["«person»&lt;br/&gt;9. abre pagamento"]
+    P4["«person»&lt;br/&gt;11. confirma cartão ou Pix&lt;br/&gt;no Stripe.js"]
+  end
+  subgraph front["FRONT-PWA / BFF"]
+    F1["«step»&lt;br/&gt;2. GET /api/raiji/rides/search"]
+    F2["«step»&lt;br/&gt;5. POST /api/raiji/rides/{id}/requests"]
+    F3["«step»&lt;br/&gt;10. POST .../payment"]
+    F4["«step»&lt;br/&gt;12. GET .../payment"]
+  end
+  subgraph kong["Kong"]
+    K1["«step»&lt;br/&gt;3. /api/rides/search + JWT"]
+    K2["«step»&lt;br/&gt;6. /api/rides/{id}/requests"]
+    K3["«step»&lt;br/&gt;11. /api/rides/.../payment"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»&lt;br/&gt;RideService.searchAlongRoute&lt;br/&gt;PostGIS: rota, raio e horário"]
+    M2["«step»&lt;br/&gt;RidePassengerService.request&lt;br/&gt;PENDING + bagagem + capacidade"]
+    M3["«step»&lt;br/&gt;Driver decide com lock pessimista&lt;br/&gt;CONFIRMED e availableSeats--"]
+    M4["«step»&lt;br/&gt;RidePaymentService.start&lt;br/&gt;valor do servidor + cupom"]
+    M5["«step»&lt;br/&gt;PaymentService.apply&lt;br/&gt;confere no Stripe"]
+  end
+  subgraph dados["Dados"]
+    DB[("«database»&lt;br/&gt;rides · ride_passengers&lt;br/&gt;baggage · notifications")]
+    ST["«external system»&lt;br/&gt;Stripe&lt;br/&gt;PaymentIntent card + Pix"]
+    RQ["«queue»&lt;br/&gt;RabbitMQ&lt;br/&gt;notificações e push"]
+  end
+  subgraph motorista["Motorista"]
+    D1["«person»&lt;br/&gt;7. recebe RIDE_REQUEST&lt;br/&gt;e notificação push"]
+    D2["«person»&lt;br/&gt;8. PATCH .../requests/{requestId}&lt;br/&gt;ACCEPT ou REJECT"]
+  end
+
+  P1 --&gt; F1 --&gt; K1 --&gt; M1 --&gt; DB
+  M1 --&gt;|"resultados"| P2
+  P2 --&gt; F2 --&gt; K2 --&gt; M2 --&gt; DB
+  M2 --&gt; RQ --&gt; D1
+  D1 --&gt; D2 --&gt; K1
+  K1 --&gt; M3 --&gt; DB
+  M3 --&gt;|"RIDE_REQUEST_ACCEPTED"| P3
+  P3 --&gt; F3 --&gt; K3 --&gt; M4 --&gt; ST
+  ST --&gt;|"clientSecret"| P4
+  P4 --&gt; ST
+  P4 --&gt; F4 --&gt; M5 --&gt; ST
+  M5 --&gt;|"PAID + paidAmountCents"| DB
+  M5 --&gt;|"RIDE_PAYMENT_RECEIVED"| RQ
+
+  class P1,P2,P3,P4,D1,D2 actor
+  class F1,F2,F3,F4,K1,K2,K3,M1,M2,M3,M4,M5 step
+  class DB store
+  class ST external
+  class RQ queue
+
+  style front fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style kong fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style dados fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">03</span>
+      <h2>C4 Dinâmica 03 — Ciclo da Carona, Grupo e Push</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-03-Ciclo-Carona-Grupo-Chat-Push.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph motorista["Motorista"]
+    D1["«person»&lt;br/&gt;publica carona PLANNED"]
+    D2["«person»&lt;br/&gt;aceita reserva / inicia / finaliza / cancela"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»&lt;br/&gt;RidePassengerService&lt;br/&gt;publica RideDecisionEvent"]
+    M2["«step»&lt;br/&gt;RideLifecycleService&lt;br/&gt;publica RideChatChanged"]
+    M3["«step»&lt;br/&gt;RideChatSync&lt;br/&gt;snapshot da carona"]
+  end
+  subgraph rabbit["RabbitMQ"]
+    EX["«queue»&lt;br/&gt;exchange raiji.rides&lt;br/&gt;routing key ride.synced"]
+    Q["«queue»&lt;br/&gt;chat.ride-events"]
+  end
+  subgraph chat["Chat"]
+    C1["«step»&lt;br/&gt;syncRide: grupo, contexto&lt;br/&gt;membros e papéis"]
+    C2["«step»&lt;br/&gt;mensagens do grupo"]
+    C3["«step»&lt;br/&gt;expiration.job a cada 60 s"]
+  end
+  subgraph passageiro["Passageiro"]
+    P1["«person»&lt;br/&gt;vê grupo e conversa"]
+  end
+  subgraph push["Push"]
+    PUSH["«step»&lt;br/&gt;message.created → monolith&lt;br/&gt;ChatMessagePush → FCM"]
+  end
+
+  D1 --&gt; M1
+  D2 --&gt; M2 --&gt; M3
+  M1 --&gt; M3
+  M3 --&gt;|"ride.synced"| EX --&gt; Q --&gt; C1
+  C1 --&gt; P1
+  C2 --&gt;|"message.created"| PUSH
+  PUSH --&gt; P1
+  D2 --&gt;|"fim ou cancelamento"| M3
+  M3 --&gt;|"expiresAt = +3 dias"| C1
+  C3 --&gt;|"apaga grupo vencido"| C1
+
+  class D1,D2,P1 actor
+  class M1,M2,M3,C1,C2,C3,PUSH step
+  class EX,Q queue
+
+  style chat fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style push fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-04-Encomenda-em-Carona">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">04</span>
+      <h2>C4 Dinâmica 04 — Encomenda em Carona</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-04-Encomenda-em-Carona.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph remetente["Remetente / Empresa"]
+    S1["«person»&lt;br/&gt;1. pede espaço na carona&lt;br/&gt;pacote e trecho"]
+    S2["«person»&lt;br/&gt;6. paga após o aceite"]
+    S3["«person»&lt;br/&gt;8. mostra código de 4 dígitos"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»&lt;br/&gt;DeliveryService.request&lt;br/&gt;PENDING + capacidade"]
+    M2["«step»&lt;br/&gt;motorista aceita&lt;br/&gt;CONFIRMED"]
+    M3["«step»&lt;br/&gt;DeliveryPaymentService&lt;br/&gt;Stripe após CONFIRMED"]
+    M4["«step»&lt;br/&gt;pickUp com pickupCode&lt;br/&gt;IN_TRANSIT"]
+    M5["«step»&lt;br/&gt;deliver com deliveryKeyword&lt;br/&gt;DELIVERED"]
+  end
+  subgraph motorista["Motorista"]
+    D1["«person»&lt;br/&gt;2. recebe DELIVERY_REQUEST"]
+    D2["«person»&lt;br/&gt;3. aceita ou recusa"]
+    D3["«person»&lt;br/&gt;7. digita código na coleta"]
+    D4["«person»&lt;br/&gt;9. digita palavra-chave na entrega"]
+  end
+  subgraph destino["Destinatário"]
+    R1["«person»&lt;br/&gt;10. informa a palavra-chave"]
+  end
+  subgraph dinheiro["Pagamento e repasse"]
+    ST["«external system»&lt;br/&gt;Stripe PaymentIntent"]
+    REF["«step»&lt;br/&gt;cancelou antes da coleta?&lt;br/&gt;Refund + AuditLog"]
+    PAY["«step»&lt;br/&gt;DELIVERED + PAID&lt;br/&gt;entra no saldo do motorista"]
+  end
+
+  S1 --&gt; M1 --&gt; D1 --&gt; D2 --&gt; M2
+  M2 --&gt;|"DELIVERY_ACCEPTED"| S2 --&gt; M3 --&gt; ST
+  M3 --&gt;|"PAID"| D3
+  D3 --&gt; S3 --&gt; M4 --&gt; M5
+  R1 --&gt; D4 --&gt; M5
+  M5 --&gt; PAY
+  M2 --&gt;|"cancelamento"| REF
+  ST --&gt; REF
+
+  class S1,S2,S3,D1,D2,D3,D4,R1 actor
+  class M1,M2,M3,M4,M5,PAY,REF step
+  class ST external</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-05-Mural-da-Regiao">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">05</span>
+      <h2>C4 Dinâmica 05 — Mural da Região</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-05-Mural-da-Regiao.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph dono["Passageiro ou empresa"]
+    O1["«person»&lt;br/&gt;1. publica pedido no mural&lt;br/&gt;SEAT ou PACKAGE · desiredAt &gt; 1 h"]
+    O2["«person»&lt;br/&gt;5. recebe ofertas"]
+    O3["«person»&lt;br/&gt;6. escolhe uma oferta"]
+  end
+  subgraph mono["Monolito · BoardService"]
+    B1["«step»&lt;br/&gt;BoardRequest OPEN&lt;br/&gt;origem/destino e pacote"]
+    B2["«step»&lt;br/&gt;region: PostGIS 30 km&lt;br/&gt;ou rota publicada"]
+    B3["«step»&lt;br/&gt;offer: preço + rideId&lt;br/&gt;ou vehicleId"]
+    B4["«step»&lt;br/&gt;accept: cria viagem privada&lt;br/&gt;ou usa carona existente"]
+    B5["«step»&lt;br/&gt;confirmFromBoard / newDelivery"]
+  end
+  subgraph motorista["Motorista"]
+    D1["«person»&lt;br/&gt;2. consulta /api/board/region"]
+    D2["«person»&lt;br/&gt;3. vê pedidos no caminho"]
+    D3["«person»&lt;br/&gt;4. envia oferta"]
+  end
+  subgraph resultado["Resultado"]
+    R1["«step»&lt;br/&gt;RidePassenger CONFIRMED&lt;br/&gt;ou Delivery CONFIRMED"]
+    R2["«step»&lt;br/&gt;demais ofertas DECLINED"]
+    R3["«step»&lt;br/&gt;pagamento, chat e códigos&lt;br/&gt;seguem o fluxo normal"]
+  end
+
+  O1 --&gt; B1 --&gt; D1 --&gt; B2 --&gt; D2 --&gt; D3 --&gt; B3
+  B3 --&gt; O2 --&gt; O3 --&gt; B4
+  B4 --&gt; B5 --&gt; R1
+  B4 --&gt; R2
+  R1 --&gt; R3
+
+  class O1,O2,O3,D1,D2,D3 actor
+  class B1,B2,B3,B4,B5,R1,R2,R3 step</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-06-Frete-Empresa">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">06</span>
+      <h2>C4 Dinâmica 06 — Frete de Empresa</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-06-Frete-Empresa.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-06-Frete-Empresa.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-06-Frete-Empresa.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph empresa["Empresa PJ"]
+    E1["«person»&lt;br/&gt;1. membro ativo cria frete&lt;br/&gt;direto ou público"]
+    E2["«person»&lt;br/&gt;5. escolhe oferta&lt;br/&gt;ou aguarda aceite direto"]
+    E3["«person»&lt;br/&gt;7. paga a encomenda"]
+  end
+  subgraph mono["Monolito · FreightService"]
+    F1["«step»&lt;br/&gt;valida CompanyMembership&lt;br/&gt;e desiredDate"]
+    F2["«step»&lt;br/&gt;freight_requests OPEN&lt;br/&gt;direto: targetDriverSub + preço"]
+    F3["«step»&lt;br/&gt;ofertas de motoristas&lt;br/&gt;ou aceite direto"]
+    F4["«step»&lt;br/&gt;fechar: cria viagem CARGO privada&lt;br/&gt;+ Delivery CONFIRMED"]
+    F5["«step»&lt;br/&gt;notifica empresa e motorista"]
+  end
+  subgraph motorista["Motorista"]
+    D1["«person»&lt;br/&gt;2. vê fretes diretos&lt;br/&gt;ou nearby 100 km"]
+    D2["«person»&lt;br/&gt;3. aceita direto ou envia oferta"]
+    D3["«person»&lt;br/&gt;6. recebe viagem exclusiva"]
+  end
+  subgraph continuacao["Continuação"]
+    C1["«step»&lt;br/&gt;pagamento Stripe"]
+    C2["«step»&lt;br/&gt;coleta com código"]
+    C3["«step»&lt;br/&gt;entrega com palavra-chave"]
+    C4["«step»&lt;br/&gt;repasse após DELIVERED + PAID"]
+  end
+
+  E1 --&gt; F1 --&gt; F2 --&gt; D1 --&gt; D2 --&gt; F3
+  F3 --&gt; E2 --&gt; F4 --&gt; F5 --&gt; D3
+  F4 --&gt; C1 --&gt; E3
+  C1 --&gt; C2 --&gt; C3 --&gt; C4
+
+  class E1,E2,E3,D1,D2,D3 actor
+  class F1,F2,F3,F4,F5,C1,C2,C3,C4 step
+
+  style empresa fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-07-Chat-Anexos-S3-Push">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">07</span>
+      <h2>C4 Dinâmica 07 — Chat, Anexos no S3 e Push</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-07-Chat-Anexos-S3-Push.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph app["App / Navegador"]
+    A1["«person»&lt;br/&gt;1. abre conversa direta ou grupo"]
+    A2["«person»&lt;br/&gt;2. pede ticket de anexo"]
+    A3["«person»&lt;br/&gt;3. envia arquivo direto ao S3"]
+    A4["«person»&lt;br/&gt;4. envia mensagem com attachmentIds"]
+  end
+  subgraph borda["BFF e Kong"]
+    B1["«step»&lt;br/&gt;/api/chat/... + JWT"]
+  end
+  subgraph chat["Chat"]
+    C1["«step»&lt;br/&gt;valida MIME e tamanho&lt;br/&gt;cria PendingAttachment"]
+    C2["«step»&lt;br/&gt;gera presigned POST&lt;br/&gt;5 min · key conversations/{id}/{id}"]
+    C3["«step»&lt;br/&gt;HeadObject confere tamanho&lt;br/&gt;cria Message"]
+    C4["«step»&lt;br/&gt;publish message.created"]
+    C5["«step»&lt;br/&gt;lista mensagens com URLs assinadas&lt;br/&gt;15 min"]
+    C6["«step»&lt;br/&gt;expiration.job apaga grupo vencido"]
+  end
+  subgraph dados["Dados e eventos"]
+    MGO[("«database»&lt;br/&gt;MongoDB&lt;br/&gt;conversations · messages&lt;br/&gt;pendingattachments")]
+    S3[("«database»&lt;br/&gt;S3 / RustFS&lt;br/&gt;raiji-media")]
+    CEX["«queue»&lt;br/&gt;exchange raiji.chat"]
+    Q["«queue»&lt;br/&gt;monolith.chat-messages"]
+  end
+  subgraph push["Monolito e FCM"]
+    P1["«step»&lt;br/&gt;ChatMessagePush&lt;br/&gt;até 50 destinatários"]
+    P2["«step»&lt;br/&gt;PushService → FcmSender"]
+    P3["«external system»&lt;br/&gt;Firebase Cloud Messaging"]
+  end
+
+  A1 --&gt; B1 --&gt; C1 --&gt; MGO
+  A2 --&gt; B1 --&gt; C1
+  C1 --&gt; C2 --&gt; A3 --&gt; S3
+  A4 --&gt; B1 --&gt; C3 --&gt; C4
+  C3 --&gt; MGO
+  C4 --&gt; CEX --&gt; Q --&gt; P1 --&gt; P2 --&gt; P3
+  A1 --&gt; B1 --&gt; C5 --&gt; S3
+  C6 --&gt; MGO
+
+  class A1,A2,A3,A4 actor
+  class B1,C1,C2,C3,C4,C5,C6,P1,P2 step
+  class MGO,S3 store
+  class CEX,Q queue
+  class P3 external
+
+  style dados fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style chat fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style push fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-08-CNH-Empresa-Roles">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">08</span>
+      <h2>C4 Dinâmica 08 — CNH, Empresa e Roles</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-08-CNH-Empresa-Roles.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph usuario["Usuário"]
+    U1["«person»&lt;br/&gt;1. envia foto da CNH&lt;br/&gt;e código de segurança"]
+    U2["«person»&lt;br/&gt;2. acompanha GET /driver/cnh"]
+    U3["«person»&lt;br/&gt;6. renova o token&lt;br/&gt;para ver a role DRIVER"]
+    U4["«person»&lt;br/&gt;7. informa CNPJ da empresa"]
+    U5["«person»&lt;br/&gt;9. convidado aceita o convite"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»&lt;br/&gt;DriverVerificationController&lt;br/&gt;202 PROCESSING"]
+    M2["«step»&lt;br/&gt;S3CnhImageStorage&lt;br/&gt;foto temporária"]
+    M3["«step»&lt;br/&gt;DriverApplicationProcessor&lt;br/&gt;AFTER_COMMIT"]
+    M4["«step»&lt;br/&gt;Infosimples: OCR + SENATRAN"]
+    M5["«step»&lt;br/&gt;CnhDecision"]
+    M6["«step»&lt;br/&gt;UserCapabilitiesService&lt;br/&gt;grantVerifiedDriver"]
+    M7["«step»&lt;br/&gt;CompanyService&lt;br/&gt;CNPJ, OWNER e convites"]
+  end
+  subgraph externos["Externos"]
+    S3[("«database»&lt;br/&gt;S3 / RustFS")]
+    INFO["«external system»&lt;br/&gt;Infosimples"]
+    BR["«external system»&lt;br/&gt;BrasilAPI"]
+    KC["«external system»&lt;br/&gt;Keycloak Admin API"]
+    MAIL["«external system»&lt;br/&gt;Resend"]
+  end
+  subgraph resultado["Resultado"]
+    R1["«outcome»&lt;br/&gt;APPROVED&lt;br/&gt;role DRIVER"]
+    R2["«outcome»&lt;br/&gt;REJECTED ou ERROR&lt;br/&gt;pode reenviar"]
+    R3["«outcome»&lt;br/&gt;Company + CompanyMember OWNER"]
+    R4["«outcome»&lt;br/&gt;membro ACTIVE após aceite"]
+  end
+
+  U1 --&gt; M1 --&gt; M2 --&gt; S3
+  M1 --&gt; M3 --&gt; M4 --&gt; M5
+  M5 --&gt;|"válida"| M6 --&gt; KC --&gt; R1
+  M5 --&gt;|"inválida"| R2
+  M6 --&gt; MAIL
+  U2 --&gt; M1
+  R1 --&gt; U3
+  U4 --&gt; M7 --&gt; BR
+  M7 --&gt; R3 --&gt; MAIL
+  U5 --&gt; M7 --&gt; R4
+
+  class U1,U2,U3,U4,U5 actor
+  class M1,M2,M3,M4,M5,M6,M7 step
+  class S3 store
+  class INFO,BR,KC,MAIL external
+  class R1,R2,R3,R4 ok</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-09-Estorno-Repasse">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">09</span>
+      <h2>C4 Dinâmica 09 — Estorno e Repasse</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-09-Estorno-Repasse.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-09-Estorno-Repasse.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-09-Estorno-Repasse.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph atores["Passageiro, remetente e admin"]
+    A1["«person»&lt;br/&gt;1. cancela reserva ou encomenda&lt;br/&gt;depois de paga"]
+    A2["«person»&lt;br/&gt;6. admin confere saldo&lt;br/&gt;e registra o Pix"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»&lt;br/&gt;RideRefundService / DeliveryRefunds&lt;br/&gt;só se PAID e com paymentIntentId"]
+    M2["«step»&lt;br/&gt;StripeService.refund&lt;br/&gt;nunca lança exceção"]
+    M3["«step»&lt;br/&gt;atualiza paymentStatus"]
+    M4["«step»&lt;br/&gt;AuditLog&lt;br/&gt;ESTORNO_SUCESSO ou ESTORNO_FALHOU"]
+    M5["«step»&lt;br/&gt;CouponService.onRefunded&lt;br/&gt;cupom volta a valer"]
+    M6["«step»&lt;br/&gt;DriverPayoutService&lt;br/&gt;itens pagos de viagem concluída&lt;br/&gt;ou encomenda entregue"]
+    M7["«step»&lt;br/&gt;PayoutMath: pago - comissão"]
+    M8["«step»&lt;br/&gt;DriverPayout + payout_id nos itens"]
+  end
+  subgraph externos["Stripe e dados"]
+    ST["«external system»&lt;br/&gt;Stripe Refund"]
+    DB[("«database»&lt;br/&gt;ride_passengers · deliveries&lt;br/&gt;audit_log · driver_payouts")]
+  end
+  subgraph resultado["Resultado"]
+    R1["«outcome»&lt;br/&gt;REFUNDED"]
+    R2["«outcome»&lt;br/&gt;falha registrada&lt;br/&gt;cancelamento segue"]
+    R3["«outcome»&lt;br/&gt;saldo a repassar"]
+    R4["«outcome»&lt;br/&gt;notificação DRIVER_PAYOUT_SENT"]
+  end
+
+  A1 --&gt; M1 --&gt; M2 --&gt; ST
+  M2 --&gt;|"ok"| M3 --&gt; R1
+  M2 --&gt;|"falha"| R2
+  M3 --&gt; M4
+  M3 --&gt; M5
+  M3 --&gt; DB
+  M4 --&gt; DB
+  A2 --&gt; M6 --&gt; M7 --&gt; M8 --&gt; DB
+  M6 --&gt; R3
+  M8 --&gt; R4
+
+  class A1,A2 actor
+  class M1,M2,M3,M4,M5,M6,M7,M8 step
+  class ST external
+  class DB store
+  class R1,R2,R3,R4 ok</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Dinamica-10-Exclusao-Usuario">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">10</span>
+      <h2>C4 Dinâmica 10 — Exclusão de Usuário</h2>
+    </div>
+    <div class="links">
+      <a href="../05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.html">Página individual</a>
+      <a href="../05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.mmd" download>.mmd</a>
+      <a href="../../Modelo-C4/05-dinamicas/C4-Dinamica-10-Exclusao-Usuario.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef actor fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef decision fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:2px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+  classDef ok fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef host fill:#E2EFDA,color:#000000,stroke:#A9D08E,stroke-width:2px;
+
+  subgraph origem["Origem"]
+    U1["«person»&lt;br/&gt;Usuário exclui a conta&lt;br/&gt;ou admin remove no Keycloak"]
+  end
+  subgraph kc["Keycloak"]
+    K1["«step»&lt;br/&gt;evento DELETE_ACCOUNT&lt;br/&gt;ou admin DELETE user"]
+    K2["«step»&lt;br/&gt;RaijiEventListenerProvider&lt;br/&gt;enfileira após commit"]
+    K3["«step»&lt;br/&gt;RabbitEventPublisher"]
+  end
+  subgraph rabbit["RabbitMQ"]
+    EX["«queue»&lt;br/&gt;exchange raiji.users&lt;br/&gt;routing key user.deleted"]
+    Q["«queue»&lt;br/&gt;fila chat.user-events"]
+  end
+  subgraph chat["Chat"]
+    C1["«step»&lt;br/&gt;deleteUserCascade"]
+    C2["«step»&lt;br/&gt;apaga grupos que criou"]
+    C3["«step»&lt;br/&gt;apaga conversas diretas"]
+    C4["«step»&lt;br/&gt;remove memberships restantes"]
+    C5["«step»&lt;br/&gt;apaga User e mídia do S3"]
+  end
+  subgraph mono["Monolito"]
+    M1["«step»&lt;br/&gt;não consome user.deleted"]
+    M2["«failure»&lt;br/&gt;dados por sub permanecem&lt;br/&gt;vehicles · rides · companies&lt;br/&gt;driver_applications · payouts"]
+  end
+
+  U1 --&gt; K1 --&gt; K2 --&gt; K3 --&gt; EX --&gt; Q --&gt; C1
+  C1 --&gt; C2 --&gt; C5
+  C1 --&gt; C3 --&gt; C5
+  C1 --&gt; C4 --&gt; C5
+  M1 -.-&gt;|"lacuna observada"| M2
+
+  class U1 actor
+  class K1,K2,K3,C1,C2,C3,C4,C5,M1,M2 step
+  class EX,Q queue
+  class M2 bad
+
+  style kc fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style chat fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026 · 10 diagramas.</footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+sequenceDiagram
+  actor P as Passageiro
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  P->>F: PUT /api/raiji/rides/{rideId}/requests/{requestId}/baggage
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: carrega reserva e bagagem atual
+  M->>M: compara peso, volume e quantidade
+
+  alt Pedido ainda PENDING ou carga não aumenta
+    M->>DB: substitui a bagagem e mantém a vaga
+    M-->>P: RidePassengerResponse
+  else Pedido CONFIRMED e carga aumenta
+    M->>DB: mantém bagagem antiga e grava nova com pendingApproval
+    M->>R: BAGGAGE_CHANGE_REQUEST
+    R->>FCM: push para o motorista
+    FCM-->>D: passageiro quer levar mais bagagem
+    M-->>P: alteração aguardando aprovação
+  end
+
+  D->>F: PATCH /api/raiji/rides/{rideId}/requests/{requestId}/baggage com ACCEPT
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: aprova a bagagem nova e remove a antiga
+  M->>R: BAGGAGE_CHANGE_APPROVED
+  R->>FCM: push para o passageiro
+  FCM-->>P: bagagem aprovada
+
+  alt Motorista recusa
+    D->>F: PATCH .../baggage com REJECT
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>DB: descarta a bagagem nova e mantém a anterior
+    M->>R: BAGGAGE_CHANGE_REJECTED
+    R->>FCM: push para o passageiro
+  end
+
+  alt Viagem já começou
+    M-->>P: 409, bagagem não pode mais mudar
+  end

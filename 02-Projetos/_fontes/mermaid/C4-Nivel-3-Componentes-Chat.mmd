@@ -1,0 +1,17 @@
+flowchart LR
+  R["Rotas<br/>Fastify"]
+  AUTH["Auth<br/>JWT/JWKS"]
+  CONV["Conversas<br/>direct/grupo"]
+  MSG["Mensagens<br/>texto/anexos"]
+  EV["Eventos<br/>AMQP"]
+  MG[(MongoDB)]
+  MQ[[RabbitMQ]]
+  S3[(S3)]
+  R --> AUTH
+  R --> CONV
+  R --> MSG
+  CONV --> MG
+  MSG --> MG
+  MSG --> S3
+  EV <--> MQ
+  EV --> CONV

@@ -1,0 +1,36 @@
+sequenceDiagram
+  actor DEV as Desenvolvedor
+  participant GH@{ "type": "control" } as GitHub Actions
+  participant CI@{ "type": "control" } as CI Maven
+  participant ECR@{ "type": "collections" } as AWS ECR
+  participant EC2@{ "type": "control" } as EC2 Docker Compose
+  participant KONG@{ "type": "boundary" } as Kong
+  participant SMOKE@{ "type": "control" } as Smoke tests
+  participant GUARD@{ "type": "control" } as Guardian
+
+  DEV->>GH: push na branch develop ou main
+  GH->>CI: detect-modules e testes unitários
+  CI->>CI: mvn clean verify com IT e JaCoCo >= 80%
+  CI->>GH: build do Dockerfile.app
+  GH->>ECR: push da imagem env-sha e env-current
+  GH->>ECR: preserva env-previous para rollback
+  GH->>EC2: SSH, compose pull e up -d
+  EC2->>KONG: health-gate e reinício do Kong
+  GH->>SMOKE: 4 checks em paralelo
+  SMOKE-->>GH: resultados
+
+  alt Tudo OK
+    GH->>GH: release e publica URL do ambiente
+  else Falha
+    GH->>ECR: retag env-previous para env-current
+    GH->>EC2: redeploy da versão anterior
+    GH->>GH: abre alerta e registra rollback
+  end
+
+  loop a cada 10 minutos
+    GUARD->>EC2: verifica saúde e erros
+    alt Falha confirmada
+      GUARD->>ECR: rollback para env-previous
+      GUARD->>GH: abre Issue de alerta
+    end
+  end

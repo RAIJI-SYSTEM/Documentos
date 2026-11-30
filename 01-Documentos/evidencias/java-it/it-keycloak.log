@@ -1,0 +1,530 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Raiji :: Parent                                                    [pom]
+[INFO] Raiji :: Common                                                    [jar]
+[INFO] Raiji :: Security                                                  [jar]
+[INFO] Raiji :: Users                                                     [jar]
+[INFO] Raiji :: Rides                                                     [jar]
+[INFO] Raiji :: Deliveries                                                [jar]
+[INFO] Raiji :: App                                                       [jar]
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-parent >-----------------------
+[INFO] Building Raiji :: Parent 0.0.1-SNAPSHOT                            [1/7]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-common >-----------------------
+[INFO] Building Raiji :: Common 0.0.1-SNAPSHOT                            [2/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-common ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/main/resources
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-common ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-common ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-common ---
+[INFO] Building jar: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/target/raiji-common-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ----------------------< com.raiji:raiji-security >----------------------
+[INFO] Building Raiji :: Security 0.0.1-SNAPSHOT                          [3/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-security ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/main/resources
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-security ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 2 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-security ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-security ---
+[INFO] Building jar: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/target/raiji-security-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-users >------------------------
+[INFO] Building Raiji :: Users 0.0.1-SNAPSHOT                             [4/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (agente) @ raiji-users ---
+[INFO] argLine set to -javaagent:/home/pc/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-users ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-users ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 54 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-users ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-users ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 11 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/java/com/raiji/users/web/UserProfileControllerTest.java:[199,59] jwt() in org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer has been deprecated and marked for removal
+[INFO] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/java/com/raiji/users/driververification/DriverVerificationServiceTest.java: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/java/com/raiji/users/driververification/DriverVerificationServiceTest.java uses unchecked or unsafe operations.
+[INFO] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/java/com/raiji/users/driververification/DriverVerificationServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-users ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-users ---
+[INFO] Building jar: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/target/raiji-users-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-rides >------------------------
+[INFO] Building Raiji :: Rides 0.0.1-SNAPSHOT                             [5/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-rides ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 17 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-rides ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 113 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-rides ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-rides ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 16 source files with javac [debug parameters release 21] to target/test-classes
+[WARNING] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides/src/test/java/com/raiji/rides/web/RideControllerTest.java:[171,49] jwt() in org.springframework.security.config.annotation.web.configurers.oauth2.server.resource.OAuth2ResourceServerConfigurer has been deprecated and marked for removal
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-rides ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-rides ---
+[INFO] Building jar: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides/target/raiji-rides-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ---------------------< com.raiji:raiji-deliveries >---------------------
+[INFO] Building Raiji :: Deliveries 0.0.1-SNAPSHOT                        [6/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-deliveries ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-deliveries ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 38 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-deliveries ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-deliveries ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 12 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/test/java/com/raiji/deliveries/service/DeliveryPaymentServiceTest.java: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/test/java/com/raiji/deliveries/service/DeliveryPaymentServiceTest.java uses unchecked or unsafe operations.
+[INFO] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/test/java/com/raiji/deliveries/service/DeliveryPaymentServiceTest.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-deliveries ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-deliveries ---
+[INFO] Building jar: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/target/raiji-deliveries-0.0.1-SNAPSHOT.jar
+[INFO] 
+[INFO] ------------------------< com.raiji:raiji-app >-------------------------
+[INFO] Building Raiji :: App 0.0.1-SNAPSHOT                               [7/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (agente) @ raiji-app ---
+[INFO] argLine set to -javaagent:/home/pc/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/jacoco.exec --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-app ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-app ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-app ---
+[INFO] Copying 2 resources from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-app ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 33 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/DriverVerificationApiIT.java: Some input files use unchecked or unsafe operations.
+[INFO] /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/DriverVerificationApiIT.java: Recompile with -Xlint:unchecked for details.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-app ---
+[INFO] 
+[INFO] --- maven-jar-plugin:3.4.2:jar (default-jar) @ raiji-app ---
+[INFO] Building jar: /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/raiji-app.jar
+[INFO] 
+[INFO] --- spring-boot-maven-plugin:3.5.0:repackage (repackage) @ raiji-app ---
+[INFO] Replacing main artifact /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/raiji-app.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/raiji-app.jar.original
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.5.3:integration-test (default) @ raiji-app ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.raiji.it.JornadaCompletaE2EIT
+22:25:29.089 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.raiji.it.JornadaCompletaE2EIT]: JornadaCompletaE2EIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:25:29.286 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.JornadaCompletaE2EIT
+22:25:29.520 [main] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+22:25:29.525 [main] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+22:25:29.650 [main] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 1.21.0
+22:25:30.536 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+22:25:31.030 [main] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Unix socket (unix:///var/run/docker.sock)
+22:25:31.031 [main] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+22:25:31.086 [main] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.10.1
+  API Version: 1.57
+  Operating System: Linux Mint 22.3
+  Total Memory: 31453 MB
+22:25:31.230 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Creating container for image: testcontainers/ryuk:0.11.0
+22:25:31.264 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+22:25:31.586 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 is starting: 8b0b8436829187e49d83ae88eb081ae730e19b7dc4d64ddcacd60aef58740947
+22:25:32.313 [main] INFO tc.testcontainers/ryuk:0.11.0 -- Container testcontainers/ryuk:0.11.0 started in PT1.082720337S
+22:25:32.319 [main] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+22:25:32.319 [main] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+22:25:32.320 [main] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+22:25:32.321 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Creating container for image: postgis/postgis:17-3.6-alpine
+22:25:32.523 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Container postgis/postgis:17-3.6-alpine is starting: afa6fe0acb4803a999c9592250ae0f8b9ad85c8905db13c6d78e03921b9a1d52
+22:25:39.887 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Container postgis/postgis:17-3.6-alpine started in PT7.56655308S
+22:25:39.888 [main] INFO tc.postgis/postgis:17-3.6-alpine -- Container is started (JDBC URL: jdbc:postgresql://localhost:32769/raiji_app?loggerLevel=OFF)
+22:25:39.894 [main] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- Creating container for image: quay.io/keycloak/keycloak:26.0.5
+22:25:39.903 [main] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for quay.io
+22:25:40.173 [main] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- Container quay.io/keycloak/keycloak:26.0.5 is starting: 7f8b5a4a4bd5984db3331938fd2d96a8e8efd89accea3b8029bd9d86a1d1838c
+22:25:40.459 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: JAVA_OPTS_KC_HEAP already set in environment; overriding default settings
+22:25:40.479 [main] INFO org.testcontainers.containers.wait.strategy.HttpWaitStrategy -- /dreamy_gauss: Waiting for 120 seconds for URL: http://localhost:32772/health/started (where port 32772 maps to container port 9000)
+22:25:41.929 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Updating the configuration and installing your custom providers, if any. Please wait.
+22:25:54.335 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:54,333 INFO  [io.qua.dep.QuarkusAugmentor] (main) Quarkus augmentation completed in 10903ms
+22:25:56.814 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:56,812 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Starting Infinispan embedded cache manager
+22:25:56.931 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:56,929 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for sessions to 10000 entries.
+22:25:56.932 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:56,930 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for clientSessions to 10000 entries.
+22:25:56.932 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:56,930 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for offlineSessions to 10000 entries.
+22:25:56.932 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:56,930 INFO  [org.keycloak.quarkus.runtime.storage.infinispan.CacheManagerFactory] (main) Persistent user sessions enabled and no memory limit found in configuration. Setting max entries for offlineClientSessions to 10000 entries.
+22:25:57.179 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:57,179 INFO  [org.infinispan.CONTAINER] (ForkJoinPool.commonPool-worker-1) ISPN000556: Starting user marshaller 'org.infinispan.commons.marshall.ImmutableProtoStreamMarshaller'
+22:25:57.706 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:57,705 INFO  [org.keycloak.connections.infinispan.DefaultInfinispanConnectionProviderFactory] (main) Node name: node_656949, Site name: null
+22:25:58.383 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:25:58,382 INFO  [org.keycloak.quarkus.runtime.storage.database.liquibase.QuarkusJpaUpdaterProvider] (main) Initializing database schema. Using changelog META-INF/jpa-changelog-master.xml
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: UPDATE SUMMARY
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Run:                        144
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Previously run:               0
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Filtered out:                 0
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: -------------------------------
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: Total change sets:          144
+22:26:00.096 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 
+22:26:00.102 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:00,102 WARN  [io.agroal.pool] (main) Datasource '<default>': JDBC resources leaked: 1 ResultSet(s) and 0 Statement(s)
+22:26:00.487 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:00,486 INFO  [org.keycloak.broker.provider.AbstractIdentityProviderMapper] (main) Registering class org.keycloak.broker.provider.mappersync.ConfigSyncEventListener
+22:26:00.675 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:00,514 INFO  [org.keycloak.exportimport.dir.DirImportProvider] (main) Importing from directory /opt/keycloak/bin/../data/import
+22:26:00.675 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:00,518 INFO  [org.keycloak.services] (main) KC-SERVICES0050: Initializing master realm
+22:26:01.516 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:01,516 INFO  [org.keycloak.services] (main) KC-SERVICES0030: Full model import requested. Strategy: OVERWRITE_EXISTING
+22:26:02.655 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,655 INFO  [org.keycloak.exportimport.util.ImportUtils] (main) Realm 'raiji' imported
+22:26:02.678 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,678 INFO  [org.keycloak.services] (main) KC-SERVICES0032: Import finished successfully
+22:26:02.736 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,736 INFO  [org.keycloak.services] (main) KC-SERVICES0077: Created temporary admin user with username admin
+22:26:02.770 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,769 WARN  [io.agroal.pool] (main) Datasource '<default>': JDBC resources leaked: 1 ResultSet(s) and 0 Statement(s)
+22:26:02.850 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,849 INFO  [io.quarkus] (main) Keycloak 26.0.5 on JVM (powered by Quarkus 3.15.1) started in 8.351s. Listening on: http://0.0.0.0:8080. Management interface listening on http://0.0.0.0:9000.
+22:26:02.850 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,849 INFO  [io.quarkus] (main) Profile dev activated. 
+22:26:02.850 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,849 INFO  [io.quarkus] (main) Installed features: [agroal, cdi, hibernate-orm, jdbc-h2, keycloak, narayana-jta, opentelemetry, reactive-routes, rest, rest-jackson, smallrye-context-propagation, smallrye-health, vertx]
+22:26:02.854 [docker-java-stream-1752988475] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- STDOUT: 2026-11-30 01:26:02,854 WARN  [org.keycloak.quarkus.runtime.KeycloakMain] (main) Running the server in development mode. DO NOT use this configuration in production.
+22:26:03.746 [main] INFO tc.quay.io/keycloak/keycloak:26.0.5 -- Container quay.io/keycloak/keycloak:26.0.5 started in PT23.852131115S
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-29T22:26:04.103-03:00  INFO 205684 --- [raiji] [           main] com.raiji.it.JornadaCompletaE2EIT        : Starting JornadaCompletaE2EIT using Java 21.0.13.1 with PID 205684 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app)
+2026-11-29T22:26:04.105-03:00  INFO 205684 --- [raiji] [           main] com.raiji.it.JornadaCompletaE2EIT        : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T22:26:05.802-03:00  INFO 205684 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T22:26:05.878-03:00  INFO 205684 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 66 ms. Found 15 JPA repository interfaces.
+2026-11-29T22:26:06.782-03:00  INFO 205684 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-29T22:26:06.925-03:00  INFO 205684 --- [raiji] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T22:26:06.926-03:00  INFO 205684 --- [raiji] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-11-29T22:26:06.966-03:00  INFO 205684 --- [raiji] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-29T22:26:06.966-03:00  INFO 205684 --- [raiji] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2543 ms
+2026-11-29T22:26:07.350-03:00  INFO 205684 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-29T22:26:07.656-03:00  INFO 205684 --- [raiji] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@37a98c77
+2026-11-29T22:26:07.658-03:00  INFO 205684 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-29T22:26:07.696-03:00  INFO 205684 --- [raiji] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32769/raiji_app?loggerLevel=OFF (PostgreSQL 17.11)
+2026-11-29T22:26:07.746-03:00  INFO 205684 --- [raiji] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-11-29T22:26:07.750-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 26 migrations (execution time 00:00.028s)
+2026-11-29T22:26:07.778-03:00  INFO 205684 --- [raiji] [           main] org.flywaydb.core.Flyway                 : All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended.
+2026-11-29T22:26:07.782-03:00  INFO 205684 --- [raiji] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-11-29T22:26:07.834-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-11-29T22:26:07.845-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - create users schema"
+2026-11-29T22:26:07.886-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - create rides schema"
+2026-11-29T22:26:07.911-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "3 - create deliveries schema"
+2026-11-29T22:26:07.932-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "5 - migrate to keycloak ids"
+2026-11-29T22:26:07.935-03:00  INFO 205684 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: table "user_profiles" does not exist, skipping
+2026-11-29T22:26:07.935-03:00  INFO 205684 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: table "users" does not exist, skipping
+2026-11-29T22:26:07.986-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "6 - create user business profiles"
+2026-11-29T22:26:07.996-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "7 - create notifications"
+2026-11-29T22:26:08.009-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "8 - create baggage"
+2026-11-29T22:26:08.022-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "9 - add baggage weight"
+2026-11-29T22:26:08.024-03:00  INFO 205684 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: constraint "chk_baggage_weight" of relation "baggage" does not exist, skipping
+2026-11-29T22:26:08.031-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "10 - add ride passenger cancellation"
+2026-11-29T22:26:08.037-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "11 - add payment intent id"
+2026-11-29T22:26:08.048-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "12 - create audit log"
+2026-11-29T22:26:08.059-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "13 - enable postgis"
+2026-11-29T22:26:08.060-03:00  WARN 205684 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: extension "postgis" already exists, skipping (SQL State: 42710 - Error Code: 0)
+2026-11-29T22:26:08.066-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "14 - create ride intents"
+2026-11-29T22:26:08.088-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "15 - fix ride intent state columns"
+2026-11-29T22:26:08.099-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "16 - add notification audience"
+2026-11-29T22:26:08.106-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "17 - create driver applications"
+2026-11-29T22:26:08.116-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "18 - add ride platform fee"
+2026-11-29T22:26:08.125-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "19 - rides geo lifecycle"
+2026-11-29T22:26:08.130-03:00  INFO 205684 --- [raiji] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : DB: constraint "chk_rides_visibility" of relation "rides" does not exist, skipping
+2026-11-29T22:26:08.144-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "20 - create companies"
+2026-11-29T22:26:08.164-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "21 - deliveries on rides"
+2026-11-29T22:26:08.203-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "22 - ride passenger payment status"
+2026-11-29T22:26:08.209-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "23 - delivery payment status"
+2026-11-29T22:26:08.217-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "24 - driver payouts"
+2026-11-29T22:26:08.230-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "25 - push devices"
+2026-11-29T22:26:08.237-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "26 - coupons rewards"
+2026-11-29T22:26:08.252-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "27 - board requests"
+2026-11-29T22:26:08.276-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 26 migrations to schema "public", now at version v27 (execution time 00:00.275s)
+2026-11-29T22:26:08.352-03:00  INFO 205684 --- [raiji] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T22:26:08.394-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+2026-11-29T22:26:08.402-03:00  INFO 205684 --- [raiji] [           main] o.h.spatial.integration.SpatialService   : HHH80000001: hibernate-spatial integration enabled : true
+2026-11-29T22:26:08.424-03:00  INFO 205684 --- [raiji] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T22:26:08.572-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 17.11
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T22:26:08.581-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T22:26:08.787-03:00  INFO 205684 --- [raiji] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T22:26:08.806-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T22:26:09.266-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000004: hibernate-spatial adding function contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T22:26:10.086-03:00  INFO 205684 --- [raiji] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T22:26:10.137-03:00  INFO 205684 --- [raiji] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T22:26:10.579-03:00  INFO 205684 --- [raiji] [           main] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29T22:26:11.240-03:00  WARN 205684 --- [raiji] [           main] c.r.u.d.DriverVerificationService        : Verificação de CNH SÓ PELA FOTO (sem SENATRAN): confere validade e nome, mas não a autenticidade nem suspensão/cassação.
+2026-11-29T22:26:12.249-03:00  INFO 205684 --- [raiji] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-29T22:26:12.850-03:00  INFO 205684 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 41437 (http) with context path '/'
+2026-11-29T22:26:12.863-03:00  INFO 205684 --- [raiji] [           main] com.raiji.it.JornadaCompletaE2EIT        : Started JornadaCompletaE2EIT in 9.09 seconds (process running for 45.095)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/pc/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.5/byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+  [CT-023] passo 1/6 — cadastro do usuário (Admin REST, HTTP 201)
+  [CT-023] passo 2/6 — login (password grant) → access_token
+  [CT-023] passo 3/6 — GET /api/me → identidade do usuário autenticado
+2026-11-29T22:26:16.509-03:00  INFO 205684 --- [raiji] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T22:26:16.509-03:00  INFO 205684 --- [raiji] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T22:26:16.511-03:00  INFO 205684 --- [raiji] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+  [CT-023] passo 4/6 — GET /api/users/me → 1º acesso, perfil ainda não configurado (RN20)
+  [CT-023] passo 5/6 — POST /api/users/me/profile → PASSENGER + PF (RN01/RF34)
+  [CT-023] passo 6/6 — novo login → token contém as roles sincronizadas (RF34)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 48.54 s -- in com.raiji.it.JornadaCompletaE2EIT
+[INFO] Running com.raiji.it.ReservaE2EIT
+2026-11-29T22:26:17.246-03:00  INFO 205684 --- [raiji] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.RaijiApplication for test class com.raiji.it.ReservaE2EIT
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-29T22:26:17.292-03:00  INFO 205684 --- [raiji] [           main] com.raiji.it.ReservaE2EIT                : Starting ReservaE2EIT using Java 21.0.13.1 with PID 205684 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app)
+2026-11-29T22:26:17.292-03:00  INFO 205684 --- [raiji] [           main] com.raiji.it.ReservaE2EIT                : No active profile set, falling back to 1 default profile: "default"
+2026-11-29T22:26:17.527-03:00  INFO 205684 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29T22:26:17.542-03:00  INFO 205684 --- [raiji] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 13 ms. Found 15 JPA repository interfaces.
+2026-11-29T22:26:17.644-03:00  INFO 205684 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-11-29T22:26:17.645-03:00  INFO 205684 --- [raiji] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-29T22:26:17.645-03:00  INFO 205684 --- [raiji] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.41]
+2026-11-29T22:26:17.655-03:00  INFO 205684 --- [raiji] [           main] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring embedded WebApplicationContext
+2026-11-29T22:26:17.655-03:00  INFO 205684 --- [raiji] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 361 ms
+2026-11-29T22:26:17.721-03:00  INFO 205684 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-11-29T22:26:17.739-03:00  INFO 205684 --- [raiji] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection org.postgresql.jdbc.PgConnection@da41d4a
+2026-11-29T22:26:17.739-03:00  INFO 205684 --- [raiji] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-11-29T22:26:17.740-03:00  INFO 205684 --- [raiji] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:32769/raiji_app?loggerLevel=OFF (PostgreSQL 17.11)
+2026-11-29T22:26:17.759-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 26 migrations (execution time 00:00.011s)
+2026-11-29T22:26:17.773-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": 27
+2026-11-29T22:26:17.774-03:00  INFO 205684 --- [raiji] [           main] o.f.core.internal.command.DbMigrate      : Schema "public" is up to date. No migration necessary.
+2026-11-29T22:26:17.796-03:00  INFO 205684 --- [raiji] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-29T22:26:17.798-03:00  INFO 205684 --- [raiji] [           main] o.h.spatial.integration.SpatialService   : HHH80000001: hibernate-spatial integration enabled : true
+2026-11-29T22:26:17.799-03:00  INFO 205684 --- [raiji] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-29T22:26:17.806-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-2)']
+	Database driver: undefined/unknown
+	Database version: 17.11
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29T22:26:17.806-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T22:26:17.811-03:00  INFO 205684 --- [raiji] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29T22:26:17.811-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000003: hibernate-spatial adding type contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T22:26:17.908-03:00  INFO 205684 --- [raiji] [           main] org.hibernate.spatial                    : HHH80000004: hibernate-spatial adding function contributions from : org.hibernate.spatial.dialect.postgis.PostgisDialectContributor
+2026-11-29T22:26:17.960-03:00  INFO 205684 --- [raiji] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29T22:26:17.984-03:00  INFO 205684 --- [raiji] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29T22:26:18.058-03:00  WARN 205684 --- [raiji] [           main] c.r.u.d.DriverVerificationService        : Verificação de CNH SÓ PELA FOTO (sem SENATRAN): confere validade e nome, mas não a autenticidade nem suspensão/cassação.
+2026-11-29T22:26:18.344-03:00  INFO 205684 --- [raiji] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-29T22:26:18.458-03:00  INFO 205684 --- [raiji] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 43905 (http) with context path '/'
+2026-11-29T22:26:18.462-03:00  INFO 205684 --- [raiji] [           main] com.raiji.it.ReservaE2EIT                : Started ReservaE2EIT in 1.212 seconds (process running for 50.694)
+2026-11-29T22:26:18.673-03:00  INFO 205684 --- [raiji] [o-auto-2-exec-1] o.a.c.c.C.[Tomcat-1].[localhost].[/]     : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-29T22:26:18.673-03:00  INFO 205684 --- [raiji] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-29T22:26:18.674-03:00  INFO 205684 --- [raiji] [o-auto-2-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+2026-11-29T22:26:19.244-03:00  INFO 205684 --- [raiji] [         task-1] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T22:26:19.245-03:00  INFO 205684 --- [raiji] [         task-1] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 5ebaebda-5ba5-487c-b8ef-99f3b35b1234): campos [categoria, cpf, nome, registro]
+2026-11-29T22:26:19.259-03:00  INFO 205684 --- [raiji] [         task-1] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 5ebaebda-5ba5-487c-b8ef-99f3b35b1234): REJECTED
+  [S2-07] passo 1 — cadastro do motorista e do passageiro no Keycloak
+2026-11-29T22:26:19.627-03:00  INFO 205684 --- [raiji] [         task-2] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T22:26:19.627-03:00  INFO 205684 --- [raiji] [         task-2] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido fa682e7a-f896-4df8-ac1c-ddf0c3775c19): campos [categoria, cpf, nome, registro]
+2026-11-29T22:26:19.631-03:00  INFO 205684 --- [raiji] [         task-2] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido fa682e7a-f896-4df8-ac1c-ddf0c3775c19): REJECTED
+2026-11-29T22:26:20.002-03:00  INFO 205684 --- [raiji] [         task-3] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T22:26:20.002-03:00  INFO 205684 --- [raiji] [         task-3] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido b2606b1e-9907-40a7-bb87-30c13b3c9cfa): campos [categoria, cpf, nome, registro]
+2026-11-29T22:26:20.005-03:00  INFO 205684 --- [raiji] [         task-3] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido b2606b1e-9907-40a7-bb87-30c13b3c9cfa): REJECTED
+2026-11-29T22:26:20.381-03:00  INFO 205684 --- [raiji] [         task-4] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T22:26:20.381-03:00  INFO 205684 --- [raiji] [         task-4] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 99c7e195-2632-4fbb-bedf-812c0888e681): campos [categoria, cpf, nome, registro]
+2026-11-29T22:26:20.383-03:00  INFO 205684 --- [raiji] [         task-4] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 99c7e195-2632-4fbb-bedf-812c0888e681): REJECTED
+2026-11-29T22:26:20.732-03:00  INFO 205684 --- [raiji] [         task-5] c.r.u.d.InfosimplesClient                : Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+2026-11-29T22:26:20.732-03:00  INFO 205684 --- [raiji] [         task-5] c.r.u.d.DriverVerificationService        : Leitura da CNH (pedido 388cf68f-9891-46c0-8cea-8af4de940ee1): campos [categoria, cpf, nome, registro]
+2026-11-29T22:26:20.735-03:00  INFO 205684 --- [raiji] [         task-5] c.r.u.d.DriverVerificationService        : Verificação da CNH (pedido 388cf68f-9891-46c0-8cea-8af4de940ee1): REJECTED
+[ERROR] Tests run: 5, Failures: 5, Errors: 0, Skipped: 0, Time elapsed: 3.609 s <<< FAILURE! -- in com.raiji.it.ReservaE2EIT
+[ERROR] com.raiji.it.ReservaE2EIT.estornoEmCaronaGratuitaNaoChamaStripe -- Time elapsed: 0.891 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.estornoEmCaronaGratuitaNaoChamaStripe(ReservaE2EIT.java:546)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.fluxoFelizReservaPontaAPonta -- Time elapsed: 0.391 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.fluxoFelizReservaPontaAPonta(ReservaE2EIT.java:304)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.cancelamentoAposInicioRetorna409 -- Time elapsed: 0.371 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.cancelamentoAposInicioRetorna409(ReservaE2EIT.java:494)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.aceiteEmCaronaLotadaRetorna409 -- Time elapsed: 0.377 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.aceiteEmCaronaLotadaRetorna409(ReservaE2EIT.java:443)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[ERROR] com.raiji.it.ReservaE2EIT.solicitacaoSemBagagemEhAceita -- Time elapsed: 0.349 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: 
+
+expected: "APPROVED"
+ but was: "REJECTED"
+	at com.raiji.it.ReservaE2EIT.cadastrarAtor(ReservaE2EIT.java:156)
+	at com.raiji.it.ReservaE2EIT.cadastrarMotorista(ReservaE2EIT.java:170)
+	at com.raiji.it.ReservaE2EIT.solicitacaoSemBagagemEhAceita(ReservaE2EIT.java:419)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ReservaE2EIT.aceiteEmCaronaLotadaRetorna409:443->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.cancelamentoAposInicioRetorna409:494->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.estornoEmCaronaGratuitaNaoChamaStripe:546->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.fluxoFelizReservaPontaAPonta:304->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[ERROR]   ReservaE2EIT.solicitacaoSemBagagemEhAceita:419->cadastrarMotorista:170->cadastrarAtor:156 
+expected: "APPROVED"
+ but was: "REJECTED"
+[INFO] 
+[ERROR] Tests run: 6, Failures: 5, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.5.3:integration-test (testes-api-e2e) @ raiji-app ---
+[INFO] Skipping execution of surefire because it has already been run for this configuration
+[INFO] 
+[INFO] --- maven-failsafe-plugin:3.5.3:verify (default) @ raiji-app ---
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Raiji :: Parent 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] Raiji :: Parent .................................... SUCCESS [  0.001 s]
+[INFO] Raiji :: Common .................................... SUCCESS [  0.970 s]
+[INFO] Raiji :: Security .................................. SUCCESS [  0.773 s]
+[INFO] Raiji :: Users ..................................... SUCCESS [  2.159 s]
+[INFO] Raiji :: Rides ..................................... SUCCESS [  1.860 s]
+[INFO] Raiji :: Deliveries ................................ SUCCESS [  1.096 s]
+[INFO] Raiji :: App ....................................... FAILURE [ 56.820 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:03 min
+[INFO] Finished at: 2026-11-29T22:26:21-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.5.3:verify (default) on project raiji-app: There are test failures.
+[ERROR] 
+[ERROR] See /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-app/target/failsafe-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :raiji-app

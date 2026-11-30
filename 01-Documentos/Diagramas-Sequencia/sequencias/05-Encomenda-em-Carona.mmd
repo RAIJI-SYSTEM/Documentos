@@ -1,0 +1,65 @@
+sequenceDiagram
+  actor S as Remetente / Empresa
+  actor D as Motorista
+  actor RCP as Destinatário
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+  participant ST@{ "type": "control" } as Stripe
+
+  S->>F: POST /api/raiji/rides/{rideId}/deliveries
+  F->>K: POST /api/rides/{rideId}/deliveries
+  K->>M: encaminha com JWT
+  M->>DB: valida carona CARGO/MIXED e capacidade
+  M->>DB: INSERT delivery PENDING com pickupCode e keyword
+  M->>R: DELIVERY_REQUEST
+  R->>FCM: push para o motorista
+  FCM-->>D: nova encomenda
+  M-->>S: 201 PENDING
+
+  D->>F: PATCH /api/raiji/rides/{rideId}/deliveries/{id} accept
+  F->>K: PATCH /api/rides/{rideId}/deliveries/{id}
+  K->>M: encaminha
+  M->>DB: delivery CONFIRMED
+  M->>R: DELIVERY_ACCEPTED
+  R->>FCM: push para o remetente
+  FCM-->>S: encomenda aceita
+
+  S->>F: POST /api/deliveries/{id}/payment
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>ST: PaymentIntent com idempotência delivery:{id}
+  ST-->>M: clientSecret
+  S->>ST: confirma cartão ou Pix
+  ST-->>M: webhook ou consulta confirma PAID
+  M->>DB: payment_status PAID
+  M->>R: DELIVERY_PAYMENT_RECEIVED
+  R->>FCM: push para o motorista
+
+  D->>F: POST /api/deliveries/{id}/pickup com código de 4 dígitos
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida pickupCode e marca IN_TRANSIT
+  M-->>S: encomenda coletada
+
+  D->>RCP: solicita a palavra-chave de entrega
+  RCP-->>D: informa a palavra-chave
+  D->>F: POST /api/deliveries/{id}/deliver com keyword
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: valida keyword e marca DELIVERED
+  M-->>S: encomenda entregue
+  Note over M,DB: DELIVERED + PAID entra no saldo de repasse do motorista
+
+  alt Cancelamento antes da coleta
+    S->>F: POST /api/deliveries/{id}/cancel
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>ST: Refund
+    M->>DB: CANCELLED e REFUNDED
+  else Depois da coleta
+    M-->>S: 409 — não há cancelamento pelo app
+  end

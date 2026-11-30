@@ -1,0 +1,65 @@
+sequenceDiagram
+  actor E as Membro da Empresa
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant KC@{ "type": "control" } as Keycloak
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+  participant ST@{ "type": "control" } as Stripe
+
+  E->>F: POST /api/companies/{companyId}/freight-requests
+  F->>K: encaminha
+  K->>M: encaminha com JWT
+  M->>DB: valida CompanyMembership ACTIVE
+  M->>KC: consulta roles efetivas do membro
+  M->>DB: INSERT freight_requests OPEN
+  alt Frete direto
+    M->>R: FREIGHT_REQUEST para o motorista alvo
+    R->>FCM: push
+    FCM-->>D: frete direto
+  else Frete público
+    Note over M,DB: motoristas consultam /for-me ou /nearby
+  end
+
+  D->>F: GET /api/freight-requests/nearby?lat=...&lng=...
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>DB: consulta fretes públicos abertos
+  DB-->>M: resultados
+  M-->>D: lista de fretes
+
+  alt Frete direto
+    D->>F: POST /api/freight-requests/{id}/accept
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>M: FreightService.acceptDirect
+  else Frete público
+    D->>F: POST /api/freight-requests/{id}/offers
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>DB: INSERT freight_offers PENDING
+    M->>R: FREIGHT_OFFER
+    R->>FCM: push para a empresa
+    E->>F: POST /api/freight-requests/{id}/offers/{offerId}/accept
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>M: FreightService.acceptOffer
+  end
+
+  M->>M: fechar frete
+  M->>DB: cria Ride CARGO privada
+  M->>DB: cria Delivery CONFIRMED com códigos
+  M->>DB: freight_request ACCEPTED e outras ofertas DECLINED
+  M->>R: FREIGHT_ACCEPTED
+  R->>FCM: push para empresa e motorista
+
+  E->>F: POST /api/deliveries/{id}/payment
+  F->>K: encaminha
+  K->>M: encaminha
+  M->>ST: PaymentIntent delivery:{id}
+  ST-->>M: clientSecret
+  E->>ST: confirma pagamento
+  Note over D,ST: coleta e entrega seguem a sequência 05

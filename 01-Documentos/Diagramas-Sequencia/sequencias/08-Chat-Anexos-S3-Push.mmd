@@ -1,0 +1,49 @@
+sequenceDiagram
+  actor A as Usuário A
+  actor B as Usuário B
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant CH@{ "type": "control" } as Chat
+  participant MGO@{ "type": "database" } as MongoDB
+  participant S3@{ "type": "collections" } as S3 / RustFS
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant M@{ "type": "control" } as Monolito
+  participant FCM@{ "type": "control" } as Firebase FCM
+
+  A->>F: POST /api/chat/conversations/direct
+  F->>K: POST /chat/conversations/direct
+  K->>CH: JWT validado
+  CH->>MGO: findOrCreateDirect + ConversationMember
+  MGO-->>CH: conversa e membros
+  CH-->>A: ConversationResponse
+
+  A->>F: POST /api/chat/conversations/{id}/attachments
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>CH: valida MIME, tamanho e tipo
+  CH->>MGO: INSERT PendingAttachment com TTL
+  CH->>S3: presigned POST
+  CH-->>A: URL, fields e expiração
+
+  A->>S3: upload direto do arquivo
+  S3-->>A: 204
+
+  A->>F: POST /api/chat/conversations/{id}/messages
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>S3: HeadObject para conferir tamanho
+  CH->>MGO: INSERT Message com anexos
+  CH->>MGO: DELETE PendingAttachment
+  CH->>R: message.created em raiji.chat
+  R->>M: fila monolith.chat-messages
+  M->>FCM: ChatMessagePush
+  FCM-->>B: push com título e prévia
+
+  B->>F: GET /api/chat/conversations/{id}/messages
+  F->>K: encaminha
+  K->>CH: encaminha
+  CH->>MGO: lista mensagens
+  CH->>S3: gera URLs assinadas de 15 min
+  CH-->>B: mensagens com URLs temporárias
+
+  Note over CH,MGO: anexos expiram em 24 h — grupos de carona expiram 3 dias após o fim

@@ -1,0 +1,69 @@
+sequenceDiagram
+  actor P as Passageiro
+  actor D as Motorista
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+  participant R@{ "type": "queue" } as RabbitMQ
+  participant FCM@{ "type": "control" } as Firebase FCM
+  participant ST@{ "type": "control" } as Stripe
+
+  P->>F: POST /api/raiji/rides/{id}/requests com bagagem e trecho
+  F->>K: POST /api/rides/{id}/requests
+  K->>M: encaminha com JWT
+  M->>DB: valida carona, assentos e capacidade
+  M->>DB: INSERT ride_passengers PENDING e baggage
+  M->>R: NotificationRequested RIDE_REQUEST
+  R->>FCM: push para o motorista
+  FCM-->>D: nova solicitação
+  M-->>P: 201 PENDING
+
+  D->>F: PATCH /api/raiji/rides/{id}/requests/{requestId} com ACCEPT
+  F->>K: PATCH /api/rides/{id}/requests/{requestId}
+  K->>M: encaminha
+  M->>DB: SELECT na carona com FOR UPDATE
+  M->>M: valida vaga, peso e volume
+  M->>DB: UPDATE CONFIRMED e available_seats menos 1
+  M->>R: RideDecisionEvent ACCEPT
+  R->>FCM: push de reserva aceita
+  FCM-->>P: reserva aceita
+  M-->>D: 200 CONFIRMED
+
+  P->>F: POST .../payment
+  F->>K: POST /api/rides/{id}/requests/{requestId}/payment
+  K->>M: encaminha
+  M->>M: calcula preço, desconto e cupom no servidor
+  M->>ST: cria PaymentIntent com idempotência ride-booking:{requestId}
+  ST-->>M: clientSecret
+  M-->>F: 200 PaymentResponse
+  F-->>P: clientSecret
+  P->>ST: Stripe.js confirma cartão ou Pix
+
+  alt Webhook do Stripe
+    ST->>K: POST /api/public/stripe/webhook
+    K->>M: evento assinado
+    M->>ST: consulta novamente o PaymentIntent
+    M->>DB: payment_status PAID
+  else Consulta do app
+    P->>F: GET .../payment
+    F->>K: GET .../payment
+    K->>M: encaminha
+    M->>ST: consulta PaymentIntent
+    M->>DB: payment_status PAID
+  end
+
+  M->>R: RIDE_PAYMENT_RECEIVED
+  R->>FCM: push para o motorista
+  FCM-->>D: pagamento recebido
+
+  alt Recusa ou cancelamento
+    D->>F: PATCH REJECT ou DELETE da reserva
+    F->>K: encaminha
+    K->>M: encaminha
+    M->>DB: ride_passengers CANCELLED
+    opt Reserva já paga
+      M->>ST: Refund
+      M->>DB: payment_status REFUNDED
+    end
+  end

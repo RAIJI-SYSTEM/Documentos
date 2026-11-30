@@ -1,0 +1,33 @@
+sequenceDiagram
+  actor D as Motorista
+  actor P as Passageiro
+  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
+  participant MB@{ "type": "control" } as Mapbox
+  participant K@{ "type": "boundary" } as Kong
+  participant M@{ "type": "control" } as Monolito
+  participant DB@{ "type": "database" } as PostgreSQL
+
+  D->>F: preenche origem, destino, horário, preço e veículo
+  F->>MB: geocoding e directions
+  MB-->>F: lugares e rota
+  F->>K: POST /api/raiji/rides
+  K->>M: POST /api/rides com JWT
+  M->>M: valida veículo, data, preço, vagas e CargoDetails
+  M->>DB: INSERT rides com status PLANNED
+  DB-->>M: carona criada
+  M-->>K: 201 RideResponse
+  K-->>F: 201
+  F-->>D: carona publicada
+
+  P->>F: busca origem, destino e data
+  F->>K: GET /api/raiji/rides/search?...
+  K->>M: GET /api/rides/search
+  M->>DB: consulta PostGIS por rota, raio e horário
+  DB-->>M: caronas compatíveis
+  M-->>K: resultados com preço e assentos
+  K-->>F: 200
+  F-->>P: ofertas encontradas
+
+  opt Viagem CARGO ou MIXED
+    Note over M,DB: a mesma publicação aceita encomendas e bagagem
+  end

@@ -1,0 +1,83 @@
+%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph modulos["Módulos Maven"]
+    APP["«component»<br/>raiji-app<br/>bootstrap Spring Boot<br/>MeController · ApiErrorHandler"]
+    SEC["«component»<br/>raiji-security<br/>SecurityConfig<br/>KeycloakAuthoritiesConverter<br/>JWT resource server · CORS"]
+    USERS["«component»<br/>raiji-users<br/>perfil · veículos · CNH<br/>empresas · Keycloak Admin<br/>Resend · BrasilAPI · S3"]
+    RIDES["«component»<br/>raiji-rides<br/>caronas · reservas · bagagem<br/>intenções · pagamentos · estornos<br/>repasses · notificações · push<br/>recompensas · chat sync"]
+    DELIV["«component»<br/>raiji-deliveries<br/>encomendas · mural · frete"]
+    COMMON["«component»<br/>raiji-common<br/>AuditableEntity · enums<br/>CargoDetails · Roles<br/>NotificationRequested"]
+  end
+
+  subgraph portas["Portas entre módulos"]
+    P1["«note»<br/>DriverActivityChecker<br/>users pergunta a rides"]
+    P2["«note»<br/>RidePackageBookings<br/>rides pergunta a deliveries"]
+    P3["«note»<br/>CompanyMembership<br/>deliveries consulta users"]
+    P4["«note»<br/>Payable<br/>rides e deliveries pagam igual"]
+  end
+
+  subgraph externos["Adapters externos"]
+    E1["«external system»<br/>Keycloak Admin API"]
+    E2["«external system»<br/>Stripe SDK"]
+    E3["«external system»<br/>Firebase Admin / FCM"]
+    E4["«external system»<br/>Infosimples"]
+    E5["«external system»<br/>BrasilAPI"]
+    E6["«external system»<br/>Resend"]
+    E7["«external system»<br/>S3 / RustFS"]
+    E8["«external system»<br/>RabbitMQ"]
+  end
+
+  APP --> SEC
+  APP --> USERS
+  APP --> RIDES
+  APP --> DELIV
+  SEC --> COMMON
+  USERS --> SEC
+  USERS --> COMMON
+  RIDES --> SEC
+  RIDES --> USERS
+  RIDES --> COMMON
+  DELIV --> SEC
+  DELIV --> USERS
+  DELIV --> RIDES
+  DELIV --> COMMON
+
+  USERS -.-> P1
+  P1 -.-> RIDES
+  RIDES -.-> P2
+  P2 -.-> DELIV
+  DELIV -.-> P3
+  P3 -.-> USERS
+  RIDES -.-> P4
+  DELIV -.-> P4
+
+  USERS --> E1
+  USERS --> E4
+  USERS --> E5
+  USERS --> E6
+  USERS --> E7
+  RIDES --> E2
+  RIDES --> E3
+  RIDES --> E7
+  RIDES --> E8
+  DELIV --> E2
+  DELIV --> E8
+
+  class APP,SEC,USERS,RIDES,DELIV,COMMON component
+  class P1,P2,P3,P4 note
+  class E1,E2,E3,E4,E5,E6,E7,E8 external
+
+  style modulos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563

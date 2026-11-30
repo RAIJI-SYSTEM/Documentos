@@ -1,0 +1,48 @@
+
+> raiji-app@0.1.0 lint
+> eslint
+
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/src/features/driver/components/DriverProfileScreen.tsx
+  22:41  warning  'validateCnh' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/stubs/next-image.tsx
+  5:10  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/stubs/next-script.tsx
+  2:32  warning  '_props' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/ui/components.test.tsx
+  1:10  warning  'act' is defined but never used        @typescript-eslint/no-unused-vars
+  3:15  warning  'ReactNode' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/ui/server.test.ts
+  22:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  22:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+  48:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  48:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/ui/services-core.test.ts
+   33:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+   33:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+   68:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+   68:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+   90:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+   90:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+  158:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  158:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/ui/services-mapbox.test.ts
+   43:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+   43:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+   96:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+   96:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+  118:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  118:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/pc/Documentos/integrador-raiji/FRONT-PWA/test/ui/services-messages.test.ts
+  243:36  warning  '_url' is defined but never used   @typescript-eslint/no-unused-vars
+  243:50  warning  '_init' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 25 problems (0 errors, 25 warnings)
+
