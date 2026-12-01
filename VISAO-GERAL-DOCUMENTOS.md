@@ -7413,7 +7413,7 @@ As 2 falhas ocorreram no encerramento forçado do processo
 
 # Parte XII — Diagramas (fontes Mermaid)
 
-As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, a página rola verticalmente e o quadro rola horizontalmente; clique na imagem para abrir em tamanho real.
+As imagens abaixo são a **renderização das fontes Mermaid**. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização. A fonte fica em um bloco recolhível; o link abre o PNG original.
 
 ## C4 completos (6)
 
@@ -7422,6 +7422,8 @@ As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada 
 ### C4-1. C4-Nivel-1-Contexto-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd`
+
+**Abrir em tamanho real:** [C4-1 — C4-Nivel-1-Contexto-Completo](VISAO-GERAL-DIAGRAMAS/c4-1.png)
 
 ![C4-1 — C4-Nivel-1-Contexto-Completo](VISAO-GERAL-DIAGRAMAS/c4-1.png)
 
@@ -7474,6 +7476,8 @@ C4Context
 ### C4-2. C4-Nivel-2-Containers-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd`
+
+**Abrir em tamanho real:** [C4-2 — C4-Nivel-2-Containers-Completo](VISAO-GERAL-DIAGRAMAS/c4-2.png)
 
 ![C4-2 — C4-Nivel-2-Containers-Completo](VISAO-GERAL-DIAGRAMAS/c4-2.png)
 
@@ -7586,6 +7590,8 @@ C4Container
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd`
 
+**Abrir em tamanho real:** [C4-3 — C4-Nivel-3-Componentes-Completo](VISAO-GERAL-DIAGRAMAS/c4-3.png)
+
 ![C4-3 — C4-Nivel-3-Componentes-Completo](VISAO-GERAL-DIAGRAMAS/c4-3.png)
 
 <details>
@@ -7696,6 +7702,8 @@ C4Component
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd`
 
+**Abrir em tamanho real:** [C4-4 — C4-Nivel-4-Codigo-Completo](VISAO-GERAL-DIAGRAMAS/c4-4.png)
+
 ![C4-4 — C4-Nivel-4-Codigo-Completo](VISAO-GERAL-DIAGRAMAS/c4-4.png)
 
 <details>
@@ -7780,6 +7788,8 @@ flowchart LR
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd`
 
+**Abrir em tamanho real:** [C4-5 — C4-Dinamicas-Completo](VISAO-GERAL-DIAGRAMAS/c4-5.png)
+
 ![C4-5 — C4-Dinamicas-Completo](VISAO-GERAL-DIAGRAMAS/c4-5.png)
 
 <details>
@@ -7839,6 +7849,8 @@ flowchart TB
 ### C4-6. C4-Implantacao-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Implantacao-Completo.mmd`
+
+**Abrir em tamanho real:** [C4-6 — C4-Implantacao-Completo](VISAO-GERAL-DIAGRAMAS/c4-6.png)
 
 ![C4-6 — C4-Implantacao-Completo](VISAO-GERAL-DIAGRAMAS/c4-6.png)
 
@@ -7938,6 +7950,8 @@ C4Deployment
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd`
 
+**Abrir em tamanho real:** [SEQ-1 — 01-Login-OIDC-PKCE](VISAO-GERAL-DIAGRAMAS/seq-1.png)
+
 ![SEQ-1 — 01-Login-OIDC-PKCE](VISAO-GERAL-DIAGRAMAS/seq-1.png)
 
 <details>
@@ -7985,6 +7999,8 @@ sequenceDiagram
 ### SEQ-2. 02-Publicacao-Busca-Carona
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd`
+
+**Abrir em tamanho real:** [SEQ-2 — 02-Publicacao-Busca-Carona](VISAO-GERAL-DIAGRAMAS/seq-2.png)
 
 ![SEQ-2 — 02-Publicacao-Busca-Carona](VISAO-GERAL-DIAGRAMAS/seq-2.png)
 
@@ -8036,6 +8052,8 @@ sequenceDiagram
 ### SEQ-3. 03-Reserva-Aceite-Pagamento
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd`
+
+**Abrir em tamanho real:** [SEQ-3 — 03-Reserva-Aceite-Pagamento](VISAO-GERAL-DIAGRAMAS/seq-3.png)
 
 ![SEQ-3 — 03-Reserva-Aceite-Pagamento](VISAO-GERAL-DIAGRAMAS/seq-3.png)
 
@@ -8124,6 +8142,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd`
 
+**Abrir em tamanho real:** [SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push](VISAO-GERAL-DIAGRAMAS/seq-4.png)
+
 ![SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push](VISAO-GERAL-DIAGRAMAS/seq-4.png)
 
 <details>
@@ -8178,6 +8198,8 @@ sequenceDiagram
 ### SEQ-5. 05-Encomenda-em-Carona
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd`
+
+**Abrir em tamanho real:** [SEQ-5 — 05-Encomenda-em-Carona](VISAO-GERAL-DIAGRAMAS/seq-5.png)
 
 ![SEQ-5 — 05-Encomenda-em-Carona](VISAO-GERAL-DIAGRAMAS/seq-5.png)
 
@@ -8262,6 +8284,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd`
 
+**Abrir em tamanho real:** [SEQ-6 — 06-Mural-da-Regiao](VISAO-GERAL-DIAGRAMAS/seq-6.png)
+
 ![SEQ-6 — 06-Mural-da-Regiao](VISAO-GERAL-DIAGRAMAS/seq-6.png)
 
 <details>
@@ -8330,6 +8354,8 @@ sequenceDiagram
 ### SEQ-7. 07-Frete-Empresa
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd`
+
+**Abrir em tamanho real:** [SEQ-7 — 07-Frete-Empresa](VISAO-GERAL-DIAGRAMAS/seq-7.png)
 
 ![SEQ-7 — 07-Frete-Empresa](VISAO-GERAL-DIAGRAMAS/seq-7.png)
 
@@ -8414,6 +8440,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd`
 
+**Abrir em tamanho real:** [SEQ-8 — 08-Chat-Anexos-S3-Push](VISAO-GERAL-DIAGRAMAS/seq-8.png)
+
 ![SEQ-8 — 08-Chat-Anexos-S3-Push](VISAO-GERAL-DIAGRAMAS/seq-8.png)
 
 <details>
@@ -8481,6 +8509,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd`
 
+**Abrir em tamanho real:** [SEQ-9 — 09-CNH-Role-Driver](VISAO-GERAL-DIAGRAMAS/seq-9.png)
+
 ![SEQ-9 — 09-CNH-Role-Driver](VISAO-GERAL-DIAGRAMAS/seq-9.png)
 
 <details>
@@ -8546,6 +8576,8 @@ sequenceDiagram
 ### SEQ-10. 10-Empresa-CNPJ-Convite
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd`
+
+**Abrir em tamanho real:** [SEQ-10 — 10-Empresa-CNPJ-Convite](VISAO-GERAL-DIAGRAMAS/seq-10.png)
 
 ![SEQ-10 — 10-Empresa-CNPJ-Convite](VISAO-GERAL-DIAGRAMAS/seq-10.png)
 
@@ -8618,6 +8650,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/11-Estorno.mmd`
 
+**Abrir em tamanho real:** [SEQ-11 — 11-Estorno](VISAO-GERAL-DIAGRAMAS/seq-11.png)
+
 ![SEQ-11 — 11-Estorno](VISAO-GERAL-DIAGRAMAS/seq-11.png)
 
 <details>
@@ -8665,6 +8699,8 @@ sequenceDiagram
 ### SEQ-12. 12-Repasse-Motorista
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd`
+
+**Abrir em tamanho real:** [SEQ-12 — 12-Repasse-Motorista](VISAO-GERAL-DIAGRAMAS/seq-12.png)
 
 ![SEQ-12 — 12-Repasse-Motorista](VISAO-GERAL-DIAGRAMAS/seq-12.png)
 
@@ -8722,6 +8758,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd`
 
+**Abrir em tamanho real:** [SEQ-13 — 13-Exclusao-Usuario](VISAO-GERAL-DIAGRAMAS/seq-13.png)
+
 ![SEQ-13 — 13-Exclusao-Usuario](VISAO-GERAL-DIAGRAMAS/seq-13.png)
 
 <details>
@@ -8767,6 +8805,8 @@ sequenceDiagram
 ### SEQ-14. 14-CI-CD-Deploy
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd`
+
+**Abrir em tamanho real:** [SEQ-14 — 14-CI-CD-Deploy](VISAO-GERAL-DIAGRAMAS/seq-14.png)
 
 ![SEQ-14 — 14-CI-CD-Deploy](VISAO-GERAL-DIAGRAMAS/seq-14.png)
 
@@ -8822,6 +8862,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd`
 
+**Abrir em tamanho real:** [SEQ-15 — 15-Observabilidade](VISAO-GERAL-DIAGRAMAS/seq-15.png)
+
 ![SEQ-15 — 15-Observabilidade](VISAO-GERAL-DIAGRAMAS/seq-15.png)
 
 <details>
@@ -8870,6 +8912,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd`
 
+**Abrir em tamanho real:** [SEQ-16 — 16-Cadastro-User-Created](VISAO-GERAL-DIAGRAMAS/seq-16.png)
+
 ![SEQ-16 — 16-Cadastro-User-Created](VISAO-GERAL-DIAGRAMAS/seq-16.png)
 
 <details>
@@ -8914,6 +8958,8 @@ sequenceDiagram
 ### SEQ-17. 17-Perfil-Tipo-Conta-Driver
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd`
+
+**Abrir em tamanho real:** [SEQ-17 — 17-Perfil-Tipo-Conta-Driver](VISAO-GERAL-DIAGRAMAS/seq-17.png)
 
 ![SEQ-17 — 17-Perfil-Tipo-Conta-Driver](VISAO-GERAL-DIAGRAMAS/seq-17.png)
 
@@ -8983,6 +9029,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd`
 
+**Abrir em tamanho real:** [SEQ-18 — 18-Veiculos-Codigo-Motorista](VISAO-GERAL-DIAGRAMAS/seq-18.png)
+
 ![SEQ-18 — 18-Veiculos-Codigo-Motorista](VISAO-GERAL-DIAGRAMAS/seq-18.png)
 
 <details>
@@ -9051,6 +9099,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd`
 
+**Abrir em tamanho real:** [SEQ-19 — 19-Intencoes-Viagem](VISAO-GERAL-DIAGRAMAS/seq-19.png)
+
 ![SEQ-19 — 19-Intencoes-Viagem](VISAO-GERAL-DIAGRAMAS/seq-19.png)
 
 <details>
@@ -9110,6 +9160,8 @@ sequenceDiagram
 ### SEQ-20. 20-Gestao-Carona
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd`
+
+**Abrir em tamanho real:** [SEQ-20 — 20-Gestao-Carona](VISAO-GERAL-DIAGRAMAS/seq-20.png)
 
 ![SEQ-20 — 20-Gestao-Carona](VISAO-GERAL-DIAGRAMAS/seq-20.png)
 
@@ -9192,6 +9244,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd`
 
+**Abrir em tamanho real:** [SEQ-21 — 21-Bagagem-Alteracao](VISAO-GERAL-DIAGRAMAS/seq-21.png)
+
 ![SEQ-21 — 21-Bagagem-Alteracao](VISAO-GERAL-DIAGRAMAS/seq-21.png)
 
 <details>
@@ -9257,6 +9311,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd`
 
+**Abrir em tamanho real:** [SEQ-22 — 22-Encomendas-Leitura](VISAO-GERAL-DIAGRAMAS/seq-22.png)
+
 ![SEQ-22 — 22-Encomendas-Leitura](VISAO-GERAL-DIAGRAMAS/seq-22.png)
 
 <details>
@@ -9311,6 +9367,8 @@ sequenceDiagram
 ### SEQ-23. 23-Mural-Frete-Cancelamentos
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd`
+
+**Abrir em tamanho real:** [SEQ-23 — 23-Mural-Frete-Cancelamentos](VISAO-GERAL-DIAGRAMAS/seq-23.png)
 
 ![SEQ-23 — 23-Mural-Frete-Cancelamentos](VISAO-GERAL-DIAGRAMAS/seq-23.png)
 
@@ -9393,6 +9451,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd`
 
+**Abrir em tamanho real:** [SEQ-24 — 24-Notificacoes-Push](VISAO-GERAL-DIAGRAMAS/seq-24.png)
+
 ![SEQ-24 — 24-Notificacoes-Push](VISAO-GERAL-DIAGRAMAS/seq-24.png)
 
 <details>
@@ -9467,6 +9527,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd`
 
+**Abrir em tamanho real:** [SEQ-25 — 25-Recompensas-Cupons](VISAO-GERAL-DIAGRAMAS/seq-25.png)
+
 ![SEQ-25 — 25-Recompensas-Cupons](VISAO-GERAL-DIAGRAMAS/seq-25.png)
 
 <details>
@@ -9532,6 +9594,8 @@ sequenceDiagram
 ### SEQ-26. 26-Chat-Gestao
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd`
+
+**Abrir em tamanho real:** [SEQ-26 — 26-Chat-Gestao](VISAO-GERAL-DIAGRAMAS/seq-26.png)
 
 ![SEQ-26 — 26-Chat-Gestao](VISAO-GERAL-DIAGRAMAS/seq-26.png)
 
@@ -9619,6 +9683,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd`
 
+**Abrir em tamanho real:** [SEQ-27 — 27-Empresa-Membros](VISAO-GERAL-DIAGRAMAS/seq-27.png)
+
 ![SEQ-27 — 27-Empresa-Membros](VISAO-GERAL-DIAGRAMAS/seq-27.png)
 
 <details>
@@ -9689,6 +9755,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd`
 
+**Abrir em tamanho real:** [SEQ-28 — 28-Scheduler-Startup](VISAO-GERAL-DIAGRAMAS/seq-28.png)
+
 ![SEQ-28 — 28-Scheduler-Startup](VISAO-GERAL-DIAGRAMAS/seq-28.png)
 
 <details>
@@ -9745,6 +9813,8 @@ sequenceDiagram
 ### SEQ-29. 29-RabbitMQ-DLQ-Reconexao
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd`
+
+**Abrir em tamanho real:** [SEQ-29 — 29-RabbitMQ-DLQ-Reconexao](VISAO-GERAL-DIAGRAMAS/seq-29.png)
 
 ![SEQ-29 — 29-RabbitMQ-DLQ-Reconexao](VISAO-GERAL-DIAGRAMAS/seq-29.png)
 
@@ -9803,6 +9873,8 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd`
 
+**Abrir em tamanho real:** [SEQ-30 — 30-Sessao-Refresh-Logout](VISAO-GERAL-DIAGRAMAS/seq-30.png)
+
 ![SEQ-30 — 30-Sessao-Refresh-Logout](VISAO-GERAL-DIAGRAMAS/seq-30.png)
 
 <details>
@@ -9852,6 +9924,8 @@ sequenceDiagram
 ### SEQ-31. 31-Consultas-Caronas
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd`
+
+**Abrir em tamanho real:** [SEQ-31 — 31-Consultas-Caronas](VISAO-GERAL-DIAGRAMAS/seq-31.png)
 
 ![SEQ-31 — 31-Consultas-Caronas](VISAO-GERAL-DIAGRAMAS/seq-31.png)
 
@@ -9918,9 +9992,7 @@ sequenceDiagram
 
 **Abrir em tamanho real:** [ER-1 — modelo-er-completo](VISAO-GERAL-DIAGRAMAS/er-1.png)
 
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-1.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-1.png" alt="ER-1 — modelo-er-completo" width="2600"></a>
-</div>
+![ER-1 — modelo-er-completo](VISAO-GERAL-DIAGRAMAS/er-1.png)
 
 <details>
 <summary>Fonte Mermaid</summary>
@@ -10192,9 +10264,7 @@ erDiagram
 
 **Abrir em tamanho real:** [ER-2 — er-postgres-caronas-dinheiro](VISAO-GERAL-DIAGRAMAS/er-2.png)
 
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-2.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-2.png" alt="ER-2 — er-postgres-caronas-dinheiro" width="2600"></a>
-</div>
+![ER-2 — er-postgres-caronas-dinheiro](VISAO-GERAL-DIAGRAMAS/er-2.png)
 
 <details>
 <summary>Fonte Mermaid</summary>
@@ -10401,9 +10471,7 @@ erDiagram
 
 **Abrir em tamanho real:** [ER-3 — er-postgres-empresas-entregas](VISAO-GERAL-DIAGRAMAS/er-3.png)
 
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-3.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-3.png" alt="ER-3 — er-postgres-empresas-entregas" width="2600"></a>
-</div>
+![ER-3 — er-postgres-empresas-entregas](VISAO-GERAL-DIAGRAMAS/er-3.png)
 
 <details>
 <summary>Fonte Mermaid</summary>
@@ -10676,9 +10744,7 @@ erDiagram
 
 **Abrir em tamanho real:** [ER-4 — er-mongodb-keycloak-s3](VISAO-GERAL-DIAGRAMAS/er-4.png)
 
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-4.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-4.png" alt="ER-4 — er-mongodb-keycloak-s3" width="2600"></a>
-</div>
+![ER-4 — er-mongodb-keycloak-s3](VISAO-GERAL-DIAGRAMAS/er-4.png)
 
 <details>
 <summary>Fonte Mermaid</summary>

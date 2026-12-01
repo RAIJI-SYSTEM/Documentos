@@ -25,11 +25,15 @@
   blockquote { border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }
   a { color:var(--accent); }
   img { max-width:100%; height:auto; }
-  .er-scroll { overflow-x:auto; overflow-y:visible; border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff; margin:1em 0; }
-  .er-scroll img { max-width:none; height:auto; }
-  .er-tools { display:flex; gap:8px; align-items:center; margin:10px 0 4px; font-size:.82rem; color:var(--muted); }
-  .er-tools button { border:1px solid var(--line); background:#fff; color:var(--accent); border-radius:6px; padding:3px 8px; cursor:pointer; font-size:.8rem; }
-  .er-tools button:hover { background:#eef6ff; }
+  .zoom-toolbar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0 4px; font-size:.82rem; color:var(--muted); }
+  .zoom-toolbar button { border:1px solid var(--line); background:#fff; color:var(--accent); border-radius:6px; padding:3px 8px; cursor:pointer; font-size:.8rem; }
+  .zoom-toolbar button:hover { background:#eef6ff; }
+  .zoom-value { min-width:52px; text-align:center; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }
+  .zoom-hint { margin-left:4px; font-size:.75rem; color:var(--muted); }
+  .zoom-viewport { position:relative; height:70vh; min-height:320px; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:grab; touch-action:none; }
+  .zoom-viewport.dragging { cursor:grabbing; }
+  .zoom-canvas { position:absolute; top:0; left:0; transform-origin:0 0; }
+  .zoom-canvas img { display:block; max-width:none; height:auto; user-select:none; -webkit-user-drag:none; }
 </style>
 <script src="Diagramas-C4-Completos/mermaid.min.js"></script>
 <script>
@@ -17766,11 +17770,12 @@ RabbitMQ no IP do container.</p>
 <hr />
 <p><a id="parte-12"></a></p>
 <h1>Parte XII — Diagramas (fontes Mermaid)</h1>
-<p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, a página rola verticalmente e o quadro rola horizontalmente; clique na imagem para abrir em tamanho real.</p>
+<p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização. A fonte fica em um bloco recolhível; o link abre o PNG original.</p>
 <h2>C4 completos (6)</h2>
 <p><a id="diag-c4-1"></a></p>
 <h3>C4-1. C4-Nivel-1-Contexto-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/c4-1.png">C4-1 — C4-Nivel-1-Contexto-Completo</a></p>
 <p><img alt="C4-1 — C4-Nivel-1-Contexto-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-1.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -17819,6 +17824,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-c4-2"></a></p>
 <h3>C4-2. C4-Nivel-2-Containers-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/c4-2.png">C4-2 — C4-Nivel-2-Containers-Completo</a></p>
 <p><img alt="C4-2 — C4-Nivel-2-Containers-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-2.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -17926,6 +17932,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-c4-3"></a></p>
 <h3>C4-3. C4-Nivel-3-Componentes-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/c4-3.png">C4-3 — C4-Nivel-3-Componentes-Completo</a></p>
 <p><img alt="C4-3 — C4-Nivel-3-Componentes-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-3.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18032,6 +18039,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-c4-4"></a></p>
 <h3>C4-4. C4-Nivel-4-Codigo-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/c4-4.png">C4-4 — C4-Nivel-4-Codigo-Completo</a></p>
 <p><img alt="C4-4 — C4-Nivel-4-Codigo-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-4.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18112,6 +18120,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-c4-5"></a></p>
 <h3>C4-5. C4-Dinamicas-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/c4-5.png">C4-5 — C4-Dinamicas-Completo</a></p>
 <p><img alt="C4-5 — C4-Dinamicas-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-5.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18168,6 +18177,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-c4-6"></a></p>
 <h3>C4-6. C4-Implantacao-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Implantacao-Completo.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/c4-6.png">C4-6 — C4-Implantacao-Completo</a></p>
 <p><img alt="C4-6 — C4-Implantacao-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-6.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18261,6 +18271,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-1"></a></p>
 <h3>SEQ-1. 01-Login-OIDC-PKCE</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-1.png">SEQ-1 — 01-Login-OIDC-PKCE</a></p>
 <p><img alt="SEQ-1 — 01-Login-OIDC-PKCE" src="VISAO-GERAL-DIAGRAMAS/seq-1.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18305,6 +18316,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-2"></a></p>
 <h3>SEQ-2. 02-Publicacao-Busca-Carona</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-2.png">SEQ-2 — 02-Publicacao-Busca-Carona</a></p>
 <p><img alt="SEQ-2 — 02-Publicacao-Busca-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-2.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18352,6 +18364,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-3"></a></p>
 <h3>SEQ-3. 03-Reserva-Aceite-Pagamento</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-3.png">SEQ-3 — 03-Reserva-Aceite-Pagamento</a></p>
 <p><img alt="SEQ-3 — 03-Reserva-Aceite-Pagamento" src="VISAO-GERAL-DIAGRAMAS/seq-3.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18435,6 +18448,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-4"></a></p>
 <h3>SEQ-4. 04-Ciclo-Carona-Grupo-Chat-Push</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-4.png">SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push</a></p>
 <p><img alt="SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push" src="VISAO-GERAL-DIAGRAMAS/seq-4.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18486,6 +18500,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-5"></a></p>
 <h3>SEQ-5. 05-Encomenda-em-Carona</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-5.png">SEQ-5 — 05-Encomenda-em-Carona</a></p>
 <p><img alt="SEQ-5 — 05-Encomenda-em-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-5.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18565,6 +18580,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-6"></a></p>
 <h3>SEQ-6. 06-Mural-da-Regiao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-6.png">SEQ-6 — 06-Mural-da-Regiao</a></p>
 <p><img alt="SEQ-6 — 06-Mural-da-Regiao" src="VISAO-GERAL-DIAGRAMAS/seq-6.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18630,6 +18646,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-7"></a></p>
 <h3>SEQ-7. 07-Frete-Empresa</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-7.png">SEQ-7 — 07-Frete-Empresa</a></p>
 <p><img alt="SEQ-7 — 07-Frete-Empresa" src="VISAO-GERAL-DIAGRAMAS/seq-7.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18709,6 +18726,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-8"></a></p>
 <h3>SEQ-8. 08-Chat-Anexos-S3-Push</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-8.png">SEQ-8 — 08-Chat-Anexos-S3-Push</a></p>
 <p><img alt="SEQ-8 — 08-Chat-Anexos-S3-Push" src="VISAO-GERAL-DIAGRAMAS/seq-8.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18772,6 +18790,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-9"></a></p>
 <h3>SEQ-9. 09-CNH-Role-Driver</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-9.png">SEQ-9 — 09-CNH-Role-Driver</a></p>
 <p><img alt="SEQ-9 — 09-CNH-Role-Driver" src="VISAO-GERAL-DIAGRAMAS/seq-9.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18834,6 +18853,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-10"></a></p>
 <h3>SEQ-10. 10-Empresa-CNPJ-Convite</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-10.png">SEQ-10 — 10-Empresa-CNPJ-Convite</a></p>
 <p><img alt="SEQ-10 — 10-Empresa-CNPJ-Convite" src="VISAO-GERAL-DIAGRAMAS/seq-10.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18901,6 +18921,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-11"></a></p>
 <h3>SEQ-11. 11-Estorno</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/11-Estorno.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-11.png">SEQ-11 — 11-Estorno</a></p>
 <p><img alt="SEQ-11 — 11-Estorno" src="VISAO-GERAL-DIAGRAMAS/seq-11.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18945,6 +18966,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-12"></a></p>
 <h3>SEQ-12. 12-Repasse-Motorista</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-12.png">SEQ-12 — 12-Repasse-Motorista</a></p>
 <p><img alt="SEQ-12 — 12-Repasse-Motorista" src="VISAO-GERAL-DIAGRAMAS/seq-12.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -18997,6 +19019,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-13"></a></p>
 <h3>SEQ-13. 13-Exclusao-Usuario</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-13.png">SEQ-13 — 13-Exclusao-Usuario</a></p>
 <p><img alt="SEQ-13 — 13-Exclusao-Usuario" src="VISAO-GERAL-DIAGRAMAS/seq-13.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19039,6 +19062,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-14"></a></p>
 <h3>SEQ-14. 14-CI-CD-Deploy</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-14.png">SEQ-14 — 14-CI-CD-Deploy</a></p>
 <p><img alt="SEQ-14 — 14-CI-CD-Deploy" src="VISAO-GERAL-DIAGRAMAS/seq-14.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19089,6 +19113,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-15"></a></p>
 <h3>SEQ-15. 15-Observabilidade</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-15.png">SEQ-15 — 15-Observabilidade</a></p>
 <p><img alt="SEQ-15 — 15-Observabilidade" src="VISAO-GERAL-DIAGRAMAS/seq-15.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19133,6 +19158,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-16"></a></p>
 <h3>SEQ-16. 16-Cadastro-User-Created</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-16.png">SEQ-16 — 16-Cadastro-User-Created</a></p>
 <p><img alt="SEQ-16 — 16-Cadastro-User-Created" src="VISAO-GERAL-DIAGRAMAS/seq-16.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19174,6 +19200,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-17"></a></p>
 <h3>SEQ-17. 17-Perfil-Tipo-Conta-Driver</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-17.png">SEQ-17 — 17-Perfil-Tipo-Conta-Driver</a></p>
 <p><img alt="SEQ-17 — 17-Perfil-Tipo-Conta-Driver" src="VISAO-GERAL-DIAGRAMAS/seq-17.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19238,6 +19265,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-18"></a></p>
 <h3>SEQ-18. 18-Veiculos-Codigo-Motorista</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-18.png">SEQ-18 — 18-Veiculos-Codigo-Motorista</a></p>
 <p><img alt="SEQ-18 — 18-Veiculos-Codigo-Motorista" src="VISAO-GERAL-DIAGRAMAS/seq-18.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19302,6 +19330,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-19"></a></p>
 <h3>SEQ-19. 19-Intencoes-Viagem</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-19.png">SEQ-19 — 19-Intencoes-Viagem</a></p>
 <p><img alt="SEQ-19 — 19-Intencoes-Viagem" src="VISAO-GERAL-DIAGRAMAS/seq-19.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19358,6 +19387,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-20"></a></p>
 <h3>SEQ-20. 20-Gestao-Carona</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-20.png">SEQ-20 — 20-Gestao-Carona</a></p>
 <p><img alt="SEQ-20 — 20-Gestao-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-20.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19435,6 +19465,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-21"></a></p>
 <h3>SEQ-21. 21-Bagagem-Alteracao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-21.png">SEQ-21 — 21-Bagagem-Alteracao</a></p>
 <p><img alt="SEQ-21 — 21-Bagagem-Alteracao" src="VISAO-GERAL-DIAGRAMAS/seq-21.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19496,6 +19527,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-22"></a></p>
 <h3>SEQ-22. 22-Encomendas-Leitura</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-22.png">SEQ-22 — 22-Encomendas-Leitura</a></p>
 <p><img alt="SEQ-22 — 22-Encomendas-Leitura" src="VISAO-GERAL-DIAGRAMAS/seq-22.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19547,6 +19579,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-23"></a></p>
 <h3>SEQ-23. 23-Mural-Frete-Cancelamentos</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-23.png">SEQ-23 — 23-Mural-Frete-Cancelamentos</a></p>
 <p><img alt="SEQ-23 — 23-Mural-Frete-Cancelamentos" src="VISAO-GERAL-DIAGRAMAS/seq-23.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19624,6 +19657,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-24"></a></p>
 <h3>SEQ-24. 24-Notificacoes-Push</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-24.png">SEQ-24 — 24-Notificacoes-Push</a></p>
 <p><img alt="SEQ-24 — 24-Notificacoes-Push" src="VISAO-GERAL-DIAGRAMAS/seq-24.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19694,6 +19728,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-25"></a></p>
 <h3>SEQ-25. 25-Recompensas-Cupons</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-25.png">SEQ-25 — 25-Recompensas-Cupons</a></p>
 <p><img alt="SEQ-25 — 25-Recompensas-Cupons" src="VISAO-GERAL-DIAGRAMAS/seq-25.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19756,6 +19791,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-26"></a></p>
 <h3>SEQ-26. 26-Chat-Gestao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-26.png">SEQ-26 — 26-Chat-Gestao</a></p>
 <p><img alt="SEQ-26 — 26-Chat-Gestao" src="VISAO-GERAL-DIAGRAMAS/seq-26.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19838,6 +19874,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-27"></a></p>
 <h3>SEQ-27. 27-Empresa-Membros</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-27.png">SEQ-27 — 27-Empresa-Membros</a></p>
 <p><img alt="SEQ-27 — 27-Empresa-Membros" src="VISAO-GERAL-DIAGRAMAS/seq-27.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19904,6 +19941,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-28"></a></p>
 <h3>SEQ-28. 28-Scheduler-Startup</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-28.png">SEQ-28 — 28-Scheduler-Startup</a></p>
 <p><img alt="SEQ-28 — 28-Scheduler-Startup" src="VISAO-GERAL-DIAGRAMAS/seq-28.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -19957,6 +19995,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-29"></a></p>
 <h3>SEQ-29. 29-RabbitMQ-DLQ-Reconexao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-29.png">SEQ-29 — 29-RabbitMQ-DLQ-Reconexao</a></p>
 <p><img alt="SEQ-29 — 29-RabbitMQ-DLQ-Reconexao" src="VISAO-GERAL-DIAGRAMAS/seq-29.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -20010,6 +20049,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-30"></a></p>
 <h3>SEQ-30. 30-Sessao-Refresh-Logout</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-30.png">SEQ-30 — 30-Sessao-Refresh-Logout</a></p>
 <p><img alt="SEQ-30 — 30-Sessao-Refresh-Logout" src="VISAO-GERAL-DIAGRAMAS/seq-30.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -20056,6 +20096,7 @@ RabbitMQ no IP do container.</p>
 <p><a id="diag-seq-31"></a></p>
 <h3>SEQ-31. 31-Consultas-Caronas</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd</code></p>
+<p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/seq-31.png">SEQ-31 — 31-Consultas-Caronas</a></p>
 <p><img alt="SEQ-31 — 31-Consultas-Caronas" src="VISAO-GERAL-DIAGRAMAS/seq-31.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
@@ -20115,10 +20156,7 @@ RabbitMQ no IP do container.</p>
 <h3>ER-1. modelo-er-completo</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/modelo-er-completo.mmd</code></p>
 <p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/er-1.png">ER-1 — modelo-er-completo</a></p>
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-1.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-1.png" alt="ER-1 — modelo-er-completo" width="2600"></a>
-</div>
-
+<p><img alt="ER-1 — modelo-er-completo" src="VISAO-GERAL-DIAGRAMAS/er-1.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
 
@@ -20385,10 +20423,7 @@ RabbitMQ no IP do container.</p>
 <h3>ER-2. er-postgres-caronas-dinheiro</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/er-postgres-caronas-dinheiro.mmd</code></p>
 <p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/er-2.png">ER-2 — er-postgres-caronas-dinheiro</a></p>
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-2.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-2.png" alt="ER-2 — er-postgres-caronas-dinheiro" width="2600"></a>
-</div>
-
+<p><img alt="ER-2 — er-postgres-caronas-dinheiro" src="VISAO-GERAL-DIAGRAMAS/er-2.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
 
@@ -20590,10 +20625,7 @@ RabbitMQ no IP do container.</p>
 <h3>ER-3. er-postgres-empresas-entregas</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/er-postgres-empresas-entregas.mmd</code></p>
 <p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/er-3.png">ER-3 — er-postgres-empresas-entregas</a></p>
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-3.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-3.png" alt="ER-3 — er-postgres-empresas-entregas" width="2600"></a>
-</div>
-
+<p><img alt="ER-3 — er-postgres-empresas-entregas" src="VISAO-GERAL-DIAGRAMAS/er-3.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
 
@@ -20861,10 +20893,7 @@ RabbitMQ no IP do container.</p>
 <h3>ER-4. er-mongodb-keycloak-s3</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/er-mongodb-keycloak-s3.mmd</code></p>
 <p><strong>Abrir em tamanho real:</strong> <a href="VISAO-GERAL-DIAGRAMAS/er-4.png">ER-4 — er-mongodb-keycloak-s3</a></p>
-<div class="er-scroll">
-<a href="VISAO-GERAL-DIAGRAMAS/er-4.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-4.png" alt="ER-4 — er-mongodb-keycloak-s3" width="2600"></a>
-</div>
-
+<p><img alt="ER-4 — er-mongodb-keycloak-s3" src="VISAO-GERAL-DIAGRAMAS/er-4.png" /></p>
 <details>
 <summary>Fonte Mermaid</summary>
 
@@ -21039,30 +21068,90 @@ RabbitMQ no IP do container.</p>
 <hr />
 </main>
 <script>
-document.querySelectorAll('.er-scroll').forEach((box) => {
-  const img = box.querySelector('img');
-  if (!img) return;
-  const tools = document.createElement('div');
-  tools.className = 'er-tools';
-  tools.innerHTML = '<span>Zoom do diagrama:</span> ' +
-    '<button data-zoom="fit">Ajustar</button> ' +
-    '<button data-zoom="100">100%</button> ' +
-    '<button data-zoom="200">200%</button>';
-  box.parentNode.insertBefore(tools, box);
-  const apply = (mode) => {
-    if (mode === 'fit') {
-      img.style.width = '100%';
-      box.style.overflowX = 'hidden';
-    } else {
-      img.style.width = (mode === '100' ? '2600' : '5200') + 'px';
-      box.style.overflowX = 'auto';
-    }
+document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) => {
+  if (img.closest('.zoom-viewport')) return;
+  const file = img.getAttribute('src');
+  const alt = img.getAttribute('alt') || '';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'zoom-toolbar';
+  toolbar.innerHTML = '<span>Zoom:</span>' +
+    '<button type="button" data-act="out">−10%</button>' +
+    '<span class="zoom-value">100%</span>' +
+    '<button type="button" data-act="in">+10%</button>' +
+    '<button type="button" data-act="fit">Ajustar</button>' +
+    '<span class="zoom-hint">arraste para mover</span>';
+  const viewport = document.createElement('div');
+  viewport.className = 'zoom-viewport';
+  viewport.setAttribute('aria-label', 'Diagrama com zoom e arraste');
+  const canvas = document.createElement('div');
+  canvas.className = 'zoom-canvas';
+
+  img.parentNode.insertBefore(toolbar, img);
+  img.parentNode.insertBefore(viewport, img);
+  viewport.appendChild(canvas);
+  canvas.appendChild(img);
+
+  let zoom = 100;
+  let tx = 0;
+  let ty = 0;
+  let fitScale = 1;
+  const label = toolbar.querySelector('.zoom-value');
+
+  const computeFit = () => {
+    fitScale = img.naturalWidth ? viewport.clientWidth / img.naturalWidth : 1;
   };
-  tools.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (button) apply(button.dataset.zoom);
+  const apply = () => {
+    const scale = fitScale * zoom / 100;
+    canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    label.textContent = `${zoom}%`;
+  };
+  const reset = () => {
+    zoom = 100;
+    tx = 0;
+    ty = 0;
+    computeFit();
+    apply();
+  };
+
+  if (img.complete && img.naturalWidth) reset();
+  else img.addEventListener('load', reset, { once: true });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { computeFit(); apply(); }, 120);
   });
-  apply('fit');
+
+  toolbar.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const act = button.dataset.act;
+    if (act === 'in') zoom = Math.min(1000, zoom + 10);
+    if (act === 'out') zoom = Math.max(10, zoom - 10);
+    if (act === 'fit') { reset(); return; }
+    apply();
+  });
+
+  let drag = null;
+  viewport.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    drag = { x: event.clientX, y: event.clientY, tx, ty };
+    viewport.classList.add('dragging');
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    tx = drag.tx + (event.clientX - drag.x);
+    ty = drag.ty + (event.clientY - drag.y);
+    apply();
+  });
+  const stopDrag = () => {
+    if (!drag) return;
+    drag = null;
+    viewport.classList.remove('dragging');
+  };
+  viewport.addEventListener('pointerup', stopDrag);
+  viewport.addEventListener('pointercancel', stopDrag);
 });
 </script>
 </body>

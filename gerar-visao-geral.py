@@ -30,31 +30,91 @@ ROOT = Path(__file__).resolve().parent
 MD_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.md"
 HTML_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.html"
 
-ER_SCRIPT = """<script>
-document.querySelectorAll('.er-scroll').forEach((box) => {
-  const img = box.querySelector('img');
-  if (!img) return;
-  const tools = document.createElement('div');
-  tools.className = 'er-tools';
-  tools.innerHTML = '<span>Zoom do diagrama:</span> ' +
-    '<button data-zoom="fit">Ajustar</button> ' +
-    '<button data-zoom="100">100%</button> ' +
-    '<button data-zoom="200">200%</button>';
-  box.parentNode.insertBefore(tools, box);
-  const apply = (mode) => {
-    if (mode === 'fit') {
-      img.style.width = '100%';
-      box.style.overflowX = 'hidden';
-    } else {
-      img.style.width = (mode === '100' ? '2600' : '5200') + 'px';
-      box.style.overflowX = 'auto';
-    }
+ZOOM_SCRIPT = """<script>
+document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) => {
+  if (img.closest('.zoom-viewport')) return;
+  const file = img.getAttribute('src');
+  const alt = img.getAttribute('alt') || '';
+  const toolbar = document.createElement('div');
+  toolbar.className = 'zoom-toolbar';
+  toolbar.innerHTML = '<span>Zoom:</span>' +
+    '<button type="button" data-act="out">−10%</button>' +
+    '<span class="zoom-value">100%</span>' +
+    '<button type="button" data-act="in">+10%</button>' +
+    '<button type="button" data-act="fit">Ajustar</button>' +
+    '<span class="zoom-hint">arraste para mover</span>';
+  const viewport = document.createElement('div');
+  viewport.className = 'zoom-viewport';
+  viewport.setAttribute('aria-label', 'Diagrama com zoom e arraste');
+  const canvas = document.createElement('div');
+  canvas.className = 'zoom-canvas';
+
+  img.parentNode.insertBefore(toolbar, img);
+  img.parentNode.insertBefore(viewport, img);
+  viewport.appendChild(canvas);
+  canvas.appendChild(img);
+
+  let zoom = 100;
+  let tx = 0;
+  let ty = 0;
+  let fitScale = 1;
+  const label = toolbar.querySelector('.zoom-value');
+
+  const computeFit = () => {
+    fitScale = img.naturalWidth ? viewport.clientWidth / img.naturalWidth : 1;
   };
-  tools.addEventListener('click', (event) => {
-    const button = event.target.closest('button');
-    if (button) apply(button.dataset.zoom);
+  const apply = () => {
+    const scale = fitScale * zoom / 100;
+    canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+    label.textContent = `${zoom}%`;
+  };
+  const reset = () => {
+    zoom = 100;
+    tx = 0;
+    ty = 0;
+    computeFit();
+    apply();
+  };
+
+  if (img.complete && img.naturalWidth) reset();
+  else img.addEventListener('load', reset, { once: true });
+
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { computeFit(); apply(); }, 120);
   });
-  apply('fit');
+
+  toolbar.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    const act = button.dataset.act;
+    if (act === 'in') zoom = Math.min(1000, zoom + 10);
+    if (act === 'out') zoom = Math.max(10, zoom - 10);
+    if (act === 'fit') { reset(); return; }
+    apply();
+  });
+
+  let drag = null;
+  viewport.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    drag = { x: event.clientX, y: event.clientY, tx, ty };
+    viewport.classList.add('dragging');
+    viewport.setPointerCapture(event.pointerId);
+  });
+  viewport.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    tx = drag.tx + (event.clientX - drag.x);
+    ty = drag.ty + (event.clientY - drag.y);
+    apply();
+  });
+  const stopDrag = () => {
+    if (!drag) return;
+    drag = null;
+    viewport.classList.remove('dragging');
+  };
+  viewport.addEventListener('pointerup', stopDrag);
+  viewport.addEventListener('pointercancel', stopDrag);
 });
 </script>"""
 
@@ -319,9 +379,9 @@ def build_markdown() -> tuple[str, int, int]:
     )
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
-        "A fonte de cada diagrama fica em um bloco recolhível. "
-        "Nos diagramas ER, a página rola verticalmente e o quadro rola "
-        "horizontalmente; clique na imagem para abrir em tamanho real.\n"
+        "Cada diagrama tem controles de zoom de 10 em 10% e pode ser "
+        "arrastado para mover a visualização. A fonte fica em um bloco "
+        "recolhível; o link abre o PNG original.\n"
     )
     index.append(f"\n### [Parte XII — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
@@ -356,16 +416,10 @@ def build_markdown() -> tuple[str, int, int]:
             code = file.read_text(encoding="utf-8", errors="replace").strip()
             image_rel = f"VISAO-GERAL-DIAGRAMAS/{label.lower()}.png"
             if (ROOT / image_rel).exists():
-                if group_title == "Modelo de dados / ER":
-                    visual = (
-                        f'**Abrir em tamanho real:** [{label} — {file.stem}]({image_rel})\n\n'
-                        '<div class="er-scroll">\n'
-                        f'<a href="{image_rel}" target="_blank">'
-                        f'<img src="{image_rel}" alt="{label} — {file.stem}" width="2600">'
-                        '</a>\n</div>\n\n'
-                    )
-                else:
-                    visual = f"![{label} — {file.stem}]({image_rel})\n\n"
+                visual = (
+                    f'**Abrir em tamanho real:** [{label} — {file.stem}]({image_rel})\n\n'
+                    f'![{label} — {file.stem}]({image_rel})\n\n'
+                )
                 source = (
                     "<details>\n<summary>Fonte Mermaid</summary>\n\n"
                     f"```text\n{code}\n```\n\n</details>\n"
@@ -428,11 +482,15 @@ def build_html(md_text: str) -> str:
   blockquote {{ border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }}
   a {{ color:var(--accent); }}
   img {{ max-width:100%; height:auto; }}
-  .er-scroll {{ overflow-x:auto; overflow-y:visible; border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff; margin:1em 0; }}
-  .er-scroll img {{ max-width:none; height:auto; }}
-  .er-tools {{ display:flex; gap:8px; align-items:center; margin:10px 0 4px; font-size:.82rem; color:var(--muted); }}
-  .er-tools button {{ border:1px solid var(--line); background:#fff; color:var(--accent); border-radius:6px; padding:3px 8px; cursor:pointer; font-size:.8rem; }}
-  .er-tools button:hover {{ background:#eef6ff; }}
+  .zoom-toolbar {{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0 4px; font-size:.82rem; color:var(--muted); }}
+  .zoom-toolbar button {{ border:1px solid var(--line); background:#fff; color:var(--accent); border-radius:6px; padding:3px 8px; cursor:pointer; font-size:.8rem; }}
+  .zoom-toolbar button:hover {{ background:#eef6ff; }}
+  .zoom-value {{ min-width:52px; text-align:center; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums; }}
+  .zoom-hint {{ margin-left:4px; font-size:.75rem; color:var(--muted); }}
+  .zoom-viewport {{ position:relative; height:70vh; min-height:320px; overflow:hidden; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:grab; touch-action:none; }}
+  .zoom-viewport.dragging {{ cursor:grabbing; }}
+  .zoom-canvas {{ position:absolute; top:0; left:0; transform-origin:0 0; }}
+  .zoom-canvas img {{ display:block; max-width:none; height:auto; user-select:none; -webkit-user-drag:none; }}
 </style>
 <script src="Diagramas-C4-Completos/mermaid.min.js"></script>
 <script>
@@ -453,7 +511,7 @@ def build_html(md_text: str) -> str:
 <main id="top">
 {body}
 </main>
-{ER_SCRIPT}
+{ZOOM_SCRIPT}
 </body>
 </html>
 """
