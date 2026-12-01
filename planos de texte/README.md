@@ -26,14 +26,14 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 11 | [Resumo Executivo de Qualidade](11-resumo-executivo.md) | Síntese para a banca |
 | 12 | [CI/CD](12-cicd.md) | Pipeline do monólito, chat e front; deploy, guardian e rollback |
 | 13 | [Custos e Riscos](13-custos-e-riscos.md) | Estimativa AWS e análise de riscos do projeto |
-| 14 | [Matriz RACI por Etapa](14-matriz-raci-por-etapa.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits |
+| 14 | [Matriz RACI por Etapa](../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits (consolidada) |
 | 15 | [Resultados Parciais, Lições e Demonstração](15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
 | 16 | [Avaliação Técnica do Projeto](16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
 | 17 | [Visão, Requisitos e Arquitetura](17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
 | 18 | [Técnicas de Teste por Nível](18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
 | 19 | [Comparativo 1×N](19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
 | 20 | [Análise de Gargalos (Grafana)](20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
-| 21 | [Governança, Git Flow e Kanban](21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
+| 21 | [Governança, Git Flow e Kanban](../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Branches, commits por integrante, PRs/code review e Kanban (consolidada) |
 
 > As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](../evidencias/README.md).
 

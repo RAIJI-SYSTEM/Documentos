@@ -13,7 +13,7 @@ Integrador, gerados a partir da execução real do sistema na máquina local
 ```
 Documentos-Servicos/
 ├── ANALISE-DOCUMENTOS-ANEXADOS.md
-├── CHECKLIST-ENTREGA-FINAL.md
+├── ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md
 ├── DEPLOY-TRES-SERVICOS.md
 ├── DIARIO-DE-BORDO.md
 ├── PLANO-DE-GERENCIAMENTO-DE-PROJETO.md
@@ -22,8 +22,7 @@ Documentos-Servicos/
 │   ├── QUALIDADE-E-COBERTURA.md
 │   ├── ANALISE-ESTATICA.md
 │   ├── PIPELINE-CICD.md
-│   ├── DEPLOY-E-DEMONSTRACAO.md
-│   └── KANBAN-E-CODE-REVIEW.md
+│   └── DEPLOY-E-DEMONSTRACAO.md
 ├── FRONT-PWA/
 │   ├── QUALIDADE-E-COBERTURA.md
 │   ├── E2E-SISTEMA.md

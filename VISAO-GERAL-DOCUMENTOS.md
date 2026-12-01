@@ -15,101 +15,96 @@
 |---:|---|---|---|
 | 2 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-2) |
 | 3 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-3) |
-| 4 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-4) |
-| 5 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-5) |
-| 6 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-6) |
-| 7 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-7) |
-| 8 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-8) |
-| 9 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-9) |
+| 4 | Entrega, Governança e Rastreabilidade — Raiji | `Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` | [abrir](#doc-4) |
 
 ### [Parte III — Planejamento de testes](#parte-3)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 10 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-10) |
-| 11 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-11) |
-| 12 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-12) |
-| 13 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-13) |
+| 5 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-5) |
+| 6 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-6) |
+| 7 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-7) |
+| 8 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-8) |
 
 ### [Parte IV — Execução, cobertura e sistema](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 14 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-14) |
-| 15 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-15) |
-| 16 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-16) |
-| 17 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-17) |
-| 18 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-18) |
-| 19 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-19) |
-| 20 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-20) |
-| 21 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-21) |
+| 9 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-9) |
+| 10 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-10) |
+| 11 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-11) |
+| 12 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-12) |
+| 13 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-13) |
+| 14 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-14) |
+| 15 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-15) |
+| 16 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-16) |
 
 ### [Parte V — Carga, desempenho e escalabilidade](#parte-5)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 22 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-22) |
-| 23 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-23) |
-| 24 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-24) |
-| 25 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-25) |
-| 26 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-26) |
+| 17 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-17) |
+| 18 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-18) |
+| 19 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-19) |
+| 20 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-20) |
+| 21 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-21) |
 
 ### [Parte VI — Mutação, regressão e incidentes](#parte-6)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 27 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-27) |
-| 28 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-28) |
-| 29 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-29) |
+| 22 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-22) |
+| 23 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-23) |
+| 24 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-24) |
 
 ### [Parte VII — Resumos e avaliação](#parte-7)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 30 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-30) |
-| 31 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-31) |
-| 32 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-32) |
-| 33 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-33) |
-| 34 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-34) |
+| 25 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-25) |
+| 26 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-26) |
+| 27 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-27) |
+| 28 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-28) |
+| 29 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-29) |
 
 ### [Parte VIII — CI/CD, infraestrutura e riscos](#parte-8)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 35 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-35) |
-| 36 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-36) |
-| 37 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-37) |
-| 38 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-38) |
-| 39 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-39) |
-| 40 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-40) |
-| 41 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-41) |
+| 30 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-30) |
+| 31 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-31) |
+| 32 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-32) |
+| 33 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-33) |
+| 34 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-34) |
+| 35 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-35) |
+| 36 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-36) |
 
 ### [Parte IX — Análise estática e qualidade de código](#parte-9)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 42 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-42) |
-| 43 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-43) |
-| 44 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-44) |
+| 37 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-37) |
+| 38 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-38) |
+| 39 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-39) |
 
 ### [Parte X — Evidências e modelos](#parte-10)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 45 | Índice de Evidências | `testes/README.md` | [abrir](#doc-45) |
-| 46 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-46) |
-| 47 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-47) |
-| 48 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-48) |
-| 49 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-49) |
+| 40 | Índice de Evidências | `testes/README.md` | [abrir](#doc-40) |
+| 41 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-41) |
+| 42 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-42) |
+| 43 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-43) |
+| 44 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-44) |
 
 ### [Parte XI — Resultados dos testes (01/12/2026)](#parte-11)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 50 | Resumo Geral dos Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-50) |
-| 51 | Relatório de Testes — FRONT-PWA | `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md` | [abrir](#doc-51) |
-| 52 | Relatório de Testes — AVXAE-CORE-MONOLITH | `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md` | [abrir](#doc-52) |
-| 53 | Relatório de Testes — MESSAGE-SERVICE | `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md` | [abrir](#doc-53) |
+| 45 | Resumo Geral dos Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-45) |
+| 46 | Relatório de Testes — FRONT-PWA | `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md` | [abrir](#doc-46) |
+| 47 | Relatório de Testes — AVXAE-CORE-MONOLITH | `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md` | [abrir](#doc-47) |
+| 48 | Relatório de Testes — MESSAGE-SERVICE | `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md` | [abrir](#doc-48) |
 
 ### [Parte XII — Diagramas (fontes Mermaid)](#parte-12)
 
@@ -607,85 +602,51 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 <a id="doc-4"></a>
 
-## 4. Checklist da 2ª entrega — o que está pronto e o que falta
+## 4. Entrega, Governança e Rastreabilidade — Raiji
 
 **Data:** 30/11/2026
-**Base:** enunciado da 2ª entrega + documentos gerados em `Documentos-Servicos/`.
+**Base:** enunciado da 2ª entrega, histórico Git dos três repositórios
+(`--all`, 166 commits), Pull Requests no GitHub e documentos produzidos em
+`planos de texte/` e `Documentos-Servicos/`.
+**Branch de referência:** `test/entrega-final`
 
-Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/comprovado.
-
----
-
-#### 1. Demonstração do sistema
-
-| Exigência | Documento/evidência | Status |
-|---|---|---|
-| Sistema em funcionamento | `DEPLOY-TRES-SERVICOS.md`, `smoke-test.log`, `docker-ps.txt` | ✅ local |
-| Apresentação em ambiente de produção | — | ❌ (execução local) |
-| Fluxos completos de utilização | `FRONT-PWA/E2E-SISTEMA.md`, `e2e-results.json` | ✅ local |
-| Métricas e resultados | `README.md`, docs 03–11, 19–20 | ✅ |
-| Validação das tecnologias | `VISAO-E-REQUISITOS.md`, C4, `16-avaliacao-tecnica` | ✅ |
-| Custos e riscos | `planos de texte/13-custos-e-riscos.md` | ✅ |
-
-#### 2. Qualidade
-
-| Exigência | Documento/evidência | Status |
-|---|---|---|
-| Plano de Teste | `01-plano-de-teste.md` | ✅ |
-| Relatório de incidentes | `09-relatorio-incidentes.md` | ✅ |
-| Relatório de resumo de teste | `10-resumo-de-teste.md` | ✅ |
-| Técnicas por nível | `18-tecnicas-de-teste-por-nivel.md` | ✅ |
-| Teste de sistema (Playwright) | `FRONT-PWA/E2E-SISTEMA.md` + `e2e-results` | ✅ local |
-| Teste de mutação | `07-relatorio-mutacao.md` | ✅ |
-| Escore de mutação | `07-relatorio-mutacao.md` (79,44% / 86,84%) | ✅ |
-| Alteração proposital + regressão | `08-relatorio-regressao.md` (5/134 = 3,73%) | ✅ |
-| Quantos casos falharam / % | `08-relatorio-regressao.md` | ✅ |
-| Cobertura | `03-relatorio-cobertura.md` + `_evidencias/*-coverage.log` | ✅ |
-| Análise estática | `AVXAE.../ANALISE-ESTATICA.md`, `FRONT.../ANALISE-ESTATICA.md`, `MESSAGE.../ANALISE-ESTATICA.md` | ✅ (PMD/ESLint/tsc) |
-| Pipeline CI/CD | `*/PIPELINE-CICD.md` + `gh-runs-*.json` | ⚠️ existe, remoto falhando |
-| Integrar testes às Actions | `.github/workflows/ci.yml` | ✅ monólito versionado; front/chat commitados localmente (54d7140 / 5ab29b9) — ⚠️ branch não publicada |
-
-#### 3. DevOps e governança
-
-| Exigência | Documento/evidência | Status |
-|---|---|---|
-| Pipeline em funcionamento | `PIPELINE-CICD.md`, `gh-runs-*.json` | ⚠️ local ok, remoto failure |
-| Deploy final dos 3 serviços | `DEPLOY-TRES-SERVICOS.md` | ⚠️ local, sem AWS |
-| Git Flow | `KANBAN-E-CODE-REVIEW.md`, doc 21 | ✅ |
-| Commits por integrante | doc 14, doc 21 | ✅ |
-| Kanban exportado | — | ❌ (board não versionado) |
-| Code review | `KANBAN-E-CODE-REVIEW.md` | ⚠️ há PRs, sem reviews registradas |
-| Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ |
-| Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ |
-| Plano de gerenciamento do projeto | `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | ✅ |
-| Diário de bordo / decisões | `DIARIO-DE-BORDO.md` | ✅ |
+Este documento reúne, sem repetições, o índice da entrega, o resumo geral da
+documentação, o checklist de exigências, a governança (Git Flow, Kanban,
+commits e code review) e a matriz RACI por etapa.
 
 ---
 
-#### 4. Resumo
+#### 1. Visão geral do projeto
 
-**Atendido:** todos os documentos nominais de qualidade, custos/riscos,
-visão/requisitos, análise estática, cobertura, mutação, regressão, E2E local,
-smoke e deploy local dos três serviços.
+O **Raiji** é uma plataforma de **caronas e entregas** composta por três
+repositórios:
 
-**Pendente para fechar 100%:**
+| Repositório | Papel | Stack principal |
+|---|---|---|
+| `AVXAE-CORE-MONOLITH` | Usuários, caronas, reservas, entregas, pagamentos, repasses | Java 21 · Spring Boot 3.5 · PostgreSQL/PostGIS · Keycloak · RabbitMQ |
+| `MESSAGE-SERVICE` | Chat, grupos de carona, mensagens e anexos | Bun · Fastify 5 · MongoDB · S3 · RabbitMQ |
+| `FRONT-PWA` | Web/PWA/Android, BFF e login OIDC | Next.js 16 · React 19 · MUI · Capacitor · Playwright |
 
-1. Executar/deployar em produção ou homologação AWS e anexar URL/print.
-2. Rodar o E2E contra a URL de produção.
-3. Deixar o pipeline remoto verde e versionar os workflows de front/chat.
-4. Exportar o board Kanban e registrar revisões nos PRs.
-5. Incluir front/chat no compose de deploy.
-6. Corrigir os 14 ITs e o 1 unitário vermelho.
+**Infraestrutura:** Kong (entrada única), Keycloak (identidade),
+PostgreSQL/PostGIS, MongoDB, RabbitMQ, S3/RustFS, Prometheus/Grafana.
 
 ---
 
-<a id="doc-5"></a>
+#### 2. Mapa da documentação
 
-## 5. Índice dos Documentos da Entrega — Raiji
+| Conjunto | Quantidade | Conteúdo |
+|---|---:|---|
+| `qualidade/` | **21 documentos** + índice | Plano, casos, cobertura, E2E, mensageria, carga, mutação, regressão, incidentes, resumos, CI/CD, custos, RACI, avaliação, visão/requisitos, técnicas, 1×N, gargalos, governança |
+| `evidencias/` | **27 arquivos** | Logs, HTML/JSON/XML de testes, mutação, E2E, DLQ, carga, CI |
+| `Modelo-C4/` | **38 `.drawio`** + análise | Arquitetura C4 (contexto, containers, componentes, código, dinâmicas, implantação) |
+| `Modelo-C4-Mermaid/` | HTML navegável | Mesmo modelo C4 em páginas HTML/Mermaid |
+| `Diagramas-Sequencia/` | **31 `.mmd`** + HTML | Sequências dos fluxos principais |
+| `Modelo-Dados/` | **4 `.mmd`** + HTML | ER PostgreSQL, MongoDB/Keycloak/S3 |
+| `projetos/` | **29 `.drawio`** | Modelo C4 completo + análise geral |
+| `projetos/07-casos-de-uso/` | **42 casos** | Diagramas PlantUML/Mermaid + catálogo |
+| `RELATORIO-TESTES.md` | 1 relatório | Primeira rodada de qualidade (cobertura, mensageria, escala, observabilidade) |
 
-**Pasta base:** `Documentos/` · **Data:** 30/11/2026
-
-#### 1. Documentos exigidos no enunciado
+##### 2.1 Documentos exigidos no enunciado
 
 | # | Documento exigido | Arquivo | Status |
 |---|---|---|---|
@@ -706,20 +667,18 @@ smoke e deploy local dos três serviços.
 | 15 | Casos de Teste | `qualidade/02-casos-de-teste.md` | ✅ |
 | 16 | Técnicas por Nível | `qualidade/18-tecnicas-de-teste-por-nivel.md` | ✅ novo |
 
-#### 2. Documentos complementares
+##### 2.2 Documentos complementares
 
-| # | Documento | Arquivo | Status |
-|---|---|---|---|
-| 17 | Matriz RACI por etapa | `qualidade/14-matriz-raci-por-etapa.md` | ✅ |
-| 18 | Resultados parciais, lições e demonstração | `qualidade/15-resultados-parciais-licoes-demo.md` | ✅ |
-| 19 | Avaliação técnica do projeto | `qualidade/16-avaliacao-tecnica-do-projeto.md` | ✅ |
-| 20 | Visão, requisitos e arquitetura | `qualidade/17-visao-requisitos-arquitetura.md` | ✅ |
-| 21 | Governança, Git Flow e Kanban | `qualidade/21-governanca-gitflow-kanban.md` | ✅ novo |
-| 22 | Resumo geral de todos os documentos | `RESUMO-GERAL-DOCUMENTOS.md` | ✅ |
-| 23 | Relatório técnico da 1ª rodada | `RELATORIO-TESTES.md` | ✅ |
-| 24 | Índice da pasta qualidade | `qualidade/README.md` | ✅ |
+| Documento | Arquivo | Status |
+|---|---|---|
+| Resultados parciais, lições e demonstração | `qualidade/15-resultados-parciais-licoes-demo.md` | ✅ |
+| Avaliação técnica do projeto | `qualidade/16-avaliacao-tecnica-do-projeto.md` | ✅ |
+| Visão, requisitos e arquitetura | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | ✅ |
+| Matriz RACI, governança e checklist | **este documento** | ✅ |
+| Relatório técnico da 1ª rodada | `RELATORIO-TESTES.md` | ✅ |
+| Índice da pasta qualidade | `qualidade/README.md` | ✅ |
 
-#### 3. Evidências
+##### 2.3 Evidências
 
 | Conjunto | Arquivo/pasta |
 |---|---|
@@ -733,7 +692,7 @@ smoke e deploy local dos três serviços.
 | Carga | `evidencias/carga/` |
 | CI/CD | `evidencias/ci/` |
 
-#### 4. Diagramas e modelos
+##### 2.4 Diagramas e modelos
 
 | Conjunto | Pasta |
 |---|---|
@@ -745,46 +704,7 @@ smoke e deploy local dos três serviços.
 
 ---
 
-<a id="doc-6"></a>
-
-## 6. Resumo Geral dos Documentos do Projeto — Raiji
-
-**Data:** 30/11/2026
-**Objetivo:** consolidar, em um único resumo, o conteúdo de todos os documentos existentes sobre o projeto, com números-chave, mapa de arquivos e pendências.
-
----
-
-#### 1. Visão geral do projeto
-
-O **Raiji** é uma plataforma de **caronas e entregas** composta por três repositórios:
-
-| Repositório | Papel | Stack principal |
-|---|---|---|
-| `AVXAE-CORE-MONOLITH` | Usuários, caronas, reservas, entregas, pagamentos, repasses | Java 21 · Spring Boot 3.5 · PostgreSQL/PostGIS · Keycloak · RabbitMQ |
-| `MESSAGE-SERVICE` | Chat, grupos de carona, mensagens e anexos | Bun · Fastify 5 · MongoDB · S3 · RabbitMQ |
-| `FRONT-PWA` | Web/PWA/Android, BFF e login OIDC | Next.js 16 · React 19 · MUI · Capacitor · Playwright |
-
-**Infraestrutura:** Kong (entrada única), Keycloak (identidade), PostgreSQL/PostGIS, MongoDB, RabbitMQ, S3/RustFS, Prometheus/Grafana.
-
----
-
-#### 2. Mapa da documentação
-
-| Conjunto | Quantidade | Conteúdo |
-|---|---:|---|
-| `Documentos/qualidade/` | **21 documentos** + índice | Plano, casos, cobertura, E2E, mensageria, carga, mutação, regressão, incidentes, resumos, CI/CD, custos, RACI, avaliação, visão/requisitos, técnicas, 1×N, gargalos, governança |
-| `Documentos/evidencias/` | **27 arquivos** | Logs, HTML/JSON/XML de testes, mutação, E2E, DLQ, carga, CI |
-| `Documentos/Modelo-C4/` | **38 `.drawio`** + análise | Arquitetura C4 (contexto, containers, componentes, código, dinâmicas, implantação) |
-| `Documentos/Modelo-C4-Mermaid/` | HTML navegável | Mesmo modelo C4 em páginas HTML/Mermaid |
-| `Documentos/Diagramas-Sequencia/` | **31 `.mmd`** + HTML | Sequências dos fluxos principais |
-| `Documentos/Modelo-Dados/` | **4 `.mmd`** + HTML | ER PostgreSQL, MongoDB/Keycloak/S3 |
-| `projetos/` | **29 `.drawio`** | Modelo C4 completo + análise geral |
-| `projetos/07-casos-de-uso/` | **42 casos** | Diagramas PlantUML/Mermaid + catálogo |
-| `Documentos/RELATORIO-TESTES.md` | 1 relatório | Primeira rodada de qualidade (cobertura, mensageria, escala, observabilidade) |
-
----
-
-#### 3. Resumo dos 21 documentos de qualidade
+#### 3. Resumo dos documentos de qualidade
 
 | # | Documento | Resumo |
 |---|---|---|
@@ -801,18 +721,18 @@ O **Raiji** é uma plataforma de **caronas e entregas** composta por três repos
 | 11 | Resumo Executivo | Scorecard, conquistas, riscos e próximos passos para a banca |
 | 12 | CI/CD | Pipeline do monólito, chat e front; deploy, smoke, guardian e rollback |
 | 13 | Custos e Riscos | ~US$ 39–43/mês; análise de riscos e contingência |
-| 14 | RACI | 50 atividades; papéis por etapa, inferidos dos commits |
+| 14 | RACI | 50 atividades; papéis por etapa, inferidos dos commits (consolidado no §11) |
 | 15 | Resultados Parciais/Lições/Demo | Evolução, lições aprendidas, roteiro de demonstração e perguntas da banca |
 | 16 | Avaliação Técnica | Notas por dimensão (média 4,1) e backlog priorizado |
 | 17 | Visão/Requisitos/Arquitetura | Atores, RF/RN, casos de uso e arquitetura consolidados |
 | 18 | Técnicas por Nível | Partição, valor-limite, tabela de decisão, integração, mensageria, E2E, carga, mutação |
 | 19 | Comparativo 1×N | 321 → 632 → 1.225 req/s; eficiência 1,00/0,98/0,95 |
 | 20 | Gargalos Grafana | CPU, memória e latência; gargalo no gerador de carga, não no chat |
-| 21 | Governança/Git Flow/Kanban | Commits por integrante, PRs, branches, Kanban e convenções |
+| 21 | Governança/Git Flow/Kanban | Commits por integrante, PRs, branches, Kanban e convenções (consolidado no §7–§10) |
 
 ---
 
-#### 4. Resumo dos documentos de arquitetura e diagramas
+#### 4. Arquitetura e diagramas
 
 | Documento | O que mostra |
 |---|---|
@@ -849,52 +769,125 @@ O **Raiji** é uma plataforma de **caronas e entregas** composta por três repos
 
 ---
 
-#### 6. Principais riscos e pendências
+#### 6. Checklist da 2ª entrega
 
-| Item | Situação |
+Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/comprovado.
+
+##### 6.1 Demonstração do sistema
+
+| Exigência | Documento/evidência | Status |
+|---|---|---|
+| Sistema em funcionamento | `DEPLOY-TRES-SERVICOS.md`, `smoke-test.log`, `docker-ps.txt` | ✅ local |
+| Apresentação em ambiente de produção | — | ❌ (execução local) |
+| Fluxos completos de utilização | `FRONT-PWA/E2E-SISTEMA.md`, `e2e-results.json` | ✅ local |
+| Métricas e resultados | `README.md`, docs 03–11, 19–20 | ✅ |
+| Validação das tecnologias | `VISAO-E-REQUISITOS.md`, C4, `16-avaliacao-tecnica` | ✅ |
+| Custos e riscos | `planos de texte/13-custos-e-riscos.md` | ✅ |
+
+##### 6.2 Qualidade
+
+| Exigência | Documento/evidência | Status |
+|---|---|---|
+| Plano de Teste | `01-plano-de-teste.md` | ✅ |
+| Relatório de incidentes | `09-relatorio-incidentes.md` | ✅ |
+| Relatório de resumo de teste | `10-resumo-de-teste.md` | ✅ |
+| Técnicas por nível | `18-tecnicas-de-teste-por-nivel.md` | ✅ |
+| Teste de sistema (Playwright) | `FRONT-PWA/E2E-SISTEMA.md` + `e2e-results` | ✅ local |
+| Teste de mutação | `07-relatorio-mutacao.md` | ✅ |
+| Escore de mutação | `07-relatorio-mutacao.md` (79,44% / 86,84%) | ✅ |
+| Alteração proposital + regressão | `08-relatorio-regressao.md` (5/134 = 3,73%) | ✅ |
+| Quantos casos falharam / % | `08-relatorio-regressao.md` | ✅ |
+| Cobertura | `03-relatorio-cobertura.md` + `_evidencias/*-coverage.log` | ✅ |
+| Análise estática | `AVXAE.../ANALISE-ESTATICA.md`, `FRONT.../ANALISE-ESTATICA.md`, `MESSAGE.../ANALISE-ESTATICA.md` | ✅ (PMD/ESLint/tsc) |
+| Pipeline CI/CD | `*/PIPELINE-CICD.md` + `gh-runs-*.json` | ⚠️ existe, remoto falhando |
+| Integrar testes às Actions | `.github/workflows/ci.yml` | ✅ monólito versionado; front/chat commitados localmente (54d7140 / 5ab29b9) — ⚠️ branch não publicada |
+
+##### 6.3 DevOps e governança
+
+| Exigência | Documento/evidência | Status |
+|---|---|---|
+| Pipeline em funcionamento | `PIPELINE-CICD.md`, `gh-runs-*.json` | ⚠️ local ok, remoto failure |
+| Deploy final dos 3 serviços | `DEPLOY-TRES-SERVICOS.md` | ⚠️ local, sem AWS |
+| Git Flow | §7 deste documento | ✅ |
+| Commits por integrante | §8 deste documento | ✅ |
+| Kanban exportado | — | ❌ (board não versionado) |
+| Code review | §9 deste documento | ⚠️ há PRs, sem reviews registradas |
+| Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ |
+| Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ |
+| Plano de gerenciamento do projeto | `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | ✅ |
+| Diário de bordo / decisões | `DIARIO-DE-BORDO.md` | ✅ |
+
+##### 6.4 Status consolidado
+
+**Atendido:** todos os documentos nominais de qualidade, custos/riscos,
+visão/requisitos, análise estática, cobertura, mutação, regressão, E2E local,
+smoke e deploy local dos três serviços. As pendências estão reunidas no §12.
+
+---
+
+#### 7. Governança e Git Flow
+
+##### 7.1 Repositórios e branches
+
+| Repositório | Branch principal | Branch de integração | Branch de entrega |
+|---|---|---|---|
+| `AVXAE-CORE-MONOLITH` | `main` | `develop` | `test/entrega-final` |
+| `MESSAGE-SERVICE` | `main` | `develop` | `test/entrega-final` |
+| `FRONT-PWA` | `main` | `develop` | `test/entrega-final` |
+
+##### 7.2 Fluxo adotado
+
+```
+main        ●──────────────●──────────────●
+             \            /              /
+develop       ●──●──●──●──●──●──●──●──●──●
+                 \     /     \     /
+feature/*         ●───●       ●───●
+test/*            (cobertura, mensageria, performance, E2E)
+fix/*             correções pontuais
+```
+
+| Branch | Papel |
 |---|---|
-| 15 falhas de teste (INC-01/02/09) | Stubs de CNH/Stripe e mock de `save`; não são defeitos de produção |
-| Mutação do front 79,44% | 0,56 p.p. abaixo da meta de 80%; ações mapeadas |
-| E2E em produção | Executado em ambiente local completo; suite aceita `E2E_BASE_URL` |
-| Board Kanban | Modelo documentado; falta export/print do board |
-| Outbox | Risco arquitetural alto; evento pode ser perdido se o broker cair |
-| Front/chat no deploy | Fora do compose AWS; correção recomendada (INC-07) |
-| TLS/SSH/segredos | Pendências de segurança para produção real |
+| `main` | Produção/homologação |
+| `develop` | Integração |
+| `feature/*` | Desenvolvimento por história/issue |
+| `test/*` | Qualidade (cobertura, mensageria, carga, E2E) |
+| `fix/*` | Correções pontuais |
+
+Todo merge entra por **Pull Request**. A branch `test/entrega-final` integra os
+testes, a carga, a observabilidade e o E2E.
+
+##### 7.3 Convenção de commits
+
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `feat` | Nova funcionalidade | `feat(rides): API de publicação de caronas` |
+| `fix` | Correção | `fix(observabilidade): corrige keycloak` |
+| `test` | Testes | `test: suite Vitest com cobertura` |
+| `ci` | Pipeline | `ci(cd): aplica correções do CD` |
+| `chore` | Manutenção | `chore: atualiza bun.lock` |
+| `docs` | Documentação | `docs: plano de teste` |
+
+O histórico fica legível e rastreável por issue e por área.
+
+##### 7.4 Gates do pipeline
+
+| Gate | Onde |
+|---|---|
+| Build + testes + cobertura (80%) | `AVXAE-CORE-MONOLITH/.github/workflows/ci.yml` |
+| Typecheck + testes + cobertura | `MESSAGE-SERVICE/.github/workflows/ci.yml` |
+| Lint + testes + build | `FRONT-PWA/.github/workflows/ci.yml` |
+| Deploy + smoke + rollback | `deploy*.yml`, `guardian.yml`, `rollback.yml` |
+
+Detalhes no documento 12 (`12-cicd.md`).
 
 ---
 
-#### 7. Conclusão
+#### 8. Contribuição por integrante
 
-A documentação do Raiji cobre **planejamento, arquitetura, execução, evidências, qualidade, gestão e operação**. Os artefatos estão organizados em `Documentos/qualidade/` (21 documentos), `Documentos/evidencias/` (27 evidências) e nos modelos C4, dados, sequência e casos de uso.
-
-O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resiliência comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com deploy/rollback. As pendências são **conhecidas, localizadas e com plano de correção** — condição adequada para a apresentação final.
-
----
-
-<a id="doc-7"></a>
-
-## 7. Matriz RACI por Etapa — Projeto Raiji
-
-**Documento:** 14 · **Data:** 29/11/2026
-**Base de análise:** histórico Git dos três repositórios (`--all`, 166 commits) e inventário de serviços
-**Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
-**Branch de referência:** `test/entrega-final`
-
----
-
-#### 1. Como a matriz foi construída
-
-1. **Censo de commits** por autor e por repositório (`git shortlog`, `git log --name-only`).
-2. **Classificação por área** a partir dos caminhos alterados (módulos Maven, `src/` do chat, `src/app`/`src/features` do front, `test/`, `.github/`, `observability/`, `load-tests/`).
-3. **Leitura das mensagens de commit** (`feat`, `test`, `ci`, `fix`, `docs`) para identificar a atividade real.
-4. **Atribuição de papéis** com base na autoria e na propriedade dos serviços.
-5. **Validação cruzada** com os artefatos de teste produzidos na entrega final (documentos 01–13).
-
-> **Premissa:** o agente `openCode` aparece como autor de commits de testes, cobertura, mutação, E2E e observabilidade. Ele representa **sessões assistidas de qualidade**; o **A** dessas atividades é sempre uma pessoa da equipe (Fabricio, Pablo ou Alan), nunca a ferramenta.
-
----
-
-#### 2. Censo de contribuição (evidência)
+Censo obtido com `git shortlog -sn --all` e `git log --name-only`, sobre 166
+commits dos três repositórios.
 
 | Contribuidor | Monólito | Chat | Front | **Total** | **Sem merges** | Período | Áreas principais |
 |---|---:|---:|---:|---:|---:|---|---|
@@ -904,7 +897,12 @@ O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resi
 | **openCode (assistido)** | 18 | 5 | 3 | **26** | 26 | 25–26/11 | Testes, cobertura, mutação, E2E, observabilidade |
 | **Total** | **126** | **13** | **27** | **166** | **121** | 05/10 – 29/11 | — |
 
-##### 2.1 Evidências por área
+**Leitura:** a contribuição é distribuída por domínio — Pablo no front/chat,
+Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
+em Pablo e a camada de testes em sessões assistidas; a concentração é tratada
+no §11.9.
+
+##### 8.1 Evidências por área
 
 | Área | Commits que comprovam | Autor(es) |
 |---|---|---|
@@ -919,284 +917,60 @@ O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resi
 | Carga e observabilidade | `test(load): Locust` (25/11), `feat(observabilidade): Prometheus+Grafana` (25/11) | Fabricio, openCode |
 | E2E de reservas (backend) | `test(e2e): cobre fluxo de reservas` (04/11) | Fabricio |
 
----
-
-#### 3. Papéis considerados
-
-| Papel / coluna | Pessoa | Escopo principal |
-|---|---|---|
-| **Pablo** | Pablo Murilo | Front/PWA, BFF, chat, integrações, pagamentos, board |
-| **Fabricio** | Fabricio S. | Monólito (rides/users), infraestrutura, CI/CD, deploy, carga, documentação |
-| **Alan** | Alan David | Entregas, fretes, mural, usuários/veículos, reservas e seus testes |
-| **Qualidade (assistida)** | openCode + revisor humano | Suítes de teste, cobertura, mutação, E2E, observabilidade |
-| **Gestão** | Papel de gestão do projeto | Kanban, prazos, riscos, comunicação, apresentação |
-
-> A coluna **Gestão** não tem autoria de código identificável no Git (board e prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido pela equipe na versão de entrega.
-
-**Legenda RACI:** **R** = executa · **A** = aprova e responde (um por linha) · **C** = consultado · **I** = informado.
+> O agente `openCode` assina commits de testes, cobertura, mutação, E2E e
+> observabilidade. Ele representa **sessões assistidas de qualidade**; o **A**
+> dessas atividades é sempre uma pessoa da equipe, nunca a ferramenta.
 
 ---
 
-#### 4. Propriedade dos serviços
+#### 9. Pull Requests e code review
 
-| Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
-|---|---|---|---|---|
-| Monólito — segurança/usuários/veículos | Fabricio | Alan | Pablo | Gestão, Qualidade |
-| Monólito — caronas/reservas/pagamentos | Fabricio | Alan, Pablo | Alan | Gestão, Qualidade |
-| Monólito — entregas/fretes/mural | Alan | Fabricio | Pablo | Gestão, Qualidade |
-| Chat/mensageria | Pablo | Fabricio (carga), Qualidade (testes) | Alan | Gestão |
-| Front/BFF | Pablo | Fabricio (Docker/carga), Qualidade (testes) | Alan | Gestão |
-| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | Fabricio | Pablo | Alan | Gestão, Qualidade |
-| CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
+##### 9.1 Monólito
 
----
+A consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
+`MERGED`. Exemplos:
 
-#### 5. Etapa 0 — Iniciação e gestão contínua
+| PR | Título | Autor | Reviews |
+|---:|---|---|---:|
+| #81 | testes e documentação de entregas | Alan | 0 |
+| #80 | histórico e acompanhamento de entregas | Alan | 0 |
+| #79 | ciclo de confirmação de entregas | Alan | 0 |
+| #78 | estrutura de confirmação | Alan | 0 |
+| #77 | testes e relatório de cobertura | Alan | 0 |
+| #76 | endpoints de aceite/recusa | Alan | 0 |
+| #75 | aceite e recusa de encomendas | Alan | 0 |
+| #74 | estrutura de aceite e frete | Alan | 0 |
+| #73 | testes da API e regras | Alan | 0 |
+| #72 | API de solicitação e consulta | Alan | 0 |
 
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Criar repositórios, branches e proteção | C | **A/R** | C | I | I |
-| Definir Git Flow e convenção de commits | C | **A/R** | C | I | I |
-| Manter board Kanban e cronograma | C | C | C | I | **A/R** |
-| Code review e aprovação de PRs | R | **A** | R | C | I |
-| Gestão de riscos e plano de contingência | C | R | C | C | **A** |
-| Status semanal e comunicação | I | I | I | I | **A/R** |
-
----
-
-#### 6. Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
-
-##### 6.1 Documentos e arquitetura
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Documento de visão e requisitos | C | **A** | R | R | I |
-| Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
-| Diagrama de casos de uso | C | **A** | R | C | I |
-| Escopo de teste (in/out) | C | **A** | C | R | I |
-| Pirâmide de testes e justificativa | C | **A** | C | R | I |
-
-##### 6.2 Ferramentas, critérios e casos
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
-| Definir infraestrutura de teste (Docker Compose, CI) | C | **A/R** | I | C | I |
-| Critérios de entrada/saída por nível | C | **A** | C | R | I |
-| Casos iniciais — autenticação/perfil | C | **A** | R | R | I |
-| Casos iniciais — caronas/reservas | C | **A** | R | R | I |
-| Casos iniciais — entregas/fretes | C | C | **A/R** | R | I |
-| Casos iniciais — chat/front | **A** | C | C | R | I |
-| Relatório de resultados parciais | I | **A** | C | R | I |
-
----
-
-#### 7. Etapa 2 — Desenvolvimento dos serviços
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Monólito — segurança, usuários e veículos | C | **A** | R | I | I |
-| Monólito — caronas, reservas e pagamentos | R | **A** | R | I | I |
-| Monólito — entregas, fretes e mural | C | C | **A/R** | I | I |
-| Chat, grupos e mensageria | **A/R** | C | I | I | I |
-| Front/PWA e BFF | **A/R** | C | I | I | I |
-| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | R | **A** | I | I | I |
-| CI/CD e deploy AWS | C | **A/R** | I | C | I |
-| Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
-
----
-
-#### 8. Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
-
-##### 8.1 Pirâmide e cobertura
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Testes unitários/integração do monólito | C | **A** | R | R | I |
-| Testes do chat | **A** | C | I | R | I |
-| Testes do front | **A** | C | I | R | I |
-| Relatório de cobertura (Vitest/JaCoCo) | C | **A** | R | R | I |
-| E2E Playwright (desktop + mobile) | **A** | C | I | R | I |
-
-##### 8.2 Resiliência, carga e observabilidade
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Testes de mensageria (AMQP, idempotência) | R | **A** | C | R | I |
-| Simulação de falha, DLQ e reprocessamento | C | **A** | I | R | I |
-| Testes de carga (Locust) | C | **A/R** | I | R | I |
-| Comparativo 1 × N instâncias | C | **A** | I | R | I |
-| Análise de gargalo no Grafana | C | **A** | I | R | I |
-| Dashboards e alertas (Prometheus/Grafana) | C | **A** | I | R | I |
-
-##### 8.3 Métricas avançadas e governança
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Teste de mutação (Stryker) | C | **A** | C | R | I |
-| Análise dos mutantes sobreviventes | C | **A** | C | R | I |
-| Quebra proposital + regressão | R | **A** | C | R | I |
-| Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I | R | I |
-| Relatório de incidentes | R | **A** | R | R | I |
-| Resumo de teste | C | **A** | C | R | I |
-| Resumo executivo e custos/riscos | C | R | C | R | **A** |
-
----
-
-#### 9. Etapa 4 — Apresentação final
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Roteiro e divisão da apresentação | R | R | R | C | **A** |
-| Preparar e testar o ambiente de demonstração | R | **A/R** | I | C | I |
-| Demonstrar o sistema (fluxos completos) | R | R | R | C | **A** |
-| Apresentar métricas e relatórios | C | R | C | R | **A** |
-| Arguição técnica | R | R | R | C | **A** |
-
----
-
-#### 10. Concentração de conhecimento (bus factor)
-
-| Repositório | Distribuição dos commits | Risco |
-|---|---|---|
-| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% | 🔴 Bus factor 1 no front |
-| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% | 🟠 Dependência de Pablo |
-| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% | 🟢 Distribuído |
-| **Qualidade (testes/observabilidade)** | openCode assina **26 commits** de testes/cobertura/mutação/observabilidade; Alan e Fabricio também assinam testes das suas áreas | 🔴 Conhecimento de tooling não distribuído |
-
-> Excluindo merges, a distribuição fica mais equilibrada: Pablo 31,4%, Fabricio 24,0%, Alan 23,1%, Qualidade 21,5% — mas o **front** e a **camada de testes** continuam concentrados.
-
-##### 10.1 Mitigações recomendadas
-
-1. **Pair programming** no front (Pablo + Alan) e na camada de testes (Qualidade + Fabricio).
-2. **Code review obrigatório** em PRs de teste e de front, com checklist.
-3. **Documentar** os runbooks de carga, DLQ e observabilidade (já parcialmente nos documentos 05, 06 e 12).
-4. **Rodízio** na apresentação: cada integrante apresenta a área de outro.
-5. **Nomear formalmente** o responsável de Gestão na coluna RACI.
-
----
-
-#### 11. Resumo por entregável
-
-| Entregável | A | R principal | C | I |
-|---|---|---|---|---|
-| Plano de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Casos de Teste | Fabricio/Alan/Pablo (por domínio) | Alan, Qualidade | Fabricio | Gestão |
-| Relatório de Cobertura | Fabricio | Qualidade, Alan, Pablo | — | Gestão |
-| Relatório E2E | Pablo | Qualidade | Fabricio | Gestão, Alan |
-| Mensageria/DLQ | Fabricio | Qualidade, Pablo | Alan | Gestão |
-| Carga/Escalabilidade | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
-| Mutação | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Regressão | Fabricio | Qualidade, Pablo | Alan | Gestão |
-| Relatório de Incidentes | Fabricio | Qualidade, donos | Pablo, Alan | Gestão |
-| Resumo de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| CI/CD | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
-| Custos e Riscos | Gestão | Fabricio, Qualidade | Pablo, Alan | — |
-| RACI | Gestão | Fabricio | Pablo, Alan | Qualidade |
-| Apresentação | Gestão | Todos | — | — |
-
----
-
-#### 12. Log de decisões
-
-| Data | Decisão | Justificativa | Quem aprovou |
-|---|---|---|---|
-| 11/10 | Monólito modular em Java/Spring | Reuso do domínio e integração com Keycloak | Fabricio |
-| 15/10 | Kong como entrada única | JWT, CORS e roteamento centralizados | Fabricio |
-| 06/11 | Chat em Bun/Fastify + Mongo | Baixa latência e modelo de documentos | Pablo |
-| 05/10 | Front em Next.js + BFF | Uma origem no cliente e SSR | Pablo |
-| 22/11 | Deploy AWS (ECR + EC2 + Compose) | Custo baixo e reprodutibilidade | Fabricio |
-| 25/11 | Vitest no front/chat e Stryker na qualidade | Stack nativa TS e mutação acessível | Fabricio |
-| 25/11 | Playwright para E2E | Velocidade, trace e dois viewports | Fabricio/Pablo |
-| 29/11 | Entrega com ressalvas (INC-01/02/09) | Falhas são de teste, não de produção | Equipe |
-
----
-
-#### 13. Observações e lacunas
-
-| Observação | Impacto | Ação |
-|---|---|---|
-| A coluna **Gestão** não tem autoria no Git | RACI incompleto nominalmente | Preencher o nome do responsável |
-| Alan concentra 27 merges de PR | Volume alto de integração manual | Automatizar merge/checagens |
-| `openCode` é autor de 26 commits | Rastreabilidade de autoria | Registrar o revisor humano em cada PR |
-| Não há commits de board/Kanban | Difícil auditar planejamento | Exportar o board ou registrar no README |
-| Front com bus factor 1 | Risco de continuidade | Pair programming e revisão |
-
----
-
-#### 14. Conclusão
-
-A matriz mostra uma equipe **funcionalmente distribuída por domínio** — Pablo no front/chat, Fabricio no monólito/infra/CI, Alan em entregas/usuários — com uma **camada de qualidade transversal** apoiada por sessões assistidas. O projeto tem boa cobertura de responsabilidades, mas apresenta **dois pontos de concentração** (front e testes) que devem ser tratados com revisão cruzada e rodízio antes da entrega final.
-
----
-
-<a id="doc-8"></a>
-
-## 8. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
-
-**Documento:** 21 · **Data:** 30/11/2026
-**Objetivo:** registrar as práticas de gestão e colaboração exigidas: Kanban, Git Flow, commits por integrante, Pull Requests/code review e pipeline.
-
----
-
-#### 1. Repositórios e branches
-
-| Repositório | Branch principal | Branch de integração | Branch de entrega |
-|---|---|---|---|
-| `AVXAE-CORE-MONOLITH` | `main` | `develop` | `test/entrega-final` |
-| `MESSAGE-SERVICE` | `main` | `develop` | `test/entrega-final` |
-| `FRONT-PWA` | `main` | `develop` | `test/entrega-final` |
-
-**Git Flow adotado:**
-
-```
-main        ●──────────────●──────────────●
-             \            /              /
-develop       ●──●──●──●──●──●──●──●──●──●
-                 \     /     \     /
-feature/*         ●───●       ●───●
-test/*            (cobertura, mensageria, performance, E2E)
-fix/*             correções pontuais
-```
-
-- `feature/*`: desenvolvimento por história/issue.
-- `test/*`: trabalho de qualidade (cobertura, mensageria, carga, E2E).
-- `fix/*`: correções.
-- Merge sempre via **Pull Request**.
-
----
-
-#### 2. Commits por integrante (evidência)
-
-| Contribuidor | Monólito | Chat | Front | Total | Sem merges | Período |
-|---|---:|---:|---:|---:|---:|---|
-| Pablo Murilo | 15 | 6 | 22 | **43** | 38 | 05/10 – 23/11 |
-| Fabricio S. | 38 | 2 | 2 | **42** | 29 | 11/10 – 29/11 |
-| Alan David | 55 | 0 | 0 | **55** | 28 | 14/10 – 22/11 |
-| openCode (assistido) | 18 | 5 | 3 | **26** | 26 | 25–26/11 |
-| **Total** | **126** | **13** | **27** | **166** | **121** | — |
-
-**Leitura:** a contribuição é distribuída por domínio; o front concentra-se em Pablo e a qualidade em sessões assistidas. A matriz RACI (documento 14) detalha os papéis.
-
----
-
-#### 3. Pull Requests e code review
+##### 9.2 Chat e integrações
 
 | Evidência | Onde |
 |---|---|
-| PRs #65–#81 (entregas, histórico, confirmação) | `AVXAE-CORE-MONOLITH` (commits de merge de Alan) |
-| PR #2 (estrutura inicial do chat) | `MESSAGE-SERVICE` |
+| PR #2 — estrutura inicial do chat | `MESSAGE-SERVICE` |
 | PRs de integração (chat/Kong, parte 2) | `AVXAE-CORE-MONOLITH` (commits de Pablo) |
 | Merge de `test/coverage-vitest-jacoco` em `test/entrega-final` | Monólito e chat (Fabricio) |
 
-**Rotina de review:** todo merge passa por PR; o revisor confere build, testes e escopo. O histórico de merges é a evidência objetiva.
+##### 9.3 Front
+
+Nenhum PR retornado pela API (`gh pr list` vazio); o histórico é de commits
+diretos.
+
+##### 9.4 Leitura
+
+- O fluxo de **Pull Request existe** e foi usado no monólito e no chat.
+- **Não há revisões formais registradas** (`reviews: []` em todos os PRs).
+- O front não tem PRs registrados.
+- A exigência de “code review para compartilhar conhecimento” está
+  **parcialmente atendida**: há PRs, mas não há aprovação/revisão registrada.
 
 ---
 
-#### 4. Kanban
+#### 10. Kanban
 
-**Ferramenta sugerida:** GitHub Projects (board do repositório).
+##### 10.1 Colunas e critérios
+
+**Ferramenta:** GitHub Projects (board do repositório).
 
 | Coluna | Critério de saída |
 |---|---|
@@ -1206,109 +980,10 @@ fix/*             correções pontuais
 | **Em revisão** | PR aberto, CI verde, revisor designado |
 | **Concluído** | Merge na `develop`, critérios atendidos |
 
-**Campos do card:** título, descrição, responsável, data de início, data de fim, progresso, labels (`feat`, `test`, `infra`, `bug`).
+**Campos do card:** título, descrição, responsável, data de início, data de fim,
+progresso, labels (`feat`, `test`, `infra`, `bug`).
 
-> O board é mantido no GitHub Projects; este documento registra o modelo e as regras. Para a entrega, anexar o export/print do board com as colunas e os cards.
-
----
-
-#### 5. Convenção de commits
-
-| Prefixo | Uso | Exemplo |
-|---|---|---|
-| `feat` | Nova funcionalidade | `feat(rides): API de publicação de caronas` |
-| `fix` | Correção | `fix(observabilidade): corrige keycloak` |
-| `test` | Testes | `test: suite Vitest com cobertura` |
-| `ci` | Pipeline | `ci(cd): aplica correções do CD` |
-| `chore` | Manutenção | `chore: atualiza bun.lock` |
-| `docs` | Documentação | `docs: plano de teste` |
-
-**Benefício:** histórico legível, rastreável por issue e por área.
-
----
-
-#### 6. Pipeline e qualidade no merge
-
-| Gate | Onde |
-|---|---|
-| Build + testes + cobertura (80%) | `AVXAE-CORE-MONOLITH/.github/workflows/ci.yml` |
-| Typecheck + testes + cobertura | `MESSAGE-SERVICE/.github/workflows/ci.yml` |
-| Lint + testes + build | `FRONT-PWA/.github/workflows/ci.yml` |
-| Deploy + smoke + rollback | `deploy*.yml`, `guardian.yml`, `rollback.yml` |
-
-Detalhes no documento 12.
-
----
-
-#### 7. Evidências a anexar na apresentação
-
-- [ ] Print/export do board Kanban (colunas e cards)
-- [ ] Lista de PRs com revisores e status
-- [ ] Gráfico de commits por integrante (`git shortlog -sn --all`)
-- [ ] Histórico de branches (`git branch -a`)
-- [ ] Pipeline verde no GitHub Actions
-
-```bash
-# comandos para gerar as evidências
-git shortlog -sn --all
-git branch -a
-git log --merges --oneline | head -30
-```
-
----
-
-#### 8. Observações
-
-- O board não é versionado no repositório; deve ser exportado para a entrega.
-- O autor `openCode` representa sessões assistidas; o revisor humano está registrado no PR.
-- A branch `test/entrega-final` integra os testes, a carga, a observabilidade e o E2E.
-
----
-
-<a id="doc-9"></a>
-
-## 9. Kanban e Code Review — Raiji
-
-**Data:** 30/11/2026
-**Base:** histórico Git dos três repositórios, Pull Requests no GitHub e
-documentos `planos de texte/14-matriz-raci-por-etapa.md` e
-`21-governanca-gitflow-kanban.md`.
-**Evidências:** [`../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json),
-[`gh-prs-MESSAGE-SERVICE.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-MESSAGE-SERVICE.json),
-[`gh-prs-FRONT-PWA.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-FRONT-PWA.json).
-
----
-
-#### 1. Git Flow
-
-| Branch | Papel |
-|---|---|
-| `main` | Produção/homologação |
-| `develop` | Integração |
-| `feature/*` | Desenvolvimento por história |
-| `test/*` | Qualidade (cobertura, mensageria, carga, E2E) |
-| `fix/*` | Correções |
-
-A branch de entrega avaliada é `test/entrega-final`; ela integra os testes,
-carga, observabilidade e E2E.
-
----
-
-#### 2. Contribuição por integrante
-
-| Contribuidor | Monólito | Chat | Front | Total |
-|---|---:|---:|---:|---:|
-| Pablo Murilo | 15 | 6 | 22 | **43** |
-| Fabricio S. | 38 | 2 | 2 | **42** |
-| Alan David | 55 | 0 | 0 | **55** |
-| openCode (assistido) | 18 | 5 | 3 | **26** |
-| **Total** | **126** | **13** | **27** | **166** |
-
-> Os números vêm de `git shortlog -sn --all` e batem com os documentos 14 e 21.
-
----
-
-#### 3. Kanban reconstruído
+##### 10.2 Board reconstruído
 
 O board do GitHub Projects **não está exportado/versionado** no repositório.
 Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
@@ -1331,52 +1006,214 @@ status, progresso, datas de início/fim e autor de cada card.
 
 ---
 
-#### 4. Pull Requests e code review
+#### 11. Matriz RACI por etapa
 
-##### 4.1 Monólito
+Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
+**C** = consultado · **I** = informado.
 
-Consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
-`MERGED`. Exemplos:
+##### 11.1 Como a matriz foi construída
 
-| PR | Título | Autor | Reviews |
-|---:|---|---|---:|
-| #81 | testes e documentação de entregas | Alan | 0 |
-| #80 | histórico e acompanhamento de entregas | Alan | 0 |
-| #79 | ciclo de confirmação de entregas | Alan | 0 |
-| #78 | estrutura de confirmação | Alan | 0 |
-| #77 | testes e relatório de cobertura | Alan | 0 |
-| #76 | endpoints de aceite/recusa | Alan | 0 |
-| #75 | aceite e recusa de encomendas | Alan | 0 |
-| #74 | estrutura de aceite e frete | Alan | 0 |
-| #73 | testes da API e regras | Alan | 0 |
-| #72 | API de solicitação e consulta | Alan | 0 |
+1. **Censo de commits** por autor e por repositório (`git shortlog`, `git log --name-only`).
+2. **Classificação por área** a partir dos caminhos alterados (módulos Maven, `src/` do chat, `src/app`/`src/features` do front, `test/`, `.github/`, `observability/`, `load-tests/`).
+3. **Leitura das mensagens de commit** (`feat`, `test`, `ci`, `fix`, `docs`) para identificar a atividade real.
+4. **Atribuição de papéis** com base na autoria e na propriedade dos serviços.
+5. **Validação cruzada** com os artefatos de teste produzidos na entrega final (documentos 01–13).
 
-##### 4.2 Chat
+##### 11.2 Papéis considerados
 
-| PR | Título | Autor | Reviews |
-|---:|---|---|---:|
-| #2 | adding new models and a few routes | Pablo | 0 |
+| Papel / coluna | Pessoa | Escopo principal |
+|---|---|---|
+| **Pablo** | Pablo Murilo | Front/PWA, BFF, chat, integrações, pagamentos, board |
+| **Fabricio** | Fabricio S. | Monólito (rides/users), infraestrutura, CI/CD, deploy, carga, documentação |
+| **Alan** | Alan David | Entregas, fretes, mural, usuários/veículos, reservas e seus testes |
+| **Qualidade (assistida)** | openCode + revisor humano | Suítes de teste, cobertura, mutação, E2E, observabilidade |
+| **Gestão** | Papel de gestão do projeto | Kanban, prazos, riscos, comunicação, apresentação |
 
-##### 4.3 Front
+> A coluna **Gestão** não tem autoria de código identificável no Git (board e
+> prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido
+> pela equipe na versão de entrega.
 
-Nenhum PR retornado pela API (`gh pr list` vazio).
+##### 11.3 Propriedade dos serviços
 
-##### 4.4 Leitura
+| Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
+|---|---|---|---|---|
+| Monólito — segurança/usuários/veículos | Fabricio | Alan | Pablo | Gestão, Qualidade |
+| Monólito — caronas/reservas/pagamentos | Fabricio | Alan, Pablo | Alan | Gestão, Qualidade |
+| Monólito — entregas/fretes/mural | Alan | Fabricio | Pablo | Gestão, Qualidade |
+| Chat/mensageria | Pablo | Fabricio (carga), Qualidade (testes) | Alan | Gestão |
+| Front/BFF | Pablo | Fabricio (Docker/carga), Qualidade (testes) | Alan | Gestão |
+| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | Fabricio | Pablo | Alan | Gestão, Qualidade |
+| CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
 
-- O fluxo de **Pull Request existe** e foi usado no monólito e no chat.
-- **Não há revisões formais registradas** (`reviews: []` em todos os PRs).
-- O front não tem PRs registrados; o histórico é de commits diretos.
-- A exigência de “code review para compartilhar conhecimento” está
-  **parcialmente atendida**: há PRs, mas não há aprovação/revisão registrada.
+##### 11.4 Etapa 0 — Iniciação e gestão contínua
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Criar repositórios, branches e proteção | C | **A/R** | C | I | I |
+| Definir Git Flow e convenção de commits | C | **A/R** | C | I | I |
+| Manter board Kanban e cronograma | C | C | C | I | **A/R** |
+| Code review e aprovação de PRs | R | **A** | R | C | I |
+| Gestão de riscos e plano de contingência | C | R | C | C | **A** |
+| Status semanal e comunicação | I | I | I | I | **A/R** |
+
+##### 11.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Documento de visão e requisitos | C | **A** | R | R | I |
+| Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
+| Diagrama de casos de uso | C | **A** | R | C | I |
+| Escopo de teste (in/out) | C | **A** | C | R | I |
+| Pirâmide de testes e justificativa | C | **A** | C | R | I |
+| Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
+| Definir infraestrutura de teste (Docker Compose, CI) | C | **A/R** | I | C | I |
+| Critérios de entrada/saída por nível | C | **A** | C | R | I |
+| Casos iniciais — autenticação/perfil | C | **A** | R | R | I |
+| Casos iniciais — caronas/reservas | C | **A** | R | R | I |
+| Casos iniciais — entregas/fretes | C | C | **A/R** | R | I |
+| Casos iniciais — chat/front | **A** | C | C | R | I |
+| Relatório de resultados parciais | I | **A** | C | R | I |
+
+##### 11.6 Etapa 2 — Desenvolvimento dos serviços
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Monólito — segurança, usuários e veículos | C | **A** | R | I | I |
+| Monólito — caronas, reservas e pagamentos | R | **A** | R | I | I |
+| Monólito — entregas, fretes e mural | C | C | **A/R** | I | I |
+| Chat, grupos e mensageria | **A/R** | C | I | I | I |
+| Front/PWA e BFF | **A/R** | C | I | I | I |
+| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | R | **A** | I | I | I |
+| CI/CD e deploy AWS | C | **A/R** | I | C | I |
+| Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
+
+##### 11.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Testes unitários/integração do monólito | C | **A** | R | R | I |
+| Testes do chat | **A** | C | I | R | I |
+| Testes do front | **A** | C | I | R | I |
+| Relatório de cobertura (Vitest/JaCoCo) | C | **A** | R | R | I |
+| E2E Playwright (desktop + mobile) | **A** | C | I | R | I |
+| Testes de mensageria (AMQP, idempotência) | R | **A** | C | R | I |
+| Simulação de falha, DLQ e reprocessamento | C | **A** | I | R | I |
+| Testes de carga (Locust) | C | **A/R** | I | R | I |
+| Comparativo 1 × N instâncias | C | **A** | I | R | I |
+| Análise de gargalo no Grafana | C | **A** | I | R | I |
+| Dashboards e alertas (Prometheus/Grafana) | C | **A** | I | R | I |
+| Teste de mutação (Stryker) | C | **A** | C | R | I |
+| Análise dos mutantes sobreviventes | C | **A** | C | R | I |
+| Quebra proposital + regressão | R | **A** | C | R | I |
+| Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I | R | I |
+| Relatório de incidentes | R | **A** | R | R | I |
+| Resumo de teste | C | **A** | C | R | I |
+| Resumo executivo e custos/riscos | C | R | C | R | **A** |
+
+##### 11.8 Etapa 4 — Apresentação final
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Roteiro e divisão da apresentação | R | R | R | C | **A** |
+| Preparar e testar o ambiente de demonstração | R | **A/R** | I | C | I |
+| Demonstrar o sistema (fluxos completos) | R | R | R | C | **A** |
+| Apresentar métricas e relatórios | C | R | C | R | **A** |
+| Arguição técnica | R | R | R | C | **A** |
+
+##### 11.9 Concentração de conhecimento (bus factor)
+
+| Repositório | Distribuição dos commits | Risco |
+|---|---|---|
+| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% | 🔴 Bus factor 1 no front |
+| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% | 🟠 Dependência de Pablo |
+| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% | 🟢 Distribuído |
+| **Qualidade (testes/observabilidade)** | openCode assina **26 commits**; Alan e Fabricio também assinam testes das suas áreas | 🔴 Conhecimento de tooling não distribuído |
+
+> Excluindo merges, a distribuição fica mais equilibrada: Pablo 31,4%,
+> Fabricio 24,0%, Alan 23,1%, Qualidade 21,5% — mas o **front** e a **camada de
+> testes** continuam concentrados.
+
+**Mitigações recomendadas:**
+
+1. **Pair programming** no front (Pablo + Alan) e na camada de testes (Qualidade + Fabricio).
+2. **Code review obrigatório** em PRs de teste e de front, com checklist.
+3. **Documentar** os runbooks de carga, DLQ e observabilidade (já parcialmente nos documentos 05, 06 e 12).
+4. **Rodízio** na apresentação: cada integrante apresenta a área de outro.
+5. **Nomear formalmente** o responsável de Gestão na coluna RACI.
+
+##### 11.10 Resumo por entregável
+
+| Entregável | A | R principal | C | I |
+|---|---|---|---|---|
+| Plano de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| Casos de Teste | Fabricio/Alan/Pablo (por domínio) | Alan, Qualidade | Fabricio | Gestão |
+| Relatório de Cobertura | Fabricio | Qualidade, Alan, Pablo | — | Gestão |
+| Relatório E2E | Pablo | Qualidade | Fabricio | Gestão, Alan |
+| Mensageria/DLQ | Fabricio | Qualidade, Pablo | Alan | Gestão |
+| Carga/Escalabilidade | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
+| Mutação | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| Regressão | Fabricio | Qualidade, Pablo | Alan | Gestão |
+| Relatório de Incidentes | Fabricio | Qualidade, donos | Pablo, Alan | Gestão |
+| Resumo de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| CI/CD | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
+| Custos e Riscos | Gestão | Fabricio, Qualidade | Pablo, Alan | — |
+| RACI | Gestão | Fabricio | Pablo, Alan | Qualidade |
+| Apresentação | Gestão | Todos | — | — |
+
+##### 11.11 Log de decisões
+
+| Data | Decisão | Justificativa | Quem aprovou |
+|---|---|---|---|
+| 11/10 | Monólito modular em Java/Spring | Reuso do domínio e integração com Keycloak | Fabricio |
+| 15/10 | Kong como entrada única | JWT, CORS e roteamento centralizados | Fabricio |
+| 06/11 | Chat em Bun/Fastify + Mongo | Baixa latência e modelo de documentos | Pablo |
+| 05/10 | Front em Next.js + BFF | Uma origem no cliente e SSR | Pablo |
+| 22/11 | Deploy AWS (ECR + EC2 + Compose) | Custo baixo e reprodutibilidade | Fabricio |
+| 25/11 | Vitest no front/chat e Stryker na qualidade | Stack nativa TS e mutação acessível | Fabricio |
+| 25/11 | Playwright para E2E | Velocidade, trace e dois viewports | Fabricio/Pablo |
+| 29/11 | Entrega com ressalvas (INC-01/02/09) | Falhas são de teste, não de produção | Equipe |
 
 ---
 
-#### 5. Ações para a entrega
+#### 12. Pendências e ações para a entrega
 
-1. Exportar o board do GitHub Projects (print/CSV) e anexar.
-2. Registrar revisores e aprovações nos PRs, ou documentar a revisão informal.
-3. Abrir PR para as mudanças de front/chat que hoje estão em commits diretos.
-4. Manter a tabela de commits por integrante como evidência complementar.
+| Item | Situação | Ação |
+|---|---|---|
+| Deploy/URL de produção | Execução local, sem AWS | Deployar em produção ou homologação e anexar URL/print |
+| E2E em produção | Rodado em ambiente local completo; suíte aceita `E2E_BASE_URL` | Rodar contra a URL publicada |
+| Pipeline remoto | Existe, remoto vermelho; workflows de front/chat commitados localmente (54d7140 / 5ab29b9) | Deixar o pipeline verde e publicar a branch |
+| 15 falhas de teste (INC-01/02/09) | Stubs de CNH/Stripe e mock de `save` | Corrigir os fakes; não são defeitos de produção |
+| Board Kanban | Modelo documentado; board não versionado | Exportar print/CSV do GitHub Projects |
+| Code review | PRs usados, sem reviews registradas | Registrar revisor e aprovação nos PRs |
+| Front sem PRs | Histórico de commits diretos | Abrir PR para as mudanças de front |
+| Front/chat no deploy | Fora do compose AWS (INC-07) | Incluir no compose de deploy |
+| Outbox | Evento pode ser perdido se o broker cair | Outbox transacional/reconciliação |
+| TLS/SSH/segredos | Pendências para produção real | ALB/ACM e security group restrito |
+| Mutação do front | 79,44% (0,56 p.p. abaixo da meta de 80%) | Casos de valor-limite já mapeados |
+| Concentração de merges | Alan concentra 27 merges de PR | Automatizar merge e checagens |
+| Autoria `openCode` | 26 commits de qualidade assinados pela ferramenta | Registrar o revisor humano em cada PR |
+| Bus factor | Front e camada de testes concentrados | Pair programming, review cruzado e rodízio |
+| Coluna Gestão | Sem autoria identificável no Git | Preencher o nome do responsável na matriz |
+
+---
+
+#### 13. Conclusão
+
+A documentação do Raiji cobre **planejamento, arquitetura, execução,
+evidências, qualidade, gestão e operação**, com os artefatos organizados em
+`qualidade/` (21 documentos), `evidencias/` (27 evidências) e nos modelos C4,
+dados, sequência e casos de uso.
+
+A governança mostra **Git Flow com Pull Requests**, commits distribuídos por
+domínio e uma matriz RACI com 50 atividades. A entrega soma **893 execuções
+automatizadas**, **98,32% de sucesso**, resiliência comprovada
+(DLQ/reprocessamento), curva 1×N medida e pipeline com deploy/rollback.
+
+As pendências são **conhecidas, localizadas e com plano de correção** (§12) —
+condição adequada para a apresentação final. Os dois pontos de atenção são a
+**concentração de conhecimento** no front e na camada de testes, tratada com
+revisão cruzada e rodízio.
 
 ---
 
@@ -1384,9 +1221,9 @@ Nenhum PR retornado pela API (`gh pr list` vazio).
 
 # Parte III — Planejamento de testes
 
-<a id="doc-10"></a>
+<a id="doc-5"></a>
 
-## 10. Qualidade de Software — Projeto Integrador Raiji
+## 5. Qualidade de Software — Projeto Integrador Raiji
 
 **Sistema:** Raiji — plataforma de caronas e entregas (PWA + monólito + chat)
 **Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
@@ -1414,14 +1251,14 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 11 | [Resumo Executivo de Qualidade](planos de texte/11-resumo-executivo.md) | Síntese para a banca |
 | 12 | [CI/CD](planos de texte/12-cicd.md) | Pipeline do monólito, chat e front; deploy, guardian e rollback |
 | 13 | [Custos e Riscos](planos de texte/13-custos-e-riscos.md) | Estimativa AWS e análise de riscos do projeto |
-| 14 | [Matriz RACI por Etapa](planos de texte/14-matriz-raci-por-etapa.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits |
+| 14 | [Matriz RACI por Etapa](planos de texte/../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits (consolidada) |
 | 15 | [Resultados Parciais, Lições e Demonstração](planos de texte/15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
 | 16 | [Avaliação Técnica do Projeto](planos de texte/16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
 | 17 | [Visão, Requisitos e Arquitetura](planos de texte/17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
 | 18 | [Técnicas de Teste por Nível](planos de texte/18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
 | 19 | [Comparativo 1×N](planos de texte/19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
 | 20 | [Análise de Gargalos (Grafana)](planos de texte/20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
-| 21 | [Governança, Git Flow e Kanban](planos de texte/21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
+| 21 | [Governança, Git Flow e Kanban](planos de texte/../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Branches, commits por integrante, PRs/code review e Kanban (consolidada) |
 
 > As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](planos de texte/../evidencias/README.md).
 
@@ -1502,9 +1339,9 @@ cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
 
 ---
 
-<a id="doc-11"></a>
+<a id="doc-6"></a>
 
-## 11. Plano de Teste — Raiji
+## 6. Plano de Teste — Raiji
 
 | Campo | Valor |
 |---|---|
@@ -1870,9 +1707,9 @@ O teste é considerado concluído quando:
 
 ---
 
-<a id="doc-12"></a>
+<a id="doc-7"></a>
 
-## 12. Casos de Teste — Raiji
+## 7. Casos de Teste — Raiji
 
 **Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
 
@@ -2125,9 +1962,9 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 ---
 
-<a id="doc-13"></a>
+<a id="doc-8"></a>
 
-## 13. Técnicas de Teste por Nível — Raiji
+## 8. Técnicas de Teste por Nível — Raiji
 
 **Documento:** 18 · **Data:** 30/11/2026
 **Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
@@ -2266,9 +2103,9 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 # Parte IV — Execução, cobertura e sistema
 
-<a id="doc-14"></a>
+<a id="doc-9"></a>
 
-## 14. Relatório de Cobertura de Código — Raiji
+## 9. Relatório de Cobertura de Código — Raiji
 
 **Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 
@@ -2473,9 +2310,9 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 
 ---
 
-<a id="doc-15"></a>
+<a id="doc-10"></a>
 
-## 15. Relatório de Testes de Sistema / E2E — Raiji
+## 10. Relatório de Testes de Sistema / E2E — Raiji
 
 **Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
 **Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
@@ -2656,9 +2493,9 @@ A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login
 
 ---
 
-<a id="doc-16"></a>
+<a id="doc-11"></a>
 
-## 16. Relatório de Mensageria e Resiliência — Raiji
+## 11. Relatório de Mensageria e Resiliência — Raiji
 
 **Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
 
@@ -2917,9 +2754,9 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 
 ---
 
-<a id="doc-17"></a>
+<a id="doc-12"></a>
 
-## 17. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
+## 12. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
 
 **Data da execução:** 30/11/2026
 **Ambiente:** local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
@@ -3014,9 +2851,9 @@ JaCoCo.
 
 ---
 
-<a id="doc-18"></a>
+<a id="doc-13"></a>
 
-## 18. Qualidade e Cobertura — FRONT-PWA
+## 13. Qualidade e Cobertura — FRONT-PWA
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
@@ -3092,9 +2929,9 @@ nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
 
 ---
 
-<a id="doc-19"></a>
+<a id="doc-14"></a>
 
-## 19. Teste de Sistema / E2E — FRONT-PWA
+## 14. Teste de Sistema / E2E — FRONT-PWA
 
 **Data da execução:** 30/11/2026
 **Ferramenta:** Playwright 1.65.1 (Chromium)
@@ -3179,9 +3016,9 @@ E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
 
 ---
 
-<a id="doc-20"></a>
+<a id="doc-15"></a>
 
-## 20. Qualidade e Cobertura — MESSAGE-SERVICE
+## 15. Qualidade e Cobertura — MESSAGE-SERVICE
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
@@ -3277,9 +3114,9 @@ Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
 
 ---
 
-<a id="doc-21"></a>
+<a id="doc-16"></a>
 
-## 21. Mensageria e Resiliência — MESSAGE-SERVICE
+## 16. Mensageria e Resiliência — MESSAGE-SERVICE
 
 **Data:** 30/11/2026
 **Runtime verificado:** `raiji-chat` + `raiji-chat-mongo` + `raiji-rabbitmq`
@@ -3352,9 +3189,9 @@ ponto arquitetural em aberto é o **outbox**.
 
 # Parte V — Carga, desempenho e escalabilidade
 
-<a id="doc-22"></a>
+<a id="doc-17"></a>
 
-## 22. Relatório de Carga, Escalabilidade e Gargalos — Raiji
+## 17. Relatório de Carga, Escalabilidade e Gargalos — Raiji
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
 **Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
@@ -3516,9 +3353,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-23"></a>
+<a id="doc-18"></a>
 
-## 23. Comparativo de Escalabilidade 1 × N — Raiji
+## 18. Comparativo de Escalabilidade 1 × N — Raiji
 
 **Documento:** 19 · **Data:** 30/11/2026
 **Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
@@ -3621,9 +3458,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-24"></a>
+<a id="doc-19"></a>
 
-## 24. Análise de Gargalos com Grafana — Raiji
+## 19. Análise de Gargalos com Grafana — Raiji
 
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
@@ -3710,9 +3547,9 @@ Acesso local: `http://localhost:3300` (admin/admin).
 
 ---
 
-<a id="doc-25"></a>
+<a id="doc-20"></a>
 
-## 25. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
+## 20. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
 
 Execução local, **um host** (16 vCPU), Docker Compose/bridge, Mongo e RabbitMQ
 compartilhados, métricas coletadas pelo `probe-exporter` (5 s) → Prometheus →
@@ -3826,9 +3663,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-26"></a>
+<a id="doc-21"></a>
 
-## 26. Escalabilidade (1×N) — MESSAGE-SERVICE
+## 21. Escalabilidade (1×N) — MESSAGE-SERVICE
 
 Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
 resultados no Grafana (via `observability/exporter/results/scale.json`).
@@ -3865,9 +3702,9 @@ Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELA
 
 # Parte VI — Mutação, regressão e incidentes
 
-<a id="doc-27"></a>
+<a id="doc-22"></a>
 
-## 27. Relatório de Teste de Mutação — Raiji
+## 22. Relatório de Teste de Mutação — Raiji
 
 **Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
 **Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
@@ -4019,9 +3856,9 @@ npx stryker run
 
 ---
 
-<a id="doc-28"></a>
+<a id="doc-23"></a>
 
-## 28. Relatório de Regressão e Análise de Falhas — Raiji
+## 23. Relatório de Regressão e Análise de Falhas — Raiji
 
 **Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
 **Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
@@ -4175,9 +4012,9 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 
 ---
 
-<a id="doc-29"></a>
+<a id="doc-24"></a>
 
-## 29. Relatório de Incidentes — Raiji
+## 24. Relatório de Incidentes — Raiji
 
 **Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
 
@@ -4433,9 +4270,9 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 # Parte VII — Resumos e avaliação
 
-<a id="doc-30"></a>
+<a id="doc-25"></a>
 
-## 30. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+## 25. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
 
 **Autoria:** equipe de desenvolvimento (sessão de implementação assistida)  
 **Data:** 26/11/2026  
@@ -4848,9 +4685,9 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 ---
 
-<a id="doc-31"></a>
+<a id="doc-26"></a>
 
-## 31. Relatório Resumo de Teste (Test Summary Report) — Raiji
+## 26. Relatório Resumo de Teste (Test Summary Report) — Raiji
 
 **Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 **Elaborado por:** Equipe Raiji · **Aprovação:** ver seção 8
@@ -4995,9 +4832,9 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ---
 
-<a id="doc-32"></a>
+<a id="doc-27"></a>
 
-## 32. Resumo Executivo — Qualidade do Produto Raiji
+## 27. Resumo Executivo — Qualidade do Produto Raiji
 
 **Documento:** 11 · **Data:** 29/11/2026 · **Público:** banca avaliadora e gestão
 
@@ -5090,9 +4927,9 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-<a id="doc-33"></a>
+<a id="doc-28"></a>
 
-## 33. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+## 28. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
 **Documento:** 15 · **Data:** 29/11/2026
 **Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
@@ -5233,9 +5070,9 @@ A entrega evoluiu de **planejamento documental** para **execução medida**: 893
 
 ---
 
-<a id="doc-34"></a>
+<a id="doc-29"></a>
 
-## 34. Avaliação Técnica do Projeto — Raiji
+## 29. Avaliação Técnica do Projeto — Raiji
 
 **Documento:** 16 · **Data:** 29/11/2026
 **Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
@@ -5383,9 +5220,9 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 # Parte VIII — CI/CD, infraestrutura e riscos
 
-<a id="doc-35"></a>
+<a id="doc-30"></a>
 
-## 35. Pipeline de CI/CD — Raiji
+## 30. Pipeline de CI/CD — Raiji
 
 **Documento:** 12 · **Data:** 29/11/2026 · **Ferramentas:** GitHub Actions, Docker, AWS (ECR + EC2)
 
@@ -5611,9 +5448,9 @@ Adicionado nesta entrega:
 
 ---
 
-<a id="doc-36"></a>
+<a id="doc-31"></a>
 
-## 36. Estimativa de Custos e Análise de Riscos — Raiji
+## 31. Estimativa de Custos e Análise de Riscos — Raiji
 
 **Documento:** 13 · **Data:** 29/11/2026
 
@@ -5783,9 +5620,9 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 ---
 
-<a id="doc-37"></a>
+<a id="doc-32"></a>
 
-## 37. Deploy dos três serviços — execução local
+## 32. Deploy dos três serviços — execução local
 
 **Data:** 30/11/2026
 **Objetivo:** registrar como os três serviços foram executados juntos e o que
@@ -5860,9 +5697,9 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 
 ---
 
-<a id="doc-38"></a>
+<a id="doc-33"></a>
 
-## 38. Pipeline CI/CD — AVXAE-CORE-MONOLITH
+## 33. Pipeline CI/CD — AVXAE-CORE-MONOLITH
 
 **Data:** 30/11/2026
 **Workflows versionados:** `.github/workflows/ci.yml`, `deploy-dev.yml`,
@@ -5942,9 +5779,9 @@ Consulta feita com `gh run list` em 30/11/2026:
 
 ---
 
-<a id="doc-39"></a>
+<a id="doc-34"></a>
 
-## 39. Deploy e Demonstração — AVXAE-CORE-MONOLITH
+## 34. Deploy e Demonstração — AVXAE-CORE-MONOLITH
 
 **Data:** 30/11/2026
 **Ambiente:** local/homologação (Docker Compose na máquina da equipe)
@@ -6046,9 +5883,9 @@ E2E_BASE_URL=https://<host> npx playwright test
 
 ---
 
-<a id="doc-40"></a>
+<a id="doc-35"></a>
 
-## 40. Pipeline CI/CD — FRONT-PWA
+## 35. Pipeline CI/CD — FRONT-PWA
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
@@ -6110,9 +5947,9 @@ não foi enviada ao remoto nesta rodada.
 
 ---
 
-<a id="doc-41"></a>
+<a id="doc-36"></a>
 
-## 41. Pipeline CI/CD — MESSAGE-SERVICE
+## 36. Pipeline CI/CD — MESSAGE-SERVICE
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
@@ -6176,9 +6013,9 @@ não foi enviada ao remoto nesta rodada.
 
 # Parte IX — Análise estática e qualidade de código
 
-<a id="doc-42"></a>
+<a id="doc-37"></a>
 
-## 42. Análise Estática — AVXAE-CORE-MONOLITH
+## 37. Análise Estática — AVXAE-CORE-MONOLITH
 
 **Data:** 30/11/2026
 **Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
@@ -6255,9 +6092,9 @@ de falha; ele apenas gera o relatório).
 
 ---
 
-<a id="doc-43"></a>
+<a id="doc-38"></a>
 
-## 43. Análise Estática — FRONT-PWA
+## 38. Análise Estática — FRONT-PWA
 
 **Data:** 30/11/2026
 **Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
@@ -6314,9 +6151,9 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 
 ---
 
-<a id="doc-44"></a>
+<a id="doc-39"></a>
 
-## 44. Análise Estática — MESSAGE-SERVICE
+## 39. Análise Estática — MESSAGE-SERVICE
 
 **Data:** 30/11/2026
 **Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
@@ -6371,9 +6208,9 @@ O projeto **não possui ESLint configurado**; a análise estática disponível �
 
 # Parte X — Evidências e modelos
 
-<a id="doc-45"></a>
+<a id="doc-40"></a>
 
-## 45. Índice de Evidências
+## 40. Índice de Evidências
 
 **Projeto:** Raiji · **Data:** 29/11/2026
 
@@ -6421,9 +6258,9 @@ cd ../FRONT-PWA && npx stryker run
 
 ---
 
-<a id="doc-46"></a>
+<a id="doc-41"></a>
 
-## 46. Evidência — DLQ, retenção e reprocessamento
+## 41. Evidência — DLQ, retenção e reprocessamento
 
 **Execução:** 29/11/2026 · **Ambiente:** Docker Compose local (RabbitMQ 4)
 **Serviço:** MESSAGE-SERVICE (chat) · **Exchange:** `raiji.users`
@@ -6530,9 +6367,9 @@ chat.user-events.dlq  0      ← DLQ zerada
 
 ---
 
-<a id="doc-47"></a>
+<a id="doc-42"></a>
 
-## 47. Modelo de dados — ER completo
+## 42. Modelo de dados — ER completo
 
 Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesmo documento:
 
@@ -6596,9 +6433,9 @@ python3 Documentos/Modelo-Dados/_fontes/gerar.py
 
 ---
 
-<a id="doc-48"></a>
+<a id="doc-43"></a>
 
-## 48. Diagramas C4 completos (Mermaid JS)
+## 43. Diagramas C4 completos (Mermaid JS)
 
 Pasta com **apenas os diagramas C4 agregados**, ou seja, os que reúnem todos os diagramas do mesmo nível/visão em uma única página. Os 38 diagramas individuais **não** foram copiados para cá.
 
@@ -6659,9 +6496,9 @@ não foram alterados.
 
 ---
 
-<a id="doc-49"></a>
+<a id="doc-44"></a>
 
-## 49. Diagramas de sequência (Mermaid JS)
+## 44. Diagramas de sequência (Mermaid JS)
 
 Pasta única, na raiz do projeto, com os **31 diagramas de sequência** em Mermaid (`.mmd`).
 
@@ -6718,9 +6555,9 @@ Os arquivos originais não foram alterados.
 
 # Parte XI — Resultados dos testes (01/12/2026)
 
-<a id="doc-50"></a>
+<a id="doc-45"></a>
 
-## 50. Resumo Geral dos Testes — 01/12/2026
+## 45. Resumo Geral dos Testes — 01/12/2026
 
 **Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
 **Data da execução:** 01/12/2026
@@ -6821,9 +6658,9 @@ Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSA
 
 ---
 
-<a id="doc-51"></a>
+<a id="doc-46"></a>
 
-## 51. Relatório de Testes — FRONT-PWA
+## 46. Relatório de Testes — FRONT-PWA
 
 **Data:** 01/12/2026
 **Serviço:** `FRONT-PWA` (Next.js 16 + React 19 + MUI 9 + Capacitor 8)
@@ -6975,9 +6812,9 @@ npx stryker run
 
 ---
 
-<a id="doc-52"></a>
+<a id="doc-47"></a>
 
-## 52. Relatório de Testes — AVXAE-CORE-MONOLITH
+## 47. Relatório de Testes — AVXAE-CORE-MONOLITH
 
 **Data:** 01/12/2026
 **Serviço:** `AVXAE-CORE-MONOLITH` (Java 21 + Spring Boot 3.5 + Maven)
@@ -7091,9 +6928,9 @@ mvn -B -ntp -pl raiji-app -DskipTests=false \
 
 ---
 
-<a id="doc-53"></a>
+<a id="doc-48"></a>
 
-## 53. Relatório de Testes — MESSAGE-SERVICE
+## 48. Relatório de Testes — MESSAGE-SERVICE
 
 **Data:** 01/12/2026
 **Serviço:** `MESSAGE-SERVICE` (Bun + Fastify 5 + MongoDB)

@@ -147,12 +147,7 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         ("Parte II — Gestão do projeto e governança", [
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
             "Documentos-Servicos/DIARIO-DE-BORDO.md",
-            "Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md",
-            "Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md",
-            "Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md",
-            "planos de texte/14-matriz-raci-por-etapa.md",
-            "planos de texte/21-governanca-gitflow-kanban.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md",
+            "Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md",
         ]),
         ("Parte III — Planejamento de testes", [
             "planos de texte/README.md",
@@ -240,6 +235,12 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "Documentos-Servicos/README.md",
         "Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md",
         "planos de texte/17-visao-requisitos-arquitetura.md",
+        "Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md",
+        "Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md",
+        "Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md",
+        "planos de texte/14-matriz-raci-por-etapa.md",
+        "planos de texte/21-governanca-gitflow-kanban.md",
+        "Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.
