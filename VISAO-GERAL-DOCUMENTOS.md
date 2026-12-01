@@ -395,21 +395,7 @@ Detalhes em `Modelo-C4/`, `Diagramas-Sequencia-Mermaid/` e
 
 ---
 
-#### 1. Identificação
-
-| Item | Descrição |
-|---|---|
-| Nome | Raiji |
-| Tipo | Projeto Integrador — Desenvolvimento de Sistemas Corporativos + Teste de Software + Gerência de Projetos |
-| Período de desenvolvimento | 05/10/2026 a 30/11/2026 |
-| Entrega final | 29–30/11/2026 |
-| Repositórios | `AVXAE-CORE-MONOLITH`, `FRONT-PWA`, `MESSAGE-SERVICE` |
-| Branch de entrega | `test/entrega-final` |
-| Produto | PWA web/Android + monólito Java + microsserviço de chat |
-
----
-
-#### 2. Problema, objetivo e valor
+#### 1. Problema, objetivo e valor
 
 **Problema:** custos altos de deslocamento, dificuldade de encontrar caronas
 confiáveis, falta de transparência sobre bagagem e ausência de alternativa
@@ -431,7 +417,7 @@ e mais confiança entre as partes.
 
 ---
 
-#### 3. Escopo
+#### 2. Escopo
 
 ##### 3.1 Dentro do escopo entregue
 
@@ -458,7 +444,7 @@ e mais confiança entre as partes.
 
 ---
 
-#### 4. Partes interessadas
+#### 3. Partes interessadas
 
 | Stakeholder | Expectativa | Influência |
 |---|---|---|
@@ -470,7 +456,7 @@ e mais confiança entre as partes.
 
 ---
 
-#### 5. Abordagem e ciclo de vida
+#### 4. Abordagem e ciclo de vida
 
 Abordagem **híbrida**:
 
@@ -486,7 +472,7 @@ Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.
 
 ---
 
-#### 6. Cronograma e marcos
+#### 5. Cronograma e marcos
 
 | Fase | Período | Entrega |
 |---|---|---|
@@ -506,7 +492,7 @@ Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.
 
 ---
 
-#### 7. Papéis e RACI (resumo)
+#### 6. Papéis e RACI (resumo)
 
 | Integrante | Foco técnico | Domínio de gerência |
 |---|---|---|
@@ -518,7 +504,7 @@ A matriz completa está em `planos de texte/14-matriz-raci-por-etapa.md`.
 
 ---
 
-#### 8. Riscos atuais
+#### 7. Riscos atuais
 
 | ID | Risco | Prob. | Impacto | Resposta |
 |---|---|---|---|---|
@@ -534,7 +520,7 @@ A matriz completa está em `planos de texte/14-matriz-raci-por-etapa.md`.
 
 ---
 
-#### 9. Qualidade e testes
+#### 8. Qualidade e testes
 
 | Camada | Ferramenta | Resultado atual |
 |---|---|---|
@@ -553,7 +539,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-#### 10. Comunicação
+#### 9. Comunicação
 
 | Quem | Frequência | Formato |
 |---|---|---|
@@ -564,7 +550,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-#### 11. Controle de mudanças
+#### 10. Controle de mudanças
 
 1. Registrar a mudança como issue.
 2. Avaliar impacto em escopo, prazo, qualidade e riscos.
@@ -574,7 +560,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-#### 12. Indicadores
+#### 11. Indicadores
 
 | Indicador | Meta | Situação |
 |---|---|---|
@@ -589,7 +575,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-#### 13. Encerramento
+#### 12. Encerramento
 
 **Entregue:** três serviços integrados, testes, observabilidade, documentação e
 evidências locais.
