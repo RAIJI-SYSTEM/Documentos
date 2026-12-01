@@ -4,9 +4,13 @@
 **Escopo:** todos os 54 arquivos Markdown e as 41 fontes Mermaid de `Documentos-Consolidados`.
 **Como navegar:** use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.
 
-> Este arquivo é uma compilação. Os documentos originais permanecem em seus
-> caminhos indicados em cada seção. Links relativos internos dos documentos
-> podem apontar para os arquivos originais, não para este arquivo único.
+> **Arquivo estático.** Alterações nos arquivos originais **não** atualizam este
+> documento automaticamente. Para regenerar, execute:
+> `python3 gerar-visao-geral.py`.
+>
+> Os documentos originais permanecem em seus caminhos indicados em cada seção.
+> Links relativos internos dos documentos podem apontar para os arquivos
+> originais, não para este arquivo único.
 
 ## Índice geral
 
@@ -7397,7 +7401,7 @@ Os arquivos originais não foram alterados.
 
 As seções seguintes trazem as fontes Mermaid incorporadas.
 
-## C4 completos (6)
+## C4 completos
 
 <a id="diag-1"></a>
 
@@ -7870,7 +7874,7 @@ flowchart LR
 
 ---
 
-## Sequências (31)
+## Sequências
 
 <a id="diag-7"></a>
 
@@ -9631,7 +9635,7 @@ sequenceDiagram
 
 ---
 
-## Modelo de dados / ER (4)
+## Modelo de dados / ER
 
 <a id="diag-38"></a>
 

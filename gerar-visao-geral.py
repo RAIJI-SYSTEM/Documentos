@@ -1,0 +1,320 @@
+#!/usr/bin/env python3
+"""
+Gera o VISAO-GERAL-DOCUMENTOS.md e o VISAO-GERAL-DOCUMENTOS.html.
+
+Uso:
+    python3 gerar-visao-geral.py
+
+O script:
+  1. compila todos os .md do diretório em um único Markdown, com índice;
+  2. incorpora as fontes .mmd (Mermaid) em blocos ```mermaid;
+  3. gera uma versão HTML com o Mermaid JS renderizado.
+
+Requisitos: Python 3 e o pacote `markdown` (pip install markdown).
+"""
+
+from __future__ import annotations
+
+from datetime import date
+from pathlib import Path
+import html
+import re
+import sys
+
+try:
+    import markdown
+except ImportError:
+    sys.exit("Instale o pacote markdown: pip install markdown")
+
+ROOT = Path(__file__).resolve().parent
+MD_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.md"
+HTML_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.html"
+
+
+def ordered_markdown() -> list[tuple[str, list[str]]]:
+    parts: list[tuple[str, list[str]]] = [
+        ("Parte I — Índices, visão geral, gestão e entrega", [
+            "00-LEIA-ME.md",
+            "README.md",
+            "Documentos-Servicos/README.md",
+            "Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md",
+            "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
+            "Documentos-Servicos/DIARIO-DE-BORDO.md",
+            "Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md",
+            "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
+            "Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md",
+            "Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md",
+            "Documentos-Entrega/RELATORIO-TESTES.md",
+        ]),
+        ("Parte II — Planejamento, qualidade e testes", [
+            "planos de texte/README.md",
+            *[f"planos de texte/{i:02d}-" for i in range(1, 22)],
+        ]),
+        ("Parte III — Documentos por serviço", [
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md",
+            "Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md",
+            "Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md",
+            "Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md",
+            "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
+            "Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md",
+            "Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md",
+            "Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md",
+            "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
+        ]),
+        ("Parte IV — Evidências, dados e índices de diagramas", [
+            "testes/README.md",
+            "testes/carga/RELATORIO-ESCALABILIDADE.md",
+            "testes/carga/SCALE-chat.md",
+            "testes/mensageria/dlq-e-retencao.md",
+            "Entidade relacionamento/README.md",
+            "Diagramas-C4-Completos/README.md",
+            "Diagramas-Sequencia-Mermaid/README.md",
+        ]),
+    ]
+
+    expanded: list[tuple[str, list[str]]] = []
+    used: set[str] = set()
+    for title, items in parts:
+        paths: list[str] = []
+        for item in items:
+            if item.startswith("planos de texte/") and item.endswith("-"):
+                matches = sorted(ROOT.glob(item + "*.md"))
+                paths.extend(str(m.relative_to(ROOT)) for m in matches)
+            elif (ROOT / item).exists():
+                paths.append(item)
+        unique = [p for p in paths if p not in used]
+        used.update(unique)
+        expanded.append((title, unique))
+
+    # Qualquer .md novo que não esteja nas listas acima entra no fim.
+    all_md = sorted(
+        str(p.relative_to(ROOT))
+        for p in ROOT.rglob("*.md")
+        if ".git" not in p.parts and p.name != MD_OUT.name
+    )
+    remaining = [p for p in all_md if p not in used]
+    if remaining:
+        expanded.append(("Parte VI — Outros documentos", remaining))
+
+    return expanded
+
+
+def title_of(text: str, path: str) -> str:
+    for line in text.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return Path(path).stem
+
+
+def strip_duplicate_h1(text: str, title: str) -> str:
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("# "):
+            if line[2:].strip() == title:
+                del lines[i]
+                while i < len(lines) and not lines[i].strip():
+                    del lines[i]
+            break
+    return "\n".join(lines)
+
+
+def demote_headings(text: str) -> str:
+    lines: list[str] = []
+    in_fence = False
+    fence = ""
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            if not in_fence:
+                in_fence = True
+                fence = stripped[:3]
+            elif stripped.startswith(fence):
+                in_fence = False
+                fence = ""
+            lines.append(line)
+            continue
+        if not in_fence:
+            m = re.match(r"^(#{1,6})(\s+.*)$", line)
+            if m:
+                line = "#" * min(len(m.group(1)) + 2, 6) + m.group(2)
+        lines.append(line)
+    return "\n".join(lines)
+
+
+def cell(text: str) -> str:
+    return text.replace("|", "\\|").replace("\n", " ").strip()
+
+
+def diagram_groups() -> list[tuple[str, list[Path]]]:
+    groups = [
+        ("C4 completos", sorted((ROOT / "Diagramas-C4-Completos").glob("*.mmd"))),
+        ("Sequências", sorted((ROOT / "Diagramas-Sequencia-Mermaid").glob("*.mmd"))),
+        ("Modelo de dados / ER", sorted((ROOT / "Entidade relacionamento").glob("*.mmd"))),
+    ]
+    used = {p for _, files in groups for p in files}
+    others = sorted(
+        p for p in ROOT.rglob("*.mmd")
+        if ".git" not in p.parts and p not in used
+    )
+    if others:
+        groups.append(("Outros diagramas", others))
+    return groups
+
+
+def build_markdown() -> tuple[str, int, int]:
+    parts = ordered_markdown()
+    sections: list[str] = []
+    index: list[str] = []
+    doc_no = 0
+
+    for part_no, (part_title, items) in enumerate(parts, 1):
+        part_anchor = f"parte-{part_no}"
+        sections.append(f'<a id="{part_anchor}"></a>\n\n# {part_title}\n')
+        index.append(f"\n### [{part_title}](#{part_anchor})\n")
+        index.append("| # | Documento | Arquivo | Abrir |")
+        index.append("|---:|---|---|---|")
+        for path in items:
+            doc_no += 1
+            text = (ROOT / path).read_text(encoding="utf-8", errors="replace")
+            title = title_of(text, path)
+            anchor = f"doc-{doc_no}"
+            index.append(f"| {doc_no} | {cell(title)} | `{path}` | [abrir](#{anchor}) |")
+            body = demote_headings(strip_duplicate_h1(text, title)).strip()
+            sections.append(
+                f'<a id="{anchor}"></a>\n\n## {doc_no}. {title}\n\n'
+                f"**Arquivo:** `{path}`\n\n---\n\n{body}\n\n---\n"
+            )
+
+    groups = diagram_groups()
+    diagram_total = sum(len(files) for _, files in groups)
+    part_no = len(parts) + 1
+    part_anchor = f"parte-{part_no}"
+    sections.append(
+        f'<a id="{part_anchor}"></a>\n\n# Parte V — Diagramas (fontes Mermaid)\n'
+    )
+    sections.append(
+        "**Visualizadores navegáveis:**\n\n"
+        "- C4 completos: `Diagramas-C4-Completos/index.html`\n"
+        "- Sequências: `Diagramas-Sequencia-Mermaid/index.html`\n"
+        "- Modelo ER: `Entidade relacionamento/Modelo-ER-Completo.html`\n\n"
+        "As seções seguintes trazem as fontes Mermaid incorporadas.\n"
+    )
+    index.append(f"\n### [Parte V — Diagramas (fontes Mermaid)](#{part_anchor})\n")
+    index.append("| # | Diagrama | Arquivo | Abrir |")
+    index.append("|---:|---|---|---|")
+
+    diagram_no = 0
+    for group_title, files in groups:
+        sections.append(f"## {group_title}\n")
+        for file in files:
+            diagram_no += 1
+            anchor = f"diag-{diagram_no}"
+            rel = str(file.relative_to(ROOT))
+            index.append(f"| D{diagram_no} | {cell(file.stem)} | `{rel}` | [abrir](#{anchor}) |")
+            code = file.read_text(encoding="utf-8", errors="replace").strip()
+            sections.append(
+                f'<a id="{anchor}"></a>\n\n### D{diagram_no}. {file.stem}\n\n'
+                f"**Arquivo:** `{rel}`\n\n````mermaid\n{code}\n````\n\n---\n"
+            )
+
+    header = f"""# Documento de Visão Geral — Raiji
+
+**Gerado em:** {date.today().strftime('%d/%m/%Y')}
+**Escopo:** todos os {doc_no} arquivos Markdown e as {diagram_total} fontes Mermaid de `Documentos-Consolidados`.
+**Como navegar:** use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.
+
+> **Arquivo estático.** Alterações nos arquivos originais **não** atualizam este
+> documento automaticamente. Para regenerar, execute:
+> `python3 gerar-visao-geral.py`.
+>
+> Os documentos originais permanecem em seus caminhos indicados em cada seção.
+> Links relativos internos dos documentos podem apontar para os arquivos
+> originais, não para este arquivo único.
+
+## Índice geral
+
+{chr(10).join(index)}
+
+---
+
+"""
+    return header + "\n".join(sections), doc_no, diagram_total
+
+
+def build_html(md_text: str) -> str:
+    blocks: list[str] = []
+
+    def repl(match: re.Match[str]) -> str:
+        code = html.escape(match.group(1).strip(), quote=False)
+        blocks.append(code)
+        return f'\n<pre class="mermaid">\n{code}\n</pre>\n'
+
+    md = re.sub(r"````mermaid\n(.*?)\n````", repl, md_text, flags=re.S)
+    body = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
+
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documento de Visão Geral — Raiji</title>
+<style>
+  :root {{ --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.55; }}
+  header {{ position:sticky; top:0; z-index:30; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:10px 22px; }}
+  header a {{ color:var(--accent); text-decoration:none; font-weight:600; margin-right:14px; font-size:.85rem; }}
+  main {{ max-width:1500px; margin:0 auto; padding:26px 22px 70px; }}
+  h1 {{ font-size:clamp(1.6rem,3vw,2.4rem); margin:1.6em 0 .5em; border-bottom:2px solid var(--accent); padding-bottom:.25em; }}
+  h2 {{ font-size:1.35rem; margin:1.5em 0 .5em; color:#0b4f9c; }}
+  h3 {{ font-size:1.12rem; margin:1.2em 0 .4em; }}
+  h4,h5,h6 {{ margin:1em 0 .35em; }}
+  table {{ border-collapse:collapse; width:100%; margin:1em 0; background:#fff; font-size:.9rem; }}
+  th,td {{ border:1px solid var(--line); padding:7px 9px; vertical-align:top; }}
+  th {{ background:#e8f1fc; text-align:left; }}
+  code {{ background:#eef3f8; padding:1px 4px; border-radius:4px; font-size:.9em; }}
+  pre {{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; overflow:auto; }}
+  pre.mermaid {{ background:#fff; text-align:center; }}
+  hr {{ border:0; border-top:1px solid var(--line); margin:1.6em 0; }}
+  blockquote {{ border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }}
+  a {{ color:var(--accent); }}
+</style>
+<script src="Diagramas-C4-Completos/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({{ startOnLoad: true, theme: "base", securityLevel: "loose",
+    fontFamily: "Trebuchet MS, Verdana, Arial",
+    flowchart: {{ htmlLabels: true, useMaxWidth: true }},
+    themeVariables: {{ primaryColor:"#438DD5", primaryTextColor:"#FFFFFF", primaryBorderColor:"#2E6295",
+      lineColor:"#5E6E85", secondaryColor:"#F5DA81", tertiaryColor:"#FFFFFF", fontSize:"14px" }} }});
+</script>
+</head>
+<body>
+<header>
+  <a href="#top">↑ Topo</a>
+  <a href="Diagramas-C4-Completos/index.html">C4 completos</a>
+  <a href="Diagramas-Sequencia-Mermaid/index.html">Sequências</a>
+  <a href="Entidade relacionamento/Modelo-ER-Completo.html">Modelo ER</a>
+</header>
+<main id="top">
+{body}
+</main>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    md_text, docs, diagrams = build_markdown()
+    MD_OUT.write_text(md_text, encoding="utf-8")
+    HTML_OUT.write_text(build_html(md_text), encoding="utf-8")
+    print(f"Gerado: {MD_OUT} ({docs} documentos, {diagrams} diagramas)")
+    print(f"Gerado: {HTML_OUT}")
+
+
+if __name__ == "__main__":
+    main()
