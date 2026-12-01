@@ -1,0 +1,330 @@
+[
+  {
+    "id": "d0",
+    "label": "C4-1",
+    "slug": "c4-1",
+    "mmd": "Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/c4-1.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/c4-1.svg"
+  },
+  {
+    "id": "d1",
+    "label": "C4-2",
+    "slug": "c4-2",
+    "mmd": "Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/c4-2.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/c4-2.svg"
+  },
+  {
+    "id": "d2",
+    "label": "C4-3",
+    "slug": "c4-3",
+    "mmd": "Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/c4-3.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/c4-3.svg"
+  },
+  {
+    "id": "d3",
+    "label": "C4-4",
+    "slug": "c4-4",
+    "mmd": "Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/c4-4.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/c4-4.svg"
+  },
+  {
+    "id": "d4",
+    "label": "C4-5",
+    "slug": "c4-5",
+    "mmd": "Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/c4-5.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/c4-5.svg"
+  },
+  {
+    "id": "d5",
+    "label": "C4-6",
+    "slug": "c4-6",
+    "mmd": "Diagramas-C4-Completos/C4-Implantacao-Completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/c4-6.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/c4-6.svg"
+  },
+  {
+    "id": "d6",
+    "label": "SEQ-1",
+    "slug": "seq-1",
+    "mmd": "Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-1.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-1.svg"
+  },
+  {
+    "id": "d7",
+    "label": "SEQ-2",
+    "slug": "seq-2",
+    "mmd": "Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-2.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-2.svg"
+  },
+  {
+    "id": "d8",
+    "label": "SEQ-3",
+    "slug": "seq-3",
+    "mmd": "Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-3.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-3.svg"
+  },
+  {
+    "id": "d9",
+    "label": "SEQ-4",
+    "slug": "seq-4",
+    "mmd": "Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-4.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-4.svg"
+  },
+  {
+    "id": "d10",
+    "label": "SEQ-5",
+    "slug": "seq-5",
+    "mmd": "Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-5.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-5.svg"
+  },
+  {
+    "id": "d11",
+    "label": "SEQ-6",
+    "slug": "seq-6",
+    "mmd": "Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-6.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-6.svg"
+  },
+  {
+    "id": "d12",
+    "label": "SEQ-7",
+    "slug": "seq-7",
+    "mmd": "Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-7.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-7.svg"
+  },
+  {
+    "id": "d13",
+    "label": "SEQ-8",
+    "slug": "seq-8",
+    "mmd": "Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-8.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-8.svg"
+  },
+  {
+    "id": "d14",
+    "label": "SEQ-9",
+    "slug": "seq-9",
+    "mmd": "Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-9.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-9.svg"
+  },
+  {
+    "id": "d15",
+    "label": "SEQ-10",
+    "slug": "seq-10",
+    "mmd": "Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-10.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-10.svg"
+  },
+  {
+    "id": "d16",
+    "label": "SEQ-11",
+    "slug": "seq-11",
+    "mmd": "Diagramas-Sequencia-Mermaid/11-Estorno.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-11.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-11.svg"
+  },
+  {
+    "id": "d17",
+    "label": "SEQ-12",
+    "slug": "seq-12",
+    "mmd": "Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-12.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-12.svg"
+  },
+  {
+    "id": "d18",
+    "label": "SEQ-13",
+    "slug": "seq-13",
+    "mmd": "Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-13.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-13.svg"
+  },
+  {
+    "id": "d19",
+    "label": "SEQ-14",
+    "slug": "seq-14",
+    "mmd": "Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-14.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-14.svg"
+  },
+  {
+    "id": "d20",
+    "label": "SEQ-15",
+    "slug": "seq-15",
+    "mmd": "Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-15.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-15.svg"
+  },
+  {
+    "id": "d21",
+    "label": "SEQ-16",
+    "slug": "seq-16",
+    "mmd": "Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-16.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-16.svg"
+  },
+  {
+    "id": "d22",
+    "label": "SEQ-17",
+    "slug": "seq-17",
+    "mmd": "Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-17.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-17.svg"
+  },
+  {
+    "id": "d23",
+    "label": "SEQ-18",
+    "slug": "seq-18",
+    "mmd": "Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-18.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-18.svg"
+  },
+  {
+    "id": "d24",
+    "label": "SEQ-19",
+    "slug": "seq-19",
+    "mmd": "Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-19.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-19.svg"
+  },
+  {
+    "id": "d25",
+    "label": "SEQ-20",
+    "slug": "seq-20",
+    "mmd": "Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-20.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-20.svg"
+  },
+  {
+    "id": "d26",
+    "label": "SEQ-21",
+    "slug": "seq-21",
+    "mmd": "Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-21.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-21.svg"
+  },
+  {
+    "id": "d27",
+    "label": "SEQ-22",
+    "slug": "seq-22",
+    "mmd": "Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-22.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-22.svg"
+  },
+  {
+    "id": "d28",
+    "label": "SEQ-23",
+    "slug": "seq-23",
+    "mmd": "Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-23.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-23.svg"
+  },
+  {
+    "id": "d29",
+    "label": "SEQ-24",
+    "slug": "seq-24",
+    "mmd": "Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-24.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-24.svg"
+  },
+  {
+    "id": "d30",
+    "label": "SEQ-25",
+    "slug": "seq-25",
+    "mmd": "Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-25.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-25.svg"
+  },
+  {
+    "id": "d31",
+    "label": "SEQ-26",
+    "slug": "seq-26",
+    "mmd": "Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-26.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-26.svg"
+  },
+  {
+    "id": "d32",
+    "label": "SEQ-27",
+    "slug": "seq-27",
+    "mmd": "Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-27.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-27.svg"
+  },
+  {
+    "id": "d33",
+    "label": "SEQ-28",
+    "slug": "seq-28",
+    "mmd": "Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-28.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-28.svg"
+  },
+  {
+    "id": "d34",
+    "label": "SEQ-29",
+    "slug": "seq-29",
+    "mmd": "Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-29.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-29.svg"
+  },
+  {
+    "id": "d35",
+    "label": "SEQ-30",
+    "slug": "seq-30",
+    "mmd": "Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-30.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-30.svg"
+  },
+  {
+    "id": "d36",
+    "label": "SEQ-31",
+    "slug": "seq-31",
+    "mmd": "Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/seq-31.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/seq-31.svg"
+  },
+  {
+    "id": "d37",
+    "label": "ER-1",
+    "slug": "er-1",
+    "mmd": "Entidade relacionamento/modelo-er-completo.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/er-1.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/er-1.svg"
+  },
+  {
+    "id": "d38",
+    "label": "ER-2",
+    "slug": "er-2",
+    "mmd": "Entidade relacionamento/er-postgres-caronas-dinheiro.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/er-2.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/er-2.svg"
+  },
+  {
+    "id": "d39",
+    "label": "ER-3",
+    "slug": "er-3",
+    "mmd": "Entidade relacionamento/er-postgres-empresas-entregas.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/er-3.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/er-3.svg"
+  },
+  {
+    "id": "d40",
+    "label": "ER-4",
+    "slug": "er-4",
+    "mmd": "Entidade relacionamento/er-mongodb-keycloak-s3.mmd",
+    "png": "VISAO-GERAL-DIAGRAMAS/er-4.png",
+    "svg": "VISAO-GERAL-DIAGRAMAS/er-4.svg"
+  }
+]

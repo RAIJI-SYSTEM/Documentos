@@ -24,6 +24,7 @@
   hr { border:0; border-top:1px solid var(--line); margin:1.6em 0; }
   blockquote { border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }
   a { color:var(--accent); }
+  img { max-width:100%; height:auto; }
 </style>
 <script src="Diagramas-C4-Completos/mermaid.min.js"></script>
 <script>
@@ -18010,310 +18011,335 @@ RabbitMQ no IP do container.</p>
 <hr />
 <p><a id="parte-12"></a></p>
 <h1>Parte XII — Diagramas (fontes Mermaid)</h1>
-<p>As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores HTML individuais foram removidos; os diagramas renderizam no próprio <code>VISAO-GERAL-DOCUMENTOS.html</code>.</p>
+<p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. A fonte de cada diagrama fica em um bloco recolhível.</p>
 <h2>C4 completos (6)</h2>
 <p><a id="diag-c4-1"></a></p>
 <h3>C4-1. C4-Nivel-1-Contexto-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd</code></p>
-<pre class="mermaid">
-C4Context
+<p><img alt="C4-1 — C4-Nivel-1-Contexto-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-1.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">C4Context
   title Contexto — Plataforma Raiji
 
-  Person(passageiro, "Passageiro", "PF · PASSENGER")
-  Person(motorista, "Motorista", "DRIVER · CNH verificada")
-  Person(empresa, "Empresa PJ", "PJ · OWNER / MEMBER")
-  Person(admin, "Administrador", "admin · chat-admin")
+  Person(passageiro, &quot;Passageiro&quot;, &quot;PF · PASSENGER&quot;)
+  Person(motorista, &quot;Motorista&quot;, &quot;DRIVER · CNH verificada&quot;)
+  Person(empresa, &quot;Empresa PJ&quot;, &quot;PJ · OWNER / MEMBER&quot;)
+  Person(admin, &quot;Administrador&quot;, &quot;admin · chat-admin&quot;)
 
-  System(raiji, "Plataforma Raiji", "Caronas, encomendas, fretes, mural, chat e dinheiro")
+  System(raiji, &quot;Plataforma Raiji&quot;, &quot;Caronas, encomendas, fretes, mural, chat e dinheiro&quot;)
 
-  System_Ext(keycloak, "Keycloak 26.0.5", "OIDC, roles, Admin API e eventos")
-  System_Ext(stripe, "Stripe", "PaymentIntent, Refund e webhook")
-  System_Ext(mapbox, "Mapbox", "Geocoding e rotas")
-  System_Ext(fcm, "Firebase FCM", "Push Android")
-  System_Ext(resend, "Resend", "E-mail transacional")
-  System_Ext(infos, "Infosimples", "OCR de CNH e SENATRAN")
-  System_Ext(brasil, "BrasilAPI", "Consulta de CNPJ")
-  System_Ext(admob, "AdMob / AdSense", "Anúncios premiados e SSV")
-  System_Ext(s3, "S3 / RustFS", "Mídia do chat e foto da CNH")
+  System_Ext(keycloak, &quot;Keycloak 26.0.5&quot;, &quot;OIDC, roles, Admin API e eventos&quot;)
+  System_Ext(stripe, &quot;Stripe&quot;, &quot;PaymentIntent, Refund e webhook&quot;)
+  System_Ext(mapbox, &quot;Mapbox&quot;, &quot;Geocoding e rotas&quot;)
+  System_Ext(fcm, &quot;Firebase FCM&quot;, &quot;Push Android&quot;)
+  System_Ext(resend, &quot;Resend&quot;, &quot;E-mail transacional&quot;)
+  System_Ext(infos, &quot;Infosimples&quot;, &quot;OCR de CNH e SENATRAN&quot;)
+  System_Ext(brasil, &quot;BrasilAPI&quot;, &quot;Consulta de CNPJ&quot;)
+  System_Ext(admob, &quot;AdMob / AdSense&quot;, &quot;Anúncios premiados e SSV&quot;)
+  System_Ext(s3, &quot;S3 / RustFS&quot;, &quot;Mídia do chat e foto da CNH&quot;)
 
-  Rel(passageiro, raiji, "busca, reserva, paga e conversa")
-  Rel(motorista, raiji, "publica, aceita, dirige e recebe")
-  Rel(empresa, raiji, "CNPJ, convites, frete e pagamento")
-  Rel(admin, raiji, "repasses, moderação e Keycloak")
+  Rel(passageiro, raiji, &quot;busca, reserva, paga e conversa&quot;)
+  Rel(motorista, raiji, &quot;publica, aceita, dirige e recebe&quot;)
+  Rel(empresa, raiji, &quot;CNPJ, convites, frete e pagamento&quot;)
+  Rel(admin, raiji, &quot;repasses, moderação e Keycloak&quot;)
 
-  BiRel(raiji, keycloak, "OIDC, Admin API e eventos")
-  Rel(raiji, stripe, "cobra e estorna")
-  Rel(raiji, mapbox, "rotas e geocoding")
-  Rel(raiji, fcm, "push")
-  Rel(raiji, resend, "e-mail")
-  Rel(raiji, infos, "OCR e SENATRAN")
-  Rel(raiji, brasil, "consulta CNPJ")
-  Rel(raiji, admob, "SSV")
-  Rel(raiji, s3, "links pré-assinados")
-</pre>
+  BiRel(raiji, keycloak, &quot;OIDC, Admin API e eventos&quot;)
+  Rel(raiji, stripe, &quot;cobra e estorna&quot;)
+  Rel(raiji, mapbox, &quot;rotas e geocoding&quot;)
+  Rel(raiji, fcm, &quot;push&quot;)
+  Rel(raiji, resend, &quot;e-mail&quot;)
+  Rel(raiji, infos, &quot;OCR e SENATRAN&quot;)
+  Rel(raiji, brasil, &quot;consulta CNPJ&quot;)
+  Rel(raiji, admob, &quot;SSV&quot;)
+  Rel(raiji, s3, &quot;links pré-assinados&quot;)
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-c4-2"></a></p>
 <h3>C4-2. C4-Nivel-2-Containers-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd</code></p>
-<pre class="mermaid">
-C4Container
+<p><img alt="C4-2 — C4-Nivel-2-Containers-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-2.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">C4Container
   title Containers — visão consolidada
 
-  Person(passageiro, "Passageiro", "PF · PASSENGER")
-  Person(motorista, "Motorista", "DRIVER · CNH verificada")
-  Person(empresa, "Empresa PJ", "PJ · OWNER / MEMBER")
-  Person(admin, "Administrador", "admin · chat-admin")
+  Person(passageiro, &quot;Passageiro&quot;, &quot;PF · PASSENGER&quot;)
+  Person(motorista, &quot;Motorista&quot;, &quot;DRIVER · CNH verificada&quot;)
+  Person(empresa, &quot;Empresa PJ&quot;, &quot;PJ · OWNER / MEMBER&quot;)
+  Person(admin, &quot;Administrador&quot;, &quot;admin · chat-admin&quot;)
 
-  System_Boundary(raiji, "Plataforma Raiji") {
-    Container_Boundary(clientes, "Clientes") {
-      Container(web, "Navegador / PWA", "Next.js", "Interface web e PWA")
-      Container(android, "App Android", "Capacitor 8", "App nativo com plugins")
+  System_Boundary(raiji, &quot;Plataforma Raiji&quot;) {
+    Container_Boundary(clientes, &quot;Clientes&quot;) {
+      Container(web, &quot;Navegador / PWA&quot;, &quot;Next.js&quot;, &quot;Interface web e PWA&quot;)
+      Container(android, &quot;App Android&quot;, &quot;Capacitor 8&quot;, &quot;App nativo com plugins&quot;)
     }
 
-    Container(kong, "Kong", "API Gateway 3.7", "JWT, CORS e roteamento · :8000")
-    Container(front, "FRONT-PWA + BFF", "Next.js 16", "UI e BFF para monolito, chat e Keycloak")
+    Container(kong, &quot;Kong&quot;, &quot;API Gateway 3.7&quot;, &quot;JWT, CORS e roteamento · :8000&quot;)
+    Container(front, &quot;FRONT-PWA + BFF&quot;, &quot;Next.js 16&quot;, &quot;UI e BFF para monolito, chat e Keycloak&quot;)
 
-    Container_Boundary(mono, "Monólito Spring Boot") {
-      Container(mono_app, "raiji-app", "Spring Boot 3.5", "bootstrap, API e MeController")
-      Container(mono_common, "raiji-common", "Maven", "entidades, enums e eventos")
-      Container(mono_security, "raiji-security", "Maven", "JWT, roles e CORS")
-      Container(mono_users, "raiji-users", "Maven", "perfil, veículos, CNH e empresas")
-      Container(mono_rides, "raiji-rides", "Maven", "caronas, reservas, pagamentos e repasses")
-      Container(mono_deliv, "raiji-deliveries", "Maven", "encomendas, mural e frete")
+    Container_Boundary(mono, &quot;Monólito Spring Boot&quot;) {
+      Container(mono_app, &quot;raiji-app&quot;, &quot;Spring Boot 3.5&quot;, &quot;bootstrap, API e MeController&quot;)
+      Container(mono_common, &quot;raiji-common&quot;, &quot;Maven&quot;, &quot;entidades, enums e eventos&quot;)
+      Container(mono_security, &quot;raiji-security&quot;, &quot;Maven&quot;, &quot;JWT, roles e CORS&quot;)
+      Container(mono_users, &quot;raiji-users&quot;, &quot;Maven&quot;, &quot;perfil, veículos, CNH e empresas&quot;)
+      Container(mono_rides, &quot;raiji-rides&quot;, &quot;Maven&quot;, &quot;caronas, reservas, pagamentos e repasses&quot;)
+      Container(mono_deliv, &quot;raiji-deliveries&quot;, &quot;Maven&quot;, &quot;encomendas, mural e frete&quot;)
     }
 
-    Container(chat, "Chat", "Bun + Fastify 5", "conversas, grupos, mensagens e anexos")
+    Container(chat, &quot;Chat&quot;, &quot;Bun + Fastify 5&quot;, &quot;conversas, grupos, mensagens e anexos&quot;)
 
-    Container_Boundary(kc, "Keycloak 26.0.5") {
-      Container(keycloak, "Keycloak", "OIDC", "identidade, roles e Admin API")
-      Container(listener, "Plugin raiji-rabbitmq", "Java", "eventos de usuário para o RabbitMQ")
+    Container_Boundary(kc, &quot;Keycloak 26.0.5&quot;) {
+      Container(keycloak, &quot;Keycloak&quot;, &quot;OIDC&quot;, &quot;identidade, roles e Admin API&quot;)
+      Container(listener, &quot;Plugin raiji-rabbitmq&quot;, &quot;Java&quot;, &quot;eventos de usuário para o RabbitMQ&quot;)
     }
 
-    ContainerDb(pg, "PostgreSQL + PostGIS", "Postgres 17", "raiji_app e raiji_keycloak")
-    ContainerDb(mongo, "MongoDB", "MongoDB 8", "banco raiji do chat")
-    ContainerDb(s3, "S3 / RustFS", "Object storage", "raiji-media e raiji-driver-docs")
-    ContainerQueue(rmq, "RabbitMQ", "AMQP", "raiji.users, raiji.rides e raiji.chat")
+    ContainerDb(pg, &quot;PostgreSQL + PostGIS&quot;, &quot;Postgres 17&quot;, &quot;raiji_app e raiji_keycloak&quot;)
+    ContainerDb(mongo, &quot;MongoDB&quot;, &quot;MongoDB 8&quot;, &quot;banco raiji do chat&quot;)
+    ContainerDb(s3, &quot;S3 / RustFS&quot;, &quot;Object storage&quot;, &quot;raiji-media e raiji-driver-docs&quot;)
+    ContainerQueue(rmq, &quot;RabbitMQ&quot;, &quot;AMQP&quot;, &quot;raiji.users, raiji.rides e raiji.chat&quot;)
   }
 
-  System_Ext(stripe, "Stripe", "Pagamentos, estornos e webhook")
-  System_Ext(mapbox, "Mapbox", "Geocoding e rotas")
-  System_Ext(fcm, "Firebase FCM", "Push Android")
-  System_Ext(resend, "Resend", "E-mail transacional")
-  System_Ext(infos, "Infosimples", "OCR da CNH e SENATRAN")
-  System_Ext(brasil, "BrasilAPI", "Consulta de CNPJ")
-  System_Ext(admob, "AdMob / AdSense", "Anúncios premiados e SSV")
+  System_Ext(stripe, &quot;Stripe&quot;, &quot;Pagamentos, estornos e webhook&quot;)
+  System_Ext(mapbox, &quot;Mapbox&quot;, &quot;Geocoding e rotas&quot;)
+  System_Ext(fcm, &quot;Firebase FCM&quot;, &quot;Push Android&quot;)
+  System_Ext(resend, &quot;Resend&quot;, &quot;E-mail transacional&quot;)
+  System_Ext(infos, &quot;Infosimples&quot;, &quot;OCR da CNH e SENATRAN&quot;)
+  System_Ext(brasil, &quot;BrasilAPI&quot;, &quot;Consulta de CNPJ&quot;)
+  System_Ext(admob, &quot;AdMob / AdSense&quot;, &quot;Anúncios premiados e SSV&quot;)
 
-  Rel(passageiro, web, "usa")
-  Rel(motorista, android, "usa")
-  Rel(empresa, web, "gestão PJ")
-  Rel(admin, web, "administra")
-  Rel(web, front, "HTTPS")
-  Rel(android, front, "HTTP(S) na LAN")
-  Rel(web, kong, "login OIDC")
-  Rel(android, kong, "Custom Tab do login")
-  Rel(front, kong, "BFF server-side")
-  Rel(kong, mono_app, "/api + JWT")
-  Rel(kong, chat, "/chat + JWT")
-  Rel(kong, keycloak, "/realms e /resources")
-  Rel(kong, s3, "/raiji-media")
+  Rel(passageiro, web, &quot;usa&quot;)
+  Rel(motorista, android, &quot;usa&quot;)
+  Rel(empresa, web, &quot;gestão PJ&quot;)
+  Rel(admin, web, &quot;administra&quot;)
+  Rel(web, front, &quot;HTTPS&quot;)
+  Rel(android, front, &quot;HTTP(S) na LAN&quot;)
+  Rel(web, kong, &quot;login OIDC&quot;)
+  Rel(android, kong, &quot;Custom Tab do login&quot;)
+  Rel(front, kong, &quot;BFF server-side&quot;)
+  Rel(kong, mono_app, &quot;/api + JWT&quot;)
+  Rel(kong, chat, &quot;/chat + JWT&quot;)
+  Rel(kong, keycloak, &quot;/realms e /resources&quot;)
+  Rel(kong, s3, &quot;/raiji-media&quot;)
 
-  Rel(mono_app, mono_common, "usa")
-  Rel(mono_app, mono_security, "usa")
-  Rel(mono_app, mono_users, "usa")
-  Rel(mono_app, mono_rides, "usa")
-  Rel(mono_app, mono_deliv, "usa")
-  Rel(mono_security, mono_common, "usa")
-  Rel(mono_users, mono_security, "usa")
-  Rel(mono_rides, mono_users, "usa")
-  Rel(mono_deliv, mono_rides, "usa")
+  Rel(mono_app, mono_common, &quot;usa&quot;)
+  Rel(mono_app, mono_security, &quot;usa&quot;)
+  Rel(mono_app, mono_users, &quot;usa&quot;)
+  Rel(mono_app, mono_rides, &quot;usa&quot;)
+  Rel(mono_app, mono_deliv, &quot;usa&quot;)
+  Rel(mono_security, mono_common, &quot;usa&quot;)
+  Rel(mono_users, mono_security, &quot;usa&quot;)
+  Rel(mono_rides, mono_users, &quot;usa&quot;)
+  Rel(mono_deliv, mono_rides, &quot;usa&quot;)
 
-  Rel(mono_app, pg, "JDBC e Flyway")
-  Rel(mono_app, rmq, "AMQP")
-  Rel(mono_app, s3, "S3 API")
-  Rel(mono_app, keycloak, "JWKS e Admin API")
-  Rel(mono_app, stripe, "cobra e estorna")
-  Rel(mono_app, fcm, "push")
-  Rel(mono_app, infos, "valida CNH")
-  Rel(mono_app, brasil, "consulta CNPJ")
-  Rel(mono_app, resend, "e-mail")
-  Rel(mono_app, admob, "SSV")
+  Rel(mono_app, pg, &quot;JDBC e Flyway&quot;)
+  Rel(mono_app, rmq, &quot;AMQP&quot;)
+  Rel(mono_app, s3, &quot;S3 API&quot;)
+  Rel(mono_app, keycloak, &quot;JWKS e Admin API&quot;)
+  Rel(mono_app, stripe, &quot;cobra e estorna&quot;)
+  Rel(mono_app, fcm, &quot;push&quot;)
+  Rel(mono_app, infos, &quot;valida CNH&quot;)
+  Rel(mono_app, brasil, &quot;consulta CNPJ&quot;)
+  Rel(mono_app, resend, &quot;e-mail&quot;)
+  Rel(mono_app, admob, &quot;SSV&quot;)
 
-  Rel(chat, mongo, "Mongoose")
-  Rel(chat, rmq, "AMQP")
-  Rel(chat, s3, "S3 API")
-  Rel(chat, keycloak, "JWKS")
-  Rel(keycloak, listener, "eventos")
-  Rel(listener, rmq, "user.created e user.deleted")
-  Rel(keycloak, pg, "JDBC")
-  Rel(rmq, chat, "ride.synced")
-  Rel(rmq, mono_app, "message.created")
-  Rel(web, mapbox, "HTTPS")
-  Rel(android, mapbox, "HTTPS")
-</pre>
+  Rel(chat, mongo, &quot;Mongoose&quot;)
+  Rel(chat, rmq, &quot;AMQP&quot;)
+  Rel(chat, s3, &quot;S3 API&quot;)
+  Rel(chat, keycloak, &quot;JWKS&quot;)
+  Rel(keycloak, listener, &quot;eventos&quot;)
+  Rel(listener, rmq, &quot;user.created e user.deleted&quot;)
+  Rel(keycloak, pg, &quot;JDBC&quot;)
+  Rel(rmq, chat, &quot;ride.synced&quot;)
+  Rel(rmq, mono_app, &quot;message.created&quot;)
+  Rel(web, mapbox, &quot;HTTPS&quot;)
+  Rel(android, mapbox, &quot;HTTPS&quot;)
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-c4-3"></a></p>
 <h3>C4-3. C4-Nivel-3-Componentes-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd</code></p>
-<pre class="mermaid">
-C4Component
+<p><img alt="C4-3 — C4-Nivel-3-Componentes-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-3.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">C4Component
   title Componentes — visão consolidada de todos os containers
 
-  Container_Boundary(front, "FRONT-PWA + BFF") {
-    Component(f_pages, "Páginas", "Next.js", "45 páginas do App Router")
-    Component(f_features, "Features", "React", "ride, delivery, board, chat, payment, rewards")
-    Component(f_services, "Serviços", "TypeScript", "backend, chat, auth, mapbox, uploads")
-    Component(f_bff, "BFF", "Next.js", "rotas /api/raiji, /api/chat e /api/auth")
+  Container_Boundary(front, &quot;FRONT-PWA + BFF&quot;) {
+    Component(f_pages, &quot;Páginas&quot;, &quot;Next.js&quot;, &quot;45 páginas do App Router&quot;)
+    Component(f_features, &quot;Features&quot;, &quot;React&quot;, &quot;ride, delivery, board, chat, payment, rewards&quot;)
+    Component(f_services, &quot;Serviços&quot;, &quot;TypeScript&quot;, &quot;backend, chat, auth, mapbox, uploads&quot;)
+    Component(f_bff, &quot;BFF&quot;, &quot;Next.js&quot;, &quot;rotas /api/raiji, /api/chat e /api/auth&quot;)
   }
 
-  Container_Boundary(kong, "Kong") {
-    Component(k_routes, "Rotas", "Kong", "/api, /chat, /realms, /raiji-media")
-    Component(k_plugins, "Plugins", "Kong", "JWT, CORS e preserve_host")
+  Container_Boundary(kong, &quot;Kong&quot;) {
+    Component(k_routes, &quot;Rotas&quot;, &quot;Kong&quot;, &quot;/api, /chat, /realms, /raiji-media&quot;)
+    Component(k_plugins, &quot;Plugins&quot;, &quot;Kong&quot;, &quot;JWT, CORS e preserve_host&quot;)
   }
 
-  Container_Boundary(mono, "Monólito Spring Boot") {
-    Component(m_app, "raiji-app", "Spring Boot", "bootstrap e API")
-    Component(m_common, "raiji-common", "Maven", "entidades, enums e eventos")
-    Component(m_security, "raiji-security", "Maven", "JWT, roles e CORS")
-    Component(m_users, "raiji-users", "Maven", "perfil, veículos, CNH e empresas")
-    Component(m_rides, "raiji-rides", "Maven", "caronas, reservas, pagamentos e repasses")
-    Component(m_deliv, "raiji-deliveries", "Maven", "encomendas, mural e frete")
+  Container_Boundary(mono, &quot;Monólito Spring Boot&quot;) {
+    Component(m_app, &quot;raiji-app&quot;, &quot;Spring Boot&quot;, &quot;bootstrap e API&quot;)
+    Component(m_common, &quot;raiji-common&quot;, &quot;Maven&quot;, &quot;entidades, enums e eventos&quot;)
+    Component(m_security, &quot;raiji-security&quot;, &quot;Maven&quot;, &quot;JWT, roles e CORS&quot;)
+    Component(m_users, &quot;raiji-users&quot;, &quot;Maven&quot;, &quot;perfil, veículos, CNH e empresas&quot;)
+    Component(m_rides, &quot;raiji-rides&quot;, &quot;Maven&quot;, &quot;caronas, reservas, pagamentos e repasses&quot;)
+    Component(m_deliv, &quot;raiji-deliveries&quot;, &quot;Maven&quot;, &quot;encomendas, mural e frete&quot;)
   }
 
-  Container_Boundary(chat, "Chat") {
-    Component(c_auth, "auth", "Fastify", "JWKS e chat-admin")
-    Component(c_users, "users", "Fastify", "ciclo do usuário")
-    Component(c_conv, "conversations", "Fastify", "diretas, membros e leitura")
-    Component(c_groups, "groups", "Fastify", "grupos e grupos de carona")
-    Component(c_msgs, "messages", "Fastify", "mensagens e anexos")
-    Component(c_events, "rabbitmq", "Fastify", "raiji.users, raiji.rides e raiji.chat")
+  Container_Boundary(chat, &quot;Chat&quot;) {
+    Component(c_auth, &quot;auth&quot;, &quot;Fastify&quot;, &quot;JWKS e chat-admin&quot;)
+    Component(c_users, &quot;users&quot;, &quot;Fastify&quot;, &quot;ciclo do usuário&quot;)
+    Component(c_conv, &quot;conversations&quot;, &quot;Fastify&quot;, &quot;diretas, membros e leitura&quot;)
+    Component(c_groups, &quot;groups&quot;, &quot;Fastify&quot;, &quot;grupos e grupos de carona&quot;)
+    Component(c_msgs, &quot;messages&quot;, &quot;Fastify&quot;, &quot;mensagens e anexos&quot;)
+    Component(c_events, &quot;rabbitmq&quot;, &quot;Fastify&quot;, &quot;raiji.users, raiji.rides e raiji.chat&quot;)
   }
 
-  Container_Boundary(kc, "Keycloak") {
-    Component(kc_realm, "Realm raiji", "Keycloak", "roles, clients e eventos")
-    Component(kc_listener, "Listener", "Java", "publica eventos de usuário")
+  Container_Boundary(kc, &quot;Keycloak&quot;) {
+    Component(kc_realm, &quot;Realm raiji&quot;, &quot;Keycloak&quot;, &quot;roles, clients e eventos&quot;)
+    Component(kc_listener, &quot;Listener&quot;, &quot;Java&quot;, &quot;publica eventos de usuário&quot;)
   }
 
-  ContainerDb(pg, "PostgreSQL + PostGIS", "Postgres 17", "raiji_app e raiji_keycloak")
-  ContainerDb(mongo, "MongoDB", "MongoDB 8", "conversas, mensagens e anexos")
-  ContainerDb(s3, "S3 / RustFS", "Object storage", "mídia e documentos")
-  ContainerQueue(rmq, "RabbitMQ", "AMQP", "exchanges e filas")
+  ContainerDb(pg, &quot;PostgreSQL + PostGIS&quot;, &quot;Postgres 17&quot;, &quot;raiji_app e raiji_keycloak&quot;)
+  ContainerDb(mongo, &quot;MongoDB&quot;, &quot;MongoDB 8&quot;, &quot;conversas, mensagens e anexos&quot;)
+  ContainerDb(s3, &quot;S3 / RustFS&quot;, &quot;Object storage&quot;, &quot;mídia e documentos&quot;)
+  ContainerQueue(rmq, &quot;RabbitMQ&quot;, &quot;AMQP&quot;, &quot;exchanges e filas&quot;)
 
-  System_Ext(stripe, "Stripe", "Pagamentos e estornos")
-  System_Ext(fcm, "Firebase FCM", "Push")
-  System_Ext(infos, "Infosimples", "OCR e SENATRAN")
-  System_Ext(brasil, "BrasilAPI", "CNPJ")
-  System_Ext(resend, "Resend", "E-mail")
-  System_Ext(admob, "AdMob", "SSV")
-  System_Ext(mapbox, "Mapbox", "Mapas")
+  System_Ext(stripe, &quot;Stripe&quot;, &quot;Pagamentos e estornos&quot;)
+  System_Ext(fcm, &quot;Firebase FCM&quot;, &quot;Push&quot;)
+  System_Ext(infos, &quot;Infosimples&quot;, &quot;OCR e SENATRAN&quot;)
+  System_Ext(brasil, &quot;BrasilAPI&quot;, &quot;CNPJ&quot;)
+  System_Ext(resend, &quot;Resend&quot;, &quot;E-mail&quot;)
+  System_Ext(admob, &quot;AdMob&quot;, &quot;SSV&quot;)
+  System_Ext(mapbox, &quot;Mapbox&quot;, &quot;Mapas&quot;)
 
-  Rel(f_pages, f_features, "usa")
-  Rel(f_features, f_services, "chama")
-  Rel(f_services, f_bff, "HTTP")
-  Rel(f_bff, k_routes, "HTTP")
-  Rel(k_plugins, k_routes, "valida")
-  Rel(k_routes, m_app, "/api")
-  Rel(k_routes, c_auth, "/chat")
-  Rel(k_routes, kc_realm, "/realms")
+  Rel(f_pages, f_features, &quot;usa&quot;)
+  Rel(f_features, f_services, &quot;chama&quot;)
+  Rel(f_services, f_bff, &quot;HTTP&quot;)
+  Rel(f_bff, k_routes, &quot;HTTP&quot;)
+  Rel(k_plugins, k_routes, &quot;valida&quot;)
+  Rel(k_routes, m_app, &quot;/api&quot;)
+  Rel(k_routes, c_auth, &quot;/chat&quot;)
+  Rel(k_routes, kc_realm, &quot;/realms&quot;)
 
-  Rel(m_app, m_common, "usa")
-  Rel(m_app, m_security, "usa")
-  Rel(m_app, m_users, "usa")
-  Rel(m_app, m_rides, "usa")
-  Rel(m_app, m_deliv, "usa")
-  Rel(m_security, m_common, "usa")
-  Rel(m_users, m_security, "usa")
-  Rel(m_rides, m_users, "usa")
-  Rel(m_deliv, m_rides, "usa")
+  Rel(m_app, m_common, &quot;usa&quot;)
+  Rel(m_app, m_security, &quot;usa&quot;)
+  Rel(m_app, m_users, &quot;usa&quot;)
+  Rel(m_app, m_rides, &quot;usa&quot;)
+  Rel(m_app, m_deliv, &quot;usa&quot;)
+  Rel(m_security, m_common, &quot;usa&quot;)
+  Rel(m_users, m_security, &quot;usa&quot;)
+  Rel(m_rides, m_users, &quot;usa&quot;)
+  Rel(m_deliv, m_rides, &quot;usa&quot;)
 
-  Rel(m_app, pg, "JDBC")
-  Rel(m_app, rmq, "AMQP")
-  Rel(m_app, s3, "S3 API")
-  Rel(m_app, kc_realm, "JWKS e Admin API")
-  Rel(m_app, stripe, "cobra")
-  Rel(m_app, fcm, "push")
-  Rel(m_app, infos, "CNH")
-  Rel(m_app, brasil, "CNPJ")
-  Rel(m_app, resend, "e-mail")
-  Rel(m_app, admob, "SSV")
+  Rel(m_app, pg, &quot;JDBC&quot;)
+  Rel(m_app, rmq, &quot;AMQP&quot;)
+  Rel(m_app, s3, &quot;S3 API&quot;)
+  Rel(m_app, kc_realm, &quot;JWKS e Admin API&quot;)
+  Rel(m_app, stripe, &quot;cobra&quot;)
+  Rel(m_app, fcm, &quot;push&quot;)
+  Rel(m_app, infos, &quot;CNH&quot;)
+  Rel(m_app, brasil, &quot;CNPJ&quot;)
+  Rel(m_app, resend, &quot;e-mail&quot;)
+  Rel(m_app, admob, &quot;SSV&quot;)
 
-  Rel(c_users, c_conv, "usa")
-  Rel(c_conv, c_groups, "usa")
-  Rel(c_msgs, c_conv, "usa")
-  Rel(c_events, rmq, "AMQP")
-  Rel(c_auth, kc_realm, "JWKS")
-  Rel(c_conv, mongo, "Mongoose")
-  Rel(c_msgs, mongo, "Mongoose")
-  Rel(c_msgs, s3, "S3 API")
-  Rel(kc_realm, kc_listener, "eventos")
-  Rel(kc_listener, rmq, "user.*")
-  Rel(f_services, mapbox, "HTTPS")
-</pre>
+  Rel(c_users, c_conv, &quot;usa&quot;)
+  Rel(c_conv, c_groups, &quot;usa&quot;)
+  Rel(c_msgs, c_conv, &quot;usa&quot;)
+  Rel(c_events, rmq, &quot;AMQP&quot;)
+  Rel(c_auth, kc_realm, &quot;JWKS&quot;)
+  Rel(c_conv, mongo, &quot;Mongoose&quot;)
+  Rel(c_msgs, mongo, &quot;Mongoose&quot;)
+  Rel(c_msgs, s3, &quot;S3 API&quot;)
+  Rel(kc_realm, kc_listener, &quot;eventos&quot;)
+  Rel(kc_listener, rmq, &quot;user.*&quot;)
+  Rel(f_services, mapbox, &quot;HTTPS&quot;)
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-c4-4"></a></p>
 <h3>C4-4. C4-Nivel-4-Codigo-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd</code></p>
-<pre class="mermaid">
-flowchart LR
+<p><img alt="C4-4 — C4-Nivel-4-Codigo-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-4.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">flowchart LR
   classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
   classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
   classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
   classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
   classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
 
-  subgraph carona["Carona"]
-    RIDE["«aggregate»&lt;br/&gt;Ride&lt;br/&gt;PLANNED · IN_PROGRESS&lt;br/&gt;COMPLETED · CANCELLED"]
-    PASS["«aggregate»&lt;br/&gt;RidePassenger&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;CANCELLED · COMPLETED"]
-    BAG["«value object»&lt;br/&gt;Baggage&lt;br/&gt;tipo · dimensões&lt;br/&gt;pendingApproval"]
-    INTENT["«entity»&lt;br/&gt;RideIntent&lt;br/&gt;ACTIVE · MATCHED&lt;br/&gt;CANCELLED · EXPIRED"]
+  subgraph carona[&quot;Carona&quot;]
+    RIDE[&quot;«aggregate»&lt;br/&gt;Ride&lt;br/&gt;PLANNED · IN_PROGRESS&lt;br/&gt;COMPLETED · CANCELLED&quot;]
+    PASS[&quot;«aggregate»&lt;br/&gt;RidePassenger&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;CANCELLED · COMPLETED&quot;]
+    BAG[&quot;«value object»&lt;br/&gt;Baggage&lt;br/&gt;tipo · dimensões&lt;br/&gt;pendingApproval&quot;]
+    INTENT[&quot;«entity»&lt;br/&gt;RideIntent&lt;br/&gt;ACTIVE · MATCHED&lt;br/&gt;CANCELLED · EXPIRED&quot;]
   end
 
-  subgraph encomenda["Encomenda, mural e frete"]
-    DEL["«aggregate»&lt;br/&gt;Delivery&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;IN_TRANSIT · DELIVERED"]
-    BOARD["«aggregate»&lt;br/&gt;BoardRequest / Offer&lt;br/&gt;OPEN · ACCEPTED&lt;br/&gt;CANCELLED"]
-    FREIGHT["«aggregate»&lt;br/&gt;FreightRequest / Offer&lt;br/&gt;OPEN · ACCEPTED&lt;br/&gt;DECLINED · CANCELLED"]
+  subgraph encomenda[&quot;Encomenda, mural e frete&quot;]
+    DEL[&quot;«aggregate»&lt;br/&gt;Delivery&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;IN_TRANSIT · DELIVERED&quot;]
+    BOARD[&quot;«aggregate»&lt;br/&gt;BoardRequest / Offer&lt;br/&gt;OPEN · ACCEPTED&lt;br/&gt;CANCELLED&quot;]
+    FREIGHT[&quot;«aggregate»&lt;br/&gt;FreightRequest / Offer&lt;br/&gt;OPEN · ACCEPTED&lt;br/&gt;DECLINED · CANCELLED&quot;]
   end
 
-  subgraph usuario["Usuário e empresa"]
-    PROFILE["«entity»&lt;br/&gt;UserBusinessProfile"]
-    VEHICLE["«entity»&lt;br/&gt;Vehicle"]
-    COMPANY["«entity»&lt;br/&gt;Company"]
-    MEMBER["«entity»&lt;br/&gt;CompanyMember&lt;br/&gt;INVITED · ACTIVE&lt;br/&gt;REMOVED · DECLINED"]
-    CNH["«entity»&lt;br/&gt;DriverApplication&lt;br/&gt;PROCESSING · APPROVED&lt;br/&gt;REJECTED · ERROR"]
+  subgraph usuario[&quot;Usuário e empresa&quot;]
+    PROFILE[&quot;«entity»&lt;br/&gt;UserBusinessProfile&quot;]
+    VEHICLE[&quot;«entity»&lt;br/&gt;Vehicle&quot;]
+    COMPANY[&quot;«entity»&lt;br/&gt;Company&quot;]
+    MEMBER[&quot;«entity»&lt;br/&gt;CompanyMember&lt;br/&gt;INVITED · ACTIVE&lt;br/&gt;REMOVED · DECLINED&quot;]
+    CNH[&quot;«entity»&lt;br/&gt;DriverApplication&lt;br/&gt;PROCESSING · APPROVED&lt;br/&gt;REJECTED · ERROR&quot;]
   end
 
-  subgraph chat["Chat"]
-    CONV["«aggregate»&lt;br/&gt;Conversation&lt;br/&gt;direct · group"]
-    MSG["«entity»&lt;br/&gt;Message"]
-    ATT["«value object»&lt;br/&gt;Attachment&lt;br/&gt;image · audio · document"]
+  subgraph chat[&quot;Chat&quot;]
+    CONV[&quot;«aggregate»&lt;br/&gt;Conversation&lt;br/&gt;direct · group&quot;]
+    MSG[&quot;«entity»&lt;br/&gt;Message&quot;]
+    ATT[&quot;«value object»&lt;br/&gt;Attachment&lt;br/&gt;image · audio · document&quot;]
   end
 
-  subgraph dinheiro["Dinheiro e recompensas"]
-    PAYABLE["«aggregate»&lt;br/&gt;Payable&lt;br/&gt;UNPAID · PROCESSING&lt;br/&gt;PAID · REFUNDED"]
-    COUPON["«entity»&lt;br/&gt;Coupon"]
-    PAYOUT["«entity»&lt;br/&gt;DriverPayout"]
-    REWARD["«entity»&lt;br/&gt;RewardProgress / AdCredit"]
+  subgraph dinheiro[&quot;Dinheiro e recompensas&quot;]
+    PAYABLE[&quot;«aggregate»&lt;br/&gt;Payable&lt;br/&gt;UNPAID · PROCESSING&lt;br/&gt;PAID · REFUNDED&quot;]
+    COUPON[&quot;«entity»&lt;br/&gt;Coupon&quot;]
+    PAYOUT[&quot;«entity»&lt;br/&gt;DriverPayout&quot;]
+    REWARD[&quot;«entity»&lt;br/&gt;RewardProgress / AdCredit&quot;]
   end
 
-  ENUMS["«enumeration»&lt;br/&gt;RideStatus · RidePassengerStatus&lt;br/&gt;PaymentStatus · DeliveryStatus&lt;br/&gt;BoardStatus · FreightStatus&lt;br/&gt;DriverApplicationStatus&lt;br/&gt;MemberStatus"]
+  ENUMS[&quot;«enumeration»&lt;br/&gt;RideStatus · RidePassengerStatus&lt;br/&gt;PaymentStatus · DeliveryStatus&lt;br/&gt;BoardStatus · FreightStatus&lt;br/&gt;DriverApplicationStatus&lt;br/&gt;MemberStatus&quot;]
 
-  RIDE --&gt;|"1:N"| PASS
-  PASS --&gt;|"1:N"| BAG
-  INTENT -.-&gt;|"match"| RIDE
-  DEL --&gt;|"1:1"| PAYABLE
-  PASS --&gt;|"1:1"| PAYABLE
-  BOARD --&gt;|"0..1"| DEL
-  FREIGHT --&gt;|"0..1"| DEL
-  COMPANY --&gt;|"1:N"| MEMBER
-  CNH --&gt;|"sub"| PROFILE
-  VEHICLE --&gt;|"ownerSub"| PROFILE
-  CONV --&gt;|"1:N"| MSG
-  MSG --&gt;|"0:N"| ATT
-  PAYABLE --&gt;|"cupom"| COUPON
-  PAYOUT --&gt;|"itens"| PAYABLE
-  COUPON --&gt;|"recompensa"| REWARD
+  RIDE --&gt;|&quot;1:N&quot;| PASS
+  PASS --&gt;|&quot;1:N&quot;| BAG
+  INTENT -.-&gt;|&quot;match&quot;| RIDE
+  DEL --&gt;|&quot;1:1&quot;| PAYABLE
+  PASS --&gt;|&quot;1:1&quot;| PAYABLE
+  BOARD --&gt;|&quot;0..1&quot;| DEL
+  FREIGHT --&gt;|&quot;0..1&quot;| DEL
+  COMPANY --&gt;|&quot;1:N&quot;| MEMBER
+  CNH --&gt;|&quot;sub&quot;| PROFILE
+  VEHICLE --&gt;|&quot;ownerSub&quot;| PROFILE
+  CONV --&gt;|&quot;1:N&quot;| MSG
+  MSG --&gt;|&quot;0:N&quot;| ATT
+  PAYABLE --&gt;|&quot;cupom&quot;| COUPON
+  PAYOUT --&gt;|&quot;itens&quot;| PAYABLE
+  COUPON --&gt;|&quot;recompensa&quot;| REWARD
   RIDE -.-&gt; ENUMS
   DEL -.-&gt; ENUMS
   CNH -.-&gt; ENUMS
@@ -18322,43 +18348,50 @@ flowchart LR
   class INTENT,PROFILE,VEHICLE,COMPANY,MEMBER,CNH,MSG,COUPON,PAYOUT,REWARD entity
   class BAG,ATT value
   class ENUMS enum
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-c4-5"></a></p>
 <h3>C4-5. C4-Dinamicas-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd</code></p>
-<pre class="mermaid">
-flowchart TB
+<p><img alt="C4-5 — C4-Dinamicas-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-5.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">flowchart TB
   classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
   classDef step fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
   classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:1px;
   classDef outcome fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
   classDef money fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
 
-  subgraph auth["1. Autenticação"]
-    U["«person»&lt;br/&gt;Usuário"] --&gt; L["«step»&lt;br/&gt;login OIDC + PKCE"]
-    L --&gt; FK["«container»&lt;br/&gt;Kong"]
-    FK --&gt; KC["«container»&lt;br/&gt;Keycloak"]
-    KC --&gt; JWT["«outcome»&lt;br/&gt;JWT e sessão"]
+  subgraph auth[&quot;1. Autenticação&quot;]
+    U[&quot;«person»&lt;br/&gt;Usuário&quot;] --&gt; L[&quot;«step»&lt;br/&gt;login OIDC + PKCE&quot;]
+    L --&gt; FK[&quot;«container»&lt;br/&gt;Kong&quot;]
+    FK --&gt; KC[&quot;«container»&lt;br/&gt;Keycloak&quot;]
+    KC --&gt; JWT[&quot;«outcome»&lt;br/&gt;JWT e sessão&quot;]
   end
 
-  subgraph carona["2. Carona"]
-    BUSCA["«step»&lt;br/&gt;busca por rota&lt;br/&gt;PostGIS"] --&gt; RES["«step»&lt;br/&gt;pedido de vaga&lt;br/&gt;PENDING"]
-    RES --&gt; ACEITE["«step»&lt;br/&gt;aceite do motorista&lt;br/&gt;lock + CONFIRMED"]
-    ACEITE --&gt; PAG["«step»&lt;br/&gt;pagamento&lt;br/&gt;Stripe PaymentIntent"]
+  subgraph carona[&quot;2. Carona&quot;]
+    BUSCA[&quot;«step»&lt;br/&gt;busca por rota&lt;br/&gt;PostGIS&quot;] --&gt; RES[&quot;«step»&lt;br/&gt;pedido de vaga&lt;br/&gt;PENDING&quot;]
+    RES --&gt; ACEITE[&quot;«step»&lt;br/&gt;aceite do motorista&lt;br/&gt;lock + CONFIRMED&quot;]
+    ACEITE --&gt; PAG[&quot;«step»&lt;br/&gt;pagamento&lt;br/&gt;Stripe PaymentIntent&quot;]
   end
 
-  subgraph chat["3. Chat e encomenda"]
-    GRUPO["«step»&lt;br/&gt;ride.synced&lt;br/&gt;grupo no chat"] --&gt; MSG["«step»&lt;br/&gt;mensagens e anexos&lt;br/&gt;S3 + push"]
-    MSG --&gt; ENC["«step»&lt;br/&gt;encomenda&lt;br/&gt;CONFIRMED"]
-    ENC --&gt; COLETA["«step»&lt;br/&gt;coleta e entrega&lt;br/&gt;código + palavra-chave"]
+  subgraph chat[&quot;3. Chat e encomenda&quot;]
+    GRUPO[&quot;«step»&lt;br/&gt;ride.synced&lt;br/&gt;grupo no chat&quot;] --&gt; MSG[&quot;«step»&lt;br/&gt;mensagens e anexos&lt;br/&gt;S3 + push&quot;]
+    MSG --&gt; ENC[&quot;«step»&lt;br/&gt;encomenda&lt;br/&gt;CONFIRMED&quot;]
+    ENC --&gt; COLETA[&quot;«step»&lt;br/&gt;coleta e entrega&lt;br/&gt;código + palavra-chave&quot;]
   end
 
-  subgraph dinheiro["4. Dinheiro e ciclo"]
-    PAGO["«money»&lt;br/&gt;PAID&lt;br/&gt;auditoria e cupom"] --&gt; ESTORNO["«step»&lt;br/&gt;cancelamento&lt;br/&gt;Refund"]
-    PAGO --&gt; REPASSE["«step»&lt;br/&gt;viagem concluída&lt;br/&gt;saldo - comissão"]
-    REPASSE --&gt; PIX["«outcome»&lt;br/&gt;Pix registrado&lt;br/&gt;DRIVER_PAYOUT_SENT"]
+  subgraph dinheiro[&quot;4. Dinheiro e ciclo&quot;]
+    PAGO[&quot;«money»&lt;br/&gt;PAID&lt;br/&gt;auditoria e cupom&quot;] --&gt; ESTORNO[&quot;«step»&lt;br/&gt;cancelamento&lt;br/&gt;Refund&quot;]
+    PAGO --&gt; REPASSE[&quot;«step»&lt;br/&gt;viagem concluída&lt;br/&gt;saldo - comissão&quot;]
+    REPASSE --&gt; PIX[&quot;«outcome»&lt;br/&gt;Pix registrado&lt;br/&gt;DRIVER_PAYOUT_SENT&quot;]
   end
 
   JWT --&gt; BUSCA
@@ -18371,105 +18404,119 @@ flowchart TB
   class FK,KC container
   class JWT,PIX outcome
   class PAGO money
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-c4-6"></a></p>
 <h3>C4-6. C4-Implantacao-Completo</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-C4-Completos/C4-Implantacao-Completo.mmd</code></p>
-<pre class="mermaid">
-C4Deployment
+<p><img alt="C4-6 — C4-Implantacao-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-6.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">C4Deployment
   title Implantação — local, AWS, CI/CD e observabilidade
 
-  Deployment_Node(local, "Ambiente local", "Host + Docker Compose") {
-    Container(front_local, "FRONT-PWA", "Next.js", ":3000 no host")
-    Container(kong_local, "Kong", "Kong 3.7", ":8000 público e :8001 local")
-    Container(app_local, "Monolito", "Spring Boot", ":8080 interno")
-    Container(chat_local, "Chat", "Bun + Fastify", ":3000 interno")
-    ContainerDb(pg_local, "PostgreSQL + PostGIS", "Postgres 17", ":5433 → 5432")
-    ContainerDb(mongo_local, "MongoDB", "Mongo 8", "interno")
-    ContainerQueue(rmq_local, "RabbitMQ", "RabbitMQ 4", "painel :15672")
-    ContainerDb(s3_local, "RustFS", "S3 local", ":9010 e :9001")
+  Deployment_Node(local, &quot;Ambiente local&quot;, &quot;Host + Docker Compose&quot;) {
+    Container(front_local, &quot;FRONT-PWA&quot;, &quot;Next.js&quot;, &quot;:3000 no host&quot;)
+    Container(kong_local, &quot;Kong&quot;, &quot;Kong 3.7&quot;, &quot;:8000 público e :8001 local&quot;)
+    Container(app_local, &quot;Monolito&quot;, &quot;Spring Boot&quot;, &quot;:8080 interno&quot;)
+    Container(chat_local, &quot;Chat&quot;, &quot;Bun + Fastify&quot;, &quot;:3000 interno&quot;)
+    ContainerDb(pg_local, &quot;PostgreSQL + PostGIS&quot;, &quot;Postgres 17&quot;, &quot;:5433 → 5432&quot;)
+    ContainerDb(mongo_local, &quot;MongoDB&quot;, &quot;Mongo 8&quot;, &quot;interno&quot;)
+    ContainerQueue(rmq_local, &quot;RabbitMQ&quot;, &quot;RabbitMQ 4&quot;, &quot;painel :15672&quot;)
+    ContainerDb(s3_local, &quot;RustFS&quot;, &quot;S3 local&quot;, &quot;:9010 e :9001&quot;)
   }
 
-  Deployment_Node(aws, "AWS", "EC2 + ECR + S3") {
-    Container(ecr, "ECR raiji-app", "Registry", "env-sha · env-current · env-previous")
+  Deployment_Node(aws, &quot;AWS&quot;, &quot;EC2 + ECR + S3&quot;) {
+    Container(ecr, &quot;ECR raiji-app&quot;, &quot;Registry&quot;, &quot;env-sha · env-current · env-previous&quot;)
 
-    Deployment_Node(ec2, "EC2 dev e homolog", "Docker Compose") {
-      Container(kong_aws, "Kong", "Kong 3.7", ":8000 dev · :9000 homolog")
-      Container(app_aws, "Monolito", "Spring Boot", "interno")
-      Container(chat_aws, "Chat", "Bun + Fastify", "interno")
-      ContainerDb(pg_aws, "PostgreSQL + PostGIS", "Postgres 17", "interno")
-      ContainerDb(mongo_aws, "MongoDB", "Mongo 8", "interno")
-      ContainerQueue(rmq_aws, "RabbitMQ", "RabbitMQ 4", "interno")
+    Deployment_Node(ec2, &quot;EC2 dev e homolog&quot;, &quot;Docker Compose&quot;) {
+      Container(kong_aws, &quot;Kong&quot;, &quot;Kong 3.7&quot;, &quot;:8000 dev · :9000 homolog&quot;)
+      Container(app_aws, &quot;Monolito&quot;, &quot;Spring Boot&quot;, &quot;interno&quot;)
+      Container(chat_aws, &quot;Chat&quot;, &quot;Bun + Fastify&quot;, &quot;interno&quot;)
+      ContainerDb(pg_aws, &quot;PostgreSQL + PostGIS&quot;, &quot;Postgres 17&quot;, &quot;interno&quot;)
+      ContainerDb(mongo_aws, &quot;MongoDB&quot;, &quot;Mongo 8&quot;, &quot;interno&quot;)
+      ContainerQueue(rmq_aws, &quot;RabbitMQ&quot;, &quot;RabbitMQ 4&quot;, &quot;interno&quot;)
     }
 
-    ContainerDb(s3_aws, "S3", "Object storage", "raiji-media e raiji-driver-docs")
+    ContainerDb(s3_aws, &quot;S3&quot;, &quot;Object storage&quot;, &quot;raiji-media e raiji-driver-docs&quot;)
   }
 
-  Deployment_Node(ci, "GitHub Actions", "CI/CD") {
-    Container(pipeline, "Pipeline", "YAML", "testes, build, push e deploy")
-    Container(guardian, "Guardian", "YAML", "checagem a cada 10 min e rollback")
+  Deployment_Node(ci, &quot;GitHub Actions&quot;, &quot;CI/CD&quot;) {
+    Container(pipeline, &quot;Pipeline&quot;, &quot;YAML&quot;, &quot;testes, build, push e deploy&quot;)
+    Container(guardian, &quot;Guardian&quot;, &quot;YAML&quot;, &quot;checagem a cada 10 min e rollback&quot;)
   }
 
-  Deployment_Node(obs, "Observabilidade", "Prometheus + Grafana") {
-    Container(prom, "Prometheus", "2.55", ":9090")
-    Container(graf, "Grafana", "11.3", ":3300")
-    Container(probe, "probe-exporter", "Go", ":9101")
+  Deployment_Node(obs, &quot;Observabilidade&quot;, &quot;Prometheus + Grafana&quot;) {
+    Container(prom, &quot;Prometheus&quot;, &quot;2.55&quot;, &quot;:9090&quot;)
+    Container(graf, &quot;Grafana&quot;, &quot;11.3&quot;, &quot;:3300&quot;)
+    Container(probe, &quot;probe-exporter&quot;, &quot;Go&quot;, &quot;:9101&quot;)
   }
 
-  System_Ext(stripe, "Stripe", "Pagamentos")
-  System_Ext(fcm, "Firebase FCM", "Push")
-  System_Ext(infos, "Infosimples", "CNH")
-  System_Ext(brasil, "BrasilAPI", "CNPJ")
-  System_Ext(resend, "Resend", "E-mail")
-  System_Ext(admob, "AdMob", "SSV")
+  System_Ext(stripe, &quot;Stripe&quot;, &quot;Pagamentos&quot;)
+  System_Ext(fcm, &quot;Firebase FCM&quot;, &quot;Push&quot;)
+  System_Ext(infos, &quot;Infosimples&quot;, &quot;CNH&quot;)
+  System_Ext(brasil, &quot;BrasilAPI&quot;, &quot;CNPJ&quot;)
+  System_Ext(resend, &quot;Resend&quot;, &quot;E-mail&quot;)
+  System_Ext(admob, &quot;AdMob&quot;, &quot;SSV&quot;)
 
-  Rel(front_local, kong_local, "BFF")
-  Rel(kong_local, app_local, "/api")
-  Rel(kong_local, chat_local, "/chat")
-  Rel(app_local, pg_local, "JDBC")
-  Rel(app_local, rmq_local, "AMQP")
-  Rel(app_local, s3_local, "S3")
-  Rel(chat_local, mongo_local, "Mongoose")
-  Rel(chat_local, rmq_local, "AMQP")
-  Rel(chat_local, s3_local, "S3")
+  Rel(front_local, kong_local, &quot;BFF&quot;)
+  Rel(kong_local, app_local, &quot;/api&quot;)
+  Rel(kong_local, chat_local, &quot;/chat&quot;)
+  Rel(app_local, pg_local, &quot;JDBC&quot;)
+  Rel(app_local, rmq_local, &quot;AMQP&quot;)
+  Rel(app_local, s3_local, &quot;S3&quot;)
+  Rel(chat_local, mongo_local, &quot;Mongoose&quot;)
+  Rel(chat_local, rmq_local, &quot;AMQP&quot;)
+  Rel(chat_local, s3_local, &quot;S3&quot;)
 
-  Rel(pipeline, ecr, "push")
-  Rel(pipeline, kong_aws, "SSH e compose pull")
-  Rel(guardian, ecr, "rollback")
-  Rel(kong_aws, app_aws, "/api")
-  Rel(kong_aws, chat_aws, "/chat")
-  Rel(app_aws, pg_aws, "JDBC")
-  Rel(app_aws, rmq_aws, "AMQP")
-  Rel(app_aws, s3_aws, "S3")
-  Rel(chat_aws, mongo_aws, "Mongoose")
-  Rel(chat_aws, rmq_aws, "AMQP")
+  Rel(pipeline, ecr, &quot;push&quot;)
+  Rel(pipeline, kong_aws, &quot;SSH e compose pull&quot;)
+  Rel(guardian, ecr, &quot;rollback&quot;)
+  Rel(kong_aws, app_aws, &quot;/api&quot;)
+  Rel(kong_aws, chat_aws, &quot;/chat&quot;)
+  Rel(app_aws, pg_aws, &quot;JDBC&quot;)
+  Rel(app_aws, rmq_aws, &quot;AMQP&quot;)
+  Rel(app_aws, s3_aws, &quot;S3&quot;)
+  Rel(chat_aws, mongo_aws, &quot;Mongoose&quot;)
+  Rel(chat_aws, rmq_aws, &quot;AMQP&quot;)
 
-  Rel(app_aws, stripe, "cobra")
-  Rel(app_aws, fcm, "push")
-  Rel(app_aws, infos, "CNH")
-  Rel(app_aws, brasil, "CNPJ")
-  Rel(app_aws, resend, "e-mail")
-  Rel(app_aws, admob, "SSV")
+  Rel(app_aws, stripe, &quot;cobra&quot;)
+  Rel(app_aws, fcm, &quot;push&quot;)
+  Rel(app_aws, infos, &quot;CNH&quot;)
+  Rel(app_aws, brasil, &quot;CNPJ&quot;)
+  Rel(app_aws, resend, &quot;e-mail&quot;)
+  Rel(app_aws, admob, &quot;SSV&quot;)
 
-  Rel(prom, app_aws, "sondas")
-  Rel(probe, app_aws, "sondas")
-  Rel(graf, prom, "consulta")
-</pre>
+  Rel(prom, app_aws, &quot;sondas&quot;)
+  Rel(probe, app_aws, &quot;sondas&quot;)
+  Rel(graf, prom, &quot;consulta&quot;)
+</code></pre>
+
+
+</details>
 
 <hr />
 <h2>Sequências (31)</h2>
 <p><a id="diag-seq-1"></a></p>
 <h3>SEQ-1. 01-Login-OIDC-PKCE</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-1 — 01-Login-OIDC-PKCE" src="VISAO-GERAL-DIAGRAMAS/seq-1.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant KC@{ "type": "control" } as Keycloak
-  participant A@{ "type": "control" } as Monolito / Chat
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant A@{ &quot;type&quot;: &quot;control&quot; } as Monolito / Chat
 
   U-&gt;&gt;F: abre /login
   F--&gt;&gt;U: redirect com code_challenge e state
@@ -18494,21 +18541,28 @@ sequenceDiagram
     U-&gt;&gt;U: abre Custom Tab do Chrome
     KC--&gt;&gt;U: deep link com.raiji.app://auth/callback
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-2"></a></p>
 <h3>SEQ-2. 02-Publicacao-Busca-Carona</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-2 — 02-Publicacao-Busca-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-2.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant MB@{ "type": "control" } as Mapbox
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant MB@{ &quot;type&quot;: &quot;control&quot; } as Mapbox
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
 
   D-&gt;&gt;F: preenche origem, destino, horário, preço e veículo
   F-&gt;&gt;MB: geocoding e directions
@@ -18534,23 +18588,30 @@ sequenceDiagram
   opt Viagem CARGO ou MIXED
     Note over M,DB: a mesma publicação aceita encomendas e bagagem
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-3"></a></p>
 <h3>SEQ-3. 03-Reserva-Aceite-Pagamento</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-3 — 03-Reserva-Aceite-Pagamento" src="VISAO-GERAL-DIAGRAMAS/seq-3.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor P as Passageiro
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
-  participant ST@{ "type": "control" } as Stripe
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
+  participant ST@{ &quot;type&quot;: &quot;control&quot; } as Stripe
 
   P-&gt;&gt;F: POST /api/raiji/rides/{id}/requests com bagagem e trecho
   F-&gt;&gt;K: POST /api/rides/{id}/requests
@@ -18610,23 +18671,30 @@ sequenceDiagram
       M-&gt;&gt;DB: payment_status REFUNDED
     end
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-4"></a></p>
 <h3>SEQ-4. 04-Ciclo-Carona-Grupo-Chat-Push</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push" src="VISAO-GERAL-DIAGRAMAS/seq-4.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant CH@{ "type": "control" } as Chat
-  participant MGO@{ "type": "database" } as MongoDB
-  participant S3@{ "type": "collections" } as S3 / RustFS
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant MGO@{ &quot;type&quot;: &quot;database&quot; } as MongoDB
+  participant S3@{ &quot;type&quot;: &quot;collections&quot; } as S3 / RustFS
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   D-&gt;&gt;M: POST /api/rides/{id}/start ou /finish ou /cancel
   M-&gt;&gt;DB: atualiza Ride e reservas
@@ -18654,24 +18722,31 @@ sequenceDiagram
     CH-&gt;&gt;S3: apaga mídia da conversa
     CH-&gt;&gt;MGO: apaga conversa, membros, grupo e mensagens
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-5"></a></p>
 <h3>SEQ-5. 05-Encomenda-em-Carona</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-5 — 05-Encomenda-em-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-5.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor S as Remetente / Empresa
   actor D as Motorista
   actor RCP as Destinatário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
-  participant ST@{ "type": "control" } as Stripe
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
+  participant ST@{ &quot;type&quot;: &quot;control&quot; } as Stripe
 
   S-&gt;&gt;F: POST /api/raiji/rides/{rideId}/deliveries
   F-&gt;&gt;K: POST /api/rides/{rideId}/deliveries
@@ -18726,22 +18801,29 @@ sequenceDiagram
   else Depois da coleta
     M--&gt;&gt;S: 409 — não há cancelamento pelo app
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-6"></a></p>
 <h3>SEQ-6. 06-Mural-da-Regiao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-6 — 06-Mural-da-Regiao" src="VISAO-GERAL-DIAGRAMAS/seq-6.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor O as Passageiro / Empresa
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   O-&gt;&gt;F: POST /api/raiji/board com kind, origem, destino e desiredAt
   F-&gt;&gt;K: POST /api/board
@@ -18784,24 +18866,31 @@ sequenceDiagram
   M-&gt;&gt;R: BOARD_OFFER_ACCEPTED
   R-&gt;&gt;FCM: push para o motorista
   Note over O,M: pagamento, chat e códigos seguem o fluxo normal
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-7"></a></p>
 <h3>SEQ-7. 07-Frete-Empresa</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-7 — 07-Frete-Empresa" src="VISAO-GERAL-DIAGRAMAS/seq-7.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor E as Membro da Empresa
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant KC@{ "type": "control" } as Keycloak
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
-  participant ST@{ "type": "control" } as Stripe
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
+  participant ST@{ &quot;type&quot;: &quot;control&quot; } as Stripe
 
   E-&gt;&gt;F: POST /api/companies/{companyId}/freight-requests
   F-&gt;&gt;K: encaminha
@@ -18856,24 +18945,31 @@ sequenceDiagram
   ST--&gt;&gt;M: clientSecret
   E-&gt;&gt;ST: confirma pagamento
   Note over D,ST: coleta e entrega seguem a sequência 05
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-8"></a></p>
 <h3>SEQ-8. 08-Chat-Anexos-S3-Push</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-8 — 08-Chat-Anexos-S3-Push" src="VISAO-GERAL-DIAGRAMAS/seq-8.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor A as Usuário A
   actor B as Usuário B
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant CH@{ "type": "control" } as Chat
-  participant MGO@{ "type": "database" } as MongoDB
-  participant S3@{ "type": "collections" } as S3 / RustFS
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant M@{ "type": "control" } as Monolito
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant MGO@{ &quot;type&quot;: &quot;database&quot; } as MongoDB
+  participant S3@{ &quot;type&quot;: &quot;collections&quot; } as S3 / RustFS
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   A-&gt;&gt;F: POST /api/chat/conversations/direct
   F-&gt;&gt;K: POST /chat/conversations/direct
@@ -18912,23 +19008,30 @@ sequenceDiagram
   CH--&gt;&gt;B: mensagens com URLs temporárias
 
   Note over CH,MGO: anexos expiram em 24 h — grupos de carona expiram 3 dias após o fim
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-9"></a></p>
 <h3>SEQ-9. 09-CNH-Role-Driver</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-9 — 09-CNH-Role-Driver" src="VISAO-GERAL-DIAGRAMAS/seq-9.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant S3@{ "type": "collections" } as S3 / RustFS
-  participant INFO@{ "type": "control" } as Infosimples
-  participant KC@{ "type": "control" } as Keycloak
-  participant MAIL@{ "type": "control" } as Resend
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant S3@{ &quot;type&quot;: &quot;collections&quot; } as S3 / RustFS
+  participant INFO@{ &quot;type&quot;: &quot;control&quot; } as Infosimples
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant MAIL@{ &quot;type&quot;: &quot;control&quot; } as Resend
 
   U-&gt;&gt;F: POST /api/users/me/driver/cnh em multipart
   F-&gt;&gt;K: encaminha
@@ -18967,23 +19070,30 @@ sequenceDiagram
   opt Modo de testes
     Note over M: RAIJI_DRIVER_VERIFICATION_SKIP=true aprova sem chamar a Infosimples
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-10"></a></p>
 <h3>SEQ-10. 10-Empresa-CNPJ-Convite</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-10 — 10-Empresa-CNPJ-Convite" src="VISAO-GERAL-DIAGRAMAS/seq-10.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
   actor I as Convidado
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant BR@{ "type": "control" } as BrasilAPI
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant MAIL@{ "type": "control" } as Resend
-  participant KC@{ "type": "control" } as Keycloak
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant BR@{ &quot;type&quot;: &quot;control&quot; } as BrasilAPI
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant MAIL@{ &quot;type&quot;: &quot;control&quot; } as Resend
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
 
   U-&gt;&gt;F: GET /api/companies/cnpj/{cnpj}
   F-&gt;&gt;K: encaminha
@@ -19027,22 +19137,29 @@ sequenceDiagram
     K-&gt;&gt;M: encaminha
     M-&gt;&gt;DB: company_members DECLINED
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-11"></a></p>
 <h3>SEQ-11. 11-Estorno</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/11-Estorno.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-11 — 11-Estorno" src="VISAO-GERAL-DIAGRAMAS/seq-11.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor A as Passageiro / Remetente
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant ST@{ "type": "control" } as Stripe
-  participant AUD@{ "type": "control" } as AuditLog
-  participant R@{ "type": "queue" } as RabbitMQ
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant ST@{ &quot;type&quot;: &quot;control&quot; } as Stripe
+  participant AUD@{ &quot;type&quot;: &quot;control&quot; } as AuditLog
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
 
   A-&gt;&gt;F: cancela reserva ou encomenda depois de paga
   F-&gt;&gt;K: DELETE ou POST de cancelamento
@@ -19064,22 +19181,29 @@ sequenceDiagram
       Note over M,AUD: o cancelamento continua — a falha fica registrada
     end
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-12"></a></p>
 <h3>SEQ-12. 12-Repasse-Motorista</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-12 — 12-Repasse-Motorista" src="VISAO-GERAL-DIAGRAMAS/seq-12.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor D as Motorista
   actor ADM as Administrador
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   D-&gt;&gt;F: PUT /api/drivers/me/pix-key
   F-&gt;&gt;K: encaminha
@@ -19109,22 +19233,29 @@ sequenceDiagram
     FCM--&gt;&gt;D: repasse enviado
     M--&gt;&gt;ADM: 201 DriverPayout
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-13"></a></p>
 <h3>SEQ-13. 13-Exclusao-Usuario</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-13 — 13-Exclusao-Usuario" src="VISAO-GERAL-DIAGRAMAS/seq-13.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário / Admin
-  participant KC@{ "type": "control" } as Keycloak
-  participant LIS@{ "type": "queue" } as Listener raiji-rabbitmq
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant CH@{ "type": "control" } as Chat
-  participant MGO@{ "type": "database" } as MongoDB
-  participant S3@{ "type": "collections" } as S3 / RustFS
-  participant M@{ "type": "control" } as Monolito
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant LIS@{ &quot;type&quot;: &quot;queue&quot; } as Listener raiji-rabbitmq
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant MGO@{ &quot;type&quot;: &quot;database&quot; } as MongoDB
+  participant S3@{ &quot;type&quot;: &quot;collections&quot; } as S3 / RustFS
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
 
   U-&gt;&gt;KC: exclui a própria conta ou admin remove o usuário
   KC-&gt;&gt;LIS: DELETE_ACCOUNT ou admin DELETE user
@@ -19144,22 +19275,29 @@ sequenceDiagram
 
   Note over M: o monólito não consome user.deleted
   Note over M: perfil, veículos, caronas, empresas, CNH e repasses continuam no PostgreSQL pelo sub
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-14"></a></p>
 <h3>SEQ-14. 14-CI-CD-Deploy</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-14 — 14-CI-CD-Deploy" src="VISAO-GERAL-DIAGRAMAS/seq-14.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor DEV as Desenvolvedor
-  participant GH@{ "type": "control" } as GitHub Actions
-  participant CI@{ "type": "control" } as CI Maven
-  participant ECR@{ "type": "collections" } as AWS ECR
-  participant EC2@{ "type": "control" } as EC2 Docker Compose
-  participant KONG@{ "type": "boundary" } as Kong
-  participant SMOKE@{ "type": "control" } as Smoke tests
-  participant GUARD@{ "type": "control" } as Guardian
+  participant GH@{ &quot;type&quot;: &quot;control&quot; } as GitHub Actions
+  participant CI@{ &quot;type&quot;: &quot;control&quot; } as CI Maven
+  participant ECR@{ &quot;type&quot;: &quot;collections&quot; } as AWS ECR
+  participant EC2@{ &quot;type&quot;: &quot;control&quot; } as EC2 Docker Compose
+  participant KONG@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant SMOKE@{ &quot;type&quot;: &quot;control&quot; } as Smoke tests
+  participant GUARD@{ &quot;type&quot;: &quot;control&quot; } as Guardian
 
   DEV-&gt;&gt;GH: push na branch develop ou main
   GH-&gt;&gt;CI: detect-modules e testes unitários
@@ -19187,25 +19325,32 @@ sequenceDiagram
       GUARD-&gt;&gt;GH: abre Issue de alerta
     end
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-15"></a></p>
 <h3>SEQ-15. 15-Observabilidade</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
-  participant PROBE@{ "type": "control" } as probe-exporter
-  participant APP@{ "type": "control" } as Monolito
-  participant CH@{ "type": "control" } as Chat
-  participant FRONT@{ "type": "control" } as Front
-  participant KONG@{ "type": "boundary" } as Kong
-  participant KC@{ "type": "control" } as Keycloak
-  participant RMQ@{ "type": "queue" } as RabbitMQ
-  participant NODE@{ "type": "control" } as node-exporter
-  participant PROM@{ "type": "database" } as Prometheus
-  participant GRAF@{ "type": "control" } as Grafana
-  participant ALERT@{ "type": "control" } as Alertas
+<p><img alt="SEQ-15 — 15-Observabilidade" src="VISAO-GERAL-DIAGRAMAS/seq-15.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
+  participant PROBE@{ &quot;type&quot;: &quot;control&quot; } as probe-exporter
+  participant APP@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant FRONT@{ &quot;type&quot;: &quot;control&quot; } as Front
+  participant KONG@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant RMQ@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant NODE@{ &quot;type&quot;: &quot;control&quot; } as node-exporter
+  participant PROM@{ &quot;type&quot;: &quot;database&quot; } as Prometheus
+  participant GRAF@{ &quot;type&quot;: &quot;control&quot; } as Grafana
+  participant ALERT@{ &quot;type&quot;: &quot;control&quot; } as Alertas
   actor OPS as Operação
 
   loop a cada intervalo
@@ -19224,22 +19369,29 @@ sequenceDiagram
   GRAF--&gt;&gt;OPS: dashboard único
   PROM--&gt;&gt;ALERT: serviço fora, latência &gt; 500 ms, CPU &gt; 85%, memória &gt; 90%, fila acumulando
   ALERT--&gt;&gt;OPS: disparo no Prometheus e no Grafana
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-16"></a></p>
 <h3>SEQ-16. 16-Cadastro-User-Created</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-16 — 16-Cadastro-User-Created" src="VISAO-GERAL-DIAGRAMAS/seq-16.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant KC@{ "type": "control" } as Keycloak
-  participant LIS@{ "type": "queue" } as Listener raiji-rabbitmq
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant CH@{ "type": "control" } as Chat
-  participant MGO@{ "type": "database" } as MongoDB
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant LIS@{ &quot;type&quot;: &quot;queue&quot; } as Listener raiji-rabbitmq
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant MGO@{ &quot;type&quot;: &quot;database&quot; } as MongoDB
 
   U-&gt;&gt;F: abre /login e escolhe cadastro
   F--&gt;&gt;U: redirect para /registrations do Keycloak
@@ -19258,21 +19410,28 @@ sequenceDiagram
   alt Eventos desabilitados no realm
     Note over KC,LIS: user.created não é emitido e o chat cria no primeiro acesso
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-17"></a></p>
 <h3>SEQ-17. 17-Perfil-Tipo-Conta-Driver</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-17 — 17-Perfil-Tipo-Conta-Driver" src="VISAO-GERAL-DIAGRAMAS/seq-17.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant KC@{ "type": "control" } as Keycloak
-  participant R@{ "type": "queue" } as RabbitMQ
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
 
   U-&gt;&gt;F: GET /api/raiji/users/me
   F-&gt;&gt;K: GET /api/users/me
@@ -19315,20 +19474,27 @@ sequenceDiagram
   F-&gt;&gt;K: encaminha
   K-&gt;&gt;M: encaminha
   M--&gt;&gt;U: e-mail e primeiro nome do Keycloak
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-18"></a></p>
 <h3>SEQ-18. 18-Veiculos-Codigo-Motorista</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-18 — 18-Veiculos-Codigo-Motorista" src="VISAO-GERAL-DIAGRAMAS/seq-18.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
 
   D-&gt;&gt;F: POST /api/raiji/vehicles
   F-&gt;&gt;K: POST /api/vehicles
@@ -19372,20 +19538,27 @@ sequenceDiagram
   else Código inválido
     M--&gt;&gt;P: 404
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-19"></a></p>
 <h3>SEQ-19. 19-Intencoes-Viagem</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-19 — 19-Intencoes-Viagem" src="VISAO-GERAL-DIAGRAMAS/seq-19.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor P as Passageiro
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
 
   P-&gt;&gt;F: POST /api/raiji/ride-intents com tipo PASSENGER_REQUEST
   F-&gt;&gt;K: POST /api/ride-intents
@@ -19421,22 +19594,29 @@ sequenceDiagram
   M--&gt;&gt;P: 204
 
   Note over M,DB: as consultas filtram expiresAt. ACTIVE, MATCHED, CANCELLED e EXPIRED são os estados previstos
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-20"></a></p>
 <h3>SEQ-20. 20-Gestao-Carona</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-20 — 20-Gestao-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-20.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   D-&gt;&gt;F: GET /api/raiji/rides/price-preview?price=...
   F-&gt;&gt;K: encaminha
@@ -19491,22 +19671,29 @@ sequenceDiagram
   alt Capacidade esgotada
     M--&gt;&gt;D: restantes permanecem PENDING ou são recusados
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-21"></a></p>
 <h3>SEQ-21. 21-Bagagem-Alteracao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-21 — 21-Bagagem-Alteracao" src="VISAO-GERAL-DIAGRAMAS/seq-21.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor P as Passageiro
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   P-&gt;&gt;F: PUT /api/raiji/rides/{rideId}/requests/{requestId}/baggage
   F-&gt;&gt;K: encaminha
@@ -19545,20 +19732,27 @@ sequenceDiagram
   alt Viagem já começou
     M--&gt;&gt;P: 409, bagagem não pode mais mudar
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-22"></a></p>
 <h3>SEQ-22. 22-Encomendas-Leitura</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-22 — 22-Encomendas-Leitura" src="VISAO-GERAL-DIAGRAMAS/seq-22.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor S as Remetente / Empresa
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
 
   S-&gt;&gt;F: GET /api/raiji/deliveries/mine
   F-&gt;&gt;K: GET /api/deliveries/mine
@@ -19589,22 +19783,29 @@ sequenceDiagram
   else Outro usuário
     M--&gt;&gt;S: 404 para não revelar a encomenda
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-23"></a></p>
 <h3>SEQ-23. 23-Mural-Frete-Cancelamentos</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-23 — 23-Mural-Frete-Cancelamentos" src="VISAO-GERAL-DIAGRAMAS/seq-23.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor O as Dono do pedido
   actor D as Motorista
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant FCM@{ "type": "control" } as Firebase FCM
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
 
   O-&gt;&gt;F: GET /api/raiji/board/mine
   F-&gt;&gt;K: encaminha
@@ -19659,21 +19860,28 @@ sequenceDiagram
   K-&gt;&gt;M: encaminha
   M-&gt;&gt;DB: lista ofertas por motorista
   M--&gt;&gt;D: ofertas e status
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-24"></a></p>
 <h3>SEQ-24. 24-Notificacoes-Push</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-24 — 24-Notificacoes-Push" src="VISAO-GERAL-DIAGRAMAS/seq-24.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant FCM@{ "type": "control" } as Firebase FCM
-  participant BFF@{ "type": "entity" } as Preferências do BFF
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant FCM@{ &quot;type&quot;: &quot;control&quot; } as Firebase FCM
+  participant BFF@{ &quot;type&quot;: &quot;entity&quot; } as Preferências do BFF
 
   U-&gt;&gt;F: GET /api/raiji/notifications?audience=DRIVER
   F-&gt;&gt;K: GET /api/notifications
@@ -19722,21 +19930,28 @@ sequenceDiagram
 
   U-&gt;&gt;BFF: GET/PATCH /api/notifications/preferences
   Note over BFF: preferências ainda em memória, não persistidas por usuário
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-25"></a></p>
 <h3>SEQ-25. 25-Recompensas-Cupons</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-25 — 25-Recompensas-Cupons" src="VISAO-GERAL-DIAGRAMAS/seq-25.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant ADM@{ "type": "control" } as Google AdMob
-  participant ST@{ "type": "control" } as Stripe
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant ADM@{ &quot;type&quot;: &quot;control&quot; } as Google AdMob
+  participant ST@{ &quot;type&quot;: &quot;control&quot; } as Stripe
 
   U-&gt;&gt;F: GET /api/raiji/rewards
   F-&gt;&gt;K: GET /api/rewards
@@ -19777,20 +19992,27 @@ sequenceDiagram
     M-&gt;&gt;ST: Refund
     M-&gt;&gt;DB: cupom volta a valer
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-26"></a></p>
 <h3>SEQ-26. 26-Chat-Gestao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-26 — 26-Chat-Gestao" src="VISAO-GERAL-DIAGRAMAS/seq-26.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant CH@{ "type": "control" } as Chat
-  participant MGO@{ "type": "database" } as MongoDB
-  participant KC@{ "type": "control" } as Keycloak
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant MGO@{ &quot;type&quot;: &quot;database&quot; } as MongoDB
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
   actor ADM as chat-admin
 
   U-&gt;&gt;F: GET /api/chat/conversations?type=group
@@ -19852,21 +20074,28 @@ sequenceDiagram
   CH-&gt;&gt;KC: confere chat-admin
   CH-&gt;&gt;MGO: cascata administrativa
   CH--&gt;&gt;ADM: 204
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-27"></a></p>
 <h3>SEQ-27. 27-Empresa-Membros</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-27 — 27-Empresa-Membros" src="VISAO-GERAL-DIAGRAMAS/seq-27.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Membro
   actor OWN as OWNER
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant MAIL@{ "type": "control" } as Resend
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant MAIL@{ &quot;type&quot;: &quot;control&quot; } as Resend
 
   U-&gt;&gt;F: GET /api/raiji/companies/mine
   F-&gt;&gt;K: encaminha
@@ -19911,23 +20140,30 @@ sequenceDiagram
   else OWNER tenta sair
     M--&gt;&gt;OWN: 409, o OWNER não pode sair da empresa
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-28"></a></p>
 <h3>SEQ-28. 28-Scheduler-Startup</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
-  participant BOOT@{ "type": "control" } as Spring Boot
-  participant FLY@{ "type": "control" } as Flyway
-  participant HIB@{ "type": "control" } as Hibernate
-  participant DB@{ "type": "database" } as PostgreSQL
-  participant SCHED@{ "type": "control" } as RideStatusScheduler
-  participant LIFE@{ "type": "control" } as RideLifecycleService
-  participant SYNC@{ "type": "control" } as RideChatSync
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant CH@{ "type": "control" } as Chat
+<p><img alt="SEQ-28 — 28-Scheduler-Startup" src="VISAO-GERAL-DIAGRAMAS/seq-28.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
+  participant BOOT@{ &quot;type&quot;: &quot;control&quot; } as Spring Boot
+  participant FLY@{ &quot;type&quot;: &quot;control&quot; } as Flyway
+  participant HIB@{ &quot;type&quot;: &quot;control&quot; } as Hibernate
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
+  participant SCHED@{ &quot;type&quot;: &quot;control&quot; } as RideStatusScheduler
+  participant LIFE@{ &quot;type&quot;: &quot;control&quot; } as RideLifecycleService
+  participant SYNC@{ &quot;type&quot;: &quot;control&quot; } as RideChatSync
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
 
   BOOT-&gt;&gt;FLY: inicia com 26 migrações V1 a V27
   FLY-&gt;&gt;DB: valida e aplica migrações pendentes
@@ -19957,19 +20193,26 @@ sequenceDiagram
       SCHED--&gt;&gt;SCHED: retorna 0, operação idempotente
     end
   end
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-29"></a></p>
 <h3>SEQ-29. 29-RabbitMQ-DLQ-Reconexao</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
-  participant CH@{ "type": "control" } as Chat
-  participant R@{ "type": "queue" } as RabbitMQ
-  participant DLQ@{ "type": "queue" } as DLX e DLQ
-  participant KC@{ "type": "control" } as Keycloak
-  participant M@{ "type": "control" } as Monolito
+<p><img alt="SEQ-29 — 29-RabbitMQ-DLQ-Reconexao" src="VISAO-GERAL-DIAGRAMAS/seq-29.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
+  participant CH@{ &quot;type&quot;: &quot;control&quot; } as Chat
+  participant R@{ &quot;type&quot;: &quot;queue&quot; } as RabbitMQ
+  participant DLQ@{ &quot;type&quot;: &quot;queue&quot; } as DLX e DLQ
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
   actor OPS as Operação
 
   CH-&gt;&gt;R: conecta com recovery e setup dos consumers
@@ -20003,19 +20246,26 @@ sequenceDiagram
   Note over M,R: o monólito não tem DLQ própria — falhas viram log e o chat não reenvia
   Note over KC,R: o listener do Keycloak não tem outbox — broker fora do ar perde o evento
   OPS-&gt;&gt;R: monitora filas, consumidores e mensagens não confirmadas
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-30"></a></p>
 <h3>SEQ-30. 30-Sessao-Refresh-Logout</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-30 — 30-Sessao-Refresh-Logout" src="VISAO-GERAL-DIAGRAMAS/seq-30.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor U as Usuário
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant KC@{ "type": "control" } as Keycloak
-  participant BFF@{ "type": "entity" } as Preferências do BFF
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant KC@{ &quot;type&quot;: &quot;control&quot; } as Keycloak
+  participant BFF@{ &quot;type&quot;: &quot;entity&quot; } as Preferências do BFF
 
   U-&gt;&gt;F: acessa uma tela autenticada
   F-&gt;&gt;F: getAccessToken verifica expiresAt
@@ -20042,20 +20292,27 @@ sequenceDiagram
   BFF-&gt;&gt;BFF: atualiza o objeto em memória
   BFF--&gt;&gt;U: preferências atualizadas
   Note over BFF: não persiste por usuário e reinicia com o servidor
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-seq-31"></a></p>
 <h3>SEQ-31. 31-Consultas-Caronas</h3>
 <p><strong>Arquivo:</strong> <code>Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd</code></p>
-<pre class="mermaid">
-sequenceDiagram
+<p><img alt="SEQ-31 — 31-Consultas-Caronas" src="VISAO-GERAL-DIAGRAMAS/seq-31.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
-  participant F@{ "type": "boundary" } as FRONT-PWA / BFF
-  participant K@{ "type": "boundary" } as Kong
-  participant M@{ "type": "control" } as Monolito
-  participant DB@{ "type": "database" } as PostgreSQL
+  participant F@{ &quot;type&quot;: &quot;boundary&quot; } as FRONT-PWA / BFF
+  participant K@{ &quot;type&quot;: &quot;boundary&quot; } as Kong
+  participant M@{ &quot;type&quot;: &quot;control&quot; } as Monolito
+  participant DB@{ &quot;type&quot;: &quot;database&quot; } as PostgreSQL
 
   D-&gt;&gt;F: GET /api/raiji/rides/mine?status=PLANNED
   F-&gt;&gt;K: GET /api/rides/mine
@@ -20092,88 +20349,95 @@ sequenceDiagram
   M--&gt;&gt;D: solicitações para decisão
 
   Note over M,DB: todas as operações são somente leitura
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <h2>Modelo de dados / ER (4)</h2>
 <p><a id="diag-er-1"></a></p>
 <h3>ER-1. modelo-er-completo</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/modelo-er-completo.mmd</code></p>
-<pre class="mermaid">
-erDiagram
-  KC_REALM ||--o{ KC_USER : "contém"
-  KC_REALM ||--o{ KC_ROLE : "define"
-  KC_REALM ||--o{ KC_CLIENT : "registra"
-  KC_USER ||--o{ KC_USER_ROLE : "recebe"
-  KC_ROLE ||--o{ KC_USER_ROLE : "atribuída"
-  KC_USER ||--|| APP_USER : "sub = id"
+<p><img alt="ER-1 — modelo-er-completo" src="VISAO-GERAL-DIAGRAMAS/er-1.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
 
-  APP_USER ||--o| USER_BUSINESS_PROFILE : "perfil"
-  APP_USER ||--o{ VEHICLE : "owner_sub"
-  APP_USER ||--o{ DRIVER_APPLICATION : "sub"
-  APP_USER ||--o{ RIDE : "driver_sub"
-  APP_USER ||--o{ RIDE_PASSENGER : "passenger_sub"
-  APP_USER ||--o{ RIDE_INTENT : "user_sub"
-  APP_USER ||--o{ NOTIFICATION : "recipient_sub"
-  APP_USER ||--o{ COMPANY_MEMBER : "user_sub"
-  APP_USER ||--o{ DELIVERY : "sender_sub"
-  APP_USER ||--o{ PUSH_DEVICE : "user_sub"
-  APP_USER ||--o{ COUPON : "user_sub"
-  APP_USER ||--o| REWARD_PROGRESS : "user_sub"
-  APP_USER ||--o{ REWARD_AD_CREDIT : "user_sub"
-  APP_USER ||--o{ DRIVER_PAYOUT : "driver_sub"
-  APP_USER ||--o| DRIVER_PIX_KEY : "driver_sub"
-  APP_USER ||--o| MGO_USER : "keycloakId"
-  APP_USER ||--o{ MGO_CONVERSATION_MEMBER : "userId"
-  APP_USER ||--o{ MGO_GROUP : "createdBy"
-  APP_USER ||--o{ MGO_MESSAGE : "senderId"
-  APP_USER ||--o{ MGO_PENDING_ATTACHMENT : "uploaderId"
-  APP_USER ||--o{ FREIGHT_REQUEST : "created_by_sub"
-  APP_USER ||--o{ FREIGHT_REQUEST : "target_driver_sub"
-  APP_USER ||--o{ FREIGHT_OFFER : "driver_sub"
-  APP_USER ||--o{ BOARD_REQUEST : "requester_sub"
-  APP_USER ||--o{ BOARD_OFFER : "driver_sub"
-  APP_USER ||--o{ AUDIT_LOG : "actor_sub lógico"
 
-  VEHICLE ||--o{ RIDE : "vehicle_id lógico"
-  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
-  RIDE_PASSENGER ||--o{ BAGGAGE : "ride_passenger_id"
-  RIDE ||--o{ DELIVERY : "ride_id"
-  RIDE ||--o{ NOTIFICATION : "ride_id lógico"
-  RIDE ||--o{ RIDE_INTENT : "match lógico"
-  RIDE ||--o{ MGO_CONVERSATION : "rideId lógico"
+<pre><code class="language-text">erDiagram
+  KC_REALM ||--o{ KC_USER : &quot;contém&quot;
+  KC_REALM ||--o{ KC_ROLE : &quot;define&quot;
+  KC_REALM ||--o{ KC_CLIENT : &quot;registra&quot;
+  KC_USER ||--o{ KC_USER_ROLE : &quot;recebe&quot;
+  KC_ROLE ||--o{ KC_USER_ROLE : &quot;atribuída&quot;
+  KC_USER ||--|| APP_USER : &quot;sub = id&quot;
 
-  COMPANY ||--o{ COMPANY_MEMBER : "company_id"
-  COMPANY ||--o{ DELIVERY : "company_id"
-  COMPANY ||--o{ FREIGHT_REQUEST : "company_id"
-  COMPANY ||--o{ BOARD_REQUEST : "company_id"
+  APP_USER ||--o| USER_BUSINESS_PROFILE : &quot;perfil&quot;
+  APP_USER ||--o{ VEHICLE : &quot;owner_sub&quot;
+  APP_USER ||--o{ DRIVER_APPLICATION : &quot;sub&quot;
+  APP_USER ||--o{ RIDE : &quot;driver_sub&quot;
+  APP_USER ||--o{ RIDE_PASSENGER : &quot;passenger_sub&quot;
+  APP_USER ||--o{ RIDE_INTENT : &quot;user_sub&quot;
+  APP_USER ||--o{ NOTIFICATION : &quot;recipient_sub&quot;
+  APP_USER ||--o{ COMPANY_MEMBER : &quot;user_sub&quot;
+  APP_USER ||--o{ DELIVERY : &quot;sender_sub&quot;
+  APP_USER ||--o{ PUSH_DEVICE : &quot;user_sub&quot;
+  APP_USER ||--o{ COUPON : &quot;user_sub&quot;
+  APP_USER ||--o| REWARD_PROGRESS : &quot;user_sub&quot;
+  APP_USER ||--o{ REWARD_AD_CREDIT : &quot;user_sub&quot;
+  APP_USER ||--o{ DRIVER_PAYOUT : &quot;driver_sub&quot;
+  APP_USER ||--o| DRIVER_PIX_KEY : &quot;driver_sub&quot;
+  APP_USER ||--o| MGO_USER : &quot;keycloakId&quot;
+  APP_USER ||--o{ MGO_CONVERSATION_MEMBER : &quot;userId&quot;
+  APP_USER ||--o{ MGO_GROUP : &quot;createdBy&quot;
+  APP_USER ||--o{ MGO_MESSAGE : &quot;senderId&quot;
+  APP_USER ||--o{ MGO_PENDING_ATTACHMENT : &quot;uploaderId&quot;
+  APP_USER ||--o{ FREIGHT_REQUEST : &quot;created_by_sub&quot;
+  APP_USER ||--o{ FREIGHT_REQUEST : &quot;target_driver_sub&quot;
+  APP_USER ||--o{ FREIGHT_OFFER : &quot;driver_sub&quot;
+  APP_USER ||--o{ BOARD_REQUEST : &quot;requester_sub&quot;
+  APP_USER ||--o{ BOARD_OFFER : &quot;driver_sub&quot;
+  APP_USER ||--o{ AUDIT_LOG : &quot;actor_sub lógico&quot;
 
-  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : "request_id"
-  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : "accepted_offer_id lógico"
-  FREIGHT_REQUEST ||--o| RIDE : "ride_id"
-  FREIGHT_REQUEST ||--o| DELIVERY : "delivery_id"
-  FREIGHT_REQUEST ||--o{ DELIVERY : "freight_request_id lógico"
-  FREIGHT_OFFER ||--o| VEHICLE : "vehicle_id lógico"
-  BOARD_REQUEST ||--o{ BOARD_OFFER : "request_id"
-  BOARD_REQUEST ||--o| BOARD_OFFER : "accepted_offer_id lógico"
-  BOARD_OFFER ||--o| VEHICLE : "vehicle_id lógico"
-  BOARD_REQUEST ||--o| RIDE : "ride_id"
-  BOARD_REQUEST ||--o| RIDE_PASSENGER : "booking_id"
-  BOARD_REQUEST ||--o| DELIVERY : "delivery_id"
+  VEHICLE ||--o{ RIDE : &quot;vehicle_id lógico&quot;
+  RIDE ||--o{ RIDE_PASSENGER : &quot;ride_id&quot;
+  RIDE_PASSENGER ||--o{ BAGGAGE : &quot;ride_passenger_id&quot;
+  RIDE ||--o{ DELIVERY : &quot;ride_id&quot;
+  RIDE ||--o{ NOTIFICATION : &quot;ride_id lógico&quot;
+  RIDE ||--o{ RIDE_INTENT : &quot;match lógico&quot;
+  RIDE ||--o{ MGO_CONVERSATION : &quot;rideId lógico&quot;
 
-  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : "payout_id"
-  DRIVER_PAYOUT ||--o{ DELIVERY : "payout_id"
-  COUPON ||--o{ RIDE_PASSENGER : "coupon_id"
-  COUPON ||--o{ DELIVERY : "coupon_id"
+  COMPANY ||--o{ COMPANY_MEMBER : &quot;company_id&quot;
+  COMPANY ||--o{ DELIVERY : &quot;company_id&quot;
+  COMPANY ||--o{ FREIGHT_REQUEST : &quot;company_id&quot;
+  COMPANY ||--o{ BOARD_REQUEST : &quot;company_id&quot;
 
-  MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : "conversationId"
-  MGO_CONVERSATION ||--o| MGO_GROUP : "conversationId"
-  MGO_CONVERSATION ||--o{ MGO_MESSAGE : "conversationId"
-  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
-  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
-  MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : "key"
-  MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : "key"
-  DRIVER_APPLICATION ||--o| S3_OBJECT : "image_key"
+  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : &quot;request_id&quot;
+  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : &quot;accepted_offer_id lógico&quot;
+  FREIGHT_REQUEST ||--o| RIDE : &quot;ride_id&quot;
+  FREIGHT_REQUEST ||--o| DELIVERY : &quot;delivery_id&quot;
+  FREIGHT_REQUEST ||--o{ DELIVERY : &quot;freight_request_id lógico&quot;
+  FREIGHT_OFFER ||--o| VEHICLE : &quot;vehicle_id lógico&quot;
+  BOARD_REQUEST ||--o{ BOARD_OFFER : &quot;request_id&quot;
+  BOARD_REQUEST ||--o| BOARD_OFFER : &quot;accepted_offer_id lógico&quot;
+  BOARD_OFFER ||--o| VEHICLE : &quot;vehicle_id lógico&quot;
+  BOARD_REQUEST ||--o| RIDE : &quot;ride_id&quot;
+  BOARD_REQUEST ||--o| RIDE_PASSENGER : &quot;booking_id&quot;
+  BOARD_REQUEST ||--o| DELIVERY : &quot;delivery_id&quot;
+
+  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : &quot;payout_id&quot;
+  DRIVER_PAYOUT ||--o{ DELIVERY : &quot;payout_id&quot;
+  COUPON ||--o{ RIDE_PASSENGER : &quot;coupon_id&quot;
+  COUPON ||--o{ DELIVERY : &quot;coupon_id&quot;
+
+  MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : &quot;conversationId&quot;
+  MGO_CONVERSATION ||--o| MGO_GROUP : &quot;conversationId&quot;
+  MGO_CONVERSATION ||--o{ MGO_MESSAGE : &quot;conversationId&quot;
+  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : &quot;attachments[]&quot;
+  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : &quot;conversationId&quot;
+  MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : &quot;key&quot;
+  MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : &quot;key&quot;
+  DRIVER_APPLICATION ||--o| S3_OBJECT : &quot;image_key&quot;
 
   KC_REALM {
     string id PK
@@ -20352,21 +20616,28 @@ erDiagram
     string bucket PK
     string key PK
   }
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-er-2"></a></p>
 <h3>ER-2. er-postgres-caronas-dinheiro</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/er-postgres-caronas-dinheiro.mmd</code></p>
-<pre class="mermaid">
-erDiagram
-  VEHICLE ||--o{ RIDE : "vehicle_id lógico"
-  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
-  RIDE_PASSENGER ||--o{ BAGGAGE : "ride_passenger_id"
-  RIDE ||--o{ NOTIFICATION : "ride_id lógico"
-  RIDE ||--o{ RIDE_INTENT : "match lógico"
-  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : "payout_id"
-  COUPON ||--o{ RIDE_PASSENGER : "coupon_id"
+<p><img alt="ER-2 — er-postgres-caronas-dinheiro" src="VISAO-GERAL-DIAGRAMAS/er-2.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
+
+
+<pre><code class="language-text">erDiagram
+  VEHICLE ||--o{ RIDE : &quot;vehicle_id lógico&quot;
+  RIDE ||--o{ RIDE_PASSENGER : &quot;ride_id&quot;
+  RIDE_PASSENGER ||--o{ BAGGAGE : &quot;ride_passenger_id&quot;
+  RIDE ||--o{ NOTIFICATION : &quot;ride_id lógico&quot;
+  RIDE ||--o{ RIDE_INTENT : &quot;match lógico&quot;
+  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : &quot;payout_id&quot;
+  COUPON ||--o{ RIDE_PASSENGER : &quot;coupon_id&quot;
 
   VEHICLE {
     uuid id PK
@@ -20546,40 +20817,47 @@ erDiagram
     int points
     timestamptz created_at
   }
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-er-3"></a></p>
 <h3>ER-3. er-postgres-empresas-entregas</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/er-postgres-empresas-entregas.mmd</code></p>
-<pre class="mermaid">
-erDiagram
-  COMPANY ||--o{ COMPANY_MEMBER : "company_id"
-  COMPANY ||--o{ DELIVERY : "company_id"
-  COMPANY ||--o{ FREIGHT_REQUEST : "company_id"
-  COMPANY ||--o{ BOARD_REQUEST : "company_id"
+<p><img alt="ER-3 — er-postgres-empresas-entregas" src="VISAO-GERAL-DIAGRAMAS/er-3.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
 
-  RIDE ||--o{ DELIVERY : "ride_id"
-  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
-  RIDE ||--o{ FREIGHT_REQUEST : "ride_id"
-  RIDE ||--o{ BOARD_REQUEST : "ride_id"
 
-  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : "request_id"
-  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : "accepted_offer_id lógico"
-  FREIGHT_REQUEST ||--o| DELIVERY : "delivery_id"
-  FREIGHT_REQUEST ||--o{ DELIVERY : "freight_request_id lógico"
-  FREIGHT_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+<pre><code class="language-text">erDiagram
+  COMPANY ||--o{ COMPANY_MEMBER : &quot;company_id&quot;
+  COMPANY ||--o{ DELIVERY : &quot;company_id&quot;
+  COMPANY ||--o{ FREIGHT_REQUEST : &quot;company_id&quot;
+  COMPANY ||--o{ BOARD_REQUEST : &quot;company_id&quot;
 
-  BOARD_REQUEST ||--o{ BOARD_OFFER : "request_id"
-  BOARD_REQUEST ||--o| BOARD_OFFER : "accepted_offer_id lógico"
-  BOARD_REQUEST ||--o| RIDE_PASSENGER : "booking_id"
-  BOARD_REQUEST ||--o| DELIVERY : "delivery_id"
-  BOARD_OFFER ||--o| VEHICLE : "vehicle_id lógico"
-  BOARD_OFFER ||--o| RIDE : "ride_id"
+  RIDE ||--o{ DELIVERY : &quot;ride_id&quot;
+  RIDE ||--o{ RIDE_PASSENGER : &quot;ride_id&quot;
+  RIDE ||--o{ FREIGHT_REQUEST : &quot;ride_id&quot;
+  RIDE ||--o{ BOARD_REQUEST : &quot;ride_id&quot;
 
-  DELIVERY ||--o| COUPON : "coupon_id lógico"
-  DELIVERY ||--o| DRIVER_PAYOUT : "payout_id"
-  DRIVER_APPLICATION ||--o| S3_OBJECT : "image_key"
+  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : &quot;request_id&quot;
+  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : &quot;accepted_offer_id lógico&quot;
+  FREIGHT_REQUEST ||--o| DELIVERY : &quot;delivery_id&quot;
+  FREIGHT_REQUEST ||--o{ DELIVERY : &quot;freight_request_id lógico&quot;
+  FREIGHT_OFFER ||--o| VEHICLE : &quot;vehicle_id lógico&quot;
+
+  BOARD_REQUEST ||--o{ BOARD_OFFER : &quot;request_id&quot;
+  BOARD_REQUEST ||--o| BOARD_OFFER : &quot;accepted_offer_id lógico&quot;
+  BOARD_REQUEST ||--o| RIDE_PASSENGER : &quot;booking_id&quot;
+  BOARD_REQUEST ||--o| DELIVERY : &quot;delivery_id&quot;
+  BOARD_OFFER ||--o| VEHICLE : &quot;vehicle_id lógico&quot;
+  BOARD_OFFER ||--o| RIDE : &quot;ride_id&quot;
+
+  DELIVERY ||--o| COUPON : &quot;coupon_id lógico&quot;
+  DELIVERY ||--o| DRIVER_PAYOUT : &quot;payout_id&quot;
+  DRIVER_APPLICATION ||--o| S3_OBJECT : &quot;image_key&quot;
 
   COMPANY {
     uuid id PK
@@ -20806,37 +21084,44 @@ erDiagram
     varchar bucket PK
     varchar key PK
   }
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 <p><a id="diag-er-4"></a></p>
 <h3>ER-4. er-mongodb-keycloak-s3</h3>
 <p><strong>Arquivo:</strong> <code>Entidade relacionamento/er-mongodb-keycloak-s3.mmd</code></p>
-<pre class="mermaid">
-erDiagram
-  KC_REALM ||--o{ KC_USER : "contém"
-  KC_REALM ||--o{ KC_ROLE : "define"
-  KC_REALM ||--o{ KC_CLIENT : "registra"
-  KC_USER ||--o{ KC_USER_ROLE : "recebe"
-  KC_ROLE ||--o{ KC_USER_ROLE : "atribuída"
-  KC_USER ||--|| APP_USER : "sub = id"
+<p><img alt="ER-4 — er-mongodb-keycloak-s3" src="VISAO-GERAL-DIAGRAMAS/er-4.png" /></p>
+<details>
+<summary>Fonte Mermaid</summary>
 
-  APP_USER ||--o| MGO_USER : "keycloakId"
-  APP_USER ||--o{ MGO_CONVERSATION_MEMBER : "userId"
-  APP_USER ||--o{ MGO_GROUP : "createdBy"
-  APP_USER ||--o{ MGO_MESSAGE : "senderId"
-  APP_USER ||--o{ MGO_PENDING_ATTACHMENT : "uploaderId"
 
-  MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : "conversationId"
-  MGO_CONVERSATION ||--o| MGO_GROUP : "conversationId"
-  MGO_CONVERSATION ||--o{ MGO_MESSAGE : "conversationId"
-  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
-  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
-  MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : "key"
-  MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : "key"
+<pre><code class="language-text">erDiagram
+  KC_REALM ||--o{ KC_USER : &quot;contém&quot;
+  KC_REALM ||--o{ KC_ROLE : &quot;define&quot;
+  KC_REALM ||--o{ KC_CLIENT : &quot;registra&quot;
+  KC_USER ||--o{ KC_USER_ROLE : &quot;recebe&quot;
+  KC_ROLE ||--o{ KC_USER_ROLE : &quot;atribuída&quot;
+  KC_USER ||--|| APP_USER : &quot;sub = id&quot;
 
-  MGO_CONVERSATION ||--o| PG_RIDE : "rideId lógico"
-  MGO_CONVERSATION ||--o| PG_DELIVERY : "contextRefId lógico"
+  APP_USER ||--o| MGO_USER : &quot;keycloakId&quot;
+  APP_USER ||--o{ MGO_CONVERSATION_MEMBER : &quot;userId&quot;
+  APP_USER ||--o{ MGO_GROUP : &quot;createdBy&quot;
+  APP_USER ||--o{ MGO_MESSAGE : &quot;senderId&quot;
+  APP_USER ||--o{ MGO_PENDING_ATTACHMENT : &quot;uploaderId&quot;
+
+  MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : &quot;conversationId&quot;
+  MGO_CONVERSATION ||--o| MGO_GROUP : &quot;conversationId&quot;
+  MGO_CONVERSATION ||--o{ MGO_MESSAGE : &quot;conversationId&quot;
+  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : &quot;conversationId&quot;
+  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : &quot;attachments[]&quot;
+  MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : &quot;key&quot;
+  MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : &quot;key&quot;
+
+  MGO_CONVERSATION ||--o| PG_RIDE : &quot;rideId lógico&quot;
+  MGO_CONVERSATION ||--o| PG_DELIVERY : &quot;contextRefId lógico&quot;
 
   KC_REALM {
     string id PK
@@ -20975,7 +21260,10 @@ erDiagram
     string contentType
     date expiresAt
   }
-</pre>
+</code></pre>
+
+
+</details>
 
 <hr />
 </main>

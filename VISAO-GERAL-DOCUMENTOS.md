@@ -7702,7 +7702,7 @@ As 2 falhas ocorreram no encerramento forçado do processo
 
 # Parte XII — Diagramas (fontes Mermaid)
 
-As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores HTML individuais foram removidos; os diagramas renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.
+As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada diagrama fica em um bloco recolhível.
 
 ## C4 completos (6)
 
@@ -7712,7 +7712,12 @@ As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores H
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd`
 
-````mermaid
+![C4-1 — C4-Nivel-1-Contexto-Completo](VISAO-GERAL-DIAGRAMAS/c4-1.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 C4Context
   title Contexto — Plataforma Raiji
 
@@ -7747,7 +7752,9 @@ C4Context
   Rel(raiji, brasil, "consulta CNPJ")
   Rel(raiji, admob, "SSV")
   Rel(raiji, s3, "links pré-assinados")
-````
+```
+
+</details>
 
 ---
 
@@ -7757,7 +7764,12 @@ C4Context
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd`
 
-````mermaid
+![C4-2 — C4-Nivel-2-Containers-Completo](VISAO-GERAL-DIAGRAMAS/c4-2.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 C4Container
   title Containers — visão consolidada
 
@@ -7851,7 +7863,9 @@ C4Container
   Rel(rmq, mono_app, "message.created")
   Rel(web, mapbox, "HTTPS")
   Rel(android, mapbox, "HTTPS")
-````
+```
+
+</details>
 
 ---
 
@@ -7861,7 +7875,12 @@ C4Container
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd`
 
-````mermaid
+![C4-3 — C4-Nivel-3-Componentes-Completo](VISAO-GERAL-DIAGRAMAS/c4-3.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 C4Component
   title Componentes — visão consolidada de todos os containers
 
@@ -7954,7 +7973,9 @@ C4Component
   Rel(kc_realm, kc_listener, "eventos")
   Rel(kc_listener, rmq, "user.*")
   Rel(f_services, mapbox, "HTTPS")
-````
+```
+
+</details>
 
 ---
 
@@ -7964,7 +7985,12 @@ C4Component
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd`
 
-````mermaid
+![C4-4 — C4-Nivel-4-Codigo-Completo](VISAO-GERAL-DIAGRAMAS/c4-4.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 flowchart LR
   classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
   classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
@@ -8031,7 +8057,9 @@ flowchart LR
   class INTENT,PROFILE,VEHICLE,COMPANY,MEMBER,CNH,MSG,COUPON,PAYOUT,REWARD entity
   class BAG,ATT value
   class ENUMS enum
-````
+```
+
+</details>
 
 ---
 
@@ -8041,7 +8069,12 @@ flowchart LR
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd`
 
-````mermaid
+![C4-5 — C4-Dinamicas-Completo](VISAO-GERAL-DIAGRAMAS/c4-5.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 flowchart TB
   classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
   classDef step fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
@@ -8084,7 +8117,9 @@ flowchart TB
   class FK,KC container
   class JWT,PIX outcome
   class PAGO money
-````
+```
+
+</details>
 
 ---
 
@@ -8094,7 +8129,12 @@ flowchart TB
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Implantacao-Completo.mmd`
 
-````mermaid
+![C4-6 — C4-Implantacao-Completo](VISAO-GERAL-DIAGRAMAS/c4-6.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 C4Deployment
   title Implantação — local, AWS, CI/CD e observabilidade
 
@@ -8173,7 +8213,9 @@ C4Deployment
   Rel(prom, app_aws, "sondas")
   Rel(probe, app_aws, "sondas")
   Rel(graf, prom, "consulta")
-````
+```
+
+</details>
 
 ---
 
@@ -8185,7 +8227,12 @@ C4Deployment
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd`
 
-````mermaid
+![SEQ-1 — 01-Login-OIDC-PKCE](VISAO-GERAL-DIAGRAMAS/seq-1.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -8216,7 +8263,9 @@ sequenceDiagram
     U->>U: abre Custom Tab do Chrome
     KC-->>U: deep link com.raiji.app://auth/callback
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8226,7 +8275,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd`
 
-````mermaid
+![SEQ-2 — 02-Publicacao-Busca-Carona](VISAO-GERAL-DIAGRAMAS/seq-2.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
@@ -8260,7 +8314,9 @@ sequenceDiagram
   opt Viagem CARGO ou MIXED
     Note over M,DB: a mesma publicação aceita encomendas e bagagem
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8270,7 +8326,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd`
 
-````mermaid
+![SEQ-3 — 03-Reserva-Aceite-Pagamento](VISAO-GERAL-DIAGRAMAS/seq-3.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor P as Passageiro
   actor D as Motorista
@@ -8340,7 +8401,9 @@ sequenceDiagram
       M->>DB: payment_status REFUNDED
     end
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8350,7 +8413,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd`
 
-````mermaid
+![SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push](VISAO-GERAL-DIAGRAMAS/seq-4.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
@@ -8388,7 +8456,9 @@ sequenceDiagram
     CH->>S3: apaga mídia da conversa
     CH->>MGO: apaga conversa, membros, grupo e mensagens
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8398,7 +8468,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd`
 
-````mermaid
+![SEQ-5 — 05-Encomenda-em-Carona](VISAO-GERAL-DIAGRAMAS/seq-5.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor S as Remetente / Empresa
   actor D as Motorista
@@ -8464,7 +8539,9 @@ sequenceDiagram
   else Depois da coleta
     M-->>S: 409 — não há cancelamento pelo app
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8474,7 +8551,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd`
 
-````mermaid
+![SEQ-6 — 06-Mural-da-Regiao](VISAO-GERAL-DIAGRAMAS/seq-6.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor O as Passageiro / Empresa
   actor D as Motorista
@@ -8526,7 +8608,9 @@ sequenceDiagram
   M->>R: BOARD_OFFER_ACCEPTED
   R->>FCM: push para o motorista
   Note over O,M: pagamento, chat e códigos seguem o fluxo normal
-````
+```
+
+</details>
 
 ---
 
@@ -8536,7 +8620,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd`
 
-````mermaid
+![SEQ-7 — 07-Frete-Empresa](VISAO-GERAL-DIAGRAMAS/seq-7.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor E as Membro da Empresa
   actor D as Motorista
@@ -8602,7 +8691,9 @@ sequenceDiagram
   ST-->>M: clientSecret
   E->>ST: confirma pagamento
   Note over D,ST: coleta e entrega seguem a sequência 05
-````
+```
+
+</details>
 
 ---
 
@@ -8612,7 +8703,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd`
 
-````mermaid
+![SEQ-8 — 08-Chat-Anexos-S3-Push](VISAO-GERAL-DIAGRAMAS/seq-8.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor A as Usuário A
   actor B as Usuário B
@@ -8662,7 +8758,9 @@ sequenceDiagram
   CH-->>B: mensagens com URLs temporárias
 
   Note over CH,MGO: anexos expiram em 24 h — grupos de carona expiram 3 dias após o fim
-````
+```
+
+</details>
 
 ---
 
@@ -8672,7 +8770,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd`
 
-````mermaid
+![SEQ-9 — 09-CNH-Role-Driver](VISAO-GERAL-DIAGRAMAS/seq-9.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -8721,7 +8824,9 @@ sequenceDiagram
   opt Modo de testes
     Note over M: RAIJI_DRIVER_VERIFICATION_SKIP=true aprova sem chamar a Infosimples
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8731,7 +8836,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd`
 
-````mermaid
+![SEQ-10 — 10-Empresa-CNPJ-Convite](VISAO-GERAL-DIAGRAMAS/seq-10.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   actor I as Convidado
@@ -8785,7 +8895,9 @@ sequenceDiagram
     K->>M: encaminha
     M->>DB: company_members DECLINED
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8795,7 +8907,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/11-Estorno.mmd`
 
-````mermaid
+![SEQ-11 — 11-Estorno](VISAO-GERAL-DIAGRAMAS/seq-11.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor A as Passageiro / Remetente
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -8826,7 +8943,9 @@ sequenceDiagram
       Note over M,AUD: o cancelamento continua — a falha fica registrada
     end
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8836,7 +8955,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd`
 
-````mermaid
+![SEQ-12 — 12-Repasse-Motorista](VISAO-GERAL-DIAGRAMAS/seq-12.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor D as Motorista
   actor ADM as Administrador
@@ -8875,7 +8999,9 @@ sequenceDiagram
     FCM-->>D: repasse enviado
     M-->>ADM: 201 DriverPayout
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8885,7 +9011,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd`
 
-````mermaid
+![SEQ-13 — 13-Exclusao-Usuario](VISAO-GERAL-DIAGRAMAS/seq-13.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário / Admin
   participant KC@{ "type": "control" } as Keycloak
@@ -8914,7 +9045,9 @@ sequenceDiagram
 
   Note over M: o monólito não consome user.deleted
   Note over M: perfil, veículos, caronas, empresas, CNH e repasses continuam no PostgreSQL pelo sub
-````
+```
+
+</details>
 
 ---
 
@@ -8924,7 +9057,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd`
 
-````mermaid
+![SEQ-14 — 14-CI-CD-Deploy](VISAO-GERAL-DIAGRAMAS/seq-14.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor DEV as Desenvolvedor
   participant GH@{ "type": "control" } as GitHub Actions
@@ -8961,7 +9099,9 @@ sequenceDiagram
       GUARD->>GH: abre Issue de alerta
     end
   end
-````
+```
+
+</details>
 
 ---
 
@@ -8971,7 +9111,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd`
 
-````mermaid
+![SEQ-15 — 15-Observabilidade](VISAO-GERAL-DIAGRAMAS/seq-15.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   participant PROBE@{ "type": "control" } as probe-exporter
   participant APP@{ "type": "control" } as Monolito
@@ -9002,7 +9147,9 @@ sequenceDiagram
   GRAF-->>OPS: dashboard único
   PROM-->>ALERT: serviço fora, latência > 500 ms, CPU > 85%, memória > 90%, fila acumulando
   ALERT-->>OPS: disparo no Prometheus e no Grafana
-````
+```
+
+</details>
 
 ---
 
@@ -9012,7 +9159,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd`
 
-````mermaid
+![SEQ-16 — 16-Cadastro-User-Created](VISAO-GERAL-DIAGRAMAS/seq-16.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -9040,7 +9192,9 @@ sequenceDiagram
   alt Eventos desabilitados no realm
     Note over KC,LIS: user.created não é emitido e o chat cria no primeiro acesso
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9050,7 +9204,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd`
 
-````mermaid
+![SEQ-17 — 17-Perfil-Tipo-Conta-Driver](VISAO-GERAL-DIAGRAMAS/seq-17.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -9101,7 +9260,9 @@ sequenceDiagram
   F->>K: encaminha
   K->>M: encaminha
   M-->>U: e-mail e primeiro nome do Keycloak
-````
+```
+
+</details>
 
 ---
 
@@ -9111,7 +9272,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd`
 
-````mermaid
+![SEQ-18 — 18-Veiculos-Codigo-Motorista](VISAO-GERAL-DIAGRAMAS/seq-18.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
@@ -9162,7 +9328,9 @@ sequenceDiagram
   else Código inválido
     M-->>P: 404
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9172,7 +9340,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd`
 
-````mermaid
+![SEQ-19 — 19-Intencoes-Viagem](VISAO-GERAL-DIAGRAMAS/seq-19.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor P as Passageiro
   actor D as Motorista
@@ -9215,7 +9388,9 @@ sequenceDiagram
   M-->>P: 204
 
   Note over M,DB: as consultas filtram expiresAt. ACTIVE, MATCHED, CANCELLED e EXPIRED são os estados previstos
-````
+```
+
+</details>
 
 ---
 
@@ -9225,7 +9400,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd`
 
-````mermaid
+![SEQ-20 — 20-Gestao-Carona](VISAO-GERAL-DIAGRAMAS/seq-20.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
@@ -9289,7 +9469,9 @@ sequenceDiagram
   alt Capacidade esgotada
     M-->>D: restantes permanecem PENDING ou são recusados
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9299,7 +9481,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd`
 
-````mermaid
+![SEQ-21 — 21-Bagagem-Alteracao](VISAO-GERAL-DIAGRAMAS/seq-21.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor P as Passageiro
   actor D as Motorista
@@ -9347,7 +9534,9 @@ sequenceDiagram
   alt Viagem já começou
     M-->>P: 409, bagagem não pode mais mudar
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9357,7 +9546,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd`
 
-````mermaid
+![SEQ-22 — 22-Encomendas-Leitura](VISAO-GERAL-DIAGRAMAS/seq-22.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor S as Remetente / Empresa
   actor D as Motorista
@@ -9395,7 +9589,9 @@ sequenceDiagram
   else Outro usuário
     M-->>S: 404 para não revelar a encomenda
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9405,7 +9601,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd`
 
-````mermaid
+![SEQ-23 — 23-Mural-Frete-Cancelamentos](VISAO-GERAL-DIAGRAMAS/seq-23.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor O as Dono do pedido
   actor D as Motorista
@@ -9469,7 +9670,9 @@ sequenceDiagram
   K->>M: encaminha
   M->>DB: lista ofertas por motorista
   M-->>D: ofertas e status
-````
+```
+
+</details>
 
 ---
 
@@ -9479,7 +9682,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd`
 
-````mermaid
+![SEQ-24 — 24-Notificacoes-Push](VISAO-GERAL-DIAGRAMAS/seq-24.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -9536,7 +9744,9 @@ sequenceDiagram
 
   U->>BFF: GET/PATCH /api/notifications/preferences
   Note over BFF: preferências ainda em memória, não persistidas por usuário
-````
+```
+
+</details>
 
 ---
 
@@ -9546,7 +9756,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd`
 
-````mermaid
+![SEQ-25 — 25-Recompensas-Cupons](VISAO-GERAL-DIAGRAMAS/seq-25.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -9595,7 +9810,9 @@ sequenceDiagram
     M->>ST: Refund
     M->>DB: cupom volta a valer
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9605,7 +9822,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd`
 
-````mermaid
+![SEQ-26 — 26-Chat-Gestao](VISAO-GERAL-DIAGRAMAS/seq-26.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -9674,7 +9896,9 @@ sequenceDiagram
   CH->>KC: confere chat-admin
   CH->>MGO: cascata administrativa
   CH-->>ADM: 204
-````
+```
+
+</details>
 
 ---
 
@@ -9684,7 +9908,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd`
 
-````mermaid
+![SEQ-27 — 27-Empresa-Membros](VISAO-GERAL-DIAGRAMAS/seq-27.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Membro
   actor OWN as OWNER
@@ -9737,7 +9966,9 @@ sequenceDiagram
   else OWNER tenta sair
     M-->>OWN: 409, o OWNER não pode sair da empresa
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9747,7 +9978,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd`
 
-````mermaid
+![SEQ-28 — 28-Scheduler-Startup](VISAO-GERAL-DIAGRAMAS/seq-28.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   participant BOOT@{ "type": "control" } as Spring Boot
   participant FLY@{ "type": "control" } as Flyway
@@ -9787,7 +10023,9 @@ sequenceDiagram
       SCHED-->>SCHED: retorna 0, operação idempotente
     end
   end
-````
+```
+
+</details>
 
 ---
 
@@ -9797,7 +10035,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd`
 
-````mermaid
+![SEQ-29 — 29-RabbitMQ-DLQ-Reconexao](VISAO-GERAL-DIAGRAMAS/seq-29.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   participant CH@{ "type": "control" } as Chat
   participant R@{ "type": "queue" } as RabbitMQ
@@ -9837,7 +10080,9 @@ sequenceDiagram
   Note over M,R: o monólito não tem DLQ própria — falhas viram log e o chat não reenvia
   Note over KC,R: o listener do Keycloak não tem outbox — broker fora do ar perde o evento
   OPS->>R: monitora filas, consumidores e mensagens não confirmadas
-````
+```
+
+</details>
 
 ---
 
@@ -9847,7 +10092,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd`
 
-````mermaid
+![SEQ-30 — 30-Sessao-Refresh-Logout](VISAO-GERAL-DIAGRAMAS/seq-30.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor U as Usuário
   participant F@{ "type": "boundary" } as FRONT-PWA / BFF
@@ -9880,7 +10130,9 @@ sequenceDiagram
   BFF->>BFF: atualiza o objeto em memória
   BFF-->>U: preferências atualizadas
   Note over BFF: não persiste por usuário e reinicia com o servidor
-````
+```
+
+</details>
 
 ---
 
@@ -9890,7 +10142,12 @@ sequenceDiagram
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd`
 
-````mermaid
+![SEQ-31 — 31-Consultas-Caronas](VISAO-GERAL-DIAGRAMAS/seq-31.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 sequenceDiagram
   actor D as Motorista
   actor P as Passageiro
@@ -9934,7 +10191,9 @@ sequenceDiagram
   M-->>D: solicitações para decisão
 
   Note over M,DB: todas as operações são somente leitura
-````
+```
+
+</details>
 
 ---
 
@@ -9946,7 +10205,12 @@ sequenceDiagram
 
 **Arquivo:** `Entidade relacionamento/modelo-er-completo.mmd`
 
-````mermaid
+![ER-1 — modelo-er-completo](VISAO-GERAL-DIAGRAMAS/er-1.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 erDiagram
   KC_REALM ||--o{ KC_USER : "contém"
   KC_REALM ||--o{ KC_ROLE : "define"
@@ -10199,7 +10463,9 @@ erDiagram
     string bucket PK
     string key PK
   }
-````
+```
+
+</details>
 
 ---
 
@@ -10209,7 +10475,12 @@ erDiagram
 
 **Arquivo:** `Entidade relacionamento/er-postgres-caronas-dinheiro.mmd`
 
-````mermaid
+![ER-2 — er-postgres-caronas-dinheiro](VISAO-GERAL-DIAGRAMAS/er-2.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 erDiagram
   VEHICLE ||--o{ RIDE : "vehicle_id lógico"
   RIDE ||--o{ RIDE_PASSENGER : "ride_id"
@@ -10397,7 +10668,9 @@ erDiagram
     int points
     timestamptz created_at
   }
-````
+```
+
+</details>
 
 ---
 
@@ -10407,7 +10680,12 @@ erDiagram
 
 **Arquivo:** `Entidade relacionamento/er-postgres-empresas-entregas.mmd`
 
-````mermaid
+![ER-3 — er-postgres-empresas-entregas](VISAO-GERAL-DIAGRAMAS/er-3.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 erDiagram
   COMPANY ||--o{ COMPANY_MEMBER : "company_id"
   COMPANY ||--o{ DELIVERY : "company_id"
@@ -10661,7 +10939,9 @@ erDiagram
     varchar bucket PK
     varchar key PK
   }
-````
+```
+
+</details>
 
 ---
 
@@ -10671,7 +10951,12 @@ erDiagram
 
 **Arquivo:** `Entidade relacionamento/er-mongodb-keycloak-s3.mmd`
 
-````mermaid
+![ER-4 — er-mongodb-keycloak-s3](VISAO-GERAL-DIAGRAMAS/er-4.png)
+
+<details>
+<summary>Fonte Mermaid</summary>
+
+```text
 erDiagram
   KC_REALM ||--o{ KC_USER : "contém"
   KC_REALM ||--o{ KC_ROLE : "define"
@@ -10834,6 +11119,8 @@ erDiagram
     string contentType
     date expiresAt
   }
-````
+```
+
+</details>
 
 ---

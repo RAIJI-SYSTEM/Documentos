@@ -290,9 +290,8 @@ def build_markdown() -> tuple[str, int, int]:
         f'<a id="{part_anchor}"></a>\n\n# Parte XII — Diagramas (fontes Mermaid)\n'
     )
     sections.append(
-        "As seções seguintes trazem as fontes Mermaid incorporadas. "
-        "Os visualizadores HTML individuais foram removidos; os diagramas "
-        "renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.\n"
+        "As imagens abaixo são a **renderização das fontes Mermaid**. "
+        "A fonte de cada diagrama fica em um bloco recolhível.\n"
     )
     index.append(f"\n### [Parte XII — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
@@ -325,9 +324,19 @@ def build_markdown() -> tuple[str, int, int]:
             anchor = f"{anchor_base}-{i}"
             rel = str(file.relative_to(ROOT))
             code = file.read_text(encoding="utf-8", errors="replace").strip()
+            image_rel = f"VISAO-GERAL-DIAGRAMAS/{label.lower()}.png"
+            if (ROOT / image_rel).exists():
+                visual = f"![{label} — {file.stem}]({image_rel})\n\n"
+                source = (
+                    "<details>\n<summary>Fonte Mermaid</summary>\n\n"
+                    f"```text\n{code}\n```\n\n</details>\n"
+                )
+            else:
+                visual = ""
+                source = f"````mermaid\n{code}\n````\n"
             sections.append(
                 f'<a id="{anchor}"></a>\n\n### {label}. {file.stem}\n\n'
-                f"**Arquivo:** `{rel}`\n\n````mermaid\n{code}\n````\n\n---\n"
+                f"**Arquivo:** `{rel}`\n\n{visual}{source}\n---\n"
             )
 
     header = f"""# Documento de Visão Geral — Raiji
@@ -391,6 +400,7 @@ def build_html(md_text: str) -> str:
   hr {{ border:0; border-top:1px solid var(--line); margin:1.6em 0; }}
   blockquote {{ border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }}
   a {{ color:var(--accent); }}
+  img {{ max-width:100%; height:auto; }}
 </style>
 <script src="Diagramas-C4-Completos/mermaid.min.js"></script>
 <script>
