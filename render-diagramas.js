@@ -106,7 +106,9 @@ const html = `<!doctype html>
     flowchart: { htmlLabels: true, useMaxWidth: false },
     themeVariables: {
       primaryColor: "#438DD5", primaryTextColor: "#FFFFFF", primaryBorderColor: "#2E6295",
-      lineColor: "#5E6E85", secondaryColor: "#F5DA81", tertiaryColor: "#FFFFFF", fontSize: "14px"
+      lineColor: "#5E6E85", secondaryColor: "#F5DA81", tertiaryColor: "#FFFFFF",
+      attributeBackgroundColorOdd: "#438DD5", attributeBackgroundColorEven: "#3A7BC0",
+      fontSize: "14px"
     }
   });
 </script>
@@ -135,6 +137,9 @@ fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null,
   );
   await page.waitForTimeout(1000);
   await page.evaluate(() => {
+    document.querySelectorAll('pre.mermaid svg path[fill^="hsl("]').forEach((p) => {
+      p.setAttribute("fill", "#438DD5");
+    });
     document.querySelectorAll("pre.mermaid").forEach((pre) => {
       const names = new Set(
         [...pre.querySelectorAll('g[data-type="database"] text.actor')]
