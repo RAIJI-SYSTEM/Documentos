@@ -1275,11 +1275,11 @@ flowchart TB
   KONG --&gt;|/chat| CHAT
   KONG --&gt;|/realms| KC
   MON --&gt;|JDBC| PG
-  MON --&gt;|JWKS/Admin| KC
+  MON --&gt; KC
   MON &lt;--&gt;|eventos| RMQ
   MON --&gt;|mídia/CNH| S3
   CHAT --&gt;|Mongoose| MGO
-  CHAT --&gt;|JWKS| KC
+  CHAT --&gt; KC
   CHAT &lt;--&gt;|eventos| RMQ
   CHAT --&gt;|mídia| S3
 </pre>

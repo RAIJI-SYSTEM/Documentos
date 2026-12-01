@@ -187,11 +187,11 @@ flowchart TB
   KONG -->|/chat| CHAT
   KONG -->|/realms| KC
   MON -->|JDBC| PG
-  MON -->|JWKS/Admin| KC
+  MON --> KC
   MON <-->|eventos| RMQ
   MON -->|mídia/CNH| S3
   CHAT -->|Mongoose| MGO
-  CHAT -->|JWKS| KC
+  CHAT --> KC
   CHAT <-->|eventos| RMQ
   CHAT -->|mídia| S3
 ```
