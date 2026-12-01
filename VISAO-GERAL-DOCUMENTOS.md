@@ -7,110 +7,109 @@
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 1 | Documento de Visão e Requisitos — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-1) |
-| 2 | Visão, Requisitos e Arquitetura — Síntese | `planos de texte/17-visao-requisitos-arquitetura.md` | [abrir](#doc-2) |
+| 1 | Documento de Visão, Requisitos e Arquitetura — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-1) |
 
 ### [Parte II — Gestão do projeto e governança](#parte-2)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 3 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-3) |
-| 4 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-4) |
-| 5 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-5) |
-| 6 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-6) |
-| 7 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-7) |
-| 8 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-8) |
-| 9 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-9) |
-| 10 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-10) |
+| 2 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-2) |
+| 3 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-3) |
+| 4 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-4) |
+| 5 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-5) |
+| 6 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-6) |
+| 7 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-7) |
+| 8 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-8) |
+| 9 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-9) |
 
 ### [Parte III — Planejamento de testes](#parte-3)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 11 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-11) |
-| 12 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-12) |
-| 13 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-13) |
-| 14 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-14) |
+| 10 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-10) |
+| 11 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-11) |
+| 12 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-12) |
+| 13 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-13) |
 
 ### [Parte IV — Execução, cobertura e sistema](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 15 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-15) |
-| 16 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-16) |
-| 17 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-17) |
-| 18 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-18) |
-| 19 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-19) |
-| 20 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-20) |
-| 21 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-21) |
-| 22 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-22) |
+| 14 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-14) |
+| 15 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-15) |
+| 16 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-16) |
+| 17 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-17) |
+| 18 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-18) |
+| 19 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-19) |
+| 20 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-20) |
+| 21 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-21) |
 
 ### [Parte V — Carga, desempenho e escalabilidade](#parte-5)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 23 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-23) |
-| 24 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-24) |
-| 25 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-25) |
-| 26 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-26) |
-| 27 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-27) |
+| 22 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-22) |
+| 23 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-23) |
+| 24 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-24) |
+| 25 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-25) |
+| 26 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-26) |
 
 ### [Parte VI — Mutação, regressão e incidentes](#parte-6)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 28 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-28) |
-| 29 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-29) |
-| 30 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-30) |
+| 27 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-27) |
+| 28 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-28) |
+| 29 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-29) |
 
 ### [Parte VII — Resumos e avaliação](#parte-7)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 31 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-31) |
-| 32 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-32) |
-| 33 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-33) |
-| 34 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-34) |
-| 35 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-35) |
+| 30 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-30) |
+| 31 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-31) |
+| 32 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-32) |
+| 33 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-33) |
+| 34 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-34) |
 
 ### [Parte VIII — CI/CD, infraestrutura e riscos](#parte-8)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 36 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-36) |
-| 37 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-37) |
-| 38 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-38) |
-| 39 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-39) |
-| 40 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-40) |
-| 41 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-41) |
-| 42 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-42) |
+| 35 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-35) |
+| 36 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-36) |
+| 37 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-37) |
+| 38 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-38) |
+| 39 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-39) |
+| 40 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-40) |
+| 41 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-41) |
 
 ### [Parte IX — Análise estática e qualidade de código](#parte-9)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 43 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-43) |
-| 44 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-44) |
-| 45 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-45) |
+| 42 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-42) |
+| 43 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-43) |
+| 44 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-44) |
 
 ### [Parte X — Evidências e modelos](#parte-10)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 46 | Índice de Evidências | `testes/README.md` | [abrir](#doc-46) |
-| 47 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-47) |
-| 48 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-48) |
-| 49 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-49) |
-| 50 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-50) |
+| 45 | Índice de Evidências | `testes/README.md` | [abrir](#doc-45) |
+| 46 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-46) |
+| 47 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-47) |
+| 48 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-48) |
+| 49 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-49) |
 
 ### [Parte XI — Resultados dos testes (01/12/2026)](#parte-11)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 51 | Resumo Geral dos Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-51) |
-| 52 | Relatório de Testes — FRONT-PWA | `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md` | [abrir](#doc-52) |
-| 53 | Relatório de Testes — AVXAE-CORE-MONOLITH | `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md` | [abrir](#doc-53) |
-| 54 | Relatório de Testes — MESSAGE-SERVICE | `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md` | [abrir](#doc-54) |
+| 50 | Resumo Geral dos Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-50) |
+| 51 | Relatório de Testes — FRONT-PWA | `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md` | [abrir](#doc-51) |
+| 52 | Relatório de Testes — AVXAE-CORE-MONOLITH | `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md` | [abrir](#doc-52) |
+| 53 | Relatório de Testes — MESSAGE-SERVICE | `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md` | [abrir](#doc-53) |
 
 ### [Parte XII — Diagramas (fontes Mermaid)](#parte-12)
 
@@ -181,9 +180,23 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 
 <a id="doc-1"></a>
 
-## 1. Documento de Visão e Requisitos — Raiji
+## 1. Documento de Visão, Requisitos e Arquitetura — Raiji
 
-#### 1. Visão do produto
+#### 1. Objetivo do documento
+
+Consolidar, em um único artefato, a visão do produto, os atores, os casos de uso,
+os requisitos funcionais e não funcionais, as regras de negócio, a arquitetura,
+a rastreabilidade e as lacunas identificadas. Este documento substitui a antiga
+síntese `17-visao-requisitos-arquitetura.md` e serve de base para o Plano de
+Teste e para a matriz de rastreabilidade.
+
+Complementa o modelo C4 (`Modelo-C4/`), os diagramas de sequência
+(`Diagramas-Sequencia-Mermaid/`), o modelo de dados
+(`Entidade relacionamento/`) e o `docs/ARQUITETURA.md` do monólito.
+
+---
+
+#### 2. Visão do produto
 
 **Problema:** organizar caronas, encomendas e fretes em uma única plataforma,
 com pagamento, chat e gestão de motoristas, em contexto de mobilidade urbana.
@@ -205,20 +218,35 @@ própria e marketplace de veículos.
 
 ---
 
-#### 2. Atores
+#### 3. Atores e casos de uso
 
-| Ator | Principais responsabilidades |
-|---|---|
-| **Visitante** | Login, cadastro e recuperação de senha |
-| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria |
+| Ator | Principais responsabilidades | Casos de uso principais |
+|---|---|---|
+| **Visitante** | Login, cadastro e recuperação de senha | Login/cadastro, recuperar senha |
+| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
+| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse | Cadastrar veículo/CNH, publicar, aceitar reservas, iniciar/finalizar, receber repasse |
+| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
+| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas | Publicar frete, gerenciar membros, contratar entregas |
+| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria | Aprovar CNH, gerenciar repasses, consultar painéis/auditoria |
+
+##### 3.1 Casos de uso (visão)
+
+| Módulo | Casos de uso | IDs |
+|---|---|---|
+| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
+| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
+| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | UC16–UC20, UC32 |
+| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | UC21–UC31 |
+| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | UC33–UC38 |
+| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
+
+O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
+em `07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo +
+catálogo).
 
 ---
 
-#### 3. Requisitos funcionais
+#### 4. Requisitos funcionais
 
 | ID | Requisito | O que faz no sistema |
 |---|---|---|
@@ -244,9 +272,17 @@ própria e marketplace de veículos.
 | RF20 | Sincronizar grupos de carona com o chat | Mantém o grupo de chat alinhado ao motorista e aos passageiros confirmados. |
 | RF21 | Excluir usuário e cascatear no chat | Remove o usuário e propaga a exclusão para conversas, grupos e mídia. |
 
+##### 4.1 Requisitos complementares
+
+| ID | Requisito | O que faz no sistema |
+|---|---|---|
+| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. |
+| RF25/RF30 | Ciclo e histórico de entregas | Acompanha o status da encomenda e mantém o histórico das entregas realizadas. |
+| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
+
 ---
 
-#### 4. Regras de negócio relevantes
+#### 5. Regras de negócio
 
 | ID | Regra | O que faz no sistema |
 |---|---|---|
@@ -266,10 +302,15 @@ própria e marketplace de veículos.
 | RN14 | Repasse usa preço cheio; cupom é da plataforma | Calcula o repasse sobre o preço cheio; o desconto do cupom fica com a plataforma. |
 | RN15 | Admin exige role `admin` | Exige a role `admin` para acessar endpoints administrativos. |
 | RN16 | JWT é validado por JWKS | Valida a assinatura do JWT com as chaves públicas do Keycloak em toda requisição protegida. |
+| RN20 | Primeiro acesso é passageiro sem PF/PJ | Inicia o usuário como passageiro e exige a definição do perfil. |
+| RN21 | JWT validado por JWKS | Reforça a validação local do token em todas as camadas. |
+| RN22 | Admin exige role `admin` | Restringe os endpoints administrativos à role `admin`. |
+| — | Anexo ≤ 10 MB e MIME permitido | Recusa arquivos acima do limite ou com tipo perigoso. |
+| — | Conversa expira 3 dias após a carona | Remove o grupo da carona três dias após o fim da viagem. |
 
 ---
 
-#### 5. Requisitos não funcionais
+#### 6. Requisitos não funcionais
 
 | Categoria | Requisito | O que faz no sistema |
 |---|---|---|
@@ -277,6 +318,7 @@ própria e marketplace de veículos.
 | Segurança | Bloqueio de SVG/HTML e limite de 10 MB no chat | Impede upload de arquivos perigosos e acima do limite permitido. |
 | Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas quando o sistema recebe carga moderada. |
 | Escalabilidade | Ganho quase linear de 1 → N réplicas | Permite aumentar a capacidade adicionando réplicas do chat. |
+| Disponibilidade | Chat sobe sem broker | Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa. |
 | Resiliência | DLQ, retry e reprocessamento | Mantém o sistema funcionando e recupera eventos quando há falha no consumo. |
 | Observabilidade | Métricas de serviço, container, banco e fila | Permite monitorar saúde, latência, filas e uso de recursos. |
 | Portabilidade | Docker Compose + PWA/Android | Permite executar o sistema em containers, navegador e Android. |
@@ -284,152 +326,7 @@ própria e marketplace de veículos.
 
 ---
 
-#### 6. Arquitetura (resumo)
-
-```
-Cliente (PWA/Android)
-   │ HTTP(S)
-   ▼
-Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-   │                │                    │
-   │                ├──► Chat (Bun) ─────┼──► MongoDB
-   │                │                    └──► RabbitMQ
-   └──► Keycloak ◄──┘                         │
-                                        S3/RustFS (mídia)
-```
-
-**Decisões:** monólito modular; BFF no Next.js; Kong como entrada única;
-Keycloak como fonte de identidade; RabbitMQ para eventos; PostgreSQL para o
-domínio, MongoDB para o chat e S3 para mídia.
-
----
-
-#### 7. Rastreabilidade
-
-| Requisito | Teste/evidência |
-|---|---|
-| RF05, RF06, RF07 | `RideApiIT`, `RideRequestApiIT`, `RideCancelApiIT` |
-| RF08, RF09 | `PaymentServiceTest`, `StripeRefundApiIT` |
-| RF12–RF15 | `EncomendaFluxoApiIT`, `DeliveryServiceTest`, `DeliveryCodesTest` |
-| RF13, RF14 | `MuralFluxoApiIT`, `EmpresaFreteFluxoApiIT` |
-| RF20 | `RideChatSnapshotTest`, `MESSAGE-SERVICE/test/integration/ride-events.test.ts` |
-| RN03, RN12 | `CapacityLockApiIT` |
-| RN15 | `AutorizacaoAdminApiIT` |
-
-O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
-`07-casos-de-uso/`.
-
----
-
-<a id="doc-2"></a>
-
-## 2. Visão, Requisitos e Arquitetura — Síntese
-
-**Documento:** 17 · **Data:** 29/11/2026
-**Objetivo:** consolidar, em um único artefato, a visão do produto, os requisitos identificados no código/testes e a arquitetura — base para o Plano de Teste e para a rastreabilidade.
-**Complementa:** `projetos/` (modelo C4 completo) e `AVXAE-CORE-MONOLITH/docs/ARQUITETURA.md`.
-
----
-
-#### 1. Visão do produto
-
-**Problema:** organizar caronas e entregas em uma única plataforma, com pagamento, chat e gestão de motoristas, em um contexto de mobilidade urbana.
-
-**Proposta:** uma PWA (web e Android) que conecta passageiros, motoristas, remetentes e empresas, com:
-
-- busca e publicação de caronas;
-- reserva com bagagem e pagamento;
-- envio de encomendas (mural, frete e códigos de coleta/entrega);
-- chat por conversa direta e grupo de carona;
-- repasses e recompensas para motoristas;
-- identidade e papéis via Keycloak.
-
-**Público:** passageiros, motoristas, empresas (PJ) e administradores.
-
-**Fora do escopo:** transporte público, logística de longa distância, frota própria e marketplace de veículos.
-
----
-
-#### 2. Atores e casos de uso
-
-| Ator | Casos de uso principais |
-|---|---|
-| **Visitante** | Login/cadastro, recuperar senha |
-| **Passageiro** | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar, receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros, contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses, consultar painéis |
-
-##### 2.1 Casos de uso (visão)
-
-| Módulo | Casos de uso | IDs |
-|---|---|---|
-| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
-| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
-| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | UC16–UC20, UC32 |
-| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | UC21–UC31 |
-| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | UC33–UC38 |
-| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
-
-O detalhamento visual está em `projetos/05-dinamicas/` (9 diagramas de sequência) e em `projetos/07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo + catálogo).
-
----
-
-#### 3. Requisitos funcionais (síntese rastreável)
-
-> Numeração conforme aparece no código/testes; não é exaustiva.
-
-| ID | Requisito | O que faz no sistema |
-|---|---|---|
-| RF02 | Cadastro de veículos | Mantém modelo, placa e capacidade do veículo usados na publicação de caronas. |
-| RF06 | Solicitação de reservas | Permite ao passageiro pedir vaga e ao motorista aceitar ou recusar. |
-| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | Cria a encomenda, aceita no espaço de carga e acompanha coleta/entrega. |
-| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. |
-| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
-| — | Busca de caronas com filtros | Filtra caronas por rota, data, preço, vagas e proximidade. |
-| — | Pagamento e estorno | Cobra a reserva no Stripe e devolve o valor em cancelamentos previstos. |
-| — | Chat e anexos | Permite conversar e enviar foto, áudio ou documento com validação de tipo/tamanho. |
-| — | Grupos de carona por evento | Cria e atualiza o grupo do chat conforme a carona e seus passageiros. |
-| — | Notificações/push | Registra avisos no banco e envia push para o dispositivo do usuário. |
-
----
-
-#### 4. Regras de negócio relevantes
-
-| ID | Regra | O que faz no sistema |
-|---|---|---|
-| RN01 | Perfil define papel e tipo (PF/PJ) | Define o papel e o tipo de conta que controlam as permissões e a experiência. |
-| RN02 | Dados incompletos → 400 | Impede cadastro de carona quando faltam dados obrigatórios. |
-| RN03 | Assentos ≤ capacidade do veículo | Garante que as vagas não ultrapassem a capacidade do veículo. |
-| RN08 | Preço pode ser alterado em `PLANNED` | Permite mudar o preço somente enquanto a carona está planejada. |
-| RN10 | Carona até 3 meses à frente | Limita o agendamento a três meses de antecedência. |
-| RN12 | Carga ≤ capacidade | Bloqueia o aceite quando peso/volume excedem a capacidade. |
-| RN20 | Primeiro acesso é passageiro sem PF/PJ | Inicia o usuário como passageiro e exige a definição do perfil. |
-| RN21 | JWT validado por JWKS | Valida a assinatura do token com as chaves do Keycloak. |
-| RN22 | Admin exige role `admin` | Restringe endpoints administrativos à role `admin`. |
-| — | Anexo ≤ 10 MB e MIME permitido | Recusa arquivos acima do limite ou com tipo perigoso. |
-| — | Conversa expira 3 dias após a carona | Remove o grupo da carona três dias após o fim da viagem. |
-
----
-
-#### 5. Requisitos não funcionais
-
-| Categoria | Requisito | O que faz no sistema |
-|---|---|---|
-| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Garante autenticação e autorização em todas as camadas. |
-| Segurança | Bloqueio de SVG/HTML e limite de anexo | Impede upload de arquivos perigosos ou acima do limite. |
-| Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas sob carga moderada. |
-| Escalabilidade | Escala horizontal ~linear | Permite aumentar a capacidade adicionando réplicas. |
-| Disponibilidade | Chat sobe sem broker | Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa. |
-| Resiliência | DLQ, retry e reprocessamento | Recupera eventos e evita perda quando o consumidor falha. |
-| Observabilidade | Métricas de serviço, container, banco e fila | Permite acompanhar saúde, latência e recursos no Grafana. |
-| Manutenibilidade | Cobertura e mutação mínimas | Mantém as regras protegidas por testes e mutação. |
-| Portabilidade | Docker Compose + PWA/Android | Permite executar em containers, web e Android. |
-
----
-
-#### 6. Arquitetura (resumo)
+#### 7. Arquitetura (resumo)
 
 ```
 Cliente (PWA/Android)
@@ -453,25 +350,31 @@ Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► Pos
 | Dados separados | Postgres (domínio) × Mongo (chat) × S3 (mídia) |
 | Deploy EC2 + ECR + Compose | Custo baixo e reprodutibilidade |
 
-Detalhes: `projetos/01-contexto` a `06-implantacao` (29 diagramas) e `docs/ARQUITETURA.md`.
+Detalhes em `Modelo-C4/`, `Diagramas-Sequencia-Mermaid/` e
+`docs/ARQUITETURA.md`.
 
 ---
 
-#### 7. Rastreabilidade requisito → teste → evidência
+#### 8. Rastreabilidade requisito → teste → evidência
 
 | Requisito | Caso de teste | Evidência |
 |---|---|---|
-| RF34 (papéis) | CT-011/012/013/014 | `PerfilUsuarioApiIT` |
-| RF06 (reserva) | CT-RES-01..05 | `ReservaE2EIT` (4 falhas por stub de CNH) |
-| Busca | CT-040..047 | `RideSearchApiIT` |
-| Entregas | CT-DEL-01..16 | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
-| Chat | CT-CHAT-01..18 | `routes.test.ts`, `attachment-rules` |
+| RF05, RF06, RF07 | CT-030, CT-RES-01..05 | `RideApiIT`, `RideRequestApiIT`, `RideCancelApiIT` |
+| RF08, RF09 | CT-PAY-01..03 | `PaymentServiceTest`, `StripeRefundApiIT` |
+| RF12–RF15 | CT-DEL-01..16 | `EncomendaFluxoApiIT`, `DeliveryServiceTest`, `DeliveryCodesTest` |
+| RF13, RF14 | — | `MuralFluxoApiIT`, `EmpresaFreteFluxoApiIT` |
+| RF20 | CT-CHAT-14..17 | `RideChatSnapshotTest`, `ride-events.test.ts` |
+| RF34 | CT-011/012/013/014 | `PerfilUsuarioApiIT` |
+| Busca de caronas | CT-040..047 | `RideSearchApiIT` |
+| Chat e anexos | CT-CHAT-01..18 | `routes.test.ts`, `attachment-rules` |
 | Mensageria | CT-MSG-01..06 | Evidência DLQ (doc 05) |
 | Segurança | CT-005/006/019/022 | `AutenticacaoApiIT`, `AutorizacaoAdminApiIT` |
+| RN03, RN12 | CT-034 | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
+| RN15 | CT-019 | `AutorizacaoAdminApiIT` |
 
 ---
 
-#### 8. Lacunas de requisitos
+#### 9. Lacunas de requisitos
 
 | Lacuna | Impacto | Ação |
 |---|---|---|
@@ -483,9 +386,12 @@ Detalhes: `projetos/01-contexto` a `06-implantacao` (29 diagramas) e `docs/ARQUI
 
 ---
 
-#### 9. Conclusão
+#### 10. Conclusão
 
-A visão, os requisitos e a arquitetura estão **implementados e testados**, mas dispersos entre código, testes e diagramas. Esta síntese fecha a lacuna documental e serve de base para o Plano de Teste (documento 01) e para a matriz de rastreabilidade.
+A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
+antes estavam dispersos entre código, testes e diagramas. Este documento único
+fecha a lacuna documental e serve de base para o Plano de Teste (documento 01)
+e para a matriz de rastreabilidade.
 
 ---
 
@@ -493,9 +399,9 @@ A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
 
 # Parte II — Gestão do projeto e governança
 
-<a id="doc-3"></a>
+<a id="doc-2"></a>
 
-## 3. Plano de Gerenciamento de Projeto — Raiji
+## 2. Plano de Gerenciamento de Projeto — Raiji
 
 **Versão:** 2.0 · **Data:** 30/11/2026
 **Projeto:** Raiji — plataforma de caronas, encomendas e fretes
@@ -711,9 +617,9 @@ as ressalvas registradas no `CHECKLIST-ENTREGA-FINAL.md`.
 
 ---
 
-<a id="doc-4"></a>
+<a id="doc-3"></a>
 
-## 4. Diário de Bordo e Registro de Decisões — Raiji
+## 3. Diário de Bordo e Registro de Decisões — Raiji
 
 **Data:** 30/11/2026
 **Equipe:** Alan David, Pablo Murilo e Fabricio Guilherme
@@ -847,9 +753,9 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ---
 
-<a id="doc-5"></a>
+<a id="doc-4"></a>
 
-## 5. Checklist da 2ª entrega — o que está pronto e o que falta
+## 4. Checklist da 2ª entrega — o que está pronto e o que falta
 
 **Data:** 30/11/2026
 **Base:** enunciado da 2ª entrega + documentos gerados em `Documentos-Servicos/`.
@@ -921,9 +827,9 @@ smoke e deploy local dos três serviços.
 
 ---
 
-<a id="doc-6"></a>
+<a id="doc-5"></a>
 
-## 6. Índice dos Documentos da Entrega — Raiji
+## 5. Índice dos Documentos da Entrega — Raiji
 
 **Pasta base:** `Documentos/` · **Data:** 30/11/2026
 
@@ -987,9 +893,9 @@ smoke e deploy local dos três serviços.
 
 ---
 
-<a id="doc-7"></a>
+<a id="doc-6"></a>
 
-## 7. Resumo Geral dos Documentos do Projeto — Raiji
+## 6. Resumo Geral dos Documentos do Projeto — Raiji
 
 **Data:** 30/11/2026
 **Objetivo:** consolidar, em um único resumo, o conteúdo de todos os documentos existentes sobre o projeto, com números-chave, mapa de arquivos e pendências.
@@ -1113,9 +1019,9 @@ O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resi
 
 ---
 
-<a id="doc-8"></a>
+<a id="doc-7"></a>
 
-## 8. Matriz RACI por Etapa — Projeto Raiji
+## 7. Matriz RACI por Etapa — Projeto Raiji
 
 **Documento:** 14 · **Data:** 29/11/2026
 **Base de análise:** histórico Git dos três repositórios (`--all`, 166 commits) e inventário de serviços
@@ -1373,9 +1279,9 @@ A matriz mostra uma equipe **funcionalmente distribuída por domínio** — Pabl
 
 ---
 
-<a id="doc-9"></a>
+<a id="doc-8"></a>
 
-## 9. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
+## 8. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
 
 **Documento:** 21 · **Data:** 30/11/2026
 **Objetivo:** registrar as práticas de gestão e colaboração exigidas: Kanban, Git Flow, commits por integrante, Pull Requests/code review e pipeline.
@@ -1507,9 +1413,9 @@ git log --merges --oneline | head -30
 
 ---
 
-<a id="doc-10"></a>
+<a id="doc-9"></a>
 
-## 10. Kanban e Code Review — Raiji
+## 9. Kanban e Code Review — Raiji
 
 **Data:** 30/11/2026
 **Base:** histórico Git dos três repositórios, Pull Requests no GitHub e
@@ -1626,9 +1532,9 @@ Nenhum PR retornado pela API (`gh pr list` vazio).
 
 # Parte III — Planejamento de testes
 
-<a id="doc-11"></a>
+<a id="doc-10"></a>
 
-## 11. Qualidade de Software — Projeto Integrador Raiji
+## 10. Qualidade de Software — Projeto Integrador Raiji
 
 **Sistema:** Raiji — plataforma de caronas e entregas (PWA + monólito + chat)
 **Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
@@ -1744,9 +1650,9 @@ cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
 
 ---
 
-<a id="doc-12"></a>
+<a id="doc-11"></a>
 
-## 12. Plano de Teste — Raiji
+## 11. Plano de Teste — Raiji
 
 | Campo | Valor |
 |---|---|
@@ -2112,9 +2018,9 @@ O teste é considerado concluído quando:
 
 ---
 
-<a id="doc-13"></a>
+<a id="doc-12"></a>
 
-## 13. Casos de Teste — Raiji
+## 12. Casos de Teste — Raiji
 
 **Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
 
@@ -2367,9 +2273,9 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 ---
 
-<a id="doc-14"></a>
+<a id="doc-13"></a>
 
-## 14. Técnicas de Teste por Nível — Raiji
+## 13. Técnicas de Teste por Nível — Raiji
 
 **Documento:** 18 · **Data:** 30/11/2026
 **Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
@@ -2508,9 +2414,9 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 # Parte IV — Execução, cobertura e sistema
 
-<a id="doc-15"></a>
+<a id="doc-14"></a>
 
-## 15. Relatório de Cobertura de Código — Raiji
+## 14. Relatório de Cobertura de Código — Raiji
 
 **Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 
@@ -2715,9 +2621,9 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 
 ---
 
-<a id="doc-16"></a>
+<a id="doc-15"></a>
 
-## 16. Relatório de Testes de Sistema / E2E — Raiji
+## 15. Relatório de Testes de Sistema / E2E — Raiji
 
 **Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
 **Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
@@ -2898,9 +2804,9 @@ A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login
 
 ---
 
-<a id="doc-17"></a>
+<a id="doc-16"></a>
 
-## 17. Relatório de Mensageria e Resiliência — Raiji
+## 16. Relatório de Mensageria e Resiliência — Raiji
 
 **Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
 
@@ -3159,9 +3065,9 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 
 ---
 
-<a id="doc-18"></a>
+<a id="doc-17"></a>
 
-## 18. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
+## 17. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
 
 **Data da execução:** 30/11/2026
 **Ambiente:** local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
@@ -3256,9 +3162,9 @@ JaCoCo.
 
 ---
 
-<a id="doc-19"></a>
+<a id="doc-18"></a>
 
-## 19. Qualidade e Cobertura — FRONT-PWA
+## 18. Qualidade e Cobertura — FRONT-PWA
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
@@ -3334,9 +3240,9 @@ nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
 
 ---
 
-<a id="doc-20"></a>
+<a id="doc-19"></a>
 
-## 20. Teste de Sistema / E2E — FRONT-PWA
+## 19. Teste de Sistema / E2E — FRONT-PWA
 
 **Data da execução:** 30/11/2026
 **Ferramenta:** Playwright 1.65.1 (Chromium)
@@ -3421,9 +3327,9 @@ E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
 
 ---
 
-<a id="doc-21"></a>
+<a id="doc-20"></a>
 
-## 21. Qualidade e Cobertura — MESSAGE-SERVICE
+## 20. Qualidade e Cobertura — MESSAGE-SERVICE
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
@@ -3519,9 +3425,9 @@ Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
 
 ---
 
-<a id="doc-22"></a>
+<a id="doc-21"></a>
 
-## 22. Mensageria e Resiliência — MESSAGE-SERVICE
+## 21. Mensageria e Resiliência — MESSAGE-SERVICE
 
 **Data:** 30/11/2026
 **Runtime verificado:** `raiji-chat` + `raiji-chat-mongo` + `raiji-rabbitmq`
@@ -3594,9 +3500,9 @@ ponto arquitetural em aberto é o **outbox**.
 
 # Parte V — Carga, desempenho e escalabilidade
 
-<a id="doc-23"></a>
+<a id="doc-22"></a>
 
-## 23. Relatório de Carga, Escalabilidade e Gargalos — Raiji
+## 22. Relatório de Carga, Escalabilidade e Gargalos — Raiji
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
 **Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
@@ -3758,9 +3664,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-24"></a>
+<a id="doc-23"></a>
 
-## 24. Comparativo de Escalabilidade 1 × N — Raiji
+## 23. Comparativo de Escalabilidade 1 × N — Raiji
 
 **Documento:** 19 · **Data:** 30/11/2026
 **Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
@@ -3863,9 +3769,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-25"></a>
+<a id="doc-24"></a>
 
-## 25. Análise de Gargalos com Grafana — Raiji
+## 24. Análise de Gargalos com Grafana — Raiji
 
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
@@ -3952,9 +3858,9 @@ Acesso local: `http://localhost:3300` (admin/admin).
 
 ---
 
-<a id="doc-26"></a>
+<a id="doc-25"></a>
 
-## 26. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
+## 25. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
 
 Execução local, **um host** (16 vCPU), Docker Compose/bridge, Mongo e RabbitMQ
 compartilhados, métricas coletadas pelo `probe-exporter` (5 s) → Prometheus →
@@ -4068,9 +3974,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-27"></a>
+<a id="doc-26"></a>
 
-## 27. Escalabilidade (1×N) — MESSAGE-SERVICE
+## 26. Escalabilidade (1×N) — MESSAGE-SERVICE
 
 Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
 resultados no Grafana (via `observability/exporter/results/scale.json`).
@@ -4107,9 +4013,9 @@ Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELA
 
 # Parte VI — Mutação, regressão e incidentes
 
-<a id="doc-28"></a>
+<a id="doc-27"></a>
 
-## 28. Relatório de Teste de Mutação — Raiji
+## 27. Relatório de Teste de Mutação — Raiji
 
 **Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
 **Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
@@ -4261,9 +4167,9 @@ npx stryker run
 
 ---
 
-<a id="doc-29"></a>
+<a id="doc-28"></a>
 
-## 29. Relatório de Regressão e Análise de Falhas — Raiji
+## 28. Relatório de Regressão e Análise de Falhas — Raiji
 
 **Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
 **Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
@@ -4417,9 +4323,9 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 
 ---
 
-<a id="doc-30"></a>
+<a id="doc-29"></a>
 
-## 30. Relatório de Incidentes — Raiji
+## 29. Relatório de Incidentes — Raiji
 
 **Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
 
@@ -4675,9 +4581,9 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 # Parte VII — Resumos e avaliação
 
-<a id="doc-31"></a>
+<a id="doc-30"></a>
 
-## 31. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+## 30. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
 
 **Autoria:** equipe de desenvolvimento (sessão de implementação assistida)  
 **Data:** 26/11/2026  
@@ -5090,9 +4996,9 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 ---
 
-<a id="doc-32"></a>
+<a id="doc-31"></a>
 
-## 32. Relatório Resumo de Teste (Test Summary Report) — Raiji
+## 31. Relatório Resumo de Teste (Test Summary Report) — Raiji
 
 **Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 **Elaborado por:** Equipe Raiji · **Aprovação:** ver seção 8
@@ -5237,9 +5143,9 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ---
 
-<a id="doc-33"></a>
+<a id="doc-32"></a>
 
-## 33. Resumo Executivo — Qualidade do Produto Raiji
+## 32. Resumo Executivo — Qualidade do Produto Raiji
 
 **Documento:** 11 · **Data:** 29/11/2026 · **Público:** banca avaliadora e gestão
 
@@ -5332,9 +5238,9 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-<a id="doc-34"></a>
+<a id="doc-33"></a>
 
-## 34. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+## 33. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
 **Documento:** 15 · **Data:** 29/11/2026
 **Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
@@ -5475,9 +5381,9 @@ A entrega evoluiu de **planejamento documental** para **execução medida**: 893
 
 ---
 
-<a id="doc-35"></a>
+<a id="doc-34"></a>
 
-## 35. Avaliação Técnica do Projeto — Raiji
+## 34. Avaliação Técnica do Projeto — Raiji
 
 **Documento:** 16 · **Data:** 29/11/2026
 **Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
@@ -5625,9 +5531,9 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 # Parte VIII — CI/CD, infraestrutura e riscos
 
-<a id="doc-36"></a>
+<a id="doc-35"></a>
 
-## 36. Pipeline de CI/CD — Raiji
+## 35. Pipeline de CI/CD — Raiji
 
 **Documento:** 12 · **Data:** 29/11/2026 · **Ferramentas:** GitHub Actions, Docker, AWS (ECR + EC2)
 
@@ -5853,9 +5759,9 @@ Adicionado nesta entrega:
 
 ---
 
-<a id="doc-37"></a>
+<a id="doc-36"></a>
 
-## 37. Estimativa de Custos e Análise de Riscos — Raiji
+## 36. Estimativa de Custos e Análise de Riscos — Raiji
 
 **Documento:** 13 · **Data:** 29/11/2026
 
@@ -6025,9 +5931,9 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 ---
 
-<a id="doc-38"></a>
+<a id="doc-37"></a>
 
-## 38. Deploy dos três serviços — execução local
+## 37. Deploy dos três serviços — execução local
 
 **Data:** 30/11/2026
 **Objetivo:** registrar como os três serviços foram executados juntos e o que
@@ -6102,9 +6008,9 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 
 ---
 
-<a id="doc-39"></a>
+<a id="doc-38"></a>
 
-## 39. Pipeline CI/CD — AVXAE-CORE-MONOLITH
+## 38. Pipeline CI/CD — AVXAE-CORE-MONOLITH
 
 **Data:** 30/11/2026
 **Workflows versionados:** `.github/workflows/ci.yml`, `deploy-dev.yml`,
@@ -6184,9 +6090,9 @@ Consulta feita com `gh run list` em 30/11/2026:
 
 ---
 
-<a id="doc-40"></a>
+<a id="doc-39"></a>
 
-## 40. Deploy e Demonstração — AVXAE-CORE-MONOLITH
+## 39. Deploy e Demonstração — AVXAE-CORE-MONOLITH
 
 **Data:** 30/11/2026
 **Ambiente:** local/homologação (Docker Compose na máquina da equipe)
@@ -6288,9 +6194,9 @@ E2E_BASE_URL=https://<host> npx playwright test
 
 ---
 
-<a id="doc-41"></a>
+<a id="doc-40"></a>
 
-## 41. Pipeline CI/CD — FRONT-PWA
+## 40. Pipeline CI/CD — FRONT-PWA
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
@@ -6352,9 +6258,9 @@ não foi enviada ao remoto nesta rodada.
 
 ---
 
-<a id="doc-42"></a>
+<a id="doc-41"></a>
 
-## 42. Pipeline CI/CD — MESSAGE-SERVICE
+## 41. Pipeline CI/CD — MESSAGE-SERVICE
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
@@ -6418,9 +6324,9 @@ não foi enviada ao remoto nesta rodada.
 
 # Parte IX — Análise estática e qualidade de código
 
-<a id="doc-43"></a>
+<a id="doc-42"></a>
 
-## 43. Análise Estática — AVXAE-CORE-MONOLITH
+## 42. Análise Estática — AVXAE-CORE-MONOLITH
 
 **Data:** 30/11/2026
 **Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
@@ -6497,9 +6403,9 @@ de falha; ele apenas gera o relatório).
 
 ---
 
-<a id="doc-44"></a>
+<a id="doc-43"></a>
 
-## 44. Análise Estática — FRONT-PWA
+## 43. Análise Estática — FRONT-PWA
 
 **Data:** 30/11/2026
 **Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
@@ -6556,9 +6462,9 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 
 ---
 
-<a id="doc-45"></a>
+<a id="doc-44"></a>
 
-## 45. Análise Estática — MESSAGE-SERVICE
+## 44. Análise Estática — MESSAGE-SERVICE
 
 **Data:** 30/11/2026
 **Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
@@ -6613,9 +6519,9 @@ O projeto **não possui ESLint configurado**; a análise estática disponível �
 
 # Parte X — Evidências e modelos
 
-<a id="doc-46"></a>
+<a id="doc-45"></a>
 
-## 46. Índice de Evidências
+## 45. Índice de Evidências
 
 **Projeto:** Raiji · **Data:** 29/11/2026
 
@@ -6663,9 +6569,9 @@ cd ../FRONT-PWA && npx stryker run
 
 ---
 
-<a id="doc-47"></a>
+<a id="doc-46"></a>
 
-## 47. Evidência — DLQ, retenção e reprocessamento
+## 46. Evidência — DLQ, retenção e reprocessamento
 
 **Execução:** 29/11/2026 · **Ambiente:** Docker Compose local (RabbitMQ 4)
 **Serviço:** MESSAGE-SERVICE (chat) · **Exchange:** `raiji.users`
@@ -6772,9 +6678,9 @@ chat.user-events.dlq  0      ← DLQ zerada
 
 ---
 
-<a id="doc-48"></a>
+<a id="doc-47"></a>
 
-## 48. Modelo de dados — ER completo
+## 47. Modelo de dados — ER completo
 
 Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesmo documento:
 
@@ -6838,9 +6744,9 @@ python3 Documentos/Modelo-Dados/_fontes/gerar.py
 
 ---
 
-<a id="doc-49"></a>
+<a id="doc-48"></a>
 
-## 49. Diagramas C4 completos (Mermaid JS)
+## 48. Diagramas C4 completos (Mermaid JS)
 
 Pasta com **apenas os diagramas C4 agregados**, ou seja, os que reúnem todos os diagramas do mesmo nível/visão em uma única página. Os 38 diagramas individuais **não** foram copiados para cá.
 
@@ -6901,9 +6807,9 @@ não foram alterados.
 
 ---
 
-<a id="doc-50"></a>
+<a id="doc-49"></a>
 
-## 50. Diagramas de sequência (Mermaid JS)
+## 49. Diagramas de sequência (Mermaid JS)
 
 Pasta única, na raiz do projeto, com os **31 diagramas de sequência** em Mermaid (`.mmd`).
 
@@ -6960,9 +6866,9 @@ Os arquivos originais não foram alterados.
 
 # Parte XI — Resultados dos testes (01/12/2026)
 
-<a id="doc-51"></a>
+<a id="doc-50"></a>
 
-## 51. Resumo Geral dos Testes — 01/12/2026
+## 50. Resumo Geral dos Testes — 01/12/2026
 
 **Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
 **Data da execução:** 01/12/2026
@@ -7063,9 +6969,9 @@ Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSA
 
 ---
 
-<a id="doc-52"></a>
+<a id="doc-51"></a>
 
-## 52. Relatório de Testes — FRONT-PWA
+## 51. Relatório de Testes — FRONT-PWA
 
 **Data:** 01/12/2026
 **Serviço:** `FRONT-PWA` (Next.js 16 + React 19 + MUI 9 + Capacitor 8)
@@ -7217,9 +7123,9 @@ npx stryker run
 
 ---
 
-<a id="doc-53"></a>
+<a id="doc-52"></a>
 
-## 53. Relatório de Testes — AVXAE-CORE-MONOLITH
+## 52. Relatório de Testes — AVXAE-CORE-MONOLITH
 
 **Data:** 01/12/2026
 **Serviço:** `AVXAE-CORE-MONOLITH` (Java 21 + Spring Boot 3.5 + Maven)
@@ -7333,9 +7239,9 @@ mvn -B -ntp -pl raiji-app -DskipTests=false \
 
 ---
 
-<a id="doc-54"></a>
+<a id="doc-53"></a>
 
-## 54. Relatório de Testes — MESSAGE-SERVICE
+## 53. Relatório de Testes — MESSAGE-SERVICE
 
 **Data:** 01/12/2026
 **Serviço:** `MESSAGE-SERVICE` (Bun + Fastify 5 + MongoDB)

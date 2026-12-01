@@ -35,7 +35,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
     parts: list[tuple[str, list[str]]] = [
         ("Parte I — Visão, requisitos e arquitetura", [
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md",
-            "planos de texte/17-visao-requisitos-arquitetura.md",
         ]),
         ("Parte II — Gestão do projeto e governança", [
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
@@ -132,6 +131,7 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "README.md",
         "Documentos-Servicos/README.md",
         "Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md",
+        "planos de texte/17-visao-requisitos-arquitetura.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.

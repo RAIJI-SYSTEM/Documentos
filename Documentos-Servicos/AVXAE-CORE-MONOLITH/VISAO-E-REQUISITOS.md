@@ -1,6 +1,20 @@
-# Documento de Visão e Requisitos — Raiji
+# Documento de Visão, Requisitos e Arquitetura — Raiji
 
-## 1. Visão do produto
+## 1. Objetivo do documento
+
+Consolidar, em um único artefato, a visão do produto, os atores, os casos de uso,
+os requisitos funcionais e não funcionais, as regras de negócio, a arquitetura,
+a rastreabilidade e as lacunas identificadas. Este documento substitui a antiga
+síntese `17-visao-requisitos-arquitetura.md` e serve de base para o Plano de
+Teste e para a matriz de rastreabilidade.
+
+Complementa o modelo C4 (`Modelo-C4/`), os diagramas de sequência
+(`Diagramas-Sequencia-Mermaid/`), o modelo de dados
+(`Entidade relacionamento/`) e o `docs/ARQUITETURA.md` do monólito.
+
+---
+
+## 2. Visão do produto
 
 **Problema:** organizar caronas, encomendas e fretes em uma única plataforma,
 com pagamento, chat e gestão de motoristas, em contexto de mobilidade urbana.
@@ -22,20 +36,35 @@ própria e marketplace de veículos.
 
 ---
 
-## 2. Atores
+## 3. Atores e casos de uso
 
-| Ator | Principais responsabilidades |
-|---|---|
-| **Visitante** | Login, cadastro e recuperação de senha |
-| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria |
+| Ator | Principais responsabilidades | Casos de uso principais |
+|---|---|---|
+| **Visitante** | Login, cadastro e recuperação de senha | Login/cadastro, recuperar senha |
+| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
+| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse | Cadastrar veículo/CNH, publicar, aceitar reservas, iniciar/finalizar, receber repasse |
+| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
+| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas | Publicar frete, gerenciar membros, contratar entregas |
+| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria | Aprovar CNH, gerenciar repasses, consultar painéis/auditoria |
+
+### 3.1 Casos de uso (visão)
+
+| Módulo | Casos de uso | IDs |
+|---|---|---|
+| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
+| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
+| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | UC16–UC20, UC32 |
+| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | UC21–UC31 |
+| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | UC33–UC38 |
+| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
+
+O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
+em `07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo +
+catálogo).
 
 ---
 
-## 3. Requisitos funcionais
+## 4. Requisitos funcionais
 
 | ID | Requisito | O que faz no sistema |
 |---|---|---|
@@ -61,9 +90,17 @@ própria e marketplace de veículos.
 | RF20 | Sincronizar grupos de carona com o chat | Mantém o grupo de chat alinhado ao motorista e aos passageiros confirmados. |
 | RF21 | Excluir usuário e cascatear no chat | Remove o usuário e propaga a exclusão para conversas, grupos e mídia. |
 
+### 4.1 Requisitos complementares
+
+| ID | Requisito | O que faz no sistema |
+|---|---|---|
+| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. |
+| RF25/RF30 | Ciclo e histórico de entregas | Acompanha o status da encomenda e mantém o histórico das entregas realizadas. |
+| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
+
 ---
 
-## 4. Regras de negócio relevantes
+## 5. Regras de negócio
 
 | ID | Regra | O que faz no sistema |
 |---|---|---|
@@ -83,10 +120,15 @@ própria e marketplace de veículos.
 | RN14 | Repasse usa preço cheio; cupom é da plataforma | Calcula o repasse sobre o preço cheio; o desconto do cupom fica com a plataforma. |
 | RN15 | Admin exige role `admin` | Exige a role `admin` para acessar endpoints administrativos. |
 | RN16 | JWT é validado por JWKS | Valida a assinatura do JWT com as chaves públicas do Keycloak em toda requisição protegida. |
+| RN20 | Primeiro acesso é passageiro sem PF/PJ | Inicia o usuário como passageiro e exige a definição do perfil. |
+| RN21 | JWT validado por JWKS | Reforça a validação local do token em todas as camadas. |
+| RN22 | Admin exige role `admin` | Restringe os endpoints administrativos à role `admin`. |
+| — | Anexo ≤ 10 MB e MIME permitido | Recusa arquivos acima do limite ou com tipo perigoso. |
+| — | Conversa expira 3 dias após a carona | Remove o grupo da carona três dias após o fim da viagem. |
 
 ---
 
-## 5. Requisitos não funcionais
+## 6. Requisitos não funcionais
 
 | Categoria | Requisito | O que faz no sistema |
 |---|---|---|
@@ -94,6 +136,7 @@ própria e marketplace de veículos.
 | Segurança | Bloqueio de SVG/HTML e limite de 10 MB no chat | Impede upload de arquivos perigosos e acima do limite permitido. |
 | Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas quando o sistema recebe carga moderada. |
 | Escalabilidade | Ganho quase linear de 1 → N réplicas | Permite aumentar a capacidade adicionando réplicas do chat. |
+| Disponibilidade | Chat sobe sem broker | Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa. |
 | Resiliência | DLQ, retry e reprocessamento | Mantém o sistema funcionando e recupera eventos quando há falha no consumo. |
 | Observabilidade | Métricas de serviço, container, banco e fila | Permite monitorar saúde, latência, filas e uso de recursos. |
 | Portabilidade | Docker Compose + PWA/Android | Permite executar o sistema em containers, navegador e Android. |
@@ -101,11 +144,11 @@ própria e marketplace de veículos.
 
 ---
 
-## 6. Arquitetura (resumo)
+## 7. Arquitetura (resumo)
 
 ```
 Cliente (PWA/Android)
-   │ HTTP(S)
+   │ HTTPS (produção) / HTTP (homolog)
    ▼
 Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
    │                │                    │
@@ -115,23 +158,55 @@ Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► Pos
                                         S3/RustFS (mídia)
 ```
 
-**Decisões:** monólito modular; BFF no Next.js; Kong como entrada única;
-Keycloak como fonte de identidade; RabbitMQ para eventos; PostgreSQL para o
-domínio, MongoDB para o chat e S3 para mídia.
+| Decisão | Justificativa |
+|---|---|
+| Monólito modular | Time pequeno; evita custo de microsserviços prematuros |
+| BFF no Next.js | Uma origem para o cliente; esconde o Kong |
+| Kong | JWT, CORS e roteamento centralizados |
+| Keycloak | Identidade, papéis e evento de ciclo de usuário |
+| RabbitMQ | Integração assíncrona com DLQ |
+| Dados separados | Postgres (domínio) × Mongo (chat) × S3 (mídia) |
+| Deploy EC2 + ECR + Compose | Custo baixo e reprodutibilidade |
+
+Detalhes em `Modelo-C4/`, `Diagramas-Sequencia-Mermaid/` e
+`docs/ARQUITETURA.md`.
 
 ---
 
-## 7. Rastreabilidade
+## 8. Rastreabilidade requisito → teste → evidência
 
-| Requisito | Teste/evidência |
-|---|---|
-| RF05, RF06, RF07 | `RideApiIT`, `RideRequestApiIT`, `RideCancelApiIT` |
-| RF08, RF09 | `PaymentServiceTest`, `StripeRefundApiIT` |
-| RF12–RF15 | `EncomendaFluxoApiIT`, `DeliveryServiceTest`, `DeliveryCodesTest` |
-| RF13, RF14 | `MuralFluxoApiIT`, `EmpresaFreteFluxoApiIT` |
-| RF20 | `RideChatSnapshotTest`, `MESSAGE-SERVICE/test/integration/ride-events.test.ts` |
-| RN03, RN12 | `CapacityLockApiIT` |
-| RN15 | `AutorizacaoAdminApiIT` |
+| Requisito | Caso de teste | Evidência |
+|---|---|---|
+| RF05, RF06, RF07 | CT-030, CT-RES-01..05 | `RideApiIT`, `RideRequestApiIT`, `RideCancelApiIT` |
+| RF08, RF09 | CT-PAY-01..03 | `PaymentServiceTest`, `StripeRefundApiIT` |
+| RF12–RF15 | CT-DEL-01..16 | `EncomendaFluxoApiIT`, `DeliveryServiceTest`, `DeliveryCodesTest` |
+| RF13, RF14 | — | `MuralFluxoApiIT`, `EmpresaFreteFluxoApiIT` |
+| RF20 | CT-CHAT-14..17 | `RideChatSnapshotTest`, `ride-events.test.ts` |
+| RF34 | CT-011/012/013/014 | `PerfilUsuarioApiIT` |
+| Busca de caronas | CT-040..047 | `RideSearchApiIT` |
+| Chat e anexos | CT-CHAT-01..18 | `routes.test.ts`, `attachment-rules` |
+| Mensageria | CT-MSG-01..06 | Evidência DLQ (doc 05) |
+| Segurança | CT-005/006/019/022 | `AutenticacaoApiIT`, `AutorizacaoAdminApiIT` |
+| RN03, RN12 | CT-034 | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
+| RN15 | CT-019 | `AutorizacaoAdminApiIT` |
 
-O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
-`07-casos-de-uso/`.
+---
+
+## 9. Lacunas de requisitos
+
+| Lacuna | Impacto | Ação |
+|---|---|---|
+| Requisitos não estão em formato único (RF/RN dispersos) | Dificulta rastreabilidade | Consolidar em catálogo |
+| Sem critérios de aceite por história | Teste depende de interpretação | Adicionar Definition of Done |
+| Sem requisitos de acessibilidade | Risco de exclusão | Definir WCAG AA |
+| Sem requisitos de retenção/LGPD | Risco legal | Política de dados |
+| Sem requisitos de disponibilidade (SLA) | Sem meta objetiva | Definir SLO |
+
+---
+
+## 10. Conclusão
+
+A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
+antes estavam dispersos entre código, testes e diagramas. Este documento único
+fecha a lacuna documental e serve de base para o Plano de Teste (documento 01)
+e para a matriz de rastreabilidade.
