@@ -1,7 +1,7 @@
 # Relatório de Carga, Escalabilidade e Gargalos — Raiji
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
-**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../testes/carga/RELATORIO-ESCALABILIDADE.md)
 
 ---
 
@@ -100,32 +100,15 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 
 ---
 
-## 7. Correlação no Grafana
+## 7. Correlação no Grafana e comparativo
 
-| Painel | Métrica | Leitura |
-|---|---|---|
-| *Escalabilidade 1×N* | `raiji_scale_rps` | Plano com N no experimento C |
-| *Escalabilidade 1×N* | `raiji_scale_p95_ms` | 6 → 33 ms conforme N cresce |
-| *Gargalos* | CPU por container | Réplicas < 80%, host ~59% |
-| *Gargalos* | Memória por container | 113–134 MB estável |
-| *Visão geral* | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
-| *Visão geral* | Latência HTTP | Acompanha o gerador, não o serviço |
-
-Os dashboards são provisionados como código em `AVXAE-CORE-MONOLITH/observability/` (90 painéis em 10 temas) e podem ser abertos em `http://localhost:3300`.
+A correlação de CPU, memória e latência nos painéis do Grafana está no
+**documento 20**. A tabela comparativa 1×N para a banca está no
+**documento 19**.
 
 ---
 
-## 8. Comparativo 1 × N — resumo para a banca
-
-| Cenário | 1 instância | 2 instâncias | 4 instâncias | Conclusão |
-|---|---:|---:|---:|---|
-| Moderado (50 usuários/inst.) | 321 req/s | 632 req/s | 1.225 req/s | Escala ~linear |
-| Saturação (1 gerador) | 2.182 req/s | 2.098 req/s | 2.022 req/s | Gerador satura |
-| Saturação (8 geradores) | 12.390 req/s | 11.470 req/s | 11.283 req/s | Host do gerador satura |
-
----
-
-## 9. Limitações
+## 8. Limitações
 
 1. **Um host** para geradores e serviço: mede concorrência, não elasticidade real.
 2. **`/health` é trivial**: mede o caminho HTTP/Node, não o custo de Mongo/Rabbit. Para números de negócio, usar `RAIJI_SCALE_TOKEN` e `RAIJI_SCALE_PATH=/conversations`.
@@ -134,7 +117,7 @@ Os dashboards são provisionados como código em `AVXAE-CORE-MONOLITH/observabil
 
 ---
 
-## 10. Recomendações
+## 9. Recomendações
 
 1. Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.
 2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.
@@ -143,7 +126,7 @@ Os dashboards são provisionados como código em `AVXAE-CORE-MONOLITH/observabil
 
 ---
 
-## 11. Reprodução
+## 10. Reprodução
 
 ```bash
 # observabilidade

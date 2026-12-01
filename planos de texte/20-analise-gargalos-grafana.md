@@ -2,7 +2,7 @@
 
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../testes/carga/RELATORIO-ESCALABILIDADE.md)
 
 ---
 

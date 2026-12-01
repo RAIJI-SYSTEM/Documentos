@@ -1,4 +1,4 @@
-# Resumo Geral dos Testes — 01/12/2026
+# Relatório de Testes — 01/12/2026
 
 **Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
 **Data da execução:** 01/12/2026
@@ -43,13 +43,20 @@ As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
 Incidentes (documento 09)** e no detalhe do documento 10 (§2.1).
 
 
-## 4. Relatórios detalhados
+## 4. Detalhe por serviço
 
-- [`FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md`](FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md)
-- [`AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md`](AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md)
-- [`MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md`](MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md)
+| Serviço | Suíte | Execuções | Duração | Logs |
+|---|---|---:|---:|---|
+| FRONT-PWA | Vitest (unit/UI) | 238 | 4,52 s | `FRONT-PWA/logs/vitest-coverage.log` |
+| FRONT-PWA | Playwright E2E | 26 | 30,6 s | `FRONT-PWA/logs/playwright-e2e.log` |
+| FRONT-PWA | Stryker | — | 2 min 8 s | `FRONT-PWA/logs/stryker-mutation.log` |
+| AVXAE-CORE-MONOLITH | Unitários (Surefire) | 340 | 21,1 s | `AVXAE-CORE-MONOLITH/logs/` |
+| AVXAE-CORE-MONOLITH | Integração (Failsafe) | 155 | ~1 min 58 s | `AVXAE-CORE-MONOLITH/logs/` |
+| MESSAGE-SERVICE | Vitest | 134 | 14,02 s | `MESSAGE-SERVICE/logs/vitest-coverage.log` |
+| MESSAGE-SERVICE | Stryker | — | 1 min 58 s | `MESSAGE-SERVICE/logs/stryker-mutation.log` |
 
-Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSAGE-SERVICE/logs/`.
+Cobertura por arquivo: documento 03. Cenários E2E: documento 04. Mutação por
+arquivo: documento 07. Falhas: documento 09.
 
 ---
 
@@ -63,8 +70,8 @@ Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSA
 
 ## 6. Conclusão
 
-- As suítes funcionais dos três serviços executaram **893 vezes**, com
-  **877 sucessos** — consolidado no documento 10.
+- As suítes funcionais dos três serviços executaram 893 vezes, com 877
+  sucessos — consolidado no documento 10.
 - As 15 falhas são **conhecidas e de teste/ambiente** (stubs de CNH/Stripe e
   mock de `save`), não defeitos de produção; detalhe no documento 09.
 - Cobertura e mutação estão nos documentos 03 e 07.

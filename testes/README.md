@@ -32,14 +32,9 @@ Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos doc
 
 ---
 
-## Como reproduzir em 5 comandos
+## Como reproduzir
 
-```bash
-cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage && npm run build
-cd ../MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
-cd ../FRONT-PWA/e2e && npm ci && npx playwright install chromium && npx playwright test
-cd ../../AVXAE-CORE-MONOLITH && mvn -B -ntp test
-cd ../FRONT-PWA && npx stryker run
-```
-
-> Requisitos: Docker, Node 22, Bun 1.4, Java 21 e Maven 3.9. O stack completo sobe com `docker compose up -d` em `AVXAE-CORE-MONOLITH/`.
+Os comandos de cada camada estão no **documento 03 (§5)**; os da carga, no
+**documento 06 (§10)**. Requisitos: Docker, Node 22, Bun 1.4, Java 21 e
+Maven 3.9; o stack completo sobe com `docker compose up -d` em
+`AVXAE-CORE-MONOLITH/`.

@@ -27,4 +27,4 @@ Variáveis:
 Saídas: `reports/scale-n<N>-<stamp>_{stats,failures}.csv` e `.html`; a tabela de
 eficiência aparece no terminal e no dashboard **Raiji · Escalabilidade 1×N**.
 
-Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELATORIO-ESCALABILIDADE.md`.
+Método, resultados e gargalo medido: documento 06 (`planos de texte/06-relatorio-carga-escalabilidade.md`).

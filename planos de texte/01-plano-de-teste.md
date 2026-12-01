@@ -88,7 +88,7 @@ PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ─�
 | Camada | Quantidade | Papel |
 |---|---:|---|
 | Unitários + integração de serviço | 712 | Regras puras, validações, contratos de API, permissões |
-| Integração de sistema (Testcontainers) | 155 executados | Jornada com Postgres/PostGIS e Keycloak reais |
+| Integração de sistema (Testcontainers) | Suíte de IT do `raiji-app` | Jornada com Postgres/PostGIS e Keycloak reais |
 | Sistema/E2E | 13 cenários (26 execuções) | Jornada real no navegador (desktop + mobile) |
 | Transversais | mensageria, carga, mutação, observabilidade | Risco sistêmico e operacional |
 
@@ -96,7 +96,7 @@ PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ─�
             ┌───────────────────────────────┐
             │  E2E / Playwright (26)        │  topo enxuto: só fluxos de negócio
             ├───────────────────────────────┤
-            │  Integração de sistema (155)  │  Testcontainers: Keycloak + PostGIS
+            │  Integração de sistema        │  Testcontainers: Keycloak + PostGIS
             ├───────────────────────────────┤
             │  Unitários + integração (712) │  base larga: regras, contratos, telas
             └───────────────────────────────┘

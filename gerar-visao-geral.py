@@ -182,9 +182,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "planos de texte/12-cicd.md",
             "planos de texte/13-custos-e-riscos.md",
             "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
-            "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
-            "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
         ]),
         ("Parte IX — Análise estática e qualidade de código", [
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md",
@@ -193,16 +190,12 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         ]),
         ("Parte X — Evidências e modelos", [
             "testes/README.md",
-            "testes/mensageria/dlq-e-retencao.md",
             "Entidade relacionamento/README.md",
             "Diagramas-C4-Completos/README.md",
             "Diagramas-Sequencia-Mermaid/README.md",
         ]),
         ("Parte XI — Resultados dos testes (01/12/2026)", [
             "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
-            "Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md",
-            "Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md",
-            "Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md",
         ]),
     ]
 
@@ -241,6 +234,13 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md",
         "Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md",
         "testes/carga/RELATORIO-ESCALABILIDADE.md",
+        "testes/mensageria/dlq-e-retencao.md",
+        "Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md",
+        "Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md",
+        "Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md",
+        "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
+        "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
+        "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.

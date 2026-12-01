@@ -66,6 +66,10 @@ O problema, portanto, não era apenas “faltar teste”: era **faltar evidênci
 
 ## 4. Estratégia adotada
 
+A pirâmide, as camadas e a justificativa da stack estão no **Plano de Teste
+(documento 01, §4 e §5)**. Esta seção registra apenas o que era específico da
+primeira rodada.
+
 ### 4.1 Pirâmide de testes
 
 ```

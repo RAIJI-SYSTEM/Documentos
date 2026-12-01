@@ -124,16 +124,18 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 ## 8. Backlog priorizado (o que faria o projeto “produção-ready”)
 
+As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
+Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
+**Entrega, Governança e Rastreabilidade — Raiji** (§8).
+
+Este backlog complementa aquela lista com o que é específico da avaliação
+técnica:
+
 | Prioridade | Ação | Impacto | Esforço |
 |---|---|---|---|
-| P0 | TLS + SSH restrito + Secrets Manager | Segurança | Baixo |
-| P0 | Corrigir stubs de CNH/Stripe (14 ITs) | Gate 100% verde | Baixo |
 | P0 | Backup automatizado (Postgres/Mongo) | Continuidade | Médio |
-| P1 | Outbox transacional | Consistência entre serviços | Médio |
-| P1 | Compose completo (front/chat) no deploy | Reprodutibilidade | Médio |
 | P1 | Rate limiting no Kong | Abuso/custo | Baixo |
 | P2 | Tracing + logs centralizados | Diagnóstico | Médio |
-| P2 | Mutação do front ≥ 85% | Qualidade dos testes | Baixo |
 | P2 | Testes de caos (Rabbit/Mongo fora) | Resiliência | Médio |
 | P3 | ADRs e runbooks formais | Manutenção | Baixo |
 

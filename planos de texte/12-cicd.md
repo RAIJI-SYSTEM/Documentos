@@ -183,11 +183,25 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../evidencias/ci/) |
 | `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../evidencias/ci/chat-ci.yml) |
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../evidencias/ci/front-ci.yml) |
-| Execução no GitHub | Pendente: a branch `test/entrega-final` ainda não foi enviada ao remoto nesta sessão; ao fazer push, os workflows disparam automaticamente | — |
+| Execução no GitHub | Vermelha; ver §8.1 | — |
 
 > Os comandos que os workflows executam foram rodados localmente nesta entrega: `bun run coverage` (134 testes), `npm run coverage` (238), `npx playwright test` (26), `npx stryker run` (2 alvos) e `mvn test` (340).
 
-### 8.1 Log de validação local
+### 8.1 Últimas execuções remotas (consulta em 30/11/2026)
+
+| Repositório | Workflow · branch | Conclusão | Data |
+|---|---|---|---|
+| Monólito | CI · `deploy/aws-dev` | failure | 30/11 |
+| Monólito | CI · `integracao/testes` | failure | 29/11 |
+| Monólito | CI · `test/evidencias` (2×) | failure | 27/11 |
+| Monólito | Deploy DEV · `develop` | failure | 23/11 |
+| MESSAGE-SERVICE | CI · `test/evidencias` (2×) | failure | 27/11 |
+| FRONT-PWA | CI · `test/evidencias` (2×) | failure | 27/11 |
+
+**Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
+vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
+
+### 8.2 Log de validação local
 
 | Etapa do workflow | Comando | Resultado |
 |---|---|---|

@@ -60,13 +60,10 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | URL pública de produção/homologação | **não disponível** |
 | Front/chat no compose de deploy | **não versionado** |
 | HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver `PIPELINE-CICD.md`) |
+| Pipeline remoto verde | **falhando** (ver documento 12, §8.1) |
 
 ## 6. Para a apresentação
 
-1. Subir o Compose local.
-2. Abrir `http://localhost:3000`.
-3. Login `teste/teste123`.
-4. Demonstrar carona, encomenda, chat e repasse.
-5. Mostrar o smoke e o E2E (resultados no doc. 04).
-6. Se houver URL AWS, rodar `E2E_BASE_URL=https://<host> npx playwright test`.
+O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
+contingência) está no documento 15 (§4). A execução do E2E contra outra URL
+está no documento 04 (§9).

@@ -50,7 +50,7 @@ Documentos-Servicos/
 | Chat — typecheck | **0 erros** |
 | Monólito — PMD 7.3 | **10 violações** (6 em `raiji-rides`, 4 em `raiji-deliveries`) |
 | Front — build de produção | **Sucesso** |
-| GitHub Actions (remoto) | Últimas execuções: **failure** (ver cada `PIPELINE-CICD.md`) |
+| GitHub Actions (remoto) | Últimas execuções: **failure** (ver documento 12, §8.1) |
 
 > **Transparência:** a execução foi feita em ambiente local/homologação. Não
 > houve deploy nem demonstração na URL de produção da AWS. Os documentos

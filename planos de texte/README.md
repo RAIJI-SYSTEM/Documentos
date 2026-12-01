@@ -29,42 +29,20 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 14 | [Matriz RACI por Etapa](../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits (consolidada) |
 | 15 | [Resultados Parciais, Lições e Demonstração](15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
 | 16 | [Avaliação Técnica do Projeto](16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
-| 17 | [Visão, Requisitos e Arquitetura](17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
+| 17 | [Visão, Requisitos e Arquitetura](../Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md) | Síntese de visão, RF/RN, atores, casos de uso e arquitetura (consolidada) |
 | 18 | [Técnicas de Teste por Nível](18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
 | 19 | [Comparativo 1×N](19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
 | 20 | [Análise de Gargalos (Grafana)](20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
 | 21 | [Governança, Git Flow e Kanban](../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Branches, commits por integrante, PRs/code review e Kanban (consolidada) |
 
-> As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](../evidencias/README.md).
+> As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](../testes/README.md).
 
 ---
 
 ## Cobertura dos itens exigidos no enunciado
 
-| Item do trabalho | Onde está |
-|---|---|
-| Visão, requisitos, arquitetura e diagramas | Doc 17 · Doc 01 §2 · `projetos/` (C4) · `projetos/07-casos-de-uso/` |
-| Plano de Teste | Doc 01 |
-| Ferramentas e tipos de teste | Doc 01 §4.3 e §5 |
-| Casos de teste iniciais | Doc 02 |
-| Evidências de execução e cobertura | Docs 03 e 04 · `evidencias/` |
-| Seleção de dados e critérios por técnica | Doc 01 §4.3 e §5.3 |
-| Relatório de resultados parciais e lições | Doc 15 |
-| Demonstração do sistema | Doc 15 §4 · Doc 04 |
-| Relatório de incidentes | Doc 09 |
-| Relatório resumo de teste | Doc 10 |
-| Teste de sistema (Playwright) | Doc 04 |
-| Relatório de carga/desempenho | Doc 06 |
-| Comparativo de escalabilidade (1×N) | Doc 19 |
-| Análise de gargalos (Grafana) | Doc 20 |
-| Técnicas de teste por nível | Doc 18 |
-| Teste de mutação e escore | Doc 07 |
-| Quebra proposital + regressão + % | Doc 08 |
-| Pipeline CI/CD com testes | Doc 12 |
-| Estimativa de custos e riscos | Doc 13 |
-| Gestão de pessoas (RACI) | Doc 14 |
-| Git Flow, Kanban e commits | Doc 21 |
-| Resumo executivo | Doc 11 |
+O mapeamento entre as exigências do enunciado e os arquivos entregues está no
+documento **Entrega, Governança e Rastreabilidade — Raiji** (§1.1 e §1.2).
 
 ---
 
@@ -77,25 +55,5 @@ Teste (documento 10)](10-resumo-de-teste.md)**.
 
 ## Como reproduzir
 
-```bash
-# 1) Front — testes + cobertura
-cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage
-
-# 2) Chat — testes + cobertura
-cd MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
-
-# 3) Monólito — unitários
-cd AVXAE-CORE-MONOLITH && mvn -B -ntp test
-
-# 4) E2E (com o stack Docker no ar)
-cd FRONT-PWA/e2e && npm ci && npx playwright install chromium
-E2E_BASE_URL=http://localhost:3000 npx playwright test
-
-# 5) Mutação
-cd FRONT-PWA && npx stryker run
-cd MESSAGE-SERVICE && npx stryker run
-
-# 6) Carga / mensageria
-cd MESSAGE-SERVICE/load-tests && ./run-scale.sh
-cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
-```
+Os comandos por camada estão no **documento 03 (§5)** e os de carga no
+**documento 06 (§10)**.

@@ -114,14 +114,14 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/compr
 | Quantos casos falharam / % | `08-relatorio-regressao.md` | ✅ |
 | Cobertura | `03-relatorio-cobertura.md` + `_evidencias/*-coverage.log` | ✅ |
 | Análise estática | `AVXAE.../ANALISE-ESTATICA.md`, `FRONT.../ANALISE-ESTATICA.md`, `MESSAGE.../ANALISE-ESTATICA.md` | ✅ (PMD/ESLint/tsc) |
-| Pipeline CI/CD | `*/PIPELINE-CICD.md` + `gh-runs-*.json` | ⚠️ existe, remoto falhando |
+| Pipeline CI/CD | `12-cicd.md` + `gh-runs-*.json` | ⚠️ existe, remoto falhando |
 | Integrar testes às Actions | `.github/workflows/ci.yml` | ✅ monólito versionado; front/chat commitados localmente (54d7140 / 5ab29b9) — ⚠️ branch não publicada |
 
 ### 2.3 DevOps e governança
 
 | Exigência | Documento/evidência | Status |
 |---|---|---|
-| Pipeline em funcionamento | `PIPELINE-CICD.md`, `gh-runs-*.json` | ⚠️ local ok, remoto failure |
+| Pipeline em funcionamento | `12-cicd.md` (§8.1), `gh-runs-*.json` | ⚠️ local ok, remoto failure |
 | Deploy final dos 3 serviços | `DEPLOY-TRES-SERVICOS.md` | ⚠️ local, sem AWS |
 | Git Flow | §3 deste documento | ✅ |
 | Commits por integrante | §4 deste documento | ✅ |
