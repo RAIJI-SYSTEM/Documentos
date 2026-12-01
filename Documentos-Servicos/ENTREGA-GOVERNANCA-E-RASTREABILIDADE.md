@@ -23,7 +23,7 @@ a matriz RACI e a lista única de pendências.
 | `Diagramas-Sequencia/` | **31 `.mmd`** + HTML | Sequências dos fluxos principais |
 | `Modelo-Dados/` | **4 `.mmd`** + HTML | ER PostgreSQL, MongoDB/Keycloak/S3 |
 | `projetos/` | **29 `.drawio`** | Modelo C4 completo + análise geral |
-| `projetos/07-casos-de-uso/` | **42 casos** | Diagramas PlantUML/Mermaid + catálogo |
+| `projetos/07-casos-de-uso/` | **42 requisitos** | Diagramas PlantUML/Mermaid + catálogo |
 | `RELATORIO-TESTES.md` | 1 relatório | Primeira rodada de qualidade (cobertura, mensageria, escala, observabilidade) |
 
 ### 1.1 Documentos exigidos no enunciado
@@ -80,7 +80,7 @@ a matriz RACI e a lista única de pendências.
 | C4 navegável | `Modelo-C4-Mermaid/` |
 | Sequências | `Diagramas-Sequencia/` |
 | Modelo de dados | `Modelo-Dados/` |
-| Casos de uso | `../projetos/07-casos-de-uso/` |
+| Requisitos funcionais | `../projetos/07-casos-de-uso/` |
 
 ---
 
@@ -307,7 +307,7 @@ oficial; serve como registro auditável do que foi feito.
 
 | Coluna | Atividades | Responsável | Período | Status |
 |---|---|---|---|---|
-| Backlog | Requisitos, histórias e casos de uso | Equipe | 01/09–29/09 | Concluído |
+| Backlog | Histórias e requisitos funcionais | Equipe | 01/09–29/09 | Concluído |
 | A fazer | Arquitetura C4, plano de teste, casos iniciais | Fabricio/Alan | 29–30/09 | Concluído |
 | Em andamento | Monólito (users, rides, deliveries) | Alan/Fabricio | 10–23/11 | Concluído |
 | Em andamento | Chat, grupos, anexos e eventos | Pablo | 06–22/11 | Concluído |
@@ -378,7 +378,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 |---|:---:|:---:|:---:|:---:|:---:|
 | Documento de visão e requisitos | C | **A** | R | R | I |
 | Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
-| Diagrama de casos de uso | C | **A** | R | C | I |
+| Diagrama de requisitos funcionais | C | **A** | R | C | I |
 | Escopo de teste (in/out) | C | **A** | C | R | I |
 | Pirâmide de testes e justificativa | C | **A** | C | R | I |
 | Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
@@ -509,7 +509,7 @@ responsabilidades, não o log.
 A documentação do Raiji cobre **planejamento, arquitetura, execução,
 evidências, qualidade, gestão e operação**, com os artefatos organizados em
 `qualidade/` (21 documentos), `evidencias/` (27 evidências) e nos modelos C4,
-dados, sequência e casos de uso.
+dados, sequência e requisitos funcionais.
 
 A governança mostra **Git Flow com Pull Requests**, commits distribuídos por
 domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência

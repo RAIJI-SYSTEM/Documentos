@@ -165,9 +165,9 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 
 #### 1. Objetivo do documento
 
-Consolidar, em um único artefato, a visão do produto, os atores, os casos de uso,
-os requisitos funcionais e não funcionais, as regras de negócio, a arquitetura
-e a rastreabilidade.
+Consolidar, em um único artefato, a visão do produto, os atores, os requisitos
+funcionais e não funcionais, as regras de negócio, a arquitetura e a
+rastreabilidade.
 
 ---
 
@@ -190,9 +190,9 @@ remetentes e empresas, com:
 
 ---
 
-#### 3. Atores e casos de uso
+#### 3. Atores e requisitos funcionais
 
-| Ator | Principais responsabilidades | Casos de uso principais |
+| Ator | Principais responsabilidades | Requisitos funcionais principais |
 |---|---|---|
 | **Visitante** | Login, cadastro e recuperação de senha | Login/cadastro, recuperar senha |
 | **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
@@ -201,9 +201,9 @@ remetentes e empresas, com:
 | **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas | Publicar frete, gerenciar membros, contratar entregas |
 | **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria | Aprovar CNH, gerenciar repasses, consultar painéis/auditoria |
 
-##### 3.1 Casos de uso (visão)
+##### 3.1 Requisitos funcionais (visão)
 
-| Módulo | Casos de uso | IDs |
+| Módulo | Requisitos funcionais | IDs |
 |---|---|---|
 | Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
 | Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
@@ -213,7 +213,7 @@ remetentes e empresas, com:
 | Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
 
 O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
-em `07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo +
+em `07-casos-de-uso/` (diagrama único com os 42 requisitos + versões por módulo +
 catálogo).
 
 ---
@@ -480,7 +480,7 @@ em relação ao plano inicial. É uma versão atualizada do diário de setembro 
 - A entrega é confirmada por **palavra-chave** que o motorista não conhece antes.
 - Escolha do **Keycloak** para identidade e do **chat separado** do monólito.
 - Primeira versão dos diagramas C4, do modelo de dados e do plano de testes.
-- Entrega 1 (29–30/09): visão, requisitos, arquitetura, casos de uso e plano de
+- Entrega 1 (29–30/09): visão, requisitos funcionais, arquitetura e plano de
   teste.
 
 > O diário original mencionava Redis, Kafka, Node.js/Socket.IO, MinIO e um
@@ -597,7 +597,7 @@ a matriz RACI e a lista única de pendências.
 | `Diagramas-Sequencia/` | **31 `.mmd`** + HTML | Sequências dos fluxos principais |
 | `Modelo-Dados/` | **4 `.mmd`** + HTML | ER PostgreSQL, MongoDB/Keycloak/S3 |
 | `projetos/` | **29 `.drawio`** | Modelo C4 completo + análise geral |
-| `projetos/07-casos-de-uso/` | **42 casos** | Diagramas PlantUML/Mermaid + catálogo |
+| `projetos/07-casos-de-uso/` | **42 requisitos** | Diagramas PlantUML/Mermaid + catálogo |
 | `RELATORIO-TESTES.md` | 1 relatório | Primeira rodada de qualidade (cobertura, mensageria, escala, observabilidade) |
 
 ##### 1.1 Documentos exigidos no enunciado
@@ -654,7 +654,7 @@ a matriz RACI e a lista única de pendências.
 | C4 navegável | `Modelo-C4-Mermaid/` |
 | Sequências | `Diagramas-Sequencia/` |
 | Modelo de dados | `Modelo-Dados/` |
-| Casos de uso | `../projetos/07-casos-de-uso/` |
+| Requisitos funcionais | `../projetos/07-casos-de-uso/` |
 
 ---
 
@@ -881,7 +881,7 @@ oficial; serve como registro auditável do que foi feito.
 
 | Coluna | Atividades | Responsável | Período | Status |
 |---|---|---|---|---|
-| Backlog | Requisitos, histórias e casos de uso | Equipe | 01/09–29/09 | Concluído |
+| Backlog | Histórias e requisitos funcionais | Equipe | 01/09–29/09 | Concluído |
 | A fazer | Arquitetura C4, plano de teste, casos iniciais | Fabricio/Alan | 29–30/09 | Concluído |
 | Em andamento | Monólito (users, rides, deliveries) | Alan/Fabricio | 10–23/11 | Concluído |
 | Em andamento | Chat, grupos, anexos e eventos | Pablo | 06–22/11 | Concluído |
@@ -952,7 +952,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 |---|:---:|:---:|:---:|:---:|:---:|
 | Documento de visão e requisitos | C | **A** | R | R | I |
 | Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
-| Diagrama de casos de uso | C | **A** | R | C | I |
+| Diagrama de requisitos funcionais | C | **A** | R | C | I |
 | Escopo de teste (in/out) | C | **A** | C | R | I |
 | Pirâmide de testes e justificativa | C | **A** | C | R | I |
 | Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
@@ -1083,7 +1083,7 @@ responsabilidades, não o log.
 A documentação do Raiji cobre **planejamento, arquitetura, execução,
 evidências, qualidade, gestão e operação**, com os artefatos organizados em
 `qualidade/` (21 documentos), `evidencias/` (27 evidências) e nos modelos C4,
-dados, sequência e casos de uso.
+dados, sequência e requisitos funcionais.
 
 A governança mostra **Git Flow com Pull Requests**, commits distribuídos por
 domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
@@ -1134,7 +1134,7 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 14 | [Matriz RACI por Etapa](planos de texte/../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits (consolidada) |
 | 15 | [Resultados Parciais, Lições e Demonstração](planos de texte/15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
 | 16 | [Avaliação Técnica do Projeto](planos de texte/16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
-| 17 | [Visão, Requisitos e Arquitetura](planos de texte/../Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md) | Síntese de visão, RF/RN, atores, casos de uso e arquitetura (consolidada) |
+| 17 | [Visão, Requisitos e Arquitetura](planos de texte/../Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md) | Síntese de visão, RF/RN, atores, requisitos funcionais e arquitetura (consolidada) |
 | 18 | [Técnicas de Teste por Nível](planos de texte/18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
 | 19 | [Comparativo 1×N](planos de texte/19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
 | 20 | [Análise de Gargalos (Grafana)](planos de texte/20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |

@@ -26,7 +26,7 @@ em relação ao plano inicial. É uma versão atualizada do diário de setembro 
 - A entrega é confirmada por **palavra-chave** que o motorista não conhece antes.
 - Escolha do **Keycloak** para identidade e do **chat separado** do monólito.
 - Primeira versão dos diagramas C4, do modelo de dados e do plano de testes.
-- Entrega 1 (29–30/09): visão, requisitos, arquitetura, casos de uso e plano de
+- Entrega 1 (29–30/09): visão, requisitos funcionais, arquitetura e plano de
   teste.
 
 > O diário original mencionava Redis, Kafka, Node.js/Socket.IO, MinIO e um

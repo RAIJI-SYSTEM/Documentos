@@ -29,7 +29,7 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 14 | [Matriz RACI por Etapa](../Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits (consolidada) |
 | 15 | [Resultados Parciais, Lições e Demonstração](15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
 | 16 | [Avaliação Técnica do Projeto](16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
-| 17 | [Visão, Requisitos e Arquitetura](../Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md) | Síntese de visão, RF/RN, atores, casos de uso e arquitetura (consolidada) |
+| 17 | [Visão, Requisitos e Arquitetura](../Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md) | Síntese de visão, RF/RN, atores, requisitos funcionais e arquitetura (consolidada) |
 | 18 | [Técnicas de Teste por Nível](18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
 | 19 | [Comparativo 1×N](19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
 | 20 | [Análise de Gargalos (Grafana)](20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |

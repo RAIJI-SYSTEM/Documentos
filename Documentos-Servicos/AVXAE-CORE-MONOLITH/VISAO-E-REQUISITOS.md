@@ -2,9 +2,9 @@
 
 ## 1. Objetivo do documento
 
-Consolidar, em um único artefato, a visão do produto, os atores, os casos de uso,
-os requisitos funcionais e não funcionais, as regras de negócio, a arquitetura
-e a rastreabilidade.
+Consolidar, em um único artefato, a visão do produto, os atores, os requisitos
+funcionais e não funcionais, as regras de negócio, a arquitetura e a
+rastreabilidade.
 
 ---
 
@@ -27,9 +27,9 @@ remetentes e empresas, com:
 
 ---
 
-## 3. Atores e casos de uso
+## 3. Atores e requisitos funcionais
 
-| Ator | Principais responsabilidades | Casos de uso principais |
+| Ator | Principais responsabilidades | Requisitos funcionais principais |
 |---|---|---|
 | **Visitante** | Login, cadastro e recuperação de senha | Login/cadastro, recuperar senha |
 | **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
@@ -38,9 +38,9 @@ remetentes e empresas, com:
 | **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas | Publicar frete, gerenciar membros, contratar entregas |
 | **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria | Aprovar CNH, gerenciar repasses, consultar painéis/auditoria |
 
-### 3.1 Casos de uso (visão)
+### 3.1 Requisitos funcionais (visão)
 
-| Módulo | Casos de uso | IDs |
+| Módulo | Requisitos funcionais | IDs |
 |---|---|---|
 | Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
 | Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
@@ -50,7 +50,7 @@ remetentes e empresas, com:
 | Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
 
 O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
-em `07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo +
+em `07-casos-de-uso/` (diagrama único com os 42 requisitos + versões por módulo +
 catálogo).
 
 ---

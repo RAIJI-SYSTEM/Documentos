@@ -20,7 +20,7 @@
 Documentos-Consolidados/
 ├── 00-LEIA-ME.md                ← este índice
 ├── 01-Documentos/               ← Documentos/ (qualidade, evidências, C4, sequência, ER)
-├── 02-Projetos/                 ← projetos/ (C4 em .drawio, casos de uso, análise geral)
+├── 02-Projetos/                 ← projetos/ (C4 em .drawio, requisitos funcionais, análise geral)
 └── 03-Repositorios/             ← documentação interna de cada repositório
     ├── AVXAE-CORE-MONOLITH/
     ├── FRONT-PWA/
@@ -30,7 +30,7 @@ Documentos-Consolidados/
 | Pasta | Arquivos | Conteúdo |
 |---|---:|---|
 | `01-Documentos/` | 286 | 21 docs de qualidade, evidências de testes, C4 (.drawio), C4 Mermaid (HTML interativo), 31 diagramas de sequência, modelo de dados ER |
-| `02-Projetos/` | 82 | Modelo C4 completo (29 `.drawio`), 42 casos de uso (PlantUML/SVG/PNG), análise geral do sistema |
+| `02-Projetos/` | 82 | Modelo C4 completo (29 `.drawio`), 42 requisitos funcionais (PlantUML/SVG/PNG), análise geral do sistema |
 | `03-Repositorios/` | 15 | READMEs, API, arquitetura, deploy, observabilidade, testes de carga e guias de agentes de cada repo |
 
 ---
@@ -58,7 +58,7 @@ Documentos-Consolidados/
 | `README.md` | Visão do modelo C4, níveis, como abrir no draw.io |
 | `00-analise-geral.md` | Análise geral: repositórios, serviços, integrações, dados, decisões e riscos |
 | `01-contexto/` … `06-implantacao/` | 29 diagramas `.drawio` (contexto, containers, componentes, código, dinâmicas, implantação) |
-| `07-casos-de-uso/` | Diagrama único com **42 casos de uso** (`.puml/.svg/.png`) + 6 diagramas por módulo em `detalhados/` |
+| `07-casos-de-uso/` | Diagrama único com **42 requisitos funcionais** (`.puml/.svg/.png`) + 6 diagramas por módulo em `detalhados/` |
 
 > **Atenção — duas gerações de C4:** `02-Projetos/` é a geração anterior (30/11, 00:08);
 > `01-Documentos/Modelo-C4/` é a mais recente (30/11, 00:56) e tem mais diagramas.
@@ -107,8 +107,8 @@ Documentos-Consolidados/
 | `.drawio` | 67 | Diagramas editáveis no draw.io |
 | `.md` | 62 | Relatórios, READMEs, planos e análises |
 | `.html` | 52 | Visualizações navegáveis e relatórios de evidência |
-| `.svg` / `.png` | 8 / 8 | Casos de uso renderizados |
-| `.puml` | 8 | Fontes PlantUML dos casos de uso |
+| `.svg` / `.png` | 8 / 8 | Requisitos funcionais renderizados |
+| `.puml` | 8 | Fontes PlantUML dos requisitos funcionais |
 | `.log` / `.json` / `.xml` | 9 / 6 / 1 | Evidências de execução (testes, mutação, E2E) |
 | `.yml` | 5 | Workflows de CI copiados como evidência |
 | `.py` | 13 | Geradores das fontes Mermaid/ER (em `_fontes/`) |
