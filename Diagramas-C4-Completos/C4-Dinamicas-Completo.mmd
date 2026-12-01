@@ -1,0 +1,42 @@
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:1px;
+  classDef outcome fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef money fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+
+  subgraph auth["1. Autenticação"]
+    U["«person»<br/>Usuário"] --> L["«step»<br/>login OIDC + PKCE"]
+    L --> FK["«container»<br/>Kong"]
+    FK --> KC["«container»<br/>Keycloak"]
+    KC --> JWT["«outcome»<br/>JWT e sessão"]
+  end
+
+  subgraph carona["2. Carona"]
+    BUSCA["«step»<br/>busca por rota<br/>PostGIS"] --> RES["«step»<br/>pedido de vaga<br/>PENDING"]
+    RES --> ACEITE["«step»<br/>aceite do motorista<br/>lock + CONFIRMED"]
+    ACEITE --> PAG["«step»<br/>pagamento<br/>Stripe PaymentIntent"]
+  end
+
+  subgraph chat["3. Chat e encomenda"]
+    GRUPO["«step»<br/>ride.synced<br/>grupo no chat"] --> MSG["«step»<br/>mensagens e anexos<br/>S3 + push"]
+    MSG --> ENC["«step»<br/>encomenda<br/>CONFIRMED"]
+    ENC --> COLETA["«step»<br/>coleta e entrega<br/>código + palavra-chave"]
+  end
+
+  subgraph dinheiro["4. Dinheiro e ciclo"]
+    PAGO["«money»<br/>PAID<br/>auditoria e cupom"] --> ESTORNO["«step»<br/>cancelamento<br/>Refund"]
+    PAGO --> REPASSE["«step»<br/>viagem concluída<br/>saldo - comissão"]
+    REPASSE --> PIX["«outcome»<br/>Pix registrado<br/>DRIVER_PAYOUT_SENT"]
+  end
+
+  JWT --> BUSCA
+  PAG --> GRUPO
+  COLETA --> PAGO
+  ESTORNO --> PIX
+
+  class U person
+  class L,BUSCA,RES,ACEITE,PAG,GRUPO,MSG,ENC,COLETA,ESTORNO,REPASSE step
+  class FK,KC container
+  class JWT,PIX outcome
+  class PAGO money

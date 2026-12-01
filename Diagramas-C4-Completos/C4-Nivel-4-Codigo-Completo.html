@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nível 4 — Código — completo · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:10px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .levels { display:flex; gap:6px; flex-wrap:wrap; }
+    .levels a { font-size:.78rem; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+    .levels a.current { background:#0b5cad; color:#fff; border-color:#0b5cad; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    .hero { background:linear-gradient(135deg,#083b66,#0b5cad); color:#fff; border-radius:16px; padding:28px; margin-bottom:24px; }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.5rem,2.8vw,2.2rem); }
+    .hero p { margin:0; color:#d8e8fb; max-width:900px; }
+    .toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:26px; }
+    .toc h2 { margin:0 0 8px; font-size:.95rem; }
+    .toc ol { margin:0; padding-left:22px; columns:2; column-gap:34px; }
+    .toc li { margin:4px 0; break-inside:avoid; }
+    .toc a { color:var(--accent); text-decoration:none; font-size:.9rem; }
+    .diagram-block { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 22px; margin:0 0 22px; box-shadow:0 2px 10px rgba(20,40,80,.04); break-inside:avoid; }
+    .diagram-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+    .diagram-head h2 { margin:4px 0 0; font-size:1.05rem; }
+    .badge { display:inline-block; background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:700; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; font-size:.8rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .diagram { overflow:auto; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; }
+    pre.mermaid svg { max-width:100% !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.84rem; }
+    @media print {
+      header, .toc, footer, .links { display:none; }
+      body { background:#fff; }
+      main { max-width:none; padding:0; }
+      .hero { background:#fff; color:#000; padding:0 0 12px; }
+      .hero p { color:#333; }
+      .diagram-block { border:0; box-shadow:none; padding:0; margin:0 0 18px; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="../01-Documentos/Modelo-C4-Mermaid/index.html">← Índice</a>
+    <nav class="levels"><a href="C4-Nivel-1-Contexto-Completo.html">Nível 1 — Contexto</a><a href="C4-Nivel-2-Containers-Completo.html">Nível 2 — Containers</a><a href="C4-Nivel-3-Componentes-Completo.html">Nível 3 — Componentes</a><a href="C4-Nivel-4-Codigo-Completo.html" class="current">Nível 4 — Código</a><a href="C4-Dinamicas-Completo.html">Dinâmicas</a><a href="C4-Implantacao-Completo.html">Implantação</a></nav>
+    <a href="../01-Documentos/Modelo-C4-Mermaid/todos.html">Ver todos</a>
+  </div></header>
+  <main>
+    <div class="hero">
+      <h1>Nível 4 — Código — documento completo</h1>
+      <p>Agregados, banco de dados e máquinas de estado. Este documento reúne os 10 diagramas do nível, na ordem do modelo.</p>
+    </div>
+    <div class="toc">
+      <h2>Neste documento</h2>
+      <ol><li><a href="#C4-Nivel-4-Codigo-Dominio-Carona">C4 Nível 4 — Domínio de Carona</a></li><li><a href="#C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural">C4 Nível 4 — Domínio de Encomenda, Frete e Mural</a></li><li><a href="#C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH">C4 Nível 4 — Domínio de Usuário, Empresa e CNH</a></li><li><a href="#C4-Nivel-4-Codigo-Dominio-Chat">C4 Nível 4 — Domínio de Chat</a></li><li><a href="#C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse">C4 Nível 4 — Domínio de Pagamento e Repasse</a></li><li><a href="#C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro">C4 Nível 4 — Banco: Caronas e Dinheiro</a></li><li><a href="#C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios">C4 Nível 4 — Banco: Entregas e Usuários</a></li><li><a href="#C4-Nivel-4-Codigo-Estados-Carona-Pagamento">C4 Nível 4 — Estados de Carona e Pagamento</a></li><li><a href="#C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete">C4 Nível 4 — Estados de Encomenda, Mural e Frete</a></li><li><a href="#C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa">C4 Nível 4 — Estados de Usuário, CNH e Empresa</a></li></ol>
+    </div>
+    <section class="diagram-block" id="C4-Nivel-4-Codigo-Dominio-Carona">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">01</span>
+      <h2>C4 Nível 4 — Domínio de Carona</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Carona.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph agregado["Agregado Carona"]
+    RIDE["«aggregate»&lt;br/&gt;Ride&lt;br/&gt;id · type · driverSub · vehicleId&lt;br/&gt;origin/destination · departureDate&lt;br/&gt;pricePerPassenger · pricePerPackage&lt;br/&gt;totalSeats · availableSeats&lt;br/&gt;status · cargoDetails · geo&lt;br/&gt;bookingsClosed · timestamps"]
+    PASS["«aggregate»&lt;br/&gt;RidePassenger&lt;br/&gt;id · rideId · passengerSub&lt;br/&gt;status · price · fullRoute&lt;br/&gt;paymentStatus · paymentIntentId&lt;br/&gt;couponId · discountCents&lt;br/&gt;pickup/dropoff · completedAt"]
+    BAG["«value object»&lt;br/&gt;Baggage&lt;br/&gt;id · ridePassengerId&lt;br/&gt;type · quantity&lt;br/&gt;dimensões · weightKg&lt;br/&gt;pendingApproval"]
+  end
+
+  subgraph intencao["Intenção de viagem"]
+    INTENT["«value object»&lt;br/&gt;RideIntent&lt;br/&gt;id · userSub&lt;br/&gt;type · mode · status&lt;br/&gt;origem/destino · geo&lt;br/&gt;desiredAt · expiresAt"]
+  end
+
+  subgraph base["Base e valores"]
+    AUD["«value object»&lt;br/&gt;AuditableEntity&lt;br/&gt;createdBy · createdAt&lt;br/&gt;updatedBy · updatedAt&lt;br/&gt;deletedAt · version"]
+    CARGO["«value object»&lt;br/&gt;CargoDetails&lt;br/&gt;maxWeightKg · maxLengthCm&lt;br/&gt;maxWidthCm · maxHeightCm&lt;br/&gt;observation"]
+    PRICE["«component»&lt;br/&gt;SegmentPricing&lt;br/&gt;preço do trecho"]
+  end
+
+  subgraph enums["Enumerações"]
+    RT["«enumeration»&lt;br/&gt;RideType&lt;br/&gt;PASSENGER · CARGO · MIXED"]
+    RS["«enumeration»&lt;br/&gt;RideStatus&lt;br/&gt;PLANNED · IN_PROGRESS&lt;br/&gt;COMPLETED · CANCELLED"]
+    RV["«enumeration»&lt;br/&gt;RideVisibility&lt;br/&gt;PUBLIC · PRIVATE"]
+    RPS["«enumeration»&lt;br/&gt;RidePassengerStatus&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;CANCELLED · COMPLETED"]
+    PS["«enumeration»&lt;br/&gt;PaymentStatus&lt;br/&gt;NOT_REQUIRED · UNPAID&lt;br/&gt;PROCESSING · PAID · REFUNDED"]
+    BT["«enumeration»&lt;br/&gt;BaggageType&lt;br/&gt;MOCHILA · SACOLA · MALA · CAIXA"]
+    RI["«enumeration»&lt;br/&gt;RideIntentType / Mode / Status&lt;br/&gt;PASSENGER_REQUEST · DRIVER_OFFER&lt;br/&gt;ROUTE · FREE&lt;br/&gt;ACTIVE · MATCHED · CANCELLED · EXPIRED"]
+  end
+
+  subgraph servicos["Serviços e repositórios"]
+    S1["«service»&lt;br/&gt;RideService"]
+    S2["«service»&lt;br/&gt;RidePassengerService"]
+    S3["«service»&lt;br/&gt;RideLifecycleService"]
+    S4["«service»&lt;br/&gt;CargoCapacityService"]
+    S5["«service»&lt;br/&gt;RideStatusScheduler"]
+    R1["«repository»&lt;br/&gt;RideRepository"]
+    R2["«repository»&lt;br/&gt;RidePassengerRepository"]
+    R3["«repository»&lt;br/&gt;RideIntentRepository"]
+    R4["«repository»&lt;br/&gt;AuditLogRepository"]
+  end
+
+  RIDE --&gt;|"1:N"| PASS
+  PASS --&gt;|"1:N"| BAG
+  INTENT -.-&gt;|"pode casar com"| RIDE
+  RIDE --&gt; CARGO
+  RIDE --&gt; RV
+  RIDE --&gt; RS
+  PASS --&gt; RPS
+  PASS --&gt; PS
+  BAG --&gt; BT
+  INTENT --&gt; RI
+  AUD -.-&gt;|"herda"| RIDE
+  AUD -.-&gt;|"herda"| PASS
+  AUD -.-&gt;|"herda"| INTENT
+  AUD -.-&gt;|"herda"| BAG
+  S1 --&gt; RIDE
+  S1 --&gt; PRICE
+  S2 --&gt; RIDE
+  S2 --&gt; PASS
+  S2 --&gt; S4
+  S3 --&gt; S2
+  S5 --&gt; S3
+  S1 --&gt; R1
+  S2 --&gt; R2
+  S5 --&gt; R1
+  R3 --&gt; INTENT
+  R4 --&gt; AUD
+  PS -.-&gt;|"estado do pagamento"| PASS
+
+  class RIDE,PASS aggregate
+  class BAG,INTENT,CARGO,AUD value
+  class RT,RS,RV,RPS,PS,BT,RI enum
+  class S1,S2,S3,S4,S5 service
+  class R1,R2,R3,R4 repo
+
+  style agregado fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style intencao fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style base fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">02</span>
+      <h2>C4 Nível 4 — Domínio de Encomenda, Frete e Mural</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Encomenda-Frete-Mural.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph entrega["Agregado Encomenda"]
+    DEL["«aggregate»&lt;br/&gt;Delivery&lt;br/&gt;id · rideId · senderSub · companyId&lt;br/&gt;status · packageDetails&lt;br/&gt;pickup/dropoff · price&lt;br/&gt;pickupCode · deliveryKeyword&lt;br/&gt;failedCodeAttempts · paymentStatus&lt;br/&gt;paymentIntentId · couponId&lt;br/&gt;timestamps · payoutId"]
+    PD["«value object»&lt;br/&gt;PackageDetails&lt;br/&gt;size · description · weightKg&lt;br/&gt;length/width/height · fragile&lt;br/&gt;declaredValue · recipient"]
+  end
+
+  subgraph mural["Mural da região"]
+    BRQ["«aggregate»&lt;br/&gt;BoardRequest&lt;br/&gt;id · kind · requesterSub&lt;br/&gt;companyId · status&lt;br/&gt;origem/destino · desiredAt&lt;br/&gt;packageDetails&lt;br/&gt;acceptedOfferId · rideId&lt;br/&gt;bookingId · deliveryId"]
+    BRO["«value object»&lt;br/&gt;BoardOffer&lt;br/&gt;id · requestId · driverSub&lt;br/&gt;price · message&lt;br/&gt;rideId ou vehicleId&lt;br/&gt;status"]
+  end
+
+  subgraph frete["Frete de empresa"]
+    FRQ["«aggregate»&lt;br/&gt;FreightRequest&lt;br/&gt;id · companyId · createdBySub&lt;br/&gt;targetDriverSub · status&lt;br/&gt;origem/destino · desiredDate&lt;br/&gt;packageDetails · offeredPrice&lt;br/&gt;acceptedOfferId · rideId&lt;br/&gt;deliveryId · declineReason"]
+    FRO["«value object»&lt;br/&gt;FreightOffer&lt;br/&gt;id · requestId · driverSub&lt;br/&gt;vehicleId · price · message&lt;br/&gt;status"]
+  end
+
+  subgraph enums["Enumerações"]
+    DS["«enumeration»&lt;br/&gt;DeliveryStatus&lt;br/&gt;PENDING · CONFIRMED&lt;br/&gt;IN_TRANSIT · DELIVERED · CANCELLED"]
+    PSZ["«enumeration»&lt;br/&gt;PackageSize&lt;br/&gt;ENVELOPE · SMALL&lt;br/&gt;MEDIUM · LARGE"]
+    BK["«enumeration»&lt;br/&gt;BoardKind / BoardStatus&lt;br/&gt;SEAT · PACKAGE&lt;br/&gt;OPEN · ACCEPTED · CANCELLED"]
+    BS["«enumeration»&lt;br/&gt;BoardOfferStatus&lt;br/&gt;PENDING · ACCEPTED&lt;br/&gt;DECLINED · WITHDRAWN"]
+    FS["«enumeration»&lt;br/&gt;FreightStatus&lt;br/&gt;OPEN · ACCEPTED&lt;br/&gt;DECLINED · CANCELLED"]
+    OS["«enumeration»&lt;br/&gt;OfferStatus&lt;br/&gt;PENDING · ACCEPTED&lt;br/&gt;DECLINED · WITHDRAWN"]
+  end
+
+  subgraph servicos["Serviços e repositórios"]
+    DSV["«service»&lt;br/&gt;DeliveryService"]
+    DPS["«service»&lt;br/&gt;DeliveryPaymentService"]
+    DRF["«service»&lt;br/&gt;DeliveryRefunds"]
+    DRB["«service»&lt;br/&gt;DeliveryRideBookings"]
+    DCD["«service»&lt;br/&gt;DeliveryCodes"]
+    BSV["«service»&lt;br/&gt;BoardService"]
+    FSV["«service»&lt;br/&gt;FreightService"]
+    R1["«repository»&lt;br/&gt;DeliveryRepository"]
+    R2["«repository»&lt;br/&gt;BoardRequestRepository"]
+    R3["«repository»&lt;br/&gt;BoardOfferRepository"]
+    R4["«repository»&lt;br/&gt;FreightRequestRepository"]
+    R5["«repository»&lt;br/&gt;FreightOfferRepository"]
+  end
+
+  DEL --&gt; PD
+  BRQ --&gt;|"1:N"| BRO
+  FRQ --&gt;|"1:N"| FRO
+  BRQ --&gt;|"0..1"| DEL
+  FRQ --&gt;|"0..1"| DEL
+  DEL --&gt; DS
+  DEL --&gt; PSZ
+  BRQ --&gt; BK
+  BRO --&gt; BS
+  FRQ --&gt; FS
+  FRO --&gt; OS
+  DSV --&gt; DEL
+  DSV --&gt; PD
+  DPS --&gt; DEL
+  DRF --&gt; DEL
+  DRB --&gt; DEL
+  DCD --&gt; DEL
+  BSV --&gt; BRQ
+  BSV --&gt; BRO
+  FSV --&gt; FRQ
+  FSV --&gt; FRO
+  DSV --&gt; R1
+  BSV --&gt; R2
+  BSV --&gt; R3
+  FSV --&gt; R4
+  FSV --&gt; R5
+
+  class DEL,BRQ,FRQ aggregate
+  class PD,BRO,FRO value
+  class DS,PSZ,BK,BS,FS,OS enum
+  class DSV,DPS,DRF,DRB,DCD,BSV,FSV service
+  class R1,R2,R3,R4,R5 repo
+
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style entrega fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style mural fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style frete fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">03</span>
+      <h2>C4 Nível 4 — Domínio de Usuário, Empresa e CNH</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Usuario-Empresa-CNH.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph usuario["Usuário"]
+    UBP["«value object»&lt;br/&gt;UserBusinessProfile&lt;br/&gt;sub · phone · photoUrl&lt;br/&gt;updateAt"]
+    VEH["«value object»&lt;br/&gt;Vehicle&lt;br/&gt;id · ownerSub · plate&lt;br/&gt;type · model · color · year&lt;br/&gt;passengerSeats&lt;br/&gt;cargoVolumeLiters · active"]
+  end
+
+  subgraph empresa["Empresa"]
+    COMP["«aggregate»&lt;br/&gt;Company&lt;br/&gt;id · cnpj · legalName&lt;br/&gt;tradeName · kind&lt;br/&gt;registrationStatus&lt;br/&gt;mainActivity · city/state&lt;br/&gt;verifiedAt"]
+    MEM["«value object»&lt;br/&gt;CompanyMember&lt;br/&gt;id · companyId · userSub&lt;br/&gt;email · displayName&lt;br/&gt;role · status&lt;br/&gt;invitedBy · invitedAt · joinedAt"]
+  end
+
+  subgraph cnh["Verificação de CNH"]
+    APP["«aggregate»&lt;br/&gt;DriverApplication&lt;br/&gt;id · sub · status&lt;br/&gt;accountName · imageKey&lt;br/&gt;cnhName · cpf · registro&lt;br/&gt;categoria · validade · reason&lt;br/&gt;ocrCode · validationCode&lt;br/&gt;createdAt · decidedAt"]
+  end
+
+  subgraph enums["Enumerações"]
+    CK["«enumeration»&lt;br/&gt;CompanyKind&lt;br/&gt;MEI · EMPRESA"]
+    MR["«enumeration»&lt;br/&gt;MemberRole&lt;br/&gt;OWNER · MEMBER"]
+    MS["«enumeration»&lt;br/&gt;MemberStatus&lt;br/&gt;INVITED · ACTIVE&lt;br/&gt;REMOVED · DECLINED"]
+    DAS["«enumeration»&lt;br/&gt;DriverApplicationStatus&lt;br/&gt;PROCESSING · APPROVED&lt;br/&gt;REJECTED · ERROR"]
+    ROLES["«enumeration»&lt;br/&gt;Roles Keycloak&lt;br/&gt;PF · PJ · PASSENGER&lt;br/&gt;DRIVER · admin · chat-admin"]
+  end
+
+  subgraph servicos["Serviços e repositórios"]
+    UCS["«service»&lt;br/&gt;UserCapabilitiesService"]
+    UBS["«service»&lt;br/&gt;UserBusinessProfileService"]
+    VS["«service»&lt;br/&gt;VehicleService"]
+    DVS["«service»&lt;br/&gt;DriverVerificationService"]
+    DAP["«service»&lt;br/&gt;DriverApplicationProcessor"]
+    CNH["«service»&lt;br/&gt;CnhDecision"]
+    CS["«service»&lt;br/&gt;CompanyService"]
+    CM["«service»&lt;br/&gt;CompanyMembership"]
+    KAS["«service»&lt;br/&gt;KeycloakAdminService"]
+    R1["«repository»&lt;br/&gt;VehicleRepository"]
+    R2["«repository»&lt;br/&gt;UserBusinessProfileRepository"]
+    R3["«repository»&lt;br/&gt;DriverApplicationRepository"]
+    R4["«repository»&lt;br/&gt;CompanyRepository"]
+    R5["«repository»&lt;br/&gt;CompanyMemberRepository"]
+  end
+
+  MERGE["«external system»&lt;br/&gt;Keycloak&lt;br/&gt;sub · email · name · roles"]
+  COMP --&gt;|"1:N"| MEM
+  MEM --&gt;|"userSub"| MERGE
+  UBP --&gt;|"sub"| MERGE
+  APP --&gt;|"sub"| MERGE
+  VEH --&gt;|"ownerSub"| MERGE
+  COMP --&gt; CK
+  MEM --&gt; MR
+  MEM --&gt; MS
+  APP --&gt; DAS
+  UCS --&gt; KAS
+  UBS --&gt; R2
+  VS --&gt; R1
+  DVS --&gt; CNH
+  DVS --&gt; R3
+  DAP --&gt; DVS
+  CS --&gt; R4
+  CS --&gt; R5
+  CM --&gt; R5
+  KAS --&gt; MERGE
+  R1 --&gt; VEH
+  R2 --&gt; UBP
+  R3 --&gt; APP
+  R4 --&gt; COMP
+  R5 --&gt; MEM
+
+  class COMP,APP aggregate
+  class UBP,VEH,MEM value
+  class CK,MR,MS,DAS,ROLES enum
+  class UCS,UBS,VS,DVS,DAP,CNH,CS,CM,KAS service
+  class R1,R2,R3,R4,R5 repo
+  class MERGE external
+
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style usuario fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style empresa fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style cnh fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Dominio-Chat">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">04</span>
+      <h2>C4 Nível 4 — Domínio de Chat</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Chat.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph chat["MongoDB · banco raiji"]
+    CONV["«aggregate»&lt;br/&gt;Conversation&lt;br/&gt;_id · type direct|group&lt;br/&gt;directKey · rideId&lt;br/&gt;expiresAt&lt;br/&gt;context kind/refId/label&lt;br/&gt;origin/destination/subId&lt;br/&gt;timestamps"]
+    MEM["«value object»&lt;br/&gt;ConversationMember&lt;br/&gt;_id · conversationId&lt;br/&gt;userId · name · role&lt;br/&gt;joinedAt · lastReadAt"]
+    GRP["«value object»&lt;br/&gt;Group&lt;br/&gt;_id · conversationId&lt;br/&gt;name · createdBy&lt;br/&gt;timestamps"]
+    MSG["«aggregate»&lt;br/&gt;Message&lt;br/&gt;_id · conversationId&lt;br/&gt;senderId · text&lt;br/&gt;attachments[]&lt;br/&gt;createdAt/updatedAt"]
+    ATT["«value object»&lt;br/&gt;MessageAttachment&lt;br/&gt;type image|document|audio&lt;br/&gt;name · mimeType · sizeBytes&lt;br/&gt;durationSeconds · key&lt;br/&gt;expiresAt"]
+    PEND["«value object»&lt;br/&gt;PendingAttachment&lt;br/&gt;_id · conversationId&lt;br/&gt;uploaderId · type · key&lt;br/&gt;TTL em expiresAt"]
+    USER["«value object»&lt;br/&gt;User&lt;br/&gt;_id · keycloakId&lt;br/&gt;name · timestamps"]
+  end
+
+  subgraph modulos["Módulos e serviços"]
+    CONVS["«service»&lt;br/&gt;conversation.service&lt;br/&gt;findOrCreateDirect · createGroup&lt;br/&gt;deleteConversation · describe"]
+    MSGS["«service»&lt;br/&gt;message.service&lt;br/&gt;createUpload · sendMessage&lt;br/&gt;listMessages · deleteConversationMedia"]
+    USERS["«service»&lt;br/&gt;user.service&lt;br/&gt;ensureUser · rememberName&lt;br/&gt;deleteUserCascade"]
+    RIDES["«service»&lt;br/&gt;ride-events&lt;br/&gt;ride.created · participant_joined&lt;br/&gt;participant_left · ride.finished&lt;br/&gt;ride.cancelled · ride.synced"]
+    EV["«service»&lt;br/&gt;message-events&lt;br/&gt;messageCreatedEvent"]
+  end
+
+  subgraph enums["Enumerações e regras"]
+    T["«enumeration»&lt;br/&gt;Conversation.type&lt;br/&gt;direct · group"]
+    R["«enumeration»&lt;br/&gt;Member.role&lt;br/&gt;driver · passenger · company"]
+    A["«enumeration»&lt;br/&gt;Attachment.type&lt;br/&gt;image · document · audio"]
+    L["«enumeration»&lt;br/&gt;Limites&lt;br/&gt;10 MB · 5 anexos&lt;br/&gt;120 s de áudio · texto 4.000"]
+    X["«enumeration»&lt;br/&gt;TTL&lt;br/&gt;mídia 24 h&lt;br/&gt;grupo da carona +3 dias"]
+  end
+
+  CONV --&gt;|"1:N"| MEM
+  CONV --&gt;|"1:1"| GRP
+  CONV --&gt;|"1:N"| MSG
+  MSG --&gt;|"0:N"| ATT
+  CONV --&gt;|"1:N"| PEND
+  MEM --&gt;|"userId"| USER
+  CONVS --&gt; CONV
+  CONVS --&gt; MEM
+  CONVS --&gt; GRP
+  MSGS --&gt; MSG
+  MSGS --&gt; ATT
+  MSGS --&gt; PEND
+  USERS --&gt; USER
+  RIDES --&gt; CONV
+  RIDES --&gt; MEM
+  RIDES --&gt; GRP
+  EV --&gt; MSG
+  CONV --&gt; T
+  MEM --&gt; R
+  ATT --&gt; A
+  MSGS --&gt; L
+  CONV --&gt; X
+
+  class CONV,MSG aggregate
+  class MEM,GRP,ATT,PEND,USER value
+  class CONVS,MSGS,USERS,RIDES,EV service
+  class T,R,A,L,X enum
+
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style chat fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">05</span>
+      <h2>C4 Nível 4 — Domínio de Pagamento e Repasse</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Dominio-Pagamento-Repasse.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph pagavel["Contrato pagável"]
+    PAY["«aggregate»&lt;br/&gt;Payable (interface)&lt;br/&gt;paymentIntentId · paymentStatus&lt;br/&gt;paidAmountCents · paidAt&lt;br/&gt;couponId · discountCents"]
+    RP["«aggregate»&lt;br/&gt;RidePassenger&lt;br/&gt;implementa Payable"]
+    DEL["«aggregate»&lt;br/&gt;Delivery&lt;br/&gt;implementa Payable"]
+  end
+
+  subgraph cupom["Cupons e recompensas"]
+    COUP["«value object»&lt;br/&gt;Coupon&lt;br/&gt;id · userSub · code&lt;br/&gt;title · description&lt;br/&gt;discountCents · source&lt;br/&gt;expiresAt · usedAt"]
+    PROG["«value object»&lt;br/&gt;RewardProgress&lt;br/&gt;userSub · points&lt;br/&gt;completed · updatedAt"]
+    CRED["«value object»&lt;br/&gt;RewardAdCredit&lt;br/&gt;transactionId · userSub&lt;br/&gt;adKind · points"]
+  end
+
+  subgraph repasse["Repasse"]
+    PAYOUT["«value object»&lt;br/&gt;DriverPayout&lt;br/&gt;id · driverSub&lt;br/&gt;amountCents · itemCount&lt;br/&gt;pixKey · note · paidBy · paidAt"]
+    PIX["«value object»&lt;br/&gt;DriverPixKey&lt;br/&gt;driverSub · pixKey"]
+    ITEM["«value object»&lt;br/&gt;PayoutItem&lt;br/&gt;ride passenger ou delivery&lt;br/&gt;paidCents · feeCents&lt;br/&gt;driverCents"]
+    AUD["«value object»&lt;br/&gt;AuditLog&lt;br/&gt;entityType · entityId&lt;br/&gt;action · actorSub · details"]
+  end
+
+  subgraph enums["Estados e regras"]
+    PS["«enumeration»&lt;br/&gt;PaymentStatus&lt;br/&gt;NOT_REQUIRED · UNPAID&lt;br/&gt;PROCESSING · PAID · REFUNDED"]
+    CL["«enumeration»&lt;br/&gt;Coupon.source&lt;br/&gt;WELCOME · ADS · ADMIN"]
+    PM["«enumeration»&lt;br/&gt;PayoutMath&lt;br/&gt;fee = paid × percentual&lt;br/&gt;driver = paid - fee"]
+  end
+
+  subgraph servicos["Serviços"]
+    PAYS["«service»&lt;br/&gt;PaymentService"]
+    RIDEP["«service»&lt;br/&gt;RidePaymentService"]
+    DELP["«service»&lt;br/&gt;DeliveryPaymentService"]
+    STR["«service»&lt;br/&gt;StripeService&lt;br/&gt;StripePaymentGatewayImpl&lt;br/&gt;StripeRefundGatewayImpl"]
+    REF["«service»&lt;br/&gt;RideRefundService&lt;br/&gt;+ DeliveryRefunds"]
+    CS["«service»&lt;br/&gt;CouponService"]
+    RWS["«service»&lt;br/&gt;RewardsService&lt;br/&gt;+ AdMobVerifier"]
+    DPS["«service»&lt;br/&gt;DriverPayoutService"]
+    AUDIT["«service»&lt;br/&gt;AuditLogService"]
+  end
+
+  RP --&gt; PAY
+  DEL --&gt; PAY
+  PAY --&gt; PS
+  COUP --&gt; CL
+  RIDEP --&gt; PAYS
+  DELP --&gt; PAYS
+  PAYS --&gt; STR
+  PAYS --&gt; CS
+  RIDEP --&gt; REF
+  DELP --&gt; REF
+  REF --&gt; STR
+  REF --&gt; AUDIT
+  CS --&gt; COUP
+  RWS --&gt; COUP
+  RWS --&gt; PROG
+  RWS --&gt; CRED
+  DPS --&gt; PAYOUT
+  DPS --&gt; PIX
+  DPS --&gt; ITEM
+  DPS --&gt; PM
+  DPS --&gt; AUDIT
+  PAYOUT --&gt; ITEM
+  ITEM --&gt; RP
+  ITEM --&gt; DEL
+  RP --&gt; COUP
+  DEL --&gt; COUP
+
+  class PAY,RP,DEL aggregate
+  class COUP,PROG,CRED,PAYOUT,PIX,ITEM,AUD value
+  class PS,CL,PM enum
+  class PAYS,RIDEP,DELP,STR,REF,CS,RWS,DPS,AUDIT service
+
+  style enums fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style servicos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">06</span>
+      <h2>C4 Nível 4 — Banco: Caronas e Dinheiro</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Caronas-Dinheiro.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">erDiagram
+  VEHICLES ||--o{ RIDES : "vehicle_id lógico"
+  RIDES ||--o{ RIDE_PASSENGERS : "ride_id"
+  RIDE_PASSENGERS ||--o{ BAGGAGE : "ride_passenger_id"
+  DRIVER_PAYOUTS ||--o{ RIDE_PASSENGERS : "payout_id"
+  COUPONS ||--o{ RIDE_PASSENGERS : "coupon_id"
+  RIDES ||--o{ NOTIFICATIONS : "ride_id lógico"
+  RIDES ||--o{ RIDE_INTENTS : "match lógico"
+
+  VEHICLES {
+    uuid id PK
+    varchar owner_sub
+    varchar plate UK
+    varchar type
+    varchar model
+    int passenger_seats
+    int cargo_volume_liters
+    boolean active
+  }
+  RIDES {
+    uuid id PK
+    varchar ride_type
+    varchar driver_sub
+    uuid vehicle_id
+    varchar origin_city
+    varchar destination_city
+    timestamp departure_date
+    numeric price_per_passenger
+    int total_seats
+    int available_seats
+    varchar status
+    numeric platform_fee_percent
+    geography route
+    timestamptz started_at
+    timestamptz completed_at
+  }
+  RIDE_PASSENGERS {
+    uuid id PK
+    uuid ride_id FK
+    varchar passenger_sub
+    varchar status
+    numeric price
+    varchar payment_status
+    varchar payment_intent_id
+    uuid coupon_id FK
+    bigint discount_cents
+    uuid payout_id FK
+    timestamptz cancelled_at
+  }
+  BAGGAGE {
+    uuid id PK
+    uuid ride_passenger_id FK
+    varchar type
+    int quantity
+    numeric weight_kg
+    int length_cm
+    int width_cm
+    int height_cm
+    boolean pending_approval
+  }
+  RIDE_INTENTS {
+    uuid id PK
+    varchar user_sub
+    varchar type
+    varchar mode
+    varchar status
+    geography origin_location
+    geography destination_location
+    timestamptz expires_at
+  }
+  NOTIFICATIONS {
+    uuid id PK
+    varchar recipient_sub
+    uuid ride_id
+    varchar audience
+    varchar kind
+    uuid reference_id
+    varchar message
+    timestamptz read_at
+  }
+  AUDIT_LOG {
+    uuid id PK
+    varchar entity_type
+    uuid entity_id
+    varchar action
+    varchar actor_sub
+    text details
+    timestamptz created_at
+  }
+  DRIVER_PAYOUTS {
+    uuid id PK
+    varchar driver_sub
+    bigint amount_cents
+    int item_count
+    varchar pix_key
+    varchar paid_by
+    timestamptz paid_at
+  }
+  DRIVER_PIX_KEYS {
+    varchar driver_sub PK
+    varchar pix_key
+    timestamptz updated_at
+  }
+  COUPONS {
+    uuid id PK
+    varchar user_sub
+    varchar code UK
+    bigint discount_cents
+    varchar source
+    timestamptz expires_at
+    timestamptz used_at
+  }
+  REWARD_PROGRESS {
+    varchar user_sub PK
+    int points
+    boolean completed
+    timestamptz updated_at
+  }
+  REWARD_AD_CREDITS {
+    varchar transaction_id PK
+    varchar user_sub
+    varchar ad_kind
+    int points
+  }
+  PUSH_DEVICES {
+    varchar token PK
+    varchar user_sub
+    varchar platform
+    timestamptz updated_at
+  }</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">07</span>
+      <h2>C4 Nível 4 — Banco: Entregas e Usuários</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Banco-Relacoes-Entregas-Usuarios.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">erDiagram
+  COMPANIES ||--o{ COMPANY_MEMBERS : "company_id"
+  COMPANIES ||--o{ DELIVERIES : "company_id"
+  COMPANIES ||--o{ FREIGHT_REQUESTS : "company_id"
+  COMPANIES ||--o{ BOARD_REQUESTS : "company_id"
+  RIDES ||--o{ DELIVERIES : "ride_id"
+  RIDES ||--o{ RIDE_PASSENGERS : "ride_id"
+  FREIGHT_REQUESTS ||--o{ FREIGHT_OFFERS : "request_id"
+  FREIGHT_REQUESTS ||--o| RIDES : "ride_id"
+  FREIGHT_REQUESTS ||--o| DELIVERIES : "delivery_id"
+  BOARD_REQUESTS ||--o{ BOARD_OFFERS : "request_id"
+  BOARD_REQUESTS ||--o| RIDES : "ride_id"
+  BOARD_REQUESTS ||--o| RIDE_PASSENGERS : "booking_id"
+  BOARD_REQUESTS ||--o| DELIVERIES : "delivery_id"
+
+  COMPANIES {
+    uuid id PK
+    varchar cnpj UK
+    varchar legal_name
+    varchar trade_name
+    varchar kind
+    varchar registration_status
+    varchar city
+    varchar state
+    timestamptz verified_at
+  }
+  COMPANY_MEMBERS {
+    uuid id PK
+    uuid company_id FK
+    varchar user_sub
+    varchar email
+    varchar display_name
+    varchar role
+    varchar status
+    timestamptz joined_at
+  }
+  USER_BUSINESS_PROFILES {
+    varchar sub PK
+    varchar phone
+    varchar photo_url
+    timestamptz update_at
+  }
+  DRIVER_APPLICATIONS {
+    uuid id PK
+    varchar sub
+    varchar status
+    varchar account_name
+    varchar image_key
+    varchar cpf
+    varchar registro
+    varchar categoria
+    date validade
+    int ocr_code
+    int validation_code
+  }
+  DELIVERIES {
+    uuid id PK
+    uuid ride_id FK
+    varchar sender_sub
+    uuid company_id FK
+    varchar status
+    varchar package_size
+    numeric weight_kg
+    varchar pickup_code
+    varchar delivery_keyword
+    varchar payment_status
+    uuid coupon_id FK
+    uuid payout_id FK
+  }
+  FREIGHT_REQUESTS {
+    uuid id PK
+    uuid company_id FK
+    varchar created_by_sub
+    varchar target_driver_sub
+    varchar status
+    varchar origin_city
+    varchar destination_city
+    timestamp desired_date
+    numeric offered_price
+    uuid ride_id FK
+    uuid delivery_id FK
+  }
+  FREIGHT_OFFERS {
+    uuid id PK
+    uuid request_id FK
+    varchar driver_sub
+    uuid vehicle_id
+    numeric price
+    varchar status
+  }
+  BOARD_REQUESTS {
+    uuid id PK
+    varchar kind
+    varchar requester_sub
+    uuid company_id FK
+    varchar status
+    varchar origin_city
+    varchar destination_city
+    timestamp desired_at
+    uuid ride_id FK
+    uuid booking_id FK
+    uuid delivery_id FK
+  }
+  BOARD_OFFERS {
+    uuid id PK
+    uuid request_id FK
+    varchar driver_sub
+    numeric price
+    uuid ride_id FK
+    uuid vehicle_id
+    varchar status
+  }
+  RIDES {
+    uuid id PK
+    varchar driver_sub
+    varchar status
+    int available_seats
+  }
+  RIDE_PASSENGERS {
+    uuid id PK
+    uuid ride_id FK
+    varchar passenger_sub
+    varchar status
+  }</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Estados-Carona-Pagamento">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">08</span>
+      <h2>C4 Nível 4 — Estados de Carona e Pagamento</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Carona-Pagamento.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph carona["RideStatus"]
+    R0(["«state»&lt;br/&gt;PLANNED"])
+    R1(["«state»&lt;br/&gt;IN_PROGRESS"])
+    R2(["«final state»&lt;br/&gt;COMPLETED"])
+    R3(["«failure»&lt;br/&gt;CANCELLED"])
+    R0 --&gt;|"iniciar até 1 h antes"| R1
+    R0 --&gt;|"scheduler no horário"| R1
+    R1 --&gt;|"finalizar"| R2
+    R0 --&gt;|"cancelar"| R3
+  end
+
+  subgraph reserva["RidePassengerStatus"]
+    B0(["«state»&lt;br/&gt;PENDING"])
+    B1(["«state»&lt;br/&gt;CONFIRMED"])
+    B2(["«final state»&lt;br/&gt;COMPLETED"])
+    B3(["«failure»&lt;br/&gt;CANCELLED"])
+    B0 --&gt;|"aceite do motorista"| B1
+    B0 --&gt;|"recusa / encerrar reservas"| B3
+    B1 --&gt;|"fim da viagem"| B2
+    B1 --&gt;|"cancelamento + estorno"| B3
+  end
+
+  subgraph pagamento["PaymentStatus"]
+    P0(["«state»&lt;br/&gt;UNPAID"])
+    P1(["«state»&lt;br/&gt;PROCESSING"])
+    P2(["«final state»&lt;br/&gt;PAID"])
+    P3(["«failure»&lt;br/&gt;REFUNDED"])
+    PN(["«note»&lt;br/&gt;NOT_REQUIRED"])
+    P0 --&gt;|"Pix gerado"| P1
+    P0 --&gt;|"cartão confirmado"| P2
+    P1 --&gt;|"Pix pago"| P2
+    P2 --&gt;|"cancelou depois de pagar"| P3
+  end
+
+  subgraph guardas["Guardas de negócio"]
+    G1["«note»&lt;br/&gt;lock pessimista na carona&lt;br/&gt;1 vaga por vez"]
+    G2["«note»&lt;br/&gt;preço e pagamento no servidor&lt;br/&gt;app nunca informa valor"]
+    G3["«note»&lt;br/&gt;cupom só consome no PAID&lt;br/&gt;volta no REFUNDED"]
+    G4["«note»&lt;br/&gt;carona gratuita não chama Stripe"]
+  end
+
+  R0 -.-&gt;|"aceite exige PLANNED"| B1
+  B1 -.-&gt;|"pagamento só em CONFIRMED"| P0
+  B2 -.-&gt;|"gera saldo de repasse"| P2
+  B3 -.-&gt;|"dispara estorno"| P3
+  G1 -.-&gt; B1
+  G2 -.-&gt; P0
+  G3 -.-&gt; P2
+  G4 -.-&gt; P0
+
+  class R0,R1,B0,B1,P0,P1 state
+  class R2,B2,P2 final
+  class R3,B3,P3 bad
+  class PN note
+  class G1,G2,G3,G4 note</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">09</span>
+      <h2>C4 Nível 4 — Estados de Encomenda, Mural e Frete</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Encomenda-Mural-Frete.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph encomenda["DeliveryStatus"]
+    D0(["«state»&lt;br/&gt;PENDING"])
+    D1(["«state»&lt;br/&gt;CONFIRMED"])
+    D2(["«state»&lt;br/&gt;IN_TRANSIT"])
+    D3(["«final state»&lt;br/&gt;DELIVERED"])
+    D4(["«failure»&lt;br/&gt;CANCELLED"])
+    D0 --&gt;|"motorista aceita"| D1
+    D0 --&gt;|"recusa / cancelamento"| D4
+    D1 --&gt;|"coleta com código de 4 dígitos"| D2
+    D1 --&gt;|"cancelamento + estorno"| D4
+    D2 --&gt;|"entrega com palavra-chave"| D3
+  end
+
+  subgraph mural["BoardStatus"]
+    M0(["«state»&lt;br/&gt;OPEN"])
+    M1(["«final state»&lt;br/&gt;ACCEPTED"])
+    M2(["«failure»&lt;br/&gt;CANCELLED"])
+    M3(["«note»&lt;br/&gt;EXPIRED"])
+    M0 --&gt;|"dono escolhe oferta"| M1
+    M0 --&gt;|"dono retira"| M2
+    M0 --&gt;|"desiredAt vencido"| M3
+  end
+
+  subgraph frete["FreightStatus"]
+    F0(["«state»&lt;br/&gt;OPEN"])
+    F1(["«final state»&lt;br/&gt;ACCEPTED"])
+    F2(["«failure»&lt;br/&gt;DECLINED"])
+    F3(["«failure»&lt;br/&gt;CANCELLED"])
+    F0 --&gt;|"empresa escolhe oferta"| F1
+    F0 --&gt;|"motorista aceita frete direto"| F1
+    F0 --&gt;|"motorista recusa frete direto"| F2
+    F0 --&gt;|"empresa cancela"| F3
+  end
+
+  subgraph ofertas["OfferStatus / BoardOfferStatus"]
+    O0(["«state»&lt;br/&gt;PENDING"])
+    O1(["«final state»&lt;br/&gt;ACCEPTED"])
+    O2(["«failure»&lt;br/&gt;DECLINED"])
+    O3(["«failure»&lt;br/&gt;WITHDRAWN"])
+    O0 --&gt;|"escolhida"| O1
+    O0 --&gt;|"outra venceu"| O2
+    O0 --&gt;|"motorista retira"| O3
+  end
+
+  subgraph guardas["Guardas de negócio"]
+    G1["«note»&lt;br/&gt;aceite confere peso, volume e vaga"]
+    G2["«note»&lt;br/&gt;coleta errada grava tentativa&lt;br/&gt;máximo 5"]
+    G3["«note»&lt;br/&gt;mural só para desiredAt &gt; 1 h"]
+    G4["«note»&lt;br/&gt;frete fechado cria viagem exclusiva&lt;br/&gt;e encomenda já confirmada"]
+  end
+
+  D1 -.-&gt;|"paga após CONFIRMED"| PAY["«note»&lt;br/&gt;PaymentStatus"]
+  M1 -.-&gt;|"vira reserva ou encomenda"| D1
+  F1 -.-&gt;|"vira viagem + encomenda"| D1
+  G1 -.-&gt; D1
+  G2 -.-&gt; D2
+  G3 -.-&gt; M0
+  G4 -.-&gt; F1
+
+  class D0,D1,D2,M0,F0,O0 state
+  class D3,M1,F1,O1 final
+  class D4,M2,F2,F3,O2,O3 bad
+  class M3 note
+  class PAY note
+  class G1,G2,G3,G4 note
+
+  style mural fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style frete fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">10</span>
+      <h2>C4 Nível 4 — Estados de Usuário, CNH e Empresa</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/04-codigo/C4-Nivel-4-Codigo-Estados-Usuario-CNH-Empresa.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef aggregate fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef entity fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef value fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef enum fill:#D6E6F5,color:#000000,stroke:#7FA6C9,stroke-width:1px;
+  classDef service fill:#B7D7A8,color:#000000,stroke:#6F9F5B,stroke-width:1px;
+  classDef repo fill:#F2C6A0,color:#000000,stroke:#B87B45,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef state fill:#DDEBF7,color:#000000,stroke:#5B9BD5,stroke-width:2px;
+  classDef final fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef bad fill:#FFC7CE,color:#000000,stroke:#C00000,stroke-width:2px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph cnh["DriverApplicationStatus"]
+    C0(["«state»&lt;br/&gt;PROCESSING"])
+    C1(["«final state»&lt;br/&gt;APPROVED"])
+    C2(["«failure»&lt;br/&gt;REJECTED"])
+    C3(["«failure»&lt;br/&gt;ERROR"])
+    C0 --&gt;|"OCR + regras OK"| C1
+    C0 --&gt;|"dados não conferem"| C2
+    C0 --&gt;|"falha técnica"| C3
+    C2 --&gt;|"reenviar"| C0
+    C3 --&gt;|"reenviar"| C0
+  end
+
+  subgraph membro["MemberStatus"]
+    M0(["«state»&lt;br/&gt;INVITED"])
+    M1(["«final state»&lt;br/&gt;ACTIVE"])
+    M2(["«failure»&lt;br/&gt;DECLINED"])
+    M3(["«failure»&lt;br/&gt;REMOVED"])
+    M0 --&gt;|"aceita convite"| M1
+    M0 --&gt;|"recusa"| M2
+    M1 --&gt;|"dono remove / sai"| M3
+  end
+
+  subgraph conta["Capacidades da conta"]
+    P["«note»&lt;br/&gt;PASSENGER&lt;br/&gt;role padrão"]
+    D["«final state»&lt;br/&gt;DRIVER&lt;br/&gt;exige CNH aprovada"]
+    PF["«note»&lt;br/&gt;PF"]
+    PJ["«note»&lt;br/&gt;PJ"]
+    P --&gt;|"CNH aprovada adiciona"| D
+    PF &lt;--&gt;|"tipo exclusivo"| PJ
+  end
+
+  subgraph intencao["RideIntentStatus"]
+    I0(["«state»&lt;br/&gt;ACTIVE"])
+    I1(["«state»&lt;br/&gt;MATCHED"])
+    I2(["«failure»&lt;br/&gt;CANCELLED"])
+    I3(["«failure»&lt;br/&gt;EXPIRED"])
+    I0 --&gt;|"encontrou carona"| I1
+    I0 --&gt;|"usuário cancela"| I2
+    I0 --&gt;|"30/60 min sem match"| I3
+  end
+
+  subgraph guardas["Guardas de negócio"]
+    G1["«note»&lt;br/&gt;DRIVER nunca remove PASSENGER"]
+    G2["«note»&lt;br/&gt;foto da CNH apagada na decisão"]
+    G3["«note»&lt;br/&gt;OWNER não sai da empresa"]
+    G4["«note»&lt;br/&gt;só e-mail verificado aceita convite"]
+  end
+
+  C1 -.-&gt;|"grantVerifiedDriver"| D
+  G1 -.-&gt; D
+  G2 -.-&gt; C1
+  G3 -.-&gt; M1
+  G4 -.-&gt; M0
+
+  class C0,M0,I0 state
+  class C1,M1,D final
+  class C2,C3,M2,M3,I2,I3 bad
+  class P,PF,PJ note
+  class G1,G2,G3,G4 note
+
+  style intencao fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style cnh fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563</pre>
+  </div>
+</section>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026 · 10 diagramas.</footer>
+</body>
+</html>

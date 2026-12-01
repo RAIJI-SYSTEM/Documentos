@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nível 2 — Containers — completo · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:10px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .levels { display:flex; gap:6px; flex-wrap:wrap; }
+    .levels a { font-size:.78rem; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+    .levels a.current { background:#0b5cad; color:#fff; border-color:#0b5cad; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    .hero { background:linear-gradient(135deg,#083b66,#0b5cad); color:#fff; border-radius:16px; padding:28px; margin-bottom:24px; }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.5rem,2.8vw,2.2rem); }
+    .hero p { margin:0; color:#d8e8fb; max-width:900px; }
+    .toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:26px; }
+    .toc h2 { margin:0 0 8px; font-size:.95rem; }
+    .toc ol { margin:0; padding-left:22px; columns:2; column-gap:34px; }
+    .toc li { margin:4px 0; break-inside:avoid; }
+    .toc a { color:var(--accent); text-decoration:none; font-size:.9rem; }
+    .diagram-block { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 22px; margin:0 0 22px; box-shadow:0 2px 10px rgba(20,40,80,.04); break-inside:avoid; }
+    .diagram-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+    .diagram-head h2 { margin:4px 0 0; font-size:1.05rem; }
+    .badge { display:inline-block; background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:700; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; font-size:.8rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .diagram { overflow:auto; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; }
+    pre.mermaid svg { max-width:100% !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.84rem; }
+    @media print {
+      header, .toc, footer, .links { display:none; }
+      body { background:#fff; }
+      main { max-width:none; padding:0; }
+      .hero { background:#fff; color:#000; padding:0 0 12px; }
+      .hero p { color:#333; }
+      .diagram-block { border:0; box-shadow:none; padding:0; margin:0 0 18px; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="../01-Documentos/Modelo-C4-Mermaid/index.html">← Índice</a>
+    <nav class="levels"><a href="C4-Nivel-1-Contexto-Completo.html">Nível 1 — Contexto</a><a href="C4-Nivel-2-Containers-Completo.html" class="current">Nível 2 — Containers</a><a href="C4-Nivel-3-Componentes-Completo.html">Nível 3 — Componentes</a><a href="C4-Nivel-4-Codigo-Completo.html">Nível 4 — Código</a><a href="C4-Dinamicas-Completo.html">Dinâmicas</a><a href="C4-Implantacao-Completo.html">Implantação</a></nav>
+    <a href="../01-Documentos/Modelo-C4-Mermaid/todos.html">Ver todos</a>
+  </div></header>
+  <main>
+    <div class="hero">
+      <h1>Nível 2 — Containers — documento completo</h1>
+      <p>Containers de aplicação, dados e eventos. Este documento reúne os 2 diagramas do nível, na ordem do modelo.</p>
+    </div>
+    <div class="toc">
+      <h2>Neste documento</h2>
+      <ol><li><a href="#C4-Nivel-2-Containers-Aplicacao">C4 Nível 2 — Containers de Aplicação</a></li><li><a href="#C4-Nivel-2-Containers-Dados-Eventos">C4 Nível 2 — Containers de Dados e Eventos</a></li></ol>
+    </div>
+    <section class="diagram-block" id="C4-Nivel-2-Containers-Aplicacao">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">01</span>
+      <h2>C4 Nível 2 — Containers de Aplicação</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/02-containers/C4-Nivel-2-Containers-Aplicacao.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/02-containers/C4-Nivel-2-Containers-Aplicacao.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/02-containers/C4-Nivel-2-Containers-Aplicacao.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#0B4884,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph clientes["Clientes"]
+    WEB["«container»&lt;br/&gt;Navegador / PWA&lt;br/&gt;Next.js client · HTTPS"]
+    AND["«container»&lt;br/&gt;App Android&lt;br/&gt;Capacitor 8 · WebView e plugins"]
+  end
+
+  subgraph borda["Borda"]
+    KONG["«container»&lt;br/&gt;Kong 3.7&lt;br/&gt;DB-less · porta 8000"]
+  end
+
+  subgraph nucleo["Núcleo da plataforma"]
+    FRONT["«container»&lt;br/&gt;FRONT-PWA&lt;br/&gt;Next.js 16.3.8 + BFF&lt;br/&gt;porta 3000"]
+    MON["«container»&lt;br/&gt;Monolito&lt;br/&gt;Spring Boot 3.5 · Java 21&lt;br/&gt;porta 8080 interna"]
+    CHAT["«container»&lt;br/&gt;Chat&lt;br/&gt;Bun + Fastify 5&lt;br/&gt;porta 3000 interna"]
+    KC["«container»&lt;br/&gt;Keycloak 26.0.5&lt;br/&gt;OIDC · porta 8080 interna"]
+    LIS["«container»&lt;br/&gt;Plugin raiji-rabbitmq&lt;br/&gt;listener de eventos"]
+  end
+
+  WEB --&gt;|"HTTPS"| FRONT
+  AND --&gt;|"HTTP(S) na LAN ou API"| FRONT
+  WEB --&gt;|"páginas de login OIDC"| KONG
+  AND --&gt;|"Custom Tab do login"| KONG
+  FRONT --&gt;|"BFF server-side"| KONG
+
+  KONG --&gt;|"/api + JWT"| MON
+  KONG --&gt;|"/chat + JWT e CORS"| CHAT
+  KONG --&gt;|"/realms /resources /js"| KC
+
+  MON --&gt;|"JWKS e Admin API"| KC
+  CHAT --&gt;|"JWKS"| KC
+  KC --&gt;|"eventos de usuário"| LIS
+
+  style clientes fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style borda fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style nucleo fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+
+  class WEB,AND container
+  class KONG container
+  class FRONT,MON,CHAT,KC,LIS container</pre>
+  </div>
+</section><section class="diagram-block" id="C4-Nivel-2-Containers-Dados-Eventos">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">02</span>
+      <h2>C4 Nível 2 — Containers de Dados e Eventos</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/02-containers/C4-Nivel-2-Containers-Dados-Eventos.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/02-containers/C4-Nivel-2-Containers-Dados-Eventos.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/02-containers/C4-Nivel-2-Containers-Dados-Eventos.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#0B4884,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph donos["Donos dos dados"]
+    KC["«container»&lt;br/&gt;Keycloak&lt;br/&gt;identidade, roles e sessões"]
+    MON["«container»&lt;br/&gt;Monolito&lt;br/&gt;regras de negócio"]
+    CHAT["«container»&lt;br/&gt;Chat&lt;br/&gt;conversas e mensagens"]
+  end
+
+  subgraph postgres["PostgreSQL 17 + PostGIS"]
+    APP[("«database»&lt;br/&gt;raiji_app&lt;br/&gt;22 tabelas&lt;br/&gt;vehicles · user_business_profiles&lt;br/&gt;driver_applications · companies · company_members&lt;br/&gt;rides · ride_passengers · baggage · ride_intents&lt;br/&gt;notifications · audit_log · deliveries&lt;br/&gt;freight_requests · freight_offers&lt;br/&gt;board_requests · board_offers&lt;br/&gt;driver_payouts · driver_pix_keys&lt;br/&gt;push_devices · coupons&lt;br/&gt;reward_progress · reward_ad_credits")]
+    KCDB[("«database»&lt;br/&gt;raiji_keycloak&lt;br/&gt;realm raiji")]
+  end
+
+  subgraph mongo["MongoDB 8 · banco raiji"]
+    MGO[("«database»&lt;br/&gt;users · conversations&lt;br/&gt;conversationmembers · groups&lt;br/&gt;messages · pendingattachments")]
+  end
+
+  subgraph rabbit["RabbitMQ 4"]
+    UEX["«queue»&lt;br/&gt;exchange raiji.users&lt;br/&gt;topic"]
+    REX["«queue»&lt;br/&gt;exchange raiji.rides&lt;br/&gt;topic"]
+    CEX["«queue»&lt;br/&gt;exchange raiji.chat&lt;br/&gt;topic"]
+    UQ["«queue»&lt;br/&gt;fila chat.user-events&lt;br/&gt;DLQ própria"]
+    RQ["«queue»&lt;br/&gt;fila chat.ride-events&lt;br/&gt;DLQ própria"]
+    MQ["«queue»&lt;br/&gt;fila monolith.chat-messages"]
+  end
+
+  subgraph s3["S3 / RustFS"]
+    MEDIA[("«database»&lt;br/&gt;bucket raiji-media&lt;br/&gt;mídia do chat · TTL 24 h")]
+    DOCS[("«database»&lt;br/&gt;bucket raiji-driver-docs&lt;br/&gt;foto da CNH · apagada na decisão")]
+  end
+
+  KC --&gt;|"JDBC"| KCDB
+  MON --&gt;|"JDBC e Flyway V1–V27"| APP
+  CHAT --&gt;|"Mongoose"| MGO
+
+  KC --&gt;|"user.created / user.deleted"| UEX
+  UEX --&gt; UQ --&gt; CHAT
+  MON --&gt;|"ride.synced"| REX
+  REX --&gt; RQ --&gt; CHAT
+  CHAT --&gt;|"message.created"| CEX
+  CEX --&gt; MQ --&gt; MON
+
+  MON --&gt;|"S3 API"| DOCS
+  CHAT --&gt;|"S3 API e links pré-assinados"| MEDIA
+
+  style donos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style postgres fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style mongo fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style rabbit fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style s3 fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+
+  class KC,MON,CHAT container
+  class APP,KCDB,MGO,MEDIA,DOCS store
+  class UEX,REX,CEX,UQ,RQ,MQ queue</pre>
+  </div>
+</section>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026 · 2 diagramas.</footer>
+</body>
+</html>

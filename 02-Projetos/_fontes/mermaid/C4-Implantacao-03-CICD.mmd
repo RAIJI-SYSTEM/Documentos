@@ -1,4 +1,0 @@
-flowchart LR
-  P[Push] --> CI["CI<br/>testes + JaCoCo"] --> B[Build + ECR] --> D[Deploy EC2] --> S[Smoke]
-  S -->|OK| R[Release]
-  S -->|falha| RB[Rollback]

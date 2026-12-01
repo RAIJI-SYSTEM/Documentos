@@ -1,0 +1,92 @@
+C4Component
+  title Componentes — visão consolidada de todos os containers
+
+  Container_Boundary(front, "FRONT-PWA + BFF") {
+    Component(f_pages, "Páginas", "Next.js", "45 páginas do App Router")
+    Component(f_features, "Features", "React", "ride, delivery, board, chat, payment, rewards")
+    Component(f_services, "Serviços", "TypeScript", "backend, chat, auth, mapbox, uploads")
+    Component(f_bff, "BFF", "Next.js", "rotas /api/raiji, /api/chat e /api/auth")
+  }
+
+  Container_Boundary(kong, "Kong") {
+    Component(k_routes, "Rotas", "Kong", "/api, /chat, /realms, /raiji-media")
+    Component(k_plugins, "Plugins", "Kong", "JWT, CORS e preserve_host")
+  }
+
+  Container_Boundary(mono, "Monólito Spring Boot") {
+    Component(m_app, "raiji-app", "Spring Boot", "bootstrap e API")
+    Component(m_common, "raiji-common", "Maven", "entidades, enums e eventos")
+    Component(m_security, "raiji-security", "Maven", "JWT, roles e CORS")
+    Component(m_users, "raiji-users", "Maven", "perfil, veículos, CNH e empresas")
+    Component(m_rides, "raiji-rides", "Maven", "caronas, reservas, pagamentos e repasses")
+    Component(m_deliv, "raiji-deliveries", "Maven", "encomendas, mural e frete")
+  }
+
+  Container_Boundary(chat, "Chat") {
+    Component(c_auth, "auth", "Fastify", "JWKS e chat-admin")
+    Component(c_users, "users", "Fastify", "ciclo do usuário")
+    Component(c_conv, "conversations", "Fastify", "diretas, membros e leitura")
+    Component(c_groups, "groups", "Fastify", "grupos e grupos de carona")
+    Component(c_msgs, "messages", "Fastify", "mensagens e anexos")
+    Component(c_events, "rabbitmq", "Fastify", "raiji.users, raiji.rides e raiji.chat")
+  }
+
+  Container_Boundary(kc, "Keycloak") {
+    Component(kc_realm, "Realm raiji", "Keycloak", "roles, clients e eventos")
+    Component(kc_listener, "Listener", "Java", "publica eventos de usuário")
+  }
+
+  ContainerDb(pg, "PostgreSQL + PostGIS", "Postgres 17", "raiji_app e raiji_keycloak")
+  ContainerDb(mongo, "MongoDB", "MongoDB 8", "conversas, mensagens e anexos")
+  ContainerDb(s3, "S3 / RustFS", "Object storage", "mídia e documentos")
+  ContainerQueue(rmq, "RabbitMQ", "AMQP", "exchanges e filas")
+
+  System_Ext(stripe, "Stripe", "Pagamentos e estornos")
+  System_Ext(fcm, "Firebase FCM", "Push")
+  System_Ext(infos, "Infosimples", "OCR e SENATRAN")
+  System_Ext(brasil, "BrasilAPI", "CNPJ")
+  System_Ext(resend, "Resend", "E-mail")
+  System_Ext(admob, "AdMob", "SSV")
+  System_Ext(mapbox, "Mapbox", "Mapas")
+
+  Rel(f_pages, f_features, "usa")
+  Rel(f_features, f_services, "chama")
+  Rel(f_services, f_bff, "HTTP")
+  Rel(f_bff, k_routes, "HTTP")
+  Rel(k_plugins, k_routes, "valida")
+  Rel(k_routes, m_app, "/api")
+  Rel(k_routes, c_auth, "/chat")
+  Rel(k_routes, kc_realm, "/realms")
+
+  Rel(m_app, m_common, "usa")
+  Rel(m_app, m_security, "usa")
+  Rel(m_app, m_users, "usa")
+  Rel(m_app, m_rides, "usa")
+  Rel(m_app, m_deliv, "usa")
+  Rel(m_security, m_common, "usa")
+  Rel(m_users, m_security, "usa")
+  Rel(m_rides, m_users, "usa")
+  Rel(m_deliv, m_rides, "usa")
+
+  Rel(m_app, pg, "JDBC")
+  Rel(m_app, rmq, "AMQP")
+  Rel(m_app, s3, "S3 API")
+  Rel(m_app, kc_realm, "JWKS e Admin API")
+  Rel(m_app, stripe, "cobra")
+  Rel(m_app, fcm, "push")
+  Rel(m_app, infos, "CNH")
+  Rel(m_app, brasil, "CNPJ")
+  Rel(m_app, resend, "e-mail")
+  Rel(m_app, admob, "SSV")
+
+  Rel(c_users, c_conv, "usa")
+  Rel(c_conv, c_groups, "usa")
+  Rel(c_msgs, c_conv, "usa")
+  Rel(c_events, rmq, "AMQP")
+  Rel(c_auth, kc_realm, "JWKS")
+  Rel(c_conv, mongo, "Mongoose")
+  Rel(c_msgs, mongo, "Mongoose")
+  Rel(c_msgs, s3, "S3 API")
+  Rel(kc_realm, kc_listener, "eventos")
+  Rel(kc_listener, rmq, "user.*")
+  Rel(f_services, mapbox, "HTTPS")

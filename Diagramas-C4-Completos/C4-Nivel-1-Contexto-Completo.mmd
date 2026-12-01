@@ -1,0 +1,34 @@
+C4Context
+  title Contexto — Plataforma Raiji
+
+  Person(passageiro, "Passageiro", "PF · PASSENGER")
+  Person(motorista, "Motorista", "DRIVER · CNH verificada")
+  Person(empresa, "Empresa PJ", "PJ · OWNER / MEMBER")
+  Person(admin, "Administrador", "admin · chat-admin")
+
+  System(raiji, "Plataforma Raiji", "Caronas, encomendas, fretes, mural, chat e dinheiro")
+
+  System_Ext(keycloak, "Keycloak 26.0.5", "OIDC, roles, Admin API e eventos")
+  System_Ext(stripe, "Stripe", "PaymentIntent, Refund e webhook")
+  System_Ext(mapbox, "Mapbox", "Geocoding e rotas")
+  System_Ext(fcm, "Firebase FCM", "Push Android")
+  System_Ext(resend, "Resend", "E-mail transacional")
+  System_Ext(infos, "Infosimples", "OCR de CNH e SENATRAN")
+  System_Ext(brasil, "BrasilAPI", "Consulta de CNPJ")
+  System_Ext(admob, "AdMob / AdSense", "Anúncios premiados e SSV")
+  System_Ext(s3, "S3 / RustFS", "Mídia do chat e foto da CNH")
+
+  Rel(passageiro, raiji, "busca, reserva, paga e conversa")
+  Rel(motorista, raiji, "publica, aceita, dirige e recebe")
+  Rel(empresa, raiji, "CNPJ, convites, frete e pagamento")
+  Rel(admin, raiji, "repasses, moderação e Keycloak")
+
+  BiRel(raiji, keycloak, "OIDC, Admin API e eventos")
+  Rel(raiji, stripe, "cobra e estorna")
+  Rel(raiji, mapbox, "rotas e geocoding")
+  Rel(raiji, fcm, "push")
+  Rel(raiji, resend, "e-mail")
+  Rel(raiji, infos, "OCR e SENATRAN")
+  Rel(raiji, brasil, "consulta CNPJ")
+  Rel(raiji, admob, "SSV")
+  Rel(raiji, s3, "links pré-assinados")

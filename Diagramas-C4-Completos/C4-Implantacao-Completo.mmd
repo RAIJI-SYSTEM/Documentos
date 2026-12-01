@@ -1,0 +1,78 @@
+C4Deployment
+  title Implantação — local, AWS, CI/CD e observabilidade
+
+  Deployment_Node(local, "Ambiente local", "Host + Docker Compose") {
+    Container(front_local, "FRONT-PWA", "Next.js", ":3000 no host")
+    Container(kong_local, "Kong", "Kong 3.7", ":8000 público e :8001 local")
+    Container(app_local, "Monolito", "Spring Boot", ":8080 interno")
+    Container(chat_local, "Chat", "Bun + Fastify", ":3000 interno")
+    ContainerDb(pg_local, "PostgreSQL + PostGIS", "Postgres 17", ":5433 → 5432")
+    ContainerDb(mongo_local, "MongoDB", "Mongo 8", "interno")
+    ContainerQueue(rmq_local, "RabbitMQ", "RabbitMQ 4", "painel :15672")
+    ContainerDb(s3_local, "RustFS", "S3 local", ":9010 e :9001")
+  }
+
+  Deployment_Node(aws, "AWS", "EC2 + ECR + S3") {
+    Container(ecr, "ECR raiji-app", "Registry", "env-sha · env-current · env-previous")
+
+    Deployment_Node(ec2, "EC2 dev e homolog", "Docker Compose") {
+      Container(kong_aws, "Kong", "Kong 3.7", ":8000 dev · :9000 homolog")
+      Container(app_aws, "Monolito", "Spring Boot", "interno")
+      Container(chat_aws, "Chat", "Bun + Fastify", "interno")
+      ContainerDb(pg_aws, "PostgreSQL + PostGIS", "Postgres 17", "interno")
+      ContainerDb(mongo_aws, "MongoDB", "Mongo 8", "interno")
+      ContainerQueue(rmq_aws, "RabbitMQ", "RabbitMQ 4", "interno")
+    }
+
+    ContainerDb(s3_aws, "S3", "Object storage", "raiji-media e raiji-driver-docs")
+  }
+
+  Deployment_Node(ci, "GitHub Actions", "CI/CD") {
+    Container(pipeline, "Pipeline", "YAML", "testes, build, push e deploy")
+    Container(guardian, "Guardian", "YAML", "checagem a cada 10 min e rollback")
+  }
+
+  Deployment_Node(obs, "Observabilidade", "Prometheus + Grafana") {
+    Container(prom, "Prometheus", "2.55", ":9090")
+    Container(graf, "Grafana", "11.3", ":3300")
+    Container(probe, "probe-exporter", "Go", ":9101")
+  }
+
+  System_Ext(stripe, "Stripe", "Pagamentos")
+  System_Ext(fcm, "Firebase FCM", "Push")
+  System_Ext(infos, "Infosimples", "CNH")
+  System_Ext(brasil, "BrasilAPI", "CNPJ")
+  System_Ext(resend, "Resend", "E-mail")
+  System_Ext(admob, "AdMob", "SSV")
+
+  Rel(front_local, kong_local, "BFF")
+  Rel(kong_local, app_local, "/api")
+  Rel(kong_local, chat_local, "/chat")
+  Rel(app_local, pg_local, "JDBC")
+  Rel(app_local, rmq_local, "AMQP")
+  Rel(app_local, s3_local, "S3")
+  Rel(chat_local, mongo_local, "Mongoose")
+  Rel(chat_local, rmq_local, "AMQP")
+  Rel(chat_local, s3_local, "S3")
+
+  Rel(pipeline, ecr, "push")
+  Rel(pipeline, kong_aws, "SSH e compose pull")
+  Rel(guardian, ecr, "rollback")
+  Rel(kong_aws, app_aws, "/api")
+  Rel(kong_aws, chat_aws, "/chat")
+  Rel(app_aws, pg_aws, "JDBC")
+  Rel(app_aws, rmq_aws, "AMQP")
+  Rel(app_aws, s3_aws, "S3")
+  Rel(chat_aws, mongo_aws, "Mongoose")
+  Rel(chat_aws, rmq_aws, "AMQP")
+
+  Rel(app_aws, stripe, "cobra")
+  Rel(app_aws, fcm, "push")
+  Rel(app_aws, infos, "CNH")
+  Rel(app_aws, brasil, "CNPJ")
+  Rel(app_aws, resend, "e-mail")
+  Rel(app_aws, admob, "SSV")
+
+  Rel(prom, app_aws, "sondas")
+  Rel(probe, app_aws, "sondas")
+  Rel(graf, prom, "consulta")

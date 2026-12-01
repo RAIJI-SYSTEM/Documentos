@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nível 1 — Contexto — completo · Raiji</title>
+  <script src="mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      securityLevel: "loose",
+      fontFamily: "Trebuchet MS, Verdana, Arial, sans-serif",
+      flowchart: { htmlLabels: true, useMaxWidth: true, curve: "basis" },
+      themeVariables: {
+        primaryColor: "#438DD5",
+        primaryTextColor: "#FFFFFF",
+        primaryBorderColor: "#2E6295",
+        lineColor: "#5E6E85",
+        secondaryColor: "#F5DA81",
+        tertiaryColor: "#FFFFFF",
+        fontSize: "14px"
+      }
+    });
+  </script>
+  <style>
+    :root { --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:"Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height:1.5; }
+    header { position:sticky; top:0; z-index:20; background:rgba(255,255,255,.96); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+    .bar { max-width:1500px; margin:0 auto; padding:10px 22px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+    .bar a { color:var(--accent); text-decoration:none; font-weight:600; }
+    .bar a:hover { text-decoration:underline; }
+    .levels { display:flex; gap:6px; flex-wrap:wrap; }
+    .levels a { font-size:.78rem; padding:5px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; }
+    .levels a.current { background:#0b5cad; color:#fff; border-color:#0b5cad; }
+    main { max-width:1500px; margin:0 auto; padding:28px 22px 60px; }
+    .hero { background:linear-gradient(135deg,#083b66,#0b5cad); color:#fff; border-radius:16px; padding:28px; margin-bottom:24px; }
+    .hero h1 { margin:0 0 6px; font-size:clamp(1.5rem,2.8vw,2.2rem); }
+    .hero p { margin:0; color:#d8e8fb; max-width:900px; }
+    .toc { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 20px; margin-bottom:26px; }
+    .toc h2 { margin:0 0 8px; font-size:.95rem; }
+    .toc ol { margin:0; padding-left:22px; columns:2; column-gap:34px; }
+    .toc li { margin:4px 0; break-inside:avoid; }
+    .toc a { color:var(--accent); text-decoration:none; font-size:.9rem; }
+    .diagram-block { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px 22px; margin:0 0 22px; box-shadow:0 2px 10px rgba(20,40,80,.04); break-inside:avoid; }
+    .diagram-head { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:12px; }
+    .diagram-head h2 { margin:4px 0 0; font-size:1.05rem; }
+    .badge { display:inline-block; background:#e8f1fc; color:#0b4f9c; border:1px solid #c7ddf8; border-radius:999px; padding:2px 9px; font-size:.72rem; font-weight:700; }
+    .links { display:flex; gap:12px; flex-wrap:wrap; font-size:.8rem; }
+    .links a { color:var(--accent); text-decoration:none; }
+    .links a:hover { text-decoration:underline; }
+    .diagram { overflow:auto; }
+    pre.mermaid { margin:0; background:transparent; border:0; text-align:center; }
+    pre.mermaid svg { max-width:100% !important; height:auto; }
+    footer { max-width:1500px; margin:0 auto; padding:0 22px 30px; color:var(--muted); font-size:.84rem; }
+    @media print {
+      header, .toc, footer, .links { display:none; }
+      body { background:#fff; }
+      main { max-width:none; padding:0; }
+      .hero { background:#fff; color:#000; padding:0 0 12px; }
+      .hero p { color:#333; }
+      .diagram-block { border:0; box-shadow:none; padding:0; margin:0 0 18px; page-break-inside:avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><div class="bar">
+    <a href="../01-Documentos/Modelo-C4-Mermaid/index.html">← Índice</a>
+    <nav class="levels"><a href="C4-Nivel-1-Contexto-Completo.html" class="current">Nível 1 — Contexto</a><a href="C4-Nivel-2-Containers-Completo.html">Nível 2 — Containers</a><a href="C4-Nivel-3-Componentes-Completo.html">Nível 3 — Componentes</a><a href="C4-Nivel-4-Codigo-Completo.html">Nível 4 — Código</a><a href="C4-Dinamicas-Completo.html">Dinâmicas</a><a href="C4-Implantacao-Completo.html">Implantação</a></nav>
+    <a href="../01-Documentos/Modelo-C4-Mermaid/todos.html">Ver todos</a>
+  </div></header>
+  <main>
+    <div class="hero">
+      <h1>Nível 1 — Contexto — documento completo</h1>
+      <p>Pessoas, sistemas externos e o sistema Raiji. Este documento reúne os 1 diagramas do nível, na ordem do modelo.</p>
+    </div>
+    <div class="toc">
+      <h2>Neste documento</h2>
+      <ol><li><a href="#C4-Nivel-1-Contexto-Sistema">C4 Nível 1 — Contexto do Sistema</a></li></ol>
+    </div>
+    <section class="diagram-block" id="C4-Nivel-1-Contexto-Sistema">
+  <div class="diagram-head">
+    <div>
+      <span class="badge">01</span>
+      <h2>C4 Nível 1 — Contexto do Sistema</h2>
+    </div>
+    <div class="links">
+      <a href="../01-Documentos/Modelo-C4-Mermaid/01-contexto/C4-Nivel-1-Contexto-Sistema.html">Página individual</a>
+      <a href="../01-Documentos/Modelo-C4-Mermaid/01-contexto/C4-Nivel-1-Contexto-Sistema.mmd" download>.mmd</a>
+      <a href="../01-Documentos/Modelo-C4/01-contexto/C4-Nivel-1-Contexto-Sistema.drawio">draw.io</a>
+    </div>
+  </div>
+  <div class="diagram">
+    <pre class="mermaid">%%{init: {"theme":"base","themeVariables":{"fontFamily":"Trebuchet MS, Verdana, Arial","fontSize":"14px"}}}%%
+flowchart LR
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef system fill:#1168BD,color:#FFFFFF,stroke:#0B4884,stroke-width:2px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:2px;
+  classDef component fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef store fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+  classDef queue fill:#E8A87C,color:#000000,stroke:#B86B3F,stroke-width:1px;
+  classDef external fill:#8C8C8C,color:#FFFFFF,stroke:#5E5E5E,stroke-width:1px;
+  classDef note fill:#FFF2CC,color:#000000,stroke:#D6B656,stroke-width:1px;
+
+  subgraph pessoas["Pessoas"]
+    PASS["«person»&lt;br/&gt;Passageiro&lt;br/&gt;PF · PASSENGER"]
+    DRV["«person»&lt;br/&gt;Motorista&lt;br/&gt;DRIVER · CNH verificada"]
+    EMP["«person»&lt;br/&gt;Empresa PJ&lt;br/&gt;PJ · OWNER / MEMBER"]
+    ADM["«person»&lt;br/&gt;Administrador&lt;br/&gt;admin · chat-admin"]
+  end
+
+  R["«system»&lt;br/&gt;Plataforma Raiji&lt;br/&gt;caronas, encomendas, fretes, mural, chat e dinheiro"]
+
+  subgraph identidade["Identidade e acesso"]
+    KC["«external system»&lt;br/&gt;Keycloak 26.0.5&lt;br/&gt;OIDC · Admin API · eventos de usuário"]
+  end
+  subgraph pagamentos["Pagamentos"]
+    ST["«external system»&lt;br/&gt;Stripe&lt;br/&gt;PaymentIntent · Refund · webhook"]
+  end
+  subgraph mapas["Mapas"]
+    MB["«external system»&lt;br/&gt;Mapbox&lt;br/&gt;geocoding · directions"]
+  end
+  subgraph comunicacao["Comunicação"]
+    FCM["«external system»&lt;br/&gt;Firebase Cloud Messaging&lt;br/&gt;push Android"]
+    RS["«external system»&lt;br/&gt;Resend&lt;br/&gt;e-mail transacional"]
+  end
+  subgraph validacao["Validação cadastral"]
+    IS["«external system»&lt;br/&gt;Infosimples&lt;br/&gt;OCR CNH · SENATRAN"]
+    BA["«external system»&lt;br/&gt;BrasilAPI&lt;br/&gt;consulta CNPJ"]
+  end
+  subgraph midia["Mídia e documentos"]
+    S3["«external system»&lt;br/&gt;AWS S3 / RustFS&lt;br/&gt;raiji-media · raiji-driver-docs"]
+  end
+  subgraph anuncios["Anúncios"]
+    ADMOB["«external system»&lt;br/&gt;AdMob / AdSense&lt;br/&gt;rewarded ads · SSV"]
+  end
+
+  PASS --&gt; R
+  DRV --&gt; R
+  EMP --&gt; R
+  ADM --&gt; R
+
+  R &lt;--&gt;|"OIDC e eventos"| KC
+  R &lt;--&gt;|"pagamentos"| ST
+  R --&gt;|"mapas"| MB
+  R --&gt;|"push"| FCM
+  R --&gt;|"e-mail"| RS
+  R --&gt;|"CNH"| IS
+  R --&gt;|"CNPJ"| BA
+  R --&gt;|"mídia"| S3
+  R &lt;--&gt;|"SSV"| ADMOB
+
+  style pessoas fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style identidade fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style pagamentos fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style mapas fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style comunicacao fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style validacao fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style midia fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+  style anuncios fill:#FFFFFF,fill-opacity:0.35,stroke:#9AA8B8,stroke-width:1.5px,color:#344563
+
+  class PASS,DRV,EMP,ADM person
+  class R system
+  class KC,ST,MB,FCM,RS,IS,BA,S3,ADMOB external</pre>
+  </div>
+</section>
+  </main>
+  <footer>Modelo C4 da plataforma Raiji · estado analisado em 29/11/2026 · 1 diagramas.</footer>
+</body>
+</html>

@@ -1,3 +1,0 @@
-flowchart LR
-  KC["Keycloak<br/>REGISTER / DELETE"] --> L["Listener<br/>raiji-rabbitmq"] --> MQ[[RabbitMQ<br/>raiji.users]] --> CH["Chat<br/>ensure/delete"]
-  CH -. "payload inválido" .-> DLQ[(DLQ)]

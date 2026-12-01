@@ -1,0 +1,93 @@
+C4Container
+  title Containers — visão consolidada
+
+  Person(passageiro, "Passageiro", "PF · PASSENGER")
+  Person(motorista, "Motorista", "DRIVER · CNH verificada")
+  Person(empresa, "Empresa PJ", "PJ · OWNER / MEMBER")
+  Person(admin, "Administrador", "admin · chat-admin")
+
+  System_Boundary(raiji, "Plataforma Raiji") {
+    Container_Boundary(clientes, "Clientes") {
+      Container(web, "Navegador / PWA", "Next.js", "Interface web e PWA")
+      Container(android, "App Android", "Capacitor 8", "App nativo com plugins")
+    }
+
+    Container(kong, "Kong", "API Gateway 3.7", "JWT, CORS e roteamento · :8000")
+    Container(front, "FRONT-PWA + BFF", "Next.js 16", "UI e BFF para monolito, chat e Keycloak")
+
+    Container_Boundary(mono, "Monólito Spring Boot") {
+      Container(mono_app, "raiji-app", "Spring Boot 3.5", "bootstrap, API e MeController")
+      Container(mono_common, "raiji-common", "Maven", "entidades, enums e eventos")
+      Container(mono_security, "raiji-security", "Maven", "JWT, roles e CORS")
+      Container(mono_users, "raiji-users", "Maven", "perfil, veículos, CNH e empresas")
+      Container(mono_rides, "raiji-rides", "Maven", "caronas, reservas, pagamentos e repasses")
+      Container(mono_deliv, "raiji-deliveries", "Maven", "encomendas, mural e frete")
+    }
+
+    Container(chat, "Chat", "Bun + Fastify 5", "conversas, grupos, mensagens e anexos")
+
+    Container_Boundary(kc, "Keycloak 26.0.5") {
+      Container(keycloak, "Keycloak", "OIDC", "identidade, roles e Admin API")
+      Container(listener, "Plugin raiji-rabbitmq", "Java", "eventos de usuário para o RabbitMQ")
+    }
+
+    ContainerDb(pg, "PostgreSQL + PostGIS", "Postgres 17", "raiji_app e raiji_keycloak")
+    ContainerDb(mongo, "MongoDB", "MongoDB 8", "banco raiji do chat")
+    ContainerDb(s3, "S3 / RustFS", "Object storage", "raiji-media e raiji-driver-docs")
+    ContainerQueue(rmq, "RabbitMQ", "AMQP", "raiji.users, raiji.rides e raiji.chat")
+  }
+
+  System_Ext(stripe, "Stripe", "Pagamentos, estornos e webhook")
+  System_Ext(mapbox, "Mapbox", "Geocoding e rotas")
+  System_Ext(fcm, "Firebase FCM", "Push Android")
+  System_Ext(resend, "Resend", "E-mail transacional")
+  System_Ext(infos, "Infosimples", "OCR da CNH e SENATRAN")
+  System_Ext(brasil, "BrasilAPI", "Consulta de CNPJ")
+  System_Ext(admob, "AdMob / AdSense", "Anúncios premiados e SSV")
+
+  Rel(passageiro, web, "usa")
+  Rel(motorista, android, "usa")
+  Rel(empresa, web, "gestão PJ")
+  Rel(admin, web, "administra")
+  Rel(web, front, "HTTPS")
+  Rel(android, front, "HTTP(S) na LAN")
+  Rel(web, kong, "login OIDC")
+  Rel(android, kong, "Custom Tab do login")
+  Rel(front, kong, "BFF server-side")
+  Rel(kong, mono_app, "/api + JWT")
+  Rel(kong, chat, "/chat + JWT")
+  Rel(kong, keycloak, "/realms e /resources")
+  Rel(kong, s3, "/raiji-media")
+
+  Rel(mono_app, mono_common, "usa")
+  Rel(mono_app, mono_security, "usa")
+  Rel(mono_app, mono_users, "usa")
+  Rel(mono_app, mono_rides, "usa")
+  Rel(mono_app, mono_deliv, "usa")
+  Rel(mono_security, mono_common, "usa")
+  Rel(mono_users, mono_security, "usa")
+  Rel(mono_rides, mono_users, "usa")
+  Rel(mono_deliv, mono_rides, "usa")
+
+  Rel(mono_app, pg, "JDBC e Flyway")
+  Rel(mono_app, rmq, "AMQP")
+  Rel(mono_app, s3, "S3 API")
+  Rel(mono_app, keycloak, "JWKS e Admin API")
+  Rel(mono_app, stripe, "cobra e estorna")
+  Rel(mono_app, fcm, "push")
+  Rel(mono_app, infos, "valida CNH")
+  Rel(mono_app, brasil, "consulta CNPJ")
+  Rel(mono_app, resend, "e-mail")
+  Rel(mono_app, admob, "SSV")
+
+  Rel(chat, mongo, "Mongoose")
+  Rel(chat, rmq, "AMQP")
+  Rel(chat, s3, "S3 API")
+  Rel(chat, keycloak, "JWKS")
+  Rel(keycloak, listener, "eventos")
+  Rel(listener, rmq, "user.created e user.deleted")
+  Rel(keycloak, pg, "JDBC")
+  Rel(rmq, chat, "ride.synced")
+  Rel(rmq, mono_app, "message.created")
+  Rel(web, mapbox, "HTTPS")
+  Rel(android, mapbox, "HTTPS")
