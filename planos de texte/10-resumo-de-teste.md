@@ -96,7 +96,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 ## 6. Riscos residuais
 
-Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (§8).
+Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (seção 8).
 
 
 ## 7. Conclusão
@@ -115,7 +115,7 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ## 8. Lições aprendidas
 
-As lições aprendidas consolidadas estão no documento 15 (§3).
+As lições aprendidas consolidadas estão no documento 15 (seção 3).
 
 
 ## 9. Aprovação

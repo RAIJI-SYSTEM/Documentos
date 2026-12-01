@@ -107,10 +107,10 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ## 4. Lições aprendidas
 
-As lições consolidadas estão no documento 15 (§3), que reúne as dez lições do projeto.
+As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.
 
 
 ## 5. Pendências e próximos passos
 
-A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (§8).
+A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (seção 8).
 

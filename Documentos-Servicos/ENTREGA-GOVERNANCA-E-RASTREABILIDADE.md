@@ -121,12 +121,12 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/compr
 
 | Exigência | Documento/evidência | Status |
 |---|---|---|
-| Pipeline em funcionamento | `12-cicd.md` (§8.1), `gh-runs-*.json` | ⚠️ local ok, remoto failure |
+| Pipeline em funcionamento | `12-cicd.md` (seção 8.1), `gh-runs-*.json` | ⚠️ local ok, remoto failure |
 | Deploy final dos 3 serviços | `DEPLOY-TRES-SERVICOS.md` | ⚠️ local, sem AWS |
-| Git Flow | §3 deste documento | ✅ |
-| Commits por integrante | §4 deste documento | ✅ |
+| Git Flow | seção 3 deste documento | ✅ |
+| Commits por integrante | seção 4 deste documento | ✅ |
 | Kanban exportado | — | ❌ (board não versionado) |
-| Code review | §9 deste documento | ⚠️ há PRs, sem reviews registradas |
+| Code review | seção 5 deste documento | ⚠️ há PRs, sem reviews registradas |
 | Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ |
 | Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ |
 | Plano de gerenciamento do projeto | `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | ✅ |
@@ -136,7 +136,7 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/compr
 
 **Atendido:** todos os documentos nominais de qualidade, custos/riscos,
 visão/requisitos, análise estática, cobertura, mutação, regressão, E2E local,
-smoke e deploy local dos três serviços. As pendências estão reunidas no §8.
+smoke e deploy local dos três serviços. As pendências estão reunidas na seção 8.
 
 ---
 
@@ -215,7 +215,7 @@ commits dos três repositórios.
 **Leitura:** a contribuição é distribuída por domínio — Pablo no front/chat,
 Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
 em Pablo e a camada de testes em sessões assistidas; a concentração é tratada
-no §11.9.
+na seção 7.9.
 
 ### 4.1 Evidências por área
 
@@ -479,7 +479,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 ### 7.11 Log de decisões
 
 O registro cronológico de decisões está no **Diário de Bordo e Registro de
-Decisões** (§2). O RACI mantém apenas a propriedade e as
+Decisões** (seção 2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.
 
 ## 8. Pendências e ações para a entrega
@@ -516,7 +516,7 @@ domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
 comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
 deploy/rollback; os números ficam no documento 10.
 
-As pendências são **conhecidas, localizadas e com plano de correção** (§8) —
+As pendências são **conhecidas, localizadas e com plano de correção** (seção 8) —
 condição adequada para a apresentação final. Os dois pontos de atenção são a
 **concentração de conhecimento** no front e na camada de testes, tratada com
 revisão cruzada e rodízio.

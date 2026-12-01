@@ -42,7 +42,7 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 ## Cobertura dos itens exigidos no enunciado
 
 O mapeamento entre as exigências do enunciado e os arquivos entregues está no
-documento **Entrega, Governança e Rastreabilidade** (§1.1 e §1.2).
+documento **Entrega, Governança e Rastreabilidade** (seções 1.1 e 1.2).
 
 ---
 
@@ -55,5 +55,5 @@ Teste (documento 10)](10-resumo-de-teste.md)**.
 
 ## Como reproduzir
 
-Os comandos por camada estão no **documento 03 (§5)** e os de carga no
-**documento 06 (§10)**.
+Os comandos por camada estão no **documento 03 (seção 5)** e os de carga no
+**documento 06 (seção 10)**.

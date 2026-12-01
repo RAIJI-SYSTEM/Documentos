@@ -151,7 +151,7 @@ Adicionado nesta entrega:
 ## 7. Revisão e retenção
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-**Entrega, Governança e Rastreabilidade** (§3).
+**Entrega, Governança e Rastreabilidade** (seção 3).
 
 ### 7.1 Proteção de branch (recomendada)
 
@@ -183,7 +183,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../evidencias/ci/) |
 | `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../evidencias/ci/chat-ci.yml) |
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../evidencias/ci/front-ci.yml) |
-| Execução no GitHub | Vermelha; ver §8.1 | — |
+| Execução no GitHub | Vermelha; ver seção 8.1 | — |
 
 > Os comandos que os workflows executam foram rodados localmente nesta entrega: `bun run coverage` (134 testes), `npm run coverage` (238), `npx playwright test` (26), `npx stryker run` (2 alvos) e `mvn test` (340).
 

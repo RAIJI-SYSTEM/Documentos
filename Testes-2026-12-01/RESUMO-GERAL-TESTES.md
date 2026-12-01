@@ -40,7 +40,7 @@ Cobertura detalhada: documento 03. Mutação: documento 07.
 ## 3. Falhas encontradas
 
 As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
-Incidentes (documento 09)** e no detalhe do documento 10 (§2.1).
+Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
 
 
 ## 4. Detalhe por serviço

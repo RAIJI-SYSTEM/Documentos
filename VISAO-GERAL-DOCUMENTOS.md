@@ -561,12 +561,12 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 #### 4. Lições aprendidas
 
-As lições consolidadas estão no documento 15 (§3), que reúne as dez lições do projeto.
+As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.
 
 
 #### 5. Pendências e próximos passos
 
-A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (§8).
+A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (seção 8).
 
 ---
 
@@ -695,12 +695,12 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/compr
 
 | Exigência | Documento/evidência | Status |
 |---|---|---|
-| Pipeline em funcionamento | `12-cicd.md` (§8.1), `gh-runs-*.json` | ⚠️ local ok, remoto failure |
+| Pipeline em funcionamento | `12-cicd.md` (seção 8.1), `gh-runs-*.json` | ⚠️ local ok, remoto failure |
 | Deploy final dos 3 serviços | `DEPLOY-TRES-SERVICOS.md` | ⚠️ local, sem AWS |
-| Git Flow | §3 deste documento | ✅ |
-| Commits por integrante | §4 deste documento | ✅ |
+| Git Flow | seção 3 deste documento | ✅ |
+| Commits por integrante | seção 4 deste documento | ✅ |
 | Kanban exportado | — | ❌ (board não versionado) |
-| Code review | §9 deste documento | ⚠️ há PRs, sem reviews registradas |
+| Code review | seção 5 deste documento | ⚠️ há PRs, sem reviews registradas |
 | Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ |
 | Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ |
 | Plano de gerenciamento do projeto | `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | ✅ |
@@ -710,7 +710,7 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/compr
 
 **Atendido:** todos os documentos nominais de qualidade, custos/riscos,
 visão/requisitos, análise estática, cobertura, mutação, regressão, E2E local,
-smoke e deploy local dos três serviços. As pendências estão reunidas no §8.
+smoke e deploy local dos três serviços. As pendências estão reunidas na seção 8.
 
 ---
 
@@ -789,7 +789,7 @@ commits dos três repositórios.
 **Leitura:** a contribuição é distribuída por domínio — Pablo no front/chat,
 Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
 em Pablo e a camada de testes em sessões assistidas; a concentração é tratada
-no §11.9.
+na seção 7.9.
 
 ##### 4.1 Evidências por área
 
@@ -1053,7 +1053,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 ##### 7.11 Log de decisões
 
 O registro cronológico de decisões está no **Diário de Bordo e Registro de
-Decisões** (§2). O RACI mantém apenas a propriedade e as
+Decisões** (seção 2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.
 
 #### 8. Pendências e ações para a entrega
@@ -1090,7 +1090,7 @@ domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
 comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
 deploy/rollback; os números ficam no documento 10.
 
-As pendências são **conhecidas, localizadas e com plano de correção** (§8) —
+As pendências são **conhecidas, localizadas e com plano de correção** (seção 8) —
 condição adequada para a apresentação final. Os dois pontos de atenção são a
 **concentração de conhecimento** no front e na camada de testes, tratada com
 revisão cruzada e rodízio.
@@ -1147,7 +1147,7 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 #### Cobertura dos itens exigidos no enunciado
 
 O mapeamento entre as exigências do enunciado e os arquivos entregues está no
-documento **Entrega, Governança e Rastreabilidade** (§1.1 e §1.2).
+documento **Entrega, Governança e Rastreabilidade** (seções 1.1 e 1.2).
 
 ---
 
@@ -1160,8 +1160,8 @@ Teste (documento 10)](10-resumo-de-teste.md)**.
 
 #### Como reproduzir
 
-Os comandos por camada estão no **documento 03 (§5)** e os de carga no
-**documento 06 (§10)**.
+Os comandos por camada estão no **documento 03 (seção 5)** e os de carga no
+**documento 06 (seção 10)**.
 
 ---
 
@@ -3582,7 +3582,7 @@ O problema, portanto, não era apenas “faltar teste”: era **faltar evidênci
 #### 4. Estratégia adotada
 
 A pirâmide, as camadas e a justificativa da stack estão no **Plano de Teste
-(documento 01, §4 e §5)**. Esta seção registra apenas o que era específico da
+(documento 01, seções 4 e 5)**. Esta seção registra apenas o que era específico da
 primeira rodada.
 
 ##### 4.1 Pirâmide de testes
@@ -4030,7 +4030,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 #### 6. Riscos residuais
 
-Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (§8).
+Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (seção 8).
 
 
 #### 7. Conclusão
@@ -4049,7 +4049,7 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 #### 8. Lições aprendidas
 
-As lições aprendidas consolidadas estão no documento 15 (§3).
+As lições aprendidas consolidadas estão no documento 15 (seção 3).
 
 
 #### 9. Aprovação
@@ -4114,7 +4114,7 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 As pendências, incidentes e ações estão consolidados em dois lugares: o
 **Relatório de Incidentes (documento 09)** para causa e correção, e o documento
-**Entrega, Governança e Rastreabilidade** (§8) para a lista única de
+**Entrega, Governança e Rastreabilidade** (seção 8) para a lista única de
 pendências e responsáveis.
 
 
@@ -4130,7 +4130,7 @@ pendências e responsáveis.
 #### 7. Próximos passos
 
 As ações priorizadas estão na tabela única de pendências do documento
-**Entrega, Governança e Rastreabilidade** (§8).
+**Entrega, Governança e Rastreabilidade** (seção 8).
 
 
 #### 8. Frase de encerramento
@@ -4407,7 +4407,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
 Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
-**Entrega, Governança e Rastreabilidade** (§8).
+**Entrega, Governança e Rastreabilidade** (seção 8).
 
 Este backlog complementa aquela lista com o que é específico da avaliação
 técnica:
@@ -4587,7 +4587,7 @@ Adicionado nesta entrega:
 #### 7. Revisão e retenção
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-**Entrega, Governança e Rastreabilidade** (§3).
+**Entrega, Governança e Rastreabilidade** (seção 3).
 
 ##### 7.1 Proteção de branch (recomendada)
 
@@ -4619,7 +4619,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](planos de texte/../evidencias/ci) |
 | `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](planos de texte/../evidencias/ci/chat-ci.yml) |
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../evidencias/ci/front-ci.yml) |
-| Execução no GitHub | Vermelha; ver §8.1 | — |
+| Execução no GitHub | Vermelha; ver seção 8.1 | — |
 
 > Os comandos que os workflows executam foram rodados localmente nesta entrega: `bun run coverage` (134 testes), `npm run coverage` (238), `npx playwright test` (26), `npx stryker run` (2 alvos) e `mvn test` (340).
 
@@ -4901,13 +4901,13 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | URL pública de produção/homologação | **não disponível** |
 | Front/chat no compose de deploy | **não versionado** |
 | HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver documento 12, §8.1) |
+| Pipeline remoto verde | **falhando** (ver documento 12, seção 8.1) |
 
 #### 6. Para a apresentação
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
-contingência) está no documento 15 (§4). A execução do E2E contra outra URL
-está no documento 04 (§9).
+contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
+está no documento 04 (seção 9).
 
 ---
 
@@ -5144,8 +5144,8 @@ Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos doc
 
 #### Como reproduzir
 
-Os comandos de cada camada estão no **documento 03 (§5)**; os da carga, no
-**documento 06 (§10)**. Requisitos: Docker, Node 22, Bun 1.4, Java 21 e
+Os comandos de cada camada estão no **documento 03 (seção 5)**; os da carga, no
+**documento 06 (seção 10)**. Requisitos: Docker, Node 22, Bun 1.4, Java 21 e
 Maven 3.9; o stack completo sobe com `docker compose up -d` em
 `AVXAE-CORE-MONOLITH/`.
 
@@ -5383,7 +5383,7 @@ Cobertura detalhada: documento 03. Mutação: documento 07.
 #### 3. Falhas encontradas
 
 As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
-Incidentes (documento 09)** e no detalhe do documento 10 (§2.1).
+Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
 
 
 #### 4. Detalhe por serviço

@@ -48,7 +48,7 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 As pendências, incidentes e ações estão consolidados em dois lugares: o
 **Relatório de Incidentes (documento 09)** para causa e correção, e o documento
-**Entrega, Governança e Rastreabilidade** (§8) para a lista única de
+**Entrega, Governança e Rastreabilidade** (seção 8) para a lista única de
 pendências e responsáveis.
 
 
@@ -64,7 +64,7 @@ pendências e responsáveis.
 ## 7. Próximos passos
 
 As ações priorizadas estão na tabela única de pendências do documento
-**Entrega, Governança e Rastreabilidade** (§8).
+**Entrega, Governança e Rastreabilidade** (seção 8).
 
 
 ## 8. Frase de encerramento
