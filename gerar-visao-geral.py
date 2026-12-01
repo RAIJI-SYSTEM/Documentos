@@ -330,6 +330,7 @@ def build_markdown() -> tuple[str, int, int]:
             if (ROOT / image_rel).exists():
                 if group_title == "Modelo de dados / ER":
                     visual = (
+                        f'**Abrir em tamanho real:** [{label} — {file.stem}]({image_rel})\n\n'
                         '<div class="er-scroll">\n'
                         f'<a href="{image_rel}" target="_blank">'
                         f'<img src="{image_rel}" alt="{label} — {file.stem}" width="2600">'
