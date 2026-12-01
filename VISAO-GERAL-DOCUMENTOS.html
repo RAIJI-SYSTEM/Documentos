@@ -1328,195 +1328,232 @@ flowchart TB
 <h1>Parte II — Gestão do projeto e governança</h1>
 <p><a id="doc-2"></a></p>
 <h2>2. Plano de Gerenciamento de Projeto — Raiji</h2>
-<p><strong>Versão:</strong> 2.0 · <strong>Data:</strong> 30/11/2026
-<strong>Projeto:</strong> Raiji — plataforma de caronas, encomendas e fretes
+<p><strong>Versão:</strong> 2.1 · <strong>Data:</strong> 30/11/2026
+<strong>Projeto:</strong> Raiji
 <strong>Equipe:</strong> Alan David, Pablo Murilo e Fabricio Guilherme
 <strong>Gerência:</strong> compartilhada pelos três integrantes</p>
 <hr />
-<h4>1. Problema, objetivo e valor</h4>
-<p><strong>Problema:</strong> custos altos de deslocamento, dificuldade de encontrar caronas
-confiáveis, falta de transparência sobre bagagem e ausência de alternativa
-barata para envio de encomendas.</p>
-<p><strong>Objetivo:</strong> entregar um MVP funcional que conecta passageiros, motoristas,
-remetentes e empresas, com:</p>
+<h4>1. Estratégia de gestão</h4>
+<p>A gestão do projeto adota uma abordagem <strong>híbrida</strong>:</p>
 <ul>
-<li>cadastro/login via Keycloak;</li>
-<li>publicação e busca de caronas;</li>
-<li>reserva com bagagem, aceite e pagamento;</li>
-<li>encomendas em caronas, mural e frete de empresas;</li>
-<li>chat direto e grupo de carona;</li>
-<li>repasses, cupons e recompensas;</li>
-<li>auditoria, observabilidade e testes automatizados.</li>
+<li><strong>macroplanejamento preditivo</strong> para escopo, marcos, prioridades e critérios de
+  aceite;</li>
+<li><strong>execução iterativa e incremental</strong> em sprints de duas semanas;</li>
+<li><strong>decisões colegiadas</strong> entre os três integrantes;</li>
+<li><strong>gerência compartilhada por domínio</strong> (cronograma, qualidade/riscos e
+  comunicação), sem concentrar todas as decisões em uma única pessoa.</li>
 </ul>
-<p><strong>Valor:</strong> redução de custo por divisão de despesas, renda extra para motoristas
-e mais confiança entre as partes.</p>
-<hr />
-<h4>2. Escopo</h4>
-<h5>2.1 Dentro do escopo entregue</h5>
-<ol>
-<li>Identidade e perfil (Keycloak, PF/PJ, passageiro/motorista, veículos, CNH).</li>
-<li>Caronas: publicação, busca, reserva, bagagem, aceite, cancelamento, início/fim.</li>
-<li>Pagamentos: Stripe, estorno, cupom, repasse e Pix.</li>
-<li>Entregas: encomenda em carona, mural da região, frete de empresa, códigos.</li>
-<li>Chat: conversa direta, grupos de carona, anexos no S3, expiração.</li>
-<li>Notificações e push (FCM).</li>
-<li>Observabilidade: Prometheus, Grafana, probe-exporter e 90 painéis.</li>
-<li>Qualidade: unitários, integração, E2E, carga, mutação e regressão.</li>
-<li>Deploy local/homologação com Docker Compose e CI/CD no GitHub Actions.</li>
-</ol>
-<h4>3. Partes interessadas</h4>
+<h5>1.1 Ciclo de acompanhamento</h5>
 <table>
 <thead>
 <tr>
-<th>Stakeholder</th>
-<th>Expectativa</th>
-<th>Influência</th>
+<th>Ritual</th>
+<th>Frequência</th>
+<th>Objetivo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Equipe (Alan, Pablo, Fabricio)</td>
-<td>Produto funcional, nota e aprendizado</td>
-<td>Executa o projeto</td>
+<td>Daily assíncrono</td>
+<td>Diária</td>
+<td>Feito, farei e impedimentos</td>
+</tr>
+<tr>
+<td>Ponto de encontro</td>
+<td>Semanal</td>
+<td>Decisões, riscos e prioridades</td>
+</tr>
+<tr>
+<td>Planejamento de sprint</td>
+<td>Quinzenal</td>
+<td>Seleção e detalhamento das atividades</td>
+</tr>
+<tr>
+<td>Revisão de sprint</td>
+<td>Quinzenal</td>
+<td>Demonstração do incremento</td>
+</tr>
+<tr>
+<td>Retrospectiva</td>
+<td>Mensal</td>
+<td>Melhoria contínua do processo</td>
+</tr>
+</tbody>
+</table>
+<h5>1.2 Estratégias de qualidade e controle</h5>
+<ul>
+<li><strong>Git Flow</strong> com branches <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>test/*</code> e <code>fix/*</code>.</li>
+<li><strong>Pull Requests e code review</strong> antes da integração.</li>
+<li><strong>Pipeline de CI/CD</strong> como gate de build, testes, cobertura e imagem.</li>
+<li><strong>Definition of Done</strong> com critérios de aceite, revisão e documentação.</li>
+<li><strong>Gestão de riscos</strong> por registro, revisão periódica e plano de resposta.</li>
+<li><strong>Evidências versionadas</strong> de testes, cobertura, mutação, carga e deploy.</li>
+<li><strong>Documentação viva</strong> atualizada a cada entrega.</li>
+</ul>
+<hr />
+<h4>2. Ferramentas de gestão</h4>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Uso no gerenciamento</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Git/GitHub</strong></td>
+<td>Versionamento, branches, histórico de commits e rastreabilidade</td>
+</tr>
+<tr>
+<td><strong>GitHub Pull Requests</strong></td>
+<td>Revisão de código, discussão e aprovação de mudanças</td>
+</tr>
+<tr>
+<td><strong>GitHub Projects (Kanban)</strong></td>
+<td>Backlog, priorização, status, responsáveis e prazos</td>
+</tr>
+<tr>
+<td><strong>GitHub Actions</strong></td>
+<td>Automação de build, testes, cobertura, imagem e deploy</td>
+</tr>
+<tr>
+<td><strong>Docker Compose</strong></td>
+<td>Padronização dos ambientes de desenvolvimento e homologação</td>
+</tr>
+<tr>
+<td><strong>Maven / Vitest / Playwright / Locust / StrykerJS</strong></td>
+<td>Execução e evidência dos gates de qualidade</td>
+</tr>
+<tr>
+<td><strong>Prometheus / Grafana</strong></td>
+<td>Monitoramento de saúde, latência e capacidade</td>
+</tr>
+<tr>
+<td><strong>Mermaid / draw.io</strong></td>
+<td>Diagramas de arquitetura, sequência, dados e casos de uso</td>
+</tr>
+<tr>
+<td><strong>Google Docs / Drive</strong></td>
+<td>Atas, decisões, relatórios e compartilhamento com a banca</td>
+</tr>
+<tr>
+<td><strong>Discord / WhatsApp</strong></td>
+<td>Comunicação diária, alinhamento e avisos rápidos</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>3. Partes interessadas e comunicação</h4>
+<table>
+<thead>
+<tr>
+<th>Parte interessada</th>
+<th>Interesse no projeto</th>
+<th>Canal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equipe</td>
+<td>Entregar o produto e cumprir os marcos</td>
+<td>Daily, reunião semanal e GitHub</td>
 </tr>
 <tr>
 <td>Professor/avaliador</td>
-<td>Práticas de gestão, qualidade e produto demonstrável</td>
-<td>Valida marcos</td>
+<td>Acompanhar gestão, qualidade e evolução</td>
+<td>Demonstrações, relatórios e repositório</td>
 </tr>
 <tr>
 <td>Usuários-alvo</td>
-<td>Caronas e entregas confiáveis</td>
-<td>Validam o produto</td>
+<td>Validar usabilidade e fluxos principais</td>
+<td>Sessões de demonstração</td>
 </tr>
 <tr>
 <td>Administrador</td>
-<td>Auditoria, moderação e repasses</td>
-<td>Define regras</td>
+<td>Validar regras de operação e moderação</td>
+<td>Revisões de requisitos</td>
 </tr>
 <tr>
 <td>Provedores externos</td>
-<td>Keycloak, Stripe, Mapbox, FCM, Resend, Infosimples, BrasilAPI, AdMob</td>
-<td>Disponibilidade e limites</td>
+<td>Disponibilidade das integrações</td>
+<td>Monitoramento e suporte</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Estratégia de comunicação:</strong> registrar decisões por escrito, manter o board
+atualizado, comunicar impedimentos no daily e apresentar o incremento nas
+revisões. Mudanças de escopo ou prazo são comunicadas na revisão seguinte.</p>
 <hr />
-<h4>4. Abordagem e ciclo de vida</h4>
-<p>Abordagem <strong>híbrida</strong>:</p>
-<ul>
-<li>planejamento macro com marcos e data final fixa;</li>
-<li>construção iterativa em sprints de 2 semanas;</li>
-<li>Git Flow (<code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>test/*</code>, <code>fix/*</code>);</li>
-<li>Pull Requests e code review;</li>
-<li>CI/CD no GitHub Actions;</li>
-<li>testes em quatro camadas: unitário, integração, E2E e transversais.</li>
-</ul>
-<p><strong>Ferramentas:</strong> GitHub, GitHub Actions, GitHub Projects (Kanban), Docker
-Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.</p>
-<hr />
-<h4>5. Comunicação</h4>
-<table>
-<thead>
-<tr>
-<th>Quem</th>
-<th>Frequência</th>
-<th>Formato</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Equipe</td>
-<td>Diária</td>
-<td>Mensagem assíncrona (feito/farei/impedimento)</td>
-</tr>
-<tr>
-<td>Equipe</td>
-<td>Semanal</td>
-<td>Ponto de encontro e decisões</td>
-</tr>
-<tr>
-<td>Professor</td>
-<td>Quinzenal/marcos</td>
-<td>Demonstração e registro de status</td>
-</tr>
-<tr>
-<td>Usuários</td>
-<td>Marcos</td>
-<td>Sessão de validação</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>6. Controle de mudanças</h4>
+<h4>4. Controle de mudanças</h4>
 <ol>
-<li>Registrar a mudança como issue.</li>
-<li>Avaliar impacto em escopo, prazo, qualidade e riscos.</li>
-<li>Decidir em colegiado.</li>
-<li>Atualizar backlog, cronograma, testes e riscos.</li>
-<li>Comunicar na revisão seguinte.</li>
+<li>Registrar a solicitação como issue.</li>
+<li>Avaliar impacto em prazo, escopo, qualidade e riscos.</li>
+<li>Decidir em colegiado, com o responsável do domínio impactado.</li>
+<li>Atualizar backlog, cronograma, plano de testes e registro de riscos.</li>
+<li>Comunicar a decisão na revisão de sprint.</li>
 </ol>
+<p><strong>Critério de prioridade:</strong> primeiro o que afeta dinheiro, identidade ou perda de
+dados; depois o fluxo principal do usuário; por último, melhorias secundárias.</p>
 <hr />
-<h4>7. Indicadores</h4>
+<h4>5. Indicadores de acompanhamento</h4>
 <table>
 <thead>
 <tr>
 <th>Indicador</th>
-<th>Meta</th>
-<th>Situação</th>
+<th>Como é acompanhado</th>
+<th>Uso na gestão</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Cobertura front</td>
-<td>≥ 70%</td>
-<td>98,50% ✅</td>
+<td>Aderência aos marcos</td>
+<td>Datas planejadas × realizadas</td>
+<td>Acionar replanejamento ou corte de escopo</td>
 </tr>
 <tr>
-<td>Cobertura chat</td>
-<td>≥ 70%</td>
-<td>89,88% ✅</td>
+<td>Throughput do Kanban</td>
+<td>Cards concluídos por sprint</td>
+<td>Ajustar capacidade e prioridades</td>
 </tr>
 <tr>
-<td>Mutação chat</td>
-<td>≥ 80%</td>
-<td>86,84% ✅</td>
+<td>Status do CI/CD</td>
+<td>Execuções do GitHub Actions</td>
+<td>Bloquear merge/deploy com pipeline vermelho</td>
 </tr>
 <tr>
-<td>Mutação front</td>
-<td>≥ 80%</td>
-<td>79,44% ⚠️</td>
+<td>Cobertura e mutação</td>
+<td>Relatórios dos gates</td>
+<td>Avaliar eficácia dos testes</td>
 </tr>
 <tr>
-<td>E2E</td>
-<td>100%</td>
-<td>26/26 ✅</td>
+<td>Riscos abertos</td>
+<td>Registro de riscos</td>
+<td>Definir respostas e responsáveis</td>
 </tr>
 <tr>
-<td>Pipeline remoto</td>
-<td>verde</td>
-<td>❌</td>
+<td>PRs e revisões</td>
+<td>Histórico do GitHub</td>
+<td>Medir fluxo de integração e code review</td>
 </tr>
 <tr>
-<td>Deploy produção</td>
-<td>URL pública</td>
-<td>❌</td>
-</tr>
-<tr>
-<td>Incidentes críticos</td>
-<td>0</td>
-<td>0 ✅</td>
+<td>Documentação</td>
+<td>Checklist de entrega</td>
+<td>Garantir evidências e rastreabilidade</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h4>8. Encerramento</h4>
-<p><strong>Entregue:</strong> três serviços integrados, testes, observabilidade, documentação e
-evidências locais.</p>
-<p><strong>Pendências para produção:</strong> CI remoto verde, deploy AWS, E2E em produção,
-Kanban exportado, revisões formais nos PRs, TLS, backup e outbox.</p>
-<p><strong>Critério de aceite final:</strong> demonstração local com smoke 4/4 e E2E 26/26, com
-as ressalvas registradas no <code>CHECKLIST-ENTREGA-FINAL.md</code>.</p>
+<h4>6. Encerramento</h4>
+<p>O encerramento do projeto considera:</p>
+<ul>
+<li>critérios de aceite das entregas atendidos ou com ressalvas registradas;</li>
+<li>documentação, evidências e artefatos arquivados no repositório;</li>
+<li>apresentação final e demonstração do sistema;</li>
+<li>registro de lições aprendidas e pendências para evolução;</li>
+<li>transferência de conhecimento por meio dos documentos e do histórico Git.</li>
+</ul>
+<p><strong>Critério de aceite final:</strong> demonstração com smoke test aprovado, suíte de
+testes executada e ressalvas registradas no checklist de entrega.</p>
 <hr />
 <p><a id="doc-3"></a></p>
 <h2>3. Diário de Bordo e Registro de Decisões — Raiji</h2>

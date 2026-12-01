@@ -388,123 +388,118 @@ Detalhes em `Modelo-C4/`, `Diagramas-Sequencia-Mermaid/` e
 
 ## 2. Plano de Gerenciamento de Projeto — Raiji
 
-**Versão:** 2.0 · **Data:** 30/11/2026
-**Projeto:** Raiji — plataforma de caronas, encomendas e fretes
+**Versão:** 2.1 · **Data:** 30/11/2026
+**Projeto:** Raiji
 **Equipe:** Alan David, Pablo Murilo e Fabricio Guilherme
 **Gerência:** compartilhada pelos três integrantes
 
 ---
 
-#### 1. Problema, objetivo e valor
+#### 1. Estratégia de gestão
 
-**Problema:** custos altos de deslocamento, dificuldade de encontrar caronas
-confiáveis, falta de transparência sobre bagagem e ausência de alternativa
-barata para envio de encomendas.
+A gestão do projeto adota uma abordagem **híbrida**:
 
-**Objetivo:** entregar um MVP funcional que conecta passageiros, motoristas,
-remetentes e empresas, com:
+- **macroplanejamento preditivo** para escopo, marcos, prioridades e critérios de
+  aceite;
+- **execução iterativa e incremental** em sprints de duas semanas;
+- **decisões colegiadas** entre os três integrantes;
+- **gerência compartilhada por domínio** (cronograma, qualidade/riscos e
+  comunicação), sem concentrar todas as decisões em uma única pessoa.
 
-- cadastro/login via Keycloak;
-- publicação e busca de caronas;
-- reserva com bagagem, aceite e pagamento;
-- encomendas em caronas, mural e frete de empresas;
-- chat direto e grupo de carona;
-- repasses, cupons e recompensas;
-- auditoria, observabilidade e testes automatizados.
+##### 1.1 Ciclo de acompanhamento
 
-**Valor:** redução de custo por divisão de despesas, renda extra para motoristas
-e mais confiança entre as partes.
-
----
-
-#### 2. Escopo
-
-##### 2.1 Dentro do escopo entregue
-
-1. Identidade e perfil (Keycloak, PF/PJ, passageiro/motorista, veículos, CNH).
-2. Caronas: publicação, busca, reserva, bagagem, aceite, cancelamento, início/fim.
-3. Pagamentos: Stripe, estorno, cupom, repasse e Pix.
-4. Entregas: encomenda em carona, mural da região, frete de empresa, códigos.
-5. Chat: conversa direta, grupos de carona, anexos no S3, expiração.
-6. Notificações e push (FCM).
-7. Observabilidade: Prometheus, Grafana, probe-exporter e 90 painéis.
-8. Qualidade: unitários, integração, E2E, carga, mutação e regressão.
-9. Deploy local/homologação com Docker Compose e CI/CD no GitHub Actions.
-
-#### 3. Partes interessadas
-
-| Stakeholder | Expectativa | Influência |
+| Ritual | Frequência | Objetivo |
 |---|---|---|
-| Equipe (Alan, Pablo, Fabricio) | Produto funcional, nota e aprendizado | Executa o projeto |
-| Professor/avaliador | Práticas de gestão, qualidade e produto demonstrável | Valida marcos |
-| Usuários-alvo | Caronas e entregas confiáveis | Validam o produto |
-| Administrador | Auditoria, moderação e repasses | Define regras |
-| Provedores externos | Keycloak, Stripe, Mapbox, FCM, Resend, Infosimples, BrasilAPI, AdMob | Disponibilidade e limites |
+| Daily assíncrono | Diária | Feito, farei e impedimentos |
+| Ponto de encontro | Semanal | Decisões, riscos e prioridades |
+| Planejamento de sprint | Quinzenal | Seleção e detalhamento das atividades |
+| Revisão de sprint | Quinzenal | Demonstração do incremento |
+| Retrospectiva | Mensal | Melhoria contínua do processo |
+
+##### 1.2 Estratégias de qualidade e controle
+
+- **Git Flow** com branches `main`, `develop`, `feature/*`, `test/*` e `fix/*`.
+- **Pull Requests e code review** antes da integração.
+- **Pipeline de CI/CD** como gate de build, testes, cobertura e imagem.
+- **Definition of Done** com critérios de aceite, revisão e documentação.
+- **Gestão de riscos** por registro, revisão periódica e plano de resposta.
+- **Evidências versionadas** de testes, cobertura, mutação, carga e deploy.
+- **Documentação viva** atualizada a cada entrega.
 
 ---
 
-#### 4. Abordagem e ciclo de vida
+#### 2. Ferramentas de gestão
 
-Abordagem **híbrida**:
-
-- planejamento macro com marcos e data final fixa;
-- construção iterativa em sprints de 2 semanas;
-- Git Flow (`main`, `develop`, `feature/*`, `test/*`, `fix/*`);
-- Pull Requests e code review;
-- CI/CD no GitHub Actions;
-- testes em quatro camadas: unitário, integração, E2E e transversais.
-
-**Ferramentas:** GitHub, GitHub Actions, GitHub Projects (Kanban), Docker
-Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.
+| Ferramenta | Uso no gerenciamento |
+|---|---|
+| **Git/GitHub** | Versionamento, branches, histórico de commits e rastreabilidade |
+| **GitHub Pull Requests** | Revisão de código, discussão e aprovação de mudanças |
+| **GitHub Projects (Kanban)** | Backlog, priorização, status, responsáveis e prazos |
+| **GitHub Actions** | Automação de build, testes, cobertura, imagem e deploy |
+| **Docker Compose** | Padronização dos ambientes de desenvolvimento e homologação |
+| **Maven / Vitest / Playwright / Locust / StrykerJS** | Execução e evidência dos gates de qualidade |
+| **Prometheus / Grafana** | Monitoramento de saúde, latência e capacidade |
+| **Mermaid / draw.io** | Diagramas de arquitetura, sequência, dados e casos de uso |
+| **Google Docs / Drive** | Atas, decisões, relatórios e compartilhamento com a banca |
+| **Discord / WhatsApp** | Comunicação diária, alinhamento e avisos rápidos |
 
 ---
 
-#### 5. Comunicação
+#### 3. Partes interessadas e comunicação
 
-| Quem | Frequência | Formato |
+| Parte interessada | Interesse no projeto | Canal |
 |---|---|---|
-| Equipe | Diária | Mensagem assíncrona (feito/farei/impedimento) |
-| Equipe | Semanal | Ponto de encontro e decisões |
-| Professor | Quinzenal/marcos | Demonstração e registro de status |
-| Usuários | Marcos | Sessão de validação |
+| Equipe | Entregar o produto e cumprir os marcos | Daily, reunião semanal e GitHub |
+| Professor/avaliador | Acompanhar gestão, qualidade e evolução | Demonstrações, relatórios e repositório |
+| Usuários-alvo | Validar usabilidade e fluxos principais | Sessões de demonstração |
+| Administrador | Validar regras de operação e moderação | Revisões de requisitos |
+| Provedores externos | Disponibilidade das integrações | Monitoramento e suporte |
+
+**Estratégia de comunicação:** registrar decisões por escrito, manter o board
+atualizado, comunicar impedimentos no daily e apresentar o incremento nas
+revisões. Mudanças de escopo ou prazo são comunicadas na revisão seguinte.
 
 ---
 
-#### 6. Controle de mudanças
+#### 4. Controle de mudanças
 
-1. Registrar a mudança como issue.
-2. Avaliar impacto em escopo, prazo, qualidade e riscos.
-3. Decidir em colegiado.
-4. Atualizar backlog, cronograma, testes e riscos.
-5. Comunicar na revisão seguinte.
+1. Registrar a solicitação como issue.
+2. Avaliar impacto em prazo, escopo, qualidade e riscos.
+3. Decidir em colegiado, com o responsável do domínio impactado.
+4. Atualizar backlog, cronograma, plano de testes e registro de riscos.
+5. Comunicar a decisão na revisão de sprint.
+
+**Critério de prioridade:** primeiro o que afeta dinheiro, identidade ou perda de
+dados; depois o fluxo principal do usuário; por último, melhorias secundárias.
 
 ---
 
-#### 7. Indicadores
+#### 5. Indicadores de acompanhamento
 
-| Indicador | Meta | Situação |
+| Indicador | Como é acompanhado | Uso na gestão |
 |---|---|---|
-| Cobertura front | ≥ 70% | 98,50% ✅ |
-| Cobertura chat | ≥ 70% | 89,88% ✅ |
-| Mutação chat | ≥ 80% | 86,84% ✅ |
-| Mutação front | ≥ 80% | 79,44% ⚠️ |
-| E2E | 100% | 26/26 ✅ |
-| Pipeline remoto | verde | ❌ |
-| Deploy produção | URL pública | ❌ |
-| Incidentes críticos | 0 | 0 ✅ |
+| Aderência aos marcos | Datas planejadas × realizadas | Acionar replanejamento ou corte de escopo |
+| Throughput do Kanban | Cards concluídos por sprint | Ajustar capacidade e prioridades |
+| Status do CI/CD | Execuções do GitHub Actions | Bloquear merge/deploy com pipeline vermelho |
+| Cobertura e mutação | Relatórios dos gates | Avaliar eficácia dos testes |
+| Riscos abertos | Registro de riscos | Definir respostas e responsáveis |
+| PRs e revisões | Histórico do GitHub | Medir fluxo de integração e code review |
+| Documentação | Checklist de entrega | Garantir evidências e rastreabilidade |
 
 ---
 
-#### 8. Encerramento
+#### 6. Encerramento
 
-**Entregue:** três serviços integrados, testes, observabilidade, documentação e
-evidências locais.
+O encerramento do projeto considera:
 
-**Pendências para produção:** CI remoto verde, deploy AWS, E2E em produção,
-Kanban exportado, revisões formais nos PRs, TLS, backup e outbox.
+- critérios de aceite das entregas atendidos ou com ressalvas registradas;
+- documentação, evidências e artefatos arquivados no repositório;
+- apresentação final e demonstração do sistema;
+- registro de lições aprendidas e pendências para evolução;
+- transferência de conhecimento por meio dos documentos e do histórico Git.
 
-**Critério de aceite final:** demonstração local com smoke 4/4 e E2E 26/26, com
-as ressalvas registradas no `CHECKLIST-ENTREGA-FINAL.md`.
+**Critério de aceite final:** demonstração com smoke test aprovado, suíte de
+testes executada e ressalvas registradas no checklist de entrega.
 
 ---
 
