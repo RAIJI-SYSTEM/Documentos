@@ -1,0 +1,403 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Raiji :: Parent                                                    [pom]
+[INFO] Raiji :: Common                                                    [jar]
+[INFO] Raiji :: Security                                                  [jar]
+[INFO] Raiji :: Users                                                     [jar]
+[INFO] Raiji :: Rides                                                     [jar]
+[INFO] Raiji :: Deliveries                                                [jar]
+[INFO] Raiji :: App                                                       [jar]
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-parent >-----------------------
+[INFO] Building Raiji :: Parent 0.0.1-SNAPSHOT                            [1/7]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-common >-----------------------
+[INFO] Building Raiji :: Common 0.0.1-SNAPSHOT                            [2/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-common ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/main/resources
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-common ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-common ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-common/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-common ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-common ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] ----------------------< com.raiji:raiji-security >----------------------
+[INFO] Building Raiji :: Security 0.0.1-SNAPSHOT                          [3/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-security ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/main/resources
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-security ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-security ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-security/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-security ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-security ---
+[INFO] No tests to run.
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-users >------------------------
+[INFO] Building Raiji :: Users 0.0.1-SNAPSHOT                             [4/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (agente) @ raiji-users ---
+[INFO] argLine set to -javaagent:/home/pc/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/target/jacoco.exec
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-users ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-users ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-users ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-users ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-users ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.raiji.users.service.UserCapabilitiesServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/pc/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.5/byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.996 s -- in com.raiji.users.service.UserCapabilitiesServiceTest
+[INFO] Running com.raiji.users.service.VehicleServiceTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.384 s -- in com.raiji.users.service.VehicleServiceTest
+[INFO] Running com.raiji.users.mail.ResendEmailSenderTest
+21:44:42.577 [main] INFO com.raiji.users.mail.ResendEmailSender -- E-mail "Assunto" enviado pelo Resend
+21:44:42.594 [main] INFO com.raiji.users.mail.ResendEmailSender -- Resend sem chave (RESEND_API_KEY): e-mail "Assunto" não enviado
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.290 s -- in com.raiji.users.mail.ResendEmailSenderTest
+[INFO] Running com.raiji.users.mail.DriverApprovalMailerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in com.raiji.users.mail.DriverApprovalMailerTest
+[INFO] Running com.raiji.users.driververification.CnhDecisionTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.052 s -- in com.raiji.users.driververification.CnhDecisionTest
+[INFO] Running com.raiji.users.driververification.InfosimplesClientTest
+21:44:42.813 [main] INFO com.raiji.users.driververification.InfosimplesClient -- Infosimples /api/v2/consultas/senatran/validar-cnh -> code=200 (), cobrado=false
+21:44:42.884 [main] INFO com.raiji.users.driververification.InfosimplesClient -- Infosimples /api/v2/imagens/ocr/cnh -> code=200 (ok), cobrado=true
+21:44:42.901 [main] INFO com.raiji.users.driververification.InfosimplesClient -- Infosimples /api/v2/consultas/senatran/validar-cnh -> code=612 (sem dados), cobrado=true
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.150 s -- in com.raiji.users.driververification.InfosimplesClientTest
+[INFO] Running com.raiji.users.driververification.DriverVerificationServiceTest
+21:44:43.406 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Leitura da CNH (pedido 13095667-b5c6-49cd-8dfa-4182bb39f075): campos [cpf, nome, registro]
+21:44:43.407 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH (pedido 13095667-b5c6-49cd-8dfa-4182bb39f075): REJECTED
+21:44:43.429 [main] WARN com.raiji.users.driververification.DriverVerificationService -- Verificação de CNH SÓ PELA FOTO (sem SENATRAN): confere validade e nome, mas não a autenticidade nem suspensão/cassação.
+21:44:43.430 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Leitura da CNH (pedido 37fd34fb-bfaf-4da4-9c4a-c371e5eef0a9): campos [categoria, cpf, nome, registro, validade]
+21:44:43.431 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH (pedido 37fd34fb-bfaf-4da4-9c4a-c371e5eef0a9): APPROVED
+21:44:43.433 [main] WARN com.raiji.users.driververification.DriverVerificationService -- VERIFICAÇÃO DE CNH DESLIGADA (modo de testes): todo pedido de motorista é aprovado sem conferir a CNH. Desligue RAIJI_DRIVER_VERIFICATION_SKIP antes de ir para produção.
+21:44:43.433 [main] INFO com.raiji.users.driververification.DriverVerificationService -- CNH NÃO conferida (modo de testes): conta user-1 aprovada como motorista
+21:44:43.439 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Leitura da CNH (pedido c0719e88-a5b0-4bc2-9767-16a713a7cb8e): campos [cpf, nome, registro]
+21:44:43.440 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH (pedido c0719e88-a5b0-4bc2-9767-16a713a7cb8e): APPROVED
+21:44:43.440 [main] WARN com.raiji.users.driververification.DriverVerificationService -- Não foi possível enviar o e-mail de aprovação (pedido c0719e88-a5b0-4bc2-9767-16a713a7cb8e): RuntimeException
+21:44:43.443 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Leitura da CNH (pedido 0a74788e-214a-4591-bf85-02c1530e2782): campos []
+21:44:43.443 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH (pedido 0a74788e-214a-4591-bf85-02c1530e2782): REJECTED
+21:44:43.445 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Leitura da CNH (pedido 511a77a2-79d9-497c-a585-2d08bfbf4642): campos [cpf, nome, registro]
+21:44:43.446 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH (pedido 511a77a2-79d9-497c-a585-2d08bfbf4642): APPROVED
+21:44:43.454 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Leitura da CNH (pedido 3e640f0e-66ea-43e1-bbfd-c03004c08160): campos [cpf, nome, registro]
+21:44:43.455 [main] WARN com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH falhou (pedido 3e640f0e-66ea-43e1-bbfd-c03004c08160): RuntimeException
+21:44:43.455 [main] INFO com.raiji.users.driververification.DriverVerificationService -- Verificação da CNH (pedido 3e640f0e-66ea-43e1-bbfd-c03004c08160): ERROR
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.547 s -- in com.raiji.users.driververification.DriverVerificationServiceTest
+[INFO] Running com.raiji.users.web.VehicleControllerTest
+21:44:44.080 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.raiji.users.UsersTestApplication for test class com.raiji.users.web.VehicleControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-30T21:44:44.674-03:00  INFO 118388 --- [           main] c.raiji.users.web.VehicleControllerTest  : Starting VehicleControllerTest using Java 21.0.13.1 with PID 118388 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users)
+2026-11-30T21:44:44.676-03:00  INFO 118388 --- [           main] c.raiji.users.web.VehicleControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:44:46.833-03:00  INFO 118388 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-30T21:44:46.833-03:00  INFO 118388 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30T21:44:46.834-03:00  INFO 118388 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30T21:44:46.871-03:00  INFO 118388 --- [           main] c.raiji.users.web.VehicleControllerTest  : Started VehicleControllerTest in 2.684 seconds (process running for 12.119)
+2026-11-30T21:44:47.341-03:00  WARN 118388 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.raiji.users.dto.VehicleResponse> com.raiji.users.web.VehicleController.create(org.springframework.security.oauth2.jwt.Jwt,com.raiji.users.dto.VehicleRequest) with 6 errors: [Field error in object 'vehicleRequest' on field 'passengerSeats': rejected value [0]; codes [Min.vehicleRequest.passengerSeats,Min.passengerSeats,Min.java.lang.Integer,Min]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleRequest.passengerSeats,passengerSeats]; arguments []; default message [passengerSeats],1]; default message [must be greater than or equal to 1]] [Field error in object 'vehicleRequest' on field 'type': rejected value []; codes [NotBlank.vehicleRequest.type,NotBlank.type,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleRequest.type,type]; arguments []; default message [type]]; default message [must not be blank]] [Field error in object 'vehicleRequest' on field 'plate': rejected value []; codes [NotBlank.vehicleRequest.plate,NotBlank.plate,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleRequest.plate,plate]; arguments []; default message [plate]]; default message [must not be blank]] [Field error in object 'vehicleRequest' on field 'year': rejected value [0]; codes [Min.vehicleRequest.year,Min.year,Min.java.lang.Integer,Min]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleRequest.year,year]; arguments []; default message [year],1900]; default message [must be greater than or equal to 1900]] [Field error in object 'vehicleRequest' on field 'cargoVolumeLiters': rejected value [-1]; codes [Min.vehicleRequest.cargoVolumeLiters,Min.cargoVolumeLiters,Min.java.lang.Integer,Min]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleRequest.cargoVolumeLiters,cargoVolumeLiters]; arguments []; default message [cargoVolumeLiters],0]; default message [must be greater than or equal to 0]] [Field error in object 'vehicleRequest' on field 'model': rejected value []; codes [NotBlank.vehicleRequest.model,NotBlank.model,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [vehicleRequest.model,model]; arguments []; default message [model]]; default message [must not be blank]] ]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.837 s -- in com.raiji.users.web.VehicleControllerTest
+[INFO] Running com.raiji.users.web.UserProfileControllerTest
+2026-11-30T21:44:47.378-03:00  INFO 118388 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.users.UsersTestApplication for test class com.raiji.users.web.UserProfileControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-30T21:44:47.401-03:00  INFO 118388 --- [           main] c.r.users.web.UserProfileControllerTest  : Starting UserProfileControllerTest using Java 21.0.13.1 with PID 118388 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-users)
+2026-11-30T21:44:47.402-03:00  INFO 118388 --- [           main] c.r.users.web.UserProfileControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:44:47.617-03:00  INFO 118388 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-30T21:44:47.617-03:00  INFO 118388 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30T21:44:47.618-03:00  INFO 118388 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30T21:44:47.623-03:00  INFO 118388 --- [           main] c.r.users.web.UserProfileControllerTest  : Started UserProfileControllerTest in 0.243 seconds (process running for 12.871)
+2026-11-30T21:44:47.649-03:00  WARN 118388 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.raiji.users.dto.UpdateProfileResponse> com.raiji.users.web.UserProfileController.updateBusinessProfile(org.springframework.security.oauth2.jwt.Jwt,com.raiji.users.dto.UpdateProfileRequest): [Field error in object 'updateProfileRequest' on field 'photoUrl': rejected value [isso-nao-e-uma-url]; codes [URL.updateProfileRequest.photoUrl,URL.photoUrl,URL.java.lang.String,URL]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [updateProfileRequest.photoUrl,photoUrl]; arguments []; default message [photoUrl],[Ljakarta.validation.constraints.Pattern$Flag;@7308ed03,,-1,,.*]; default message [A foto deve conter uma URL válida]] ]
+2026-11-30T21:44:47.681-03:00  WARN 118388 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.raiji.users.dto.UpdateProfileResponse> com.raiji.users.web.UserProfileController.updateBusinessProfile(org.springframework.security.oauth2.jwt.Jwt,com.raiji.users.dto.UpdateProfileRequest): [Field error in object 'updateProfileRequest' on field 'phone': rejected value [85999999999]; codes [Pattern.updateProfileRequest.phone,Pattern.phone,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [updateProfileRequest.phone,phone]; arguments []; default message [phone],[Ljakarta.validation.constraints.Pattern$Flag;@88dfbc0,^\+[1-9]\d{1,14}$]; default message [Telefone deve estar no formato E.164]] ]
+2026-11-30T21:44:47.688-03:00  WARN 118388 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public org.springframework.http.ResponseEntity<com.raiji.users.dto.UpdateProfileResponse> com.raiji.users.web.UserProfileController.updateBusinessProfile(org.springframework.security.oauth2.jwt.Jwt,com.raiji.users.dto.UpdateProfileRequest): [Field error in object 'updateProfileRequest' on field 'atLeastOneField': rejected value [false]; codes [AssertTrue.updateProfileRequest.atLeastOneField,AssertTrue.atLeastOneField,AssertTrue]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [updateProfileRequest.atLeastOneField,atLeastOneField]; arguments []; default message [atLeastOneField]]; default message [Informe pelo menos telefone ou foto]] ]
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.322 s -- in com.raiji.users.web.UserProfileControllerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 67, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-rides >------------------------
+[INFO] Building Raiji :: Rides 0.0.1-SNAPSHOT                             [5/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-rides ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 17 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-rides ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-rides ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-rides ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-rides ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.raiji.rides.payout.DriverPayoutServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/pc/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.5/byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+21:44:50.692 [main] INFO com.raiji.rides.payout.DriverPayoutService -- Repasse a11d539f-995c-41b4-96cc-25a85edeb3e4 registrado: motorista a, 2 itens, 2955 centavos
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.721 s -- in com.raiji.rides.payout.DriverPayoutServiceTest
+[INFO] Running com.raiji.rides.push.FcmSenderTest
+21:44:51.081 [main] WARN com.raiji.rides.push.FcmSender -- Firebase recusou o push (500): boom
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+21:44:51.731 [main] WARN com.raiji.rides.push.FcmSender -- Push desligado: arquivo da conta de serviço do Firebase não encontrado em /nao/existe.json
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.869 s -- in com.raiji.rides.push.FcmSenderTest
+[INFO] Running com.raiji.rides.scheduler.RideStatusSchedulerTest
+21:44:51.917 [main] INFO com.raiji.rides.scheduler.RideStatusScheduler -- RideStatusScheduler: 2 carona(s) PLANNED -> IN_PROGRESS (cutoff 2026-06-01T10:00)
+21:44:51.923 [main] INFO com.raiji.rides.scheduler.RideStatusScheduler -- RideStatusScheduler: 1 carona(s) PLANNED -> IN_PROGRESS (cutoff 2026-06-01T10:00)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in com.raiji.rides.scheduler.RideStatusSchedulerTest
+[INFO] Running com.raiji.rides.rewards.CouponServiceTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s -- in com.raiji.rides.rewards.CouponServiceTest
+[INFO] Running com.raiji.rides.service.RidePassengerServiceTest
+[INFO] Tests run: 41, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.383 s -- in com.raiji.rides.service.RidePassengerServiceTest
+[INFO] Running com.raiji.rides.service.RideRefundServiceTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in com.raiji.rides.service.RideRefundServiceTest
+[INFO] Running com.raiji.rides.service.StripeServiceTest
+21:44:52.622 [main] INFO com.raiji.rides.service.stripe.StripeService -- Estorno Stripe criado: refund=re_FAKE_1 paymentIntent=pi_1 amountCents=5000
+21:44:52.623 [main] ERROR com.raiji.rides.service.stripe.StripeService -- Falha ao estornar no Stripe (paymentIntent=pi_1): card declined
+21:44:52.624 [main] INFO com.raiji.rides.service.stripe.StripeService -- Estorno Stripe criado: refund=re_1 paymentIntent=pi_1 amountCents=12345
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.raiji.rides.service.StripeServiceTest
+[INFO] Running com.raiji.rides.service.RideServiceTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in com.raiji.rides.service.RideServiceTest
+[INFO] Running com.raiji.rides.service.RideIntentServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.121 s -- in com.raiji.rides.service.RideIntentServiceTest
+[INFO] Running com.raiji.rides.service.NotificationServiceTest
+21:44:52.920 [main] INFO com.raiji.rides.service.NotificationService -- Notificação de cancelamento criada para o motorista driver-sub na carona 979b4bb0-d569-4c27-857d-3a72019a310c (vaga liberada: true)
+21:44:52.922 [main] INFO com.raiji.rides.service.NotificationService -- Notificação criada para o motorista driver-sub referente à carona 979b4bb0-d569-4c27-857d-3a72019a310c
+21:44:52.923 [main] INFO com.raiji.rides.service.NotificationService -- Notificação de decisão (ACCEPT) criada para o passageiro passenger-sub na carona 979b4bb0-d569-4c27-857d-3a72019a310c
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.094 s -- in com.raiji.rides.service.NotificationServiceTest
+[INFO] Running com.raiji.rides.drivercode.DriverCodesTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.raiji.rides.drivercode.DriverCodesTest
+[INFO] Running com.raiji.rides.messaging.RideChatSnapshotTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.187 s -- in com.raiji.rides.messaging.RideChatSnapshotTest
+[INFO] Running com.raiji.rides.web.RideRequestControllerTest
+21:44:53.515 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.raiji.rides.RideTestApplication for test class com.raiji.rides.web.RideRequestControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-30T21:44:53.784-03:00  INFO 118877 --- [           main] c.r.rides.web.RideRequestControllerTest  : Starting RideRequestControllerTest using Java 21.0.13.1 with PID 118877 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides)
+2026-11-30T21:44:53.785-03:00  INFO 118877 --- [           main] c.r.rides.web.RideRequestControllerTest  : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:44:55.419-03:00  INFO 118877 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-30T21:44:55.419-03:00  INFO 118877 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30T21:44:55.420-03:00  INFO 118877 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 1 ms
+2026-11-30T21:44:55.437-03:00  INFO 118877 --- [           main] c.r.rides.web.RideRequestControllerTest  : Started RideRequestControllerTest in 1.882 seconds (process running for 7.003)
+2026-11-30T21:44:55.653-03:00  WARN 118877 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [1] in public com.raiji.rides.dto.RidePassengerResponse com.raiji.rides.web.RideRequestController.request(java.util.UUID,com.raiji.rides.dto.RideRequestCreateRequest,org.springframework.security.oauth2.jwt.Jwt): [Field error in object 'rideRequestCreateRequest' on field 'passengerName': rejected value []; codes [NotBlank.rideRequestCreateRequest.passengerName,NotBlank.passengerName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequestCreateRequest.passengerName,passengerName]; arguments []; default message [passengerName]]; default message [O nome do passageiro é obrigatório.]] ]
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.625 s -- in com.raiji.rides.web.RideRequestControllerTest
+[INFO] Running com.raiji.rides.web.RideControllerTest
+2026-11-30T21:44:55.758-03:00  INFO 118877 --- [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration com.raiji.rides.RideTestApplication for test class com.raiji.rides.web.RideControllerTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.0)
+
+2026-11-30T21:44:55.779-03:00  INFO 118877 --- [           main] com.raiji.rides.web.RideControllerTest   : Starting RideControllerTest using Java 21.0.13.1 with PID 118877 (started by pc in /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-rides)
+2026-11-30T21:44:55.779-03:00  INFO 118877 --- [           main] com.raiji.rides.web.RideControllerTest   : No active profile set, falling back to 1 default profile: "default"
+2026-11-30T21:44:56.187-03:00  INFO 118877 --- [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-30T21:44:56.188-03:00  INFO 118877 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-30T21:44:56.188-03:00  INFO 118877 --- [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 0 ms
+2026-11-30T21:44:56.196-03:00  INFO 118877 --- [           main] com.raiji.rides.web.RideControllerTest   : Started RideControllerTest in 0.436 seconds (process running for 7.763)
+2026-11-30T21:44:56.334-03:00  WARN 118877 --- [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [2] in public org.springframework.http.ResponseEntity<com.raiji.rides.dto.RideResponse> com.raiji.rides.web.RideController.create(org.springframework.security.oauth2.jwt.Jwt,org.springframework.security.core.Authentication,com.raiji.rides.dto.RideRequest) with 7 errors: [Field error in object 'rideRequest' on field 'originState': rejected value [C]; codes [Pattern.rideRequest.originState,Pattern.originState,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.originState,originState]; arguments []; default message [originState],[Ljakarta.validation.constraints.Pattern$Flag;@7310bc90,[A-Za-z]{2}]; default message [originState deve ter 2 letras]] [Field error in object 'rideRequest' on field 'vehicleId': rejected value [null]; codes [NotNull.rideRequest.vehicleId,NotNull.vehicleId,NotNull.java.util.UUID,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.vehicleId,vehicleId]; arguments []; default message [vehicleId]]; default message [must not be null]] [Field error in object 'rideRequest' on field 'type': rejected value [null]; codes [NotNull.rideRequest.type,NotNull.type,NotNull.com.raiji.common.enums.RideType,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.type,type]; arguments []; default message [type]]; default message [must not be null]] [Field error in object 'rideRequest' on field 'destinationState': rejected value [X]; codes [Pattern.rideRequest.destinationState,Pattern.destinationState,Pattern.java.lang.String,Pattern]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.destinationState,destinationState]; arguments []; default message [destinationState],[Ljakarta.validation.constraints.Pattern$Flag;@7310bc90,[A-Za-z]{2}]; default message [destinationState deve ter 2 letras]] [Field error in object 'rideRequest' on field 'departureDate': rejected value [null]; codes [NotNull.rideRequest.departureDate,NotNull.departureDate,NotNull.java.time.LocalDateTime,NotNull]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.departureDate,departureDate]; arguments []; default message [departureDate]]; default message [must not be null]] [Field error in object 'rideRequest' on field 'destinationCity': rejected value []; codes [NotBlank.rideRequest.destinationCity,NotBlank.destinationCity,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.destinationCity,destinationCity]; arguments []; default message [destinationCity]]; default message [must not be blank]] [Field error in object 'rideRequest' on field 'originCity': rejected value []; codes [NotBlank.rideRequest.originCity,NotBlank.originCity,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [rideRequest.originCity,originCity]; arguments []; default message [originCity]]; default message [must not be blank]] ]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.600 s -- in com.raiji.rides.web.RideControllerTest
+[INFO] Running com.raiji.rides.payment.PaymentServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in com.raiji.rides.payment.PaymentServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 131, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] ---------------------< com.raiji:raiji-deliveries >---------------------
+[INFO] Building Raiji :: Deliveries 0.0.1-SNAPSHOT                        [6/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:resources (default-resources) @ raiji-deliveries ---
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] Copying 4 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:compile (default-compile) @ raiji-deliveries ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-resources-plugin:3.3.1:testResources (default-testResources) @ raiji-deliveries ---
+[INFO] skip non existing resourceDirectory /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.14.0:testCompile (default-testCompile) @ raiji-deliveries ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.5.3:test (default-test) @ raiji-deliveries ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.raiji.deliveries.board.BoardServiceTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/pc/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.5/byte-buddy-agent-1.17.5.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.899 s -- in com.raiji.deliveries.board.BoardServiceTest
+[INFO] Running com.raiji.deliveries.service.DeliveryServiceTest
+[ERROR] Tests run: 38, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.368 s <<< FAILURE! -- in com.raiji.deliveries.service.DeliveryServiceTest
+[ERROR] com.raiji.deliveries.service.DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos -- Time elapsed: 0.086 s <<< FAILURE!
+java.lang.AssertionError: 
+
+Expecting actual throwable to be an instance of:
+  org.springframework.web.server.ResponseStatusException
+but was:
+  java.lang.NullPointerException: Cannot invoke "com.raiji.deliveries.domain.Delivery.getId()" because "d" is null
+	at com.raiji.deliveries.service.DeliveryService.request(DeliveryService.java:102)
+	at com.raiji.deliveries.service.DeliveryServiceTest.lambda$exigeCaronaQueLevaEncomendaEAceitaPedidos$7(DeliveryServiceTest.java:155)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:63)
+	...(79 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+	at com.raiji.deliveries.service.DeliveryServiceTest.assertStatus(DeliveryServiceTest.java:583)
+	at com.raiji.deliveries.service.DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos(DeliveryServiceTest.java:155)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+[INFO] Running com.raiji.deliveries.service.DeliveryNotifierTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in com.raiji.deliveries.service.DeliveryNotifierTest
+[INFO] Running com.raiji.deliveries.service.PackagesTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.raiji.deliveries.service.PackagesTest
+[INFO] Running com.raiji.deliveries.service.DeliveryPaymentServiceTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.120 s -- in com.raiji.deliveries.service.DeliveryPaymentServiceTest
+[INFO] Running com.raiji.deliveries.service.DeliveryRideBookingsTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.raiji.deliveries.service.DeliveryRideBookingsTest
+[INFO] Running com.raiji.deliveries.service.DeliveryRefundsTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in com.raiji.deliveries.service.DeliveryRefundsTest
+[INFO] Running com.raiji.deliveries.service.DeliveryResponseTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in com.raiji.deliveries.service.DeliveryResponseTest
+[INFO] Running com.raiji.deliveries.service.DeliveryCodesTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in com.raiji.deliveries.service.DeliveryCodesTest
+[INFO] Running com.raiji.deliveries.freight.FreightServiceTest
+21:45:01.857 [main] INFO com.raiji.deliveries.freight.FreightService -- Frete cf03493b-087c-47d8-83ce-68e150905596 fechado: viagem cc7fe60f-fbfa-431f-b20b-aa7cd19ed7ec encomenda f3ae49d7-d041-46cf-a80e-9d36297d72cc
+21:45:01.884 [main] INFO com.raiji.deliveries.freight.FreightService -- Frete b4cf6003-42e3-48b1-92ff-4a0c424784bb fechado: viagem 5b97d24c-41ae-4a35-9897-a92032a3054e encomenda 49bce186-160f-4622-96eb-b75d50209637
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.536 s -- in com.raiji.deliveries.freight.FreightServiceTest
+[INFO] Running com.raiji.deliveries.domain.DeliveryDomainTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in com.raiji.deliveries.domain.DeliveryDomainTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos:155->assertStatus:583 
+Expecting actual throwable to be an instance of:
+  org.springframework.web.server.ResponseStatusException
+but was:
+  java.lang.NullPointerException: Cannot invoke "com.raiji.deliveries.domain.Delivery.getId()" because "d" is null
+	at com.raiji.deliveries.service.DeliveryService.request(DeliveryService.java:102)
+	at com.raiji.deliveries.service.DeliveryServiceTest.lambda$exigeCaronaQueLevaEncomendaEAceitaPedidos$7(DeliveryServiceTest.java:155)
+	at org.assertj.core.api.ThrowableAssert.catchThrowable(ThrowableAssert.java:63)
+	...(79 remaining lines not displayed - this can be changed with Assertions.setMaxStackTraceElementsDisplayed)
+[INFO] 
+[ERROR] Tests run: 142, Failures: 1, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Raiji :: Parent 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] Raiji :: Parent .................................... SUCCESS [  0.002 s]
+[INFO] Raiji :: Common .................................... SUCCESS [  1.228 s]
+[INFO] Raiji :: Security .................................. SUCCESS [  0.081 s]
+[INFO] Raiji :: Users ..................................... SUCCESS [ 13.873 s]
+[INFO] Raiji :: Rides ..................................... SUCCESS [  8.593 s]
+[INFO] Raiji :: Deliveries ................................ FAILURE [  5.565 s]
+[INFO] Raiji :: App ....................................... SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  30.044 s
+[INFO] Finished at: 2026-11-30T21:45:02-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.3:test (default-test) on project raiji-deliveries: There are test failures.
+[ERROR] 
+[ERROR] See /home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/target/surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :raiji-deliveries
+EXIT=1

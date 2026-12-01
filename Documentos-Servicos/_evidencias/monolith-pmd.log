@@ -1,0 +1,89 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Raiji :: Parent                                                    [pom]
+[INFO] Raiji :: Common                                                    [jar]
+[INFO] Raiji :: Security                                                  [jar]
+[INFO] Raiji :: Users                                                     [jar]
+[INFO] Raiji :: Rides                                                     [jar]
+[INFO] Raiji :: Deliveries                                                [jar]
+[INFO] Raiji :: App                                                       [jar]
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-parent >-----------------------
+[INFO] Building Raiji :: Parent 0.0.1-SNAPSHOT                            [1/7]
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-parent ---
+[INFO] Skipping org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd report goal
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-common >-----------------------
+[INFO] Building Raiji :: Common 0.0.1-SNAPSHOT                            [2/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-common ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] ----------------------< com.raiji:raiji-security >----------------------
+[INFO] Building Raiji :: Security 0.0.1-SNAPSHOT                          [3/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-security ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-users >------------------------
+[INFO] Building Raiji :: Users 0.0.1-SNAPSHOT                             [4/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-users ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] -----------------------< com.raiji:raiji-rides >------------------------
+[INFO] Building Raiji :: Rides 0.0.1-SNAPSHOT                             [5/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-rides ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] ---------------------< com.raiji:raiji-deliveries >---------------------
+[INFO] Building Raiji :: Deliveries 0.0.1-SNAPSHOT                        [6/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-deliveries ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] ------------------------< com.raiji:raiji-app >-------------------------
+[INFO] Building Raiji :: App 0.0.1-SNAPSHOT                               [7/7]
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-pmd-plugin:3.25.0:pmd (default-cli) @ raiji-app ---
+[WARNING] Unable to locate Source XRef to link to - DISABLED
+[INFO] PMD version: 7.3.0
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Raiji :: Parent 0.0.1-SNAPSHOT:
+[INFO] 
+[INFO] Raiji :: Parent .................................... SUCCESS [ 11.898 s]
+[INFO] Raiji :: Common .................................... SUCCESS [  3.326 s]
+[INFO] Raiji :: Security .................................. SUCCESS [  0.672 s]
+[INFO] Raiji :: Users ..................................... SUCCESS [  1.139 s]
+[INFO] Raiji :: Rides ..................................... SUCCESS [  0.856 s]
+[INFO] Raiji :: Deliveries ................................ SUCCESS [  0.915 s]
+[INFO] Raiji :: App ....................................... SUCCESS [  0.948 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  20.961 s
+[INFO] Finished at: 2026-11-30T21:46:12-03:00
+[INFO] ------------------------------------------------------------------------
+EXIT=0

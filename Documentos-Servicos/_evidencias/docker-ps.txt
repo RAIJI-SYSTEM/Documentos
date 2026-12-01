@@ -1,0 +1,9 @@
+raiji-front	Up About an hour	0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+raiji-kong	Up 4 minutes (healthy)	0.0.0.0:8000->8000/tcp, [::]:8000->8000/tcp, 127.0.0.1:8001->8001/tcp, 8443-8444/tcp
+raiji-chat	Up 3 minutes (healthy)	3000/tcp
+raiji-app	Up 4 minutes (healthy)	8080/tcp
+raiji-keycloak	Up 4 minutes	8443/tcp, 9000/tcp, 127.0.0.1:8180->8080/tcp
+raiji-postgres	Up 4 minutes (healthy)	127.0.0.1:5433->5432/tcp
+raiji-rabbitmq	Up 4 minutes (healthy)	4369/tcp, 5671-5672/tcp, 15671/tcp, 15691-15692/tcp, 25672/tcp, 127.0.0.1:15672->15672/tcp
+raiji-chat-mongo	Up 3 minutes (healthy)	27017/tcp
+raiji-rustfs	Up 4 minutes	127.0.0.1:9001->9001/tcp, 127.0.0.1:9010->9000/tcp

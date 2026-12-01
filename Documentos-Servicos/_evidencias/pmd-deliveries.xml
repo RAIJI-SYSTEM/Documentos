@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.3.0" timestamp="2026-11-30T21:46:11.652">
+<file name="/home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/main/java/com/raiji/deliveries/board/BoardService.java">
+<violation beginline="37" endline="37" begincolumn="1" endcolumn="47" rule="UnnecessaryImport" ruleset="Code Style" package="com.raiji.deliveries.board" class="BoardService" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_codestyle.html#unnecessaryimport" priority="4">
+Unused import 'com.raiji.rides.pricing.SegmentPricing'
+</violation>
+</file>
+<file name="/home/pc/Documentos/integrador-raiji/AVXAE-CORE-MONOLITH/raiji-deliveries/src/main/java/com/raiji/deliveries/domain/Delivery.java">
+<violation beginline="99" endline="99" begincolumn="13" endcolumn="27" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="com.raiji.deliveries.domain" class="Delivery" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'java.util': 'UUID' is already in scope because it is imported in this file
+</violation>
+<violation beginline="190" endline="190" begincolumn="22" endcolumn="36" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="com.raiji.deliveries.domain" class="Delivery" method="getCouponId" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'java.util': 'UUID' is already in scope because it is imported in this file
+</violation>
+<violation beginline="191" endline="191" begincolumn="39" endcolumn="53" rule="UnnecessaryFullyQualifiedName" ruleset="Code Style" package="com.raiji.deliveries.domain" class="Delivery" method="setCouponId" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.3.0/pmd_rules_java_codestyle.html#unnecessaryfullyqualifiedname" priority="4">
+Unnecessary qualifier 'java.util': 'UUID' is already in scope because it is imported in this file
+</violation>
+</file>
+</pmd>

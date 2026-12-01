@@ -1,0 +1,7 @@
+[..] Smoke tests em http://localhost:8000 (modo: parallel, checagens: health realm token me)
+[PASS] realm — GET /realms/raiji -> 200
+[PASS] health — GET /actuator/health -> 200 {"status":"UP"}
+[PASS] token — POST /realms/raiji/protocol/openid-connect/token (teste) -> 200 + access_token
+[PASS] me — GET /api/me com Bearer token -> 200
+----------------------------------------
+[PASS] SMOKE OK — 4/4 checagens passaram
