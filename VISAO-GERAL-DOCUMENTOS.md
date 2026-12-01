@@ -1,17 +1,5 @@
 # Documento de Visão Geral — Raiji
 
-**Gerado em:** 01/12/2026
-**Escopo:** todos os 54 arquivos Markdown e as 41 fontes Mermaid de `Documentos-Consolidados`.
-**Como navegar:** use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.
-
-> **Arquivo estático.** Alterações nos arquivos originais **não** atualizam este
-> documento automaticamente. Para regenerar, execute:
-> `python3 gerar-visao-geral.py`.
->
-> Os documentos originais permanecem em seus caminhos indicados em cada seção.
-> Links relativos internos dos documentos podem apontar para os arquivos
-> originais, não para este arquivo único.
-
 ## Índice geral
 
 
@@ -195,16 +183,6 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 
 ## 1. Documento de Visão e Requisitos — Raiji
 
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md`
-
----
-
-**Serviço:** `AVXAE-CORE-MONOLITH` (núcleo de domínio)
-**Versão:** 1.0 · **Data:** 30/11/2026
-**Complementa:** `planos de texte/17-visao-requisitos-arquitetura.md`, `docs/ARQUITETURA.md`, `docs/API.md` e o modelo C4.
-
----
-
 #### 1. Visão do produto
 
 **Problema:** organizar caronas, encomendas e fretes em uma única plataforma,
@@ -242,67 +220,67 @@ própria e marketplace de veículos.
 
 #### 3. Requisitos funcionais
 
-| ID | Requisito | Evidência principal |
-|---|---|---|
-| RF01 | Autenticar via OIDC Authorization Code + PKCE | `AutenticacaoApiIT`, E2E `01-auth` |
-| RF02 | Cadastrar e gerenciar veículos | `VehicleApiIT`, `VehicleServiceTest` |
-| RF03 | Enviar CNH e obter decisão de verificação | `DriverVerificationApiIT`, `CnhDecision` |
-| RF04 | Completar perfil e definir PF/PJ e papel | `PerfilUsuarioApiIT` |
-| RF05 | Publicar carona com preço, assentos e carga | `RideApiIT` |
-| RF06 | Solicitar reserva e aceitar/recusar | `RideRequestApiIT`, `ReservaE2EIT` |
-| RF07 | Cancelar reserva e liberar vaga | `RideCancelApiIT` |
-| RF08 | Pagar reserva e encomenda via Stripe | `PaymentServiceTest`, `StripeRefundApiIT` |
-| RF09 | Estornar pagamento em cancelamento | `RideRefundServiceTest` |
-| RF10 | Iniciar/finalizar carona e scheduler de status | `RideStatusSchedulerTest` |
-| RF11 | Buscar caronas com filtros e geolocalização | `RideSearchApiIT`, PostGIS |
-| RF12 | Criar encomenda em carona | `EncomendaFluxoApiIT` |
-| RF13 | Publicar pedido no mural e receber ofertas | `MuralFluxoApiIT`, `BoardServiceTest` |
-| RF14 | Criar frete de empresa (direto/público) | `EmpresaFreteFluxoApiIT`, `FreightServiceTest` |
-| RF15 | Validar coleta/entrega por código e palavra-chave | `DeliveryCodesTest` |
-| RF16 | Gerenciar empresas, membros e convites | `CompanyController`, `CompanyService` |
-| RF17 | Gerenciar repasses e chaves Pix | `DriverPayoutController`, `DriverPayoutServiceTest` |
-| RF18 | Conceder cupons e recompensas | `RewardsController`, `CouponServiceTest` |
-| RF19 | Notificar e enviar push | `NotificationServiceTest`, `FcmSenderTest` |
-| RF20 | Sincronizar grupos de carona com o chat | `RideChatSnapshotTest`, `ride-events` |
-| RF21 | Excluir usuário e cascatear no chat | `user-events`, `deleteUserCascade` |
+| ID | Requisito | O que faz no sistema | Evidência principal |
+|---|---|---|---|
+| RF01 | Autenticar via OIDC Authorization Code + PKCE | Permite entrar com segurança, obter token JWT e acessar as rotas protegidas. | `AutenticacaoApiIT`, E2E `01-auth` |
+| RF02 | Cadastrar e gerenciar veículos | Mantém os veículos do motorista (modelo, placa e capacidade) usados na publicação de caronas. | `VehicleApiIT`, `VehicleServiceTest` |
+| RF03 | Enviar CNH e obter decisão de verificação | Recebe a foto da CNH, valida os dados e libera a role `DRIVER` quando aprovada. | `DriverVerificationApiIT`, `CnhDecision` |
+| RF04 | Completar perfil e definir PF/PJ e papel | Registra telefone, foto, tipo PF/PJ e papel para personalizar permissões e telas. | `PerfilUsuarioApiIT` |
+| RF05 | Publicar carona com preço, assentos e carga | Cria a oferta com origem, destino, data, preço, vagas e limites de carga. | `RideApiIT` |
+| RF06 | Solicitar reserva e aceitar/recusar | Permite ao passageiro pedir vaga e ao motorista decidir, com controle de capacidade. | `RideRequestApiIT`, `ReservaE2EIT` |
+| RF07 | Cancelar reserva e liberar vaga | Cancela a reserva, devolve a vaga e dispara estorno quando a carona foi paga. | `RideCancelApiIT` |
+| RF08 | Pagar reserva e encomenda via Stripe | Cria a cobrança no Stripe e confirma o pagamento de reservas e encomendas. | `PaymentServiceTest`, `StripeRefundApiIT` |
+| RF09 | Estornar pagamento em cancelamento | Devolve o valor pago quando a reserva ou encomenda é cancelada dentro da regra. | `RideRefundServiceTest` |
+| RF10 | Iniciar/finalizar carona e scheduler de status | Controla o ciclo da carona: bloqueia reservas, inicia, finaliza e promove o status automaticamente. | `RideStatusSchedulerTest` |
+| RF11 | Buscar caronas com filtros e geolocalização | Busca caronas por rota, data, preço, vagas e proximidade geográfica. | `RideSearchApiIT`, PostGIS |
+| RF12 | Criar encomenda em carona | Permite enviar uma encomenda no espaço de carga de uma carona publicada. | `EncomendaFluxoApiIT` |
+| RF13 | Publicar pedido no mural e receber ofertas | Publica pedidos no mural da região e permite que motoristas enviem ofertas. | `MuralFluxoApiIT`, `BoardServiceTest` |
+| RF14 | Criar frete de empresa (direto/público) | Permite à empresa criar frete direto ou público e receber ofertas de motoristas. | `EmpresaFreteFluxoApiIT`, `FreightServiceTest` |
+| RF15 | Validar coleta/entrega por código e palavra-chave | Confirma a coleta e a entrega somente com o código e a palavra-chave corretos. | `DeliveryCodesTest` |
+| RF16 | Gerenciar empresas, membros e convites | Mantém empresas, membros, convites e papéis (`OWNER`/`MEMBER`). | `CompanyController`, `CompanyService` |
+| RF17 | Gerenciar repasses e chaves Pix | Calcula o saldo do motorista, registra a chave Pix e marca repasses pagos. | `DriverPayoutController`, `DriverPayoutServiceTest` |
+| RF18 | Conceder cupons e recompensas | Concede cupons de boas-vindas/anúncio e controla uso e restauração. | `RewardsController`, `CouponServiceTest` |
+| RF19 | Notificar e enviar push | Cria notificações no banco e envia push para o dispositivo do usuário. | `NotificationServiceTest`, `FcmSenderTest` |
+| RF20 | Sincronizar grupos de carona com o chat | Mantém o grupo de chat alinhado ao motorista e aos passageiros confirmados. | `RideChatSnapshotTest`, `ride-events` |
+| RF21 | Excluir usuário e cascatear no chat | Remove o usuário e propaga a exclusão para conversas, grupos e mídia. | `user-events`, `deleteUserCascade` |
 
 ---
 
 #### 4. Regras de negócio relevantes
 
-| ID | Regra | Onde é testada |
-|---|---|---|
-| RN01 | Perfil define papel e tipo (PF/PJ) | `PerfilUsuarioApiIT` |
-| RN02 | Dados incompletos retornam 400 | `RideApiIT` |
-| RN03 | Assentos não podem exceder a capacidade | `RideApiIT`, `CapacityLockApiIT` |
-| RN04 | Cancelamento de carona paga gera estorno | `RideRefundServiceTest` |
-| RN05 | Carona vira `IN_PROGRESS` no horário de partida | `RideStatusSchedulerTest` |
-| RN06 | Cancelamento só antes do início | `RideCancelApiIT` |
-| RN07 | Preço e pagamento são calculados no servidor | `PaymentServiceTest` |
-| RN08 | Preço pode ser alterado em `PLANNED` | `RideApiIT` |
-| RN09 | Busca não expõe localização em tempo real | `RideSearchApiIT` |
-| RN10 | Carona pode ser publicada até 3 meses à frente | `RideApiIT` |
-| RN11 | Bagagem tem tipo, quantidade e dimensões válidas | `BaggageApiIT` |
-| RN12 | Peso/volume não podem exceder a capacidade | `CapacityLockApiIT` |
-| RN13 | Encomenda segue código de coleta e palavra-chave | `DeliveryCodesTest` |
-| RN14 | Repasse usa preço cheio; cupom é da plataforma | `DriverPayoutServiceTest` |
-| RN15 | Admin exige role `admin` | `AutorizacaoAdminApiIT` |
-| RN16 | JWT é validado por JWKS | `AutenticacaoApiIT` |
+| ID | Regra | O que faz no sistema | Onde é testada |
+|---|---|---|---|
+| RN01 | Perfil define papel e tipo (PF/PJ) | Define o papel e o tipo de conta que controlam as permissões e a experiência do usuário. | `PerfilUsuarioApiIT` |
+| RN02 | Dados incompletos retornam 400 | Impede o cadastro de carona quando faltam dados obrigatórios. | `RideApiIT` |
+| RN03 | Assentos não podem exceder a capacidade | Garante que o número de vagas não ultrapasse a capacidade do veículo. | `RideApiIT`, `CapacityLockApiIT` |
+| RN04 | Cancelamento de carona paga gera estorno | Dispara o estorno automático quando uma carona paga é cancelada. | `RideRefundServiceTest` |
+| RN05 | Carona vira `IN_PROGRESS` no horário de partida | Muda o status da carona para Em viagem no horário agendado. | `RideStatusSchedulerTest` |
+| RN06 | Cancelamento só antes do início | Impede o cancelamento depois que a viagem começou. | `RideCancelApiIT` |
+| RN07 | Preço e pagamento são calculados no servidor | Calcula o preço e confirma o pagamento no servidor, sem confiar no cliente. | `PaymentServiceTest` |
+| RN08 | Preço pode ser alterado em `PLANNED` | Permite alterar o preço somente enquanto a carona está planejada. | `RideApiIT` |
+| RN09 | Busca não expõe localização em tempo real | Não revela a posição atual do motorista nos resultados de busca. | `RideSearchApiIT` |
+| RN10 | Carona pode ser publicada até 3 meses à frente | Limita o agendamento a três meses de antecedência. | `RideApiIT` |
+| RN11 | Bagagem tem tipo, quantidade e dimensões válidas | Valida tipo, quantidade e dimensões da bagagem declarada. | `BaggageApiIT` |
+| RN12 | Peso/volume não podem exceder a capacidade | Bloqueia o aceite quando peso ou volume excedem a capacidade da carona/veículo. | `CapacityLockApiIT` |
+| RN13 | Encomenda segue código de coleta e palavra-chave | Confirma coleta e entrega somente com código e palavra-chave corretos. | `DeliveryCodesTest` |
+| RN14 | Repasse usa preço cheio; cupom é da plataforma | Calcula o repasse sobre o preço cheio; o desconto do cupom fica com a plataforma. | `DriverPayoutServiceTest` |
+| RN15 | Admin exige role `admin` | Exige a role `admin` para acessar endpoints administrativos. | `AutorizacaoAdminApiIT` |
+| RN16 | JWT é validado por JWKS | Valida a assinatura do JWT com as chaves públicas do Keycloak em toda requisição protegida. | `AutenticacaoApiIT` |
 
 ---
 
 #### 5. Requisitos não funcionais
 
-| Categoria | Requisito | Verificação |
-|---|---|---|
-| Segurança | JWT RS256, papéis, PKCE e URLs assinadas | Testes de auth + E2E |
-| Segurança | Bloqueio de SVG/HTML e limite de 10 MB no chat | Unitário + integração + mutação |
-| Desempenho | p95 baixo em carga moderada | Locust, docs 06/19/20 |
-| Escalabilidade | Ganho quase linear de 1 → N réplicas | Comparativo 1×N |
-| Resiliência | DLQ, retry e reprocessamento | Evidência de mensageria |
-| Observabilidade | Métricas de serviço, container, banco e fila | Prometheus/Grafana |
-| Portabilidade | Docker Compose + PWA/Android | Compose + Capacitor |
-| Manutenibilidade | Cobertura e mutação mínimas | Vitest/JaCoCo/Stryker |
+| Categoria | Requisito | O que faz no sistema | Verificação |
+|---|---|---|---|
+| Segurança | JWT RS256, papéis, PKCE e URLs assinadas | Garante que só usuários autenticados e autorizados acessem cada operação. | Testes de auth + E2E |
+| Segurança | Bloqueio de SVG/HTML e limite de 10 MB no chat | Impede upload de arquivos perigosos e acima do limite permitido. | Unitário + integração + mutação |
+| Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas quando o sistema recebe carga moderada. | Locust, docs 06/19/20 |
+| Escalabilidade | Ganho quase linear de 1 → N réplicas | Permite aumentar a capacidade adicionando réplicas do chat. | Comparativo 1×N |
+| Resiliência | DLQ, retry e reprocessamento | Mantém o sistema funcionando e recupera eventos quando há falha no consumo. | Evidência de mensageria |
+| Observabilidade | Métricas de serviço, container, banco e fila | Permite monitorar saúde, latência, filas e uso de recursos. | Prometheus/Grafana |
+| Portabilidade | Docker Compose + PWA/Android | Permite executar o sistema em containers, navegador e Android. | Compose + Capacitor |
+| Manutenibilidade | Cobertura e mutação mínimas | Garante que as regras continuem protegidas por testes automatizados. | Vitest/JaCoCo/Stryker |
 
 ---
 
@@ -346,10 +324,6 @@ O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
 <a id="doc-2"></a>
 
 ## 2. Visão, Requisitos e Arquitetura — Síntese
-
-**Arquivo:** `planos de texte/17-visao-requisitos-arquitetura.md`
-
----
 
 **Documento:** 17 · **Data:** 29/11/2026
 **Objetivo:** consolidar, em um único artefato, a visão do produto, os requisitos identificados no código/testes e a arquitetura — base para o Plano de Teste e para a rastreabilidade.
@@ -406,52 +380,52 @@ O detalhamento visual está em `projetos/05-dinamicas/` (9 diagramas de sequênc
 
 > Numeração conforme aparece no código/testes; não é exaustiva.
 
-| ID | Requisito | Evidência de teste |
-|---|---|---|
-| RF02 | Cadastro de veículos | `VehicleApiIT`, `VehicleServiceTest` |
-| RF06 | Solicitação de reservas | `RideRequestApiIT`, `ReservaE2EIT` |
-| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
-| RF22/RF23 | Entrega no percurso / frete exclusivo | `EmpresaFreteFluxoApiIT`, `BoardServiceTest` |
-| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | `PerfilUsuarioApiIT` (CT-011/012) |
-| — | Busca de caronas com filtros | `RideSearchApiIT` (CT-040..047) |
-| — | Pagamento e estorno | `PaymentServiceTest`, `StripeRefundApiIT` |
-| — | Chat e anexos | `routes.test.ts`, `attachment-rules.test.ts` |
-| — | Grupos de carona por evento | `ride-events.test.ts`, `RideChatSnapshotTest` |
-| — | Notificações/push | `NotificationServiceTest`, `message-events.test.ts` |
+| ID | Requisito | O que faz no sistema | Evidência de teste |
+|---|---|---|---|
+| RF02 | Cadastro de veículos | Mantém modelo, placa e capacidade do veículo usados na publicação de caronas. | `VehicleApiIT`, `VehicleServiceTest` |
+| RF06 | Solicitação de reservas | Permite ao passageiro pedir vaga e ao motorista aceitar ou recusar. | `RideRequestApiIT`, `ReservaE2EIT` |
+| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | Cria a encomenda, aceita no espaço de carga e acompanha coleta/entrega. | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
+| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. | `EmpresaFreteFluxoApiIT`, `BoardServiceTest` |
+| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. | `PerfilUsuarioApiIT` (CT-011/012) |
+| — | Busca de caronas com filtros | Filtra caronas por rota, data, preço, vagas e proximidade. | `RideSearchApiIT` (CT-040..047) |
+| — | Pagamento e estorno | Cobra a reserva no Stripe e devolve o valor em cancelamentos previstos. | `PaymentServiceTest`, `StripeRefundApiIT` |
+| — | Chat e anexos | Permite conversar e enviar foto, áudio ou documento com validação de tipo/tamanho. | `routes.test.ts`, `attachment-rules.test.ts` |
+| — | Grupos de carona por evento | Cria e atualiza o grupo do chat conforme a carona e seus passageiros. | `ride-events.test.ts`, `RideChatSnapshotTest` |
+| — | Notificações/push | Registra avisos no banco e envia push para o dispositivo do usuário. | `NotificationServiceTest`, `message-events.test.ts` |
 
 ---
 
 #### 4. Regras de negócio relevantes
 
-| ID | Regra | Onde é testada |
-|---|---|---|
-| RN01 | Perfil define papel e tipo (PF/PJ) | `PerfilUsuarioApiIT` |
-| RN02 | Dados incompletos → 400 | `RideApiIT` (CT-038) |
-| RN03 | Assentos ≤ capacidade do veículo | `RideApiIT` (CT-034), `CapacityLockApiIT` |
-| RN08 | Preço pode ser alterado em `PLANNED` | `RideApiIT` (CT-037) |
-| RN10 | Carona até 3 meses à frente | `RideApiIT` (CT-033) |
-| RN12 | Carga ≤ capacidade | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
-| RN20 | Primeiro acesso é passageiro sem PF/PJ | `PerfilUsuarioApiIT` (CT-010) |
-| RN21 | JWT validado por JWKS | `AutenticacaoApiIT` (CT-006) |
-| RN22 | Admin exige role `admin` | `AutorizacaoAdminApiIT` (CT-019) |
-| — | Anexo ≤ 10 MB e MIME permitido | `attachment-rules`, `message.service` |
-| — | Conversa expira 3 dias após a carona | `expiration.job.test.ts` |
+| ID | Regra | O que faz no sistema | Onde é testada |
+|---|---|---|---|
+| RN01 | Perfil define papel e tipo (PF/PJ) | Define o papel e o tipo de conta que controlam as permissões e a experiência. | `PerfilUsuarioApiIT` |
+| RN02 | Dados incompletos → 400 | Impede cadastro de carona quando faltam dados obrigatórios. | `RideApiIT` (CT-038) |
+| RN03 | Assentos ≤ capacidade do veículo | Garante que as vagas não ultrapassem a capacidade do veículo. | `RideApiIT` (CT-034), `CapacityLockApiIT` |
+| RN08 | Preço pode ser alterado em `PLANNED` | Permite mudar o preço somente enquanto a carona está planejada. | `RideApiIT` (CT-037) |
+| RN10 | Carona até 3 meses à frente | Limita o agendamento a três meses de antecedência. | `RideApiIT` (CT-033) |
+| RN12 | Carga ≤ capacidade | Bloqueia o aceite quando peso/volume excedem a capacidade. | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
+| RN20 | Primeiro acesso é passageiro sem PF/PJ | Inicia o usuário como passageiro e exige a definição do perfil. | `PerfilUsuarioApiIT` (CT-010) |
+| RN21 | JWT validado por JWKS | Valida a assinatura do token com as chaves do Keycloak. | `AutenticacaoApiIT` (CT-006) |
+| RN22 | Admin exige role `admin` | Restringe endpoints administrativos à role `admin`. | `AutorizacaoAdminApiIT` (CT-019) |
+| — | Anexo ≤ 10 MB e MIME permitido | Recusa arquivos acima do limite ou com tipo perigoso. | `attachment-rules`, `message.service` |
+| — | Conversa expira 3 dias após a carona | Remove o grupo da carona três dias após o fim da viagem. | `expiration.job.test.ts` |
 
 ---
 
 #### 5. Requisitos não funcionais
 
-| Categoria | Requisito | Como foi verificado |
-|---|---|---|
-| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Testes de auth + E2E de login |
-| Segurança | Bloqueio de SVG/HTML e limite de anexo | Unitário + integração + mutação 100% |
-| Desempenho | p95 baixo em carga moderada | Locust: 321 req/s com p95 1 ms (1 réplica) |
-| Escalabilidade | Escala horizontal ~linear | 1×N: eficiência 0,95–0,98 |
-| Disponibilidade | Chat sobe sem broker | `app.test.ts` |
-| Resiliência | DLQ, retry e reprocessamento | Evidência real (documento 05) |
-| Observabilidade | Métricas de serviço, container, banco e fila | Prometheus/Grafana (90 painéis) |
-| Manutenibilidade | Cobertura e mutação mínimas | 98,5%/89,9%; 79,4%/86,8% |
-| Portabilidade | Docker Compose + PWA/Android | Compose local + Capacitor |
+| Categoria | Requisito | O que faz no sistema | Como foi verificado |
+|---|---|---|---|
+| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Garante autenticação e autorização em todas as camadas. | Testes de auth + E2E de login |
+| Segurança | Bloqueio de SVG/HTML e limite de anexo | Impede upload de arquivos perigosos ou acima do limite. | Unitário + integração + mutação 100% |
+| Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas sob carga moderada. | Locust: 321 req/s com p95 1 ms (1 réplica) |
+| Escalabilidade | Escala horizontal ~linear | Permite aumentar a capacidade adicionando réplicas. | 1×N: eficiência 0,95–0,98 |
+| Disponibilidade | Chat sobe sem broker | Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa. | `app.test.ts` |
+| Resiliência | DLQ, retry e reprocessamento | Recupera eventos e evita perda quando o consumidor falha. | Evidência real (documento 05) |
+| Observabilidade | Métricas de serviço, container, banco e fila | Permite acompanhar saúde, latência e recursos no Grafana. | Prometheus/Grafana (90 painéis) |
+| Manutenibilidade | Cobertura e mutação mínimas | Mantém as regras protegidas por testes e mutação. | 98,5%/89,9%; 79,4%/86,8% |
+| Portabilidade | Docker Compose + PWA/Android | Permite executar em containers, web e Android. | Compose local + Capacitor |
 
 ---
 
@@ -522,10 +496,6 @@ A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
 <a id="doc-3"></a>
 
 ## 3. Plano de Gerenciamento de Projeto — Raiji
-
-**Arquivo:** `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md`
-
----
 
 **Versão:** 2.0 · **Data:** 30/11/2026
 **Projeto:** Raiji — plataforma de caronas, encomendas e fretes
@@ -745,10 +715,6 @@ as ressalvas registradas no `CHECKLIST-ENTREGA-FINAL.md`.
 
 ## 4. Diário de Bordo e Registro de Decisões — Raiji
 
-**Arquivo:** `Documentos-Servicos/DIARIO-DE-BORDO.md`
-
----
-
 **Data:** 30/11/2026
 **Equipe:** Alan David, Pablo Murilo e Fabricio Guilherme
 **Objetivo:** registrar a evolução do projeto, as decisões tomadas e as mudanças
@@ -885,10 +851,6 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ## 5. Checklist da 2ª entrega — o que está pronto e o que falta
 
-**Arquivo:** `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md`
-
----
-
 **Data:** 30/11/2026
 **Base:** enunciado da 2ª entrega + documentos gerados em `Documentos-Servicos/`.
 
@@ -963,10 +925,6 @@ smoke e deploy local dos três serviços.
 
 ## 6. Índice dos Documentos da Entrega — Raiji
 
-**Arquivo:** `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md`
-
----
-
 **Pasta base:** `Documentos/` · **Data:** 30/11/2026
 
 #### 1. Documentos exigidos no enunciado
@@ -1032,10 +990,6 @@ smoke e deploy local dos três serviços.
 <a id="doc-7"></a>
 
 ## 7. Resumo Geral dos Documentos do Projeto — Raiji
-
-**Arquivo:** `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md`
-
----
 
 **Data:** 30/11/2026
 **Objetivo:** consolidar, em um único resumo, o conteúdo de todos os documentos existentes sobre o projeto, com números-chave, mapa de arquivos e pendências.
@@ -1162,10 +1116,6 @@ O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resi
 <a id="doc-8"></a>
 
 ## 8. Matriz RACI por Etapa — Projeto Raiji
-
-**Arquivo:** `planos de texte/14-matriz-raci-por-etapa.md`
-
----
 
 **Documento:** 14 · **Data:** 29/11/2026
 **Base de análise:** histórico Git dos três repositórios (`--all`, 166 commits) e inventário de serviços
@@ -1427,10 +1377,6 @@ A matriz mostra uma equipe **funcionalmente distribuída por domínio** — Pabl
 
 ## 9. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
 
-**Arquivo:** `planos de texte/21-governanca-gitflow-kanban.md`
-
----
-
 **Documento:** 21 · **Data:** 30/11/2026
 **Objetivo:** registrar as práticas de gestão e colaboração exigidas: Kanban, Git Flow, commits por integrante, Pull Requests/code review e pipeline.
 
@@ -1565,10 +1511,6 @@ git log --merges --oneline | head -30
 
 ## 10. Kanban e Code Review — Raiji
 
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md`
-
----
-
 **Data:** 30/11/2026
 **Base:** histórico Git dos três repositórios, Pull Requests no GitHub e
 documentos `planos de texte/14-matriz-raci-por-etapa.md` e
@@ -1688,10 +1630,6 @@ Nenhum PR retornado pela API (`gh pr list` vazio).
 
 ## 11. Qualidade de Software — Projeto Integrador Raiji
 
-**Arquivo:** `planos de texte/README.md`
-
----
-
 **Sistema:** Raiji — plataforma de caronas e entregas (PWA + monólito + chat)
 **Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
 **Branch de entrega:** `test/entrega-final` (integra os testes, a carga, a observabilidade e o E2E)
@@ -1809,10 +1747,6 @@ cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
 <a id="doc-12"></a>
 
 ## 12. Plano de Teste — Raiji
-
-**Arquivo:** `planos de texte/01-plano-de-teste.md`
-
----
 
 | Campo | Valor |
 |---|---|
@@ -2182,10 +2116,6 @@ O teste é considerado concluído quando:
 
 ## 13. Casos de Teste — Raiji
 
-**Arquivo:** `planos de texte/02-casos-de-teste.md`
-
----
-
 **Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
 
 Os casos abaixo foram derivados das histórias de usuário e regras de negócio (RN/RF) implementadas. Os identificadores `CT-xxx` já existem no código (`@DisplayName` dos testes Java); os demais seguem a convenção `CT-<domínio>-<n>`.
@@ -2193,6 +2123,20 @@ Os casos abaixo foram derivados das histórias de usuário e regras de negócio 
 **Legenda de status:** ✅ automatizado e executado (nesta entrega ou em entrega anterior) · ⚠️ automatizado com falha conhecida · 🔜 planejado (não automatizado nesta versão)
 
 > **Escopo executado nesta entrega:** 238 testes de front, 134 do chat, 340 unitários Java, **155 ITs** (140 passam, 14 falham, 1 ignorado) e 26 E2E. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09).
+
+##### Requisitos citados nos casos
+
+| ID | O que faz no sistema |
+|---|---|
+| RF34 | Sincroniza o papel escolhido (passageiro/motorista) como role no Keycloak para liberar as funcionalidades corretas. |
+| RN01 | Define o papel e o tipo de conta que controlam permissões e experiência do usuário. |
+| RN02 | Impede cadastro de carona com dados obrigatórios incompletos. |
+| RN03 | Garante que as vagas não ultrapassem a capacidade do veículo. |
+| RN08 | Permite alterar o preço somente enquanto a carona está planejada. |
+| RN10 | Limita o agendamento de caronas a três meses de antecedência. |
+| RN20 | Inicia o usuário como passageiro e exige a definição do perfil no primeiro acesso. |
+| RN21 | Valida a assinatura do JWT com as chaves públicas do Keycloak. |
+| RN22 | Restringe endpoints administrativos à role `admin`. |
 
 ---
 
@@ -2427,10 +2371,6 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 ## 14. Técnicas de Teste por Nível — Raiji
 
-**Arquivo:** `planos de texte/18-tecnicas-de-teste-por-nivel.md`
-
----
-
 **Documento:** 18 · **Data:** 30/11/2026
 **Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
 
@@ -2571,10 +2511,6 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 <a id="doc-15"></a>
 
 ## 15. Relatório de Cobertura de Código — Raiji
-
-**Arquivo:** `planos de texte/03-relatorio-cobertura.md`
-
----
 
 **Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 
@@ -2783,10 +2719,6 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 
 ## 16. Relatório de Testes de Sistema / E2E — Raiji
 
-**Arquivo:** `planos de texte/04-relatorio-e2e.md`
-
----
-
 **Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
 **Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
 
@@ -2969,10 +2901,6 @@ A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login
 <a id="doc-17"></a>
 
 ## 17. Relatório de Mensageria e Resiliência — Raiji
-
-**Arquivo:** `planos de texte/05-relatorio-mensageria-resiliencia.md`
-
----
 
 **Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
 
@@ -3235,10 +3163,6 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 
 ## 18. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
 
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md`
-
----
-
 **Data da execução:** 30/11/2026
 **Ambiente:** local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
 **Evidências:** [`../_evidencias/monolith-test.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-test.log)
@@ -3336,10 +3260,6 @@ JaCoCo.
 
 ## 19. Qualidade e Cobertura — FRONT-PWA
 
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md`
-
----
-
 **Data da execução:** 30/11/2026
 **Ambiente:** Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
 **Evidências:** [`../_evidencias/front-coverage.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-coverage.log),
@@ -3417,10 +3337,6 @@ nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
 <a id="doc-20"></a>
 
 ## 20. Teste de Sistema / E2E — FRONT-PWA
-
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md`
-
----
 
 **Data da execução:** 30/11/2026
 **Ferramenta:** Playwright 1.65.1 (Chromium)
@@ -3508,10 +3424,6 @@ E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
 <a id="doc-21"></a>
 
 ## 21. Qualidade e Cobertura — MESSAGE-SERVICE
-
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md`
-
----
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
@@ -3611,10 +3523,6 @@ Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
 
 ## 22. Mensageria e Resiliência — MESSAGE-SERVICE
 
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md`
-
----
-
 **Data:** 30/11/2026
 **Runtime verificado:** `raiji-chat` + `raiji-chat-mongo` + `raiji-rabbitmq`
 **Evidências:** [`../_evidencias/docker-ps.txt`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/docker-ps.txt),
@@ -3689,10 +3597,6 @@ ponto arquitetural em aberto é o **outbox**.
 <a id="doc-23"></a>
 
 ## 23. Relatório de Carga, Escalabilidade e Gargalos — Raiji
-
-**Arquivo:** `planos de texte/06-relatorio-carga-escalabilidade.md`
-
----
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
 **Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
@@ -3858,10 +3762,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ## 24. Comparativo de Escalabilidade 1 × N — Raiji
 
-**Arquivo:** `planos de texte/19-comparativo-1xN.md`
-
----
-
 **Documento:** 19 · **Data:** 30/11/2026
 **Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
 **Evidência:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
@@ -3967,10 +3867,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ## 25. Análise de Gargalos com Grafana — Raiji
 
-**Arquivo:** `planos de texte/20-analise-gargalos-grafana.md`
-
----
-
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
 **Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
@@ -4059,10 +3955,6 @@ Acesso local: `http://localhost:3300` (admin/admin).
 <a id="doc-26"></a>
 
 ## 26. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
-
-**Arquivo:** `testes/carga/RELATORIO-ESCALABILIDADE.md`
-
----
 
 Execução local, **um host** (16 vCPU), Docker Compose/bridge, Mongo e RabbitMQ
 compartilhados, métricas coletadas pelo `probe-exporter` (5 s) → Prometheus →
@@ -4180,10 +4072,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ## 27. Escalabilidade (1×N) — MESSAGE-SERVICE
 
-**Arquivo:** `testes/carga/SCALE-chat.md`
-
----
-
 Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
 resultados no Grafana (via `observability/exporter/results/scale.json`).
 
@@ -4222,10 +4110,6 @@ Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELA
 <a id="doc-28"></a>
 
 ## 28. Relatório de Teste de Mutação — Raiji
-
-**Arquivo:** `planos de texte/07-relatorio-mutacao.md`
-
----
 
 **Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
 **Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
@@ -4380,10 +4264,6 @@ npx stryker run
 <a id="doc-29"></a>
 
 ## 29. Relatório de Regressão e Análise de Falhas — Raiji
-
-**Arquivo:** `planos de texte/08-relatorio-regressao.md`
-
----
 
 **Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
 **Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
@@ -4540,10 +4420,6 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 <a id="doc-30"></a>
 
 ## 30. Relatório de Incidentes — Raiji
-
-**Arquivo:** `planos de texte/09-relatorio-incidentes.md`
-
----
 
 **Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
 
@@ -4802,10 +4678,6 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 <a id="doc-31"></a>
 
 ## 31. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
-
-**Arquivo:** `Documentos-Entrega/RELATORIO-TESTES.md`
-
----
 
 **Autoria:** equipe de desenvolvimento (sessão de implementação assistida)  
 **Data:** 26/11/2026  
@@ -5222,10 +5094,6 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 ## 32. Relatório Resumo de Teste (Test Summary Report) — Raiji
 
-**Arquivo:** `planos de texte/10-resumo-de-teste.md`
-
----
-
 **Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 **Elaborado por:** Equipe Raiji · **Aprovação:** ver seção 8
 
@@ -5373,10 +5241,6 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ## 33. Resumo Executivo — Qualidade do Produto Raiji
 
-**Arquivo:** `planos de texte/11-resumo-executivo.md`
-
----
-
 **Documento:** 11 · **Data:** 29/11/2026 · **Público:** banca avaliadora e gestão
 
 ---
@@ -5471,10 +5335,6 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 <a id="doc-34"></a>
 
 ## 34. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
-
-**Arquivo:** `planos de texte/15-resultados-parciais-licoes-demo.md`
-
----
 
 **Documento:** 15 · **Data:** 29/11/2026
 **Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
@@ -5618,10 +5478,6 @@ A entrega evoluiu de **planejamento documental** para **execução medida**: 893
 <a id="doc-35"></a>
 
 ## 35. Avaliação Técnica do Projeto — Raiji
-
-**Arquivo:** `planos de texte/16-avaliacao-tecnica-do-projeto.md`
-
----
 
 **Documento:** 16 · **Data:** 29/11/2026
 **Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
@@ -5772,10 +5628,6 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 <a id="doc-36"></a>
 
 ## 36. Pipeline de CI/CD — Raiji
-
-**Arquivo:** `planos de texte/12-cicd.md`
-
----
 
 **Documento:** 12 · **Data:** 29/11/2026 · **Ferramentas:** GitHub Actions, Docker, AWS (ECR + EC2)
 
@@ -6005,10 +5857,6 @@ Adicionado nesta entrega:
 
 ## 37. Estimativa de Custos e Análise de Riscos — Raiji
 
-**Arquivo:** `planos de texte/13-custos-e-riscos.md`
-
----
-
 **Documento:** 13 · **Data:** 29/11/2026
 
 ---
@@ -6181,10 +6029,6 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 ## 38. Deploy dos três serviços — execução local
 
-**Arquivo:** `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md`
-
----
-
 **Data:** 30/11/2026
 **Objetivo:** registrar como os três serviços foram executados juntos e o que
 foi validado. **Não é um deploy de produção.**
@@ -6261,10 +6105,6 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 <a id="doc-39"></a>
 
 ## 39. Pipeline CI/CD — AVXAE-CORE-MONOLITH
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md`
-
----
 
 **Data:** 30/11/2026
 **Workflows versionados:** `.github/workflows/ci.yml`, `deploy-dev.yml`,
@@ -6347,10 +6187,6 @@ Consulta feita com `gh run list` em 30/11/2026:
 <a id="doc-40"></a>
 
 ## 40. Deploy e Demonstração — AVXAE-CORE-MONOLITH
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md`
-
----
 
 **Data:** 30/11/2026
 **Ambiente:** local/homologação (Docker Compose na máquina da equipe)
@@ -6456,10 +6292,6 @@ E2E_BASE_URL=https://<host> npx playwright test
 
 ## 41. Pipeline CI/CD — FRONT-PWA
 
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md`
-
----
-
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
 **Evidências:** [`../_evidencias/gh-runs-FRONT-PWA.json`](Documentos-Servicos/FRONT-PWA/../_evidencias/gh-runs-FRONT-PWA.json)
@@ -6523,10 +6355,6 @@ não foi enviada ao remoto nesta rodada.
 <a id="doc-42"></a>
 
 ## 42. Pipeline CI/CD — MESSAGE-SERVICE
-
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md`
-
----
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
@@ -6593,10 +6421,6 @@ não foi enviada ao remoto nesta rodada.
 <a id="doc-43"></a>
 
 ## 43. Análise Estática — AVXAE-CORE-MONOLITH
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md`
-
----
 
 **Data:** 30/11/2026
 **Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
@@ -6677,10 +6501,6 @@ de falha; ele apenas gera o relatório).
 
 ## 44. Análise Estática — FRONT-PWA
 
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md`
-
----
-
 **Data:** 30/11/2026
 **Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
 **Comando:**
@@ -6740,10 +6560,6 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 
 ## 45. Análise Estática — MESSAGE-SERVICE
 
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md`
-
----
-
 **Data:** 30/11/2026
 **Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
 **Comando:**
@@ -6801,10 +6617,6 @@ O projeto **não possui ESLint configurado**; a análise estática disponível �
 
 ## 46. Índice de Evidências
 
-**Arquivo:** `testes/README.md`
-
----
-
 **Projeto:** Raiji · **Data:** 29/11/2026
 
 Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos documentos de `../qualidade/`.
@@ -6854,10 +6666,6 @@ cd ../FRONT-PWA && npx stryker run
 <a id="doc-47"></a>
 
 ## 47. Evidência — DLQ, retenção e reprocessamento
-
-**Arquivo:** `testes/mensageria/dlq-e-retencao.md`
-
----
 
 **Execução:** 29/11/2026 · **Ambiente:** Docker Compose local (RabbitMQ 4)
 **Serviço:** MESSAGE-SERVICE (chat) · **Exchange:** `raiji.users`
@@ -6968,10 +6776,6 @@ chat.user-events.dlq  0      ← DLQ zerada
 
 ## 48. Modelo de dados — ER completo
 
-**Arquivo:** `Entidade relacionamento/README.md`
-
----
-
 Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesmo documento:
 
 1. **Visão integrada** — todas as entidades e relações, com chaves e vínculos entre stores;
@@ -7038,10 +6842,6 @@ python3 Documentos/Modelo-Dados/_fontes/gerar.py
 
 ## 49. Diagramas C4 completos (Mermaid JS)
 
-**Arquivo:** `Diagramas-C4-Completos/README.md`
-
----
-
 Pasta com **apenas os diagramas C4 agregados**, ou seja, os que reúnem todos os diagramas do mesmo nível/visão em uma única página. Os 38 diagramas individuais **não** foram copiados para cá.
 
 #### Arquivo único com tudo
@@ -7105,10 +6905,6 @@ não foram alterados.
 
 ## 50. Diagramas de sequência (Mermaid JS)
 
-**Arquivo:** `Diagramas-Sequencia-Mermaid/README.md`
-
----
-
 Pasta única, na raiz do projeto, com os **31 diagramas de sequência** em Mermaid (`.mmd`).
 
 #### Como visualizar
@@ -7167,10 +6963,6 @@ Os arquivos originais não foram alterados.
 <a id="doc-51"></a>
 
 ## 51. Resumo Geral dos Testes — 01/12/2026
-
-**Arquivo:** `Testes-2026-12-01/RESUMO-GERAL-TESTES.md`
-
----
 
 **Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
 **Data da execução:** 01/12/2026
@@ -7274,10 +7066,6 @@ Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSA
 <a id="doc-52"></a>
 
 ## 52. Relatório de Testes — FRONT-PWA
-
-**Arquivo:** `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md`
-
----
 
 **Data:** 01/12/2026
 **Serviço:** `FRONT-PWA` (Next.js 16 + React 19 + MUI 9 + Capacitor 8)
@@ -7433,10 +7221,6 @@ npx stryker run
 
 ## 53. Relatório de Testes — AVXAE-CORE-MONOLITH
 
-**Arquivo:** `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md`
-
----
-
 **Data:** 01/12/2026
 **Serviço:** `AVXAE-CORE-MONOLITH` (Java 21 + Spring Boot 3.5 + Maven)
 **Logs:** [`logs/`](Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs)
@@ -7552,10 +7336,6 @@ mvn -B -ntp -pl raiji-app -DskipTests=false \
 <a id="doc-54"></a>
 
 ## 54. Relatório de Testes — MESSAGE-SERVICE
-
-**Arquivo:** `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md`
-
----
 
 **Data:** 01/12/2026
 **Serviço:** `MESSAGE-SERVICE` (Bun + Fastify 5 + MongoDB)

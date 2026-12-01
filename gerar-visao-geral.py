@@ -279,7 +279,7 @@ def build_markdown() -> tuple[str, int, int]:
             body = demote_headings(rewrite_local_links(strip_duplicate_h1(text, title), path)).strip()
             sections.append(
                 f'<a id="{anchor}"></a>\n\n## {doc_no}. {title}\n\n'
-                f"**Arquivo:** `{path}`\n\n---\n\n{body}\n\n---\n"
+                f"{body}\n\n---\n"
             )
 
     groups = diagram_groups()
@@ -340,18 +340,6 @@ def build_markdown() -> tuple[str, int, int]:
             )
 
     header = f"""# Documento de Visão Geral — Raiji
-
-**Gerado em:** {date.today().strftime('%d/%m/%Y')}
-**Escopo:** todos os {doc_no} arquivos Markdown e as {diagram_total} fontes Mermaid de `Documentos-Consolidados`.
-**Como navegar:** use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.
-
-> **Arquivo estático.** Alterações nos arquivos originais **não** atualizam este
-> documento automaticamente. Para regenerar, execute:
-> `python3 gerar-visao-geral.py`.
->
-> Os documentos originais permanecem em seus caminhos indicados em cada seção.
-> Links relativos internos dos documentos podem apontar para os arquivos
-> originais, não para este arquivo único.
 
 ## Índice geral
 
