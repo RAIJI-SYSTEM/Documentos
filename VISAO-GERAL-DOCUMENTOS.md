@@ -7413,7 +7413,7 @@ As 2 falhas ocorreram no encerramento forçado do processo
 
 # Parte XII — Diagramas (fontes Mermaid)
 
-As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada diagrama fica em um bloco recolhível.
+As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, use as barras de rolagem horizontal e vertical; clique na imagem para abrir em tamanho real.
 
 ## C4 completos (6)
 
@@ -9916,7 +9916,9 @@ sequenceDiagram
 
 **Arquivo:** `Entidade relacionamento/modelo-er-completo.mmd`
 
-![ER-1 — modelo-er-completo](VISAO-GERAL-DIAGRAMAS/er-1.png)
+<div class="er-scroll">
+<a href="VISAO-GERAL-DIAGRAMAS/er-1.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-1.png" alt="ER-1 — modelo-er-completo" width="2600"></a>
+</div>
 
 <details>
 <summary>Fonte Mermaid</summary>
@@ -10186,7 +10188,9 @@ erDiagram
 
 **Arquivo:** `Entidade relacionamento/er-postgres-caronas-dinheiro.mmd`
 
-![ER-2 — er-postgres-caronas-dinheiro](VISAO-GERAL-DIAGRAMAS/er-2.png)
+<div class="er-scroll">
+<a href="VISAO-GERAL-DIAGRAMAS/er-2.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-2.png" alt="ER-2 — er-postgres-caronas-dinheiro" width="2600"></a>
+</div>
 
 <details>
 <summary>Fonte Mermaid</summary>
@@ -10391,7 +10395,9 @@ erDiagram
 
 **Arquivo:** `Entidade relacionamento/er-postgres-empresas-entregas.mmd`
 
-![ER-3 — er-postgres-empresas-entregas](VISAO-GERAL-DIAGRAMAS/er-3.png)
+<div class="er-scroll">
+<a href="VISAO-GERAL-DIAGRAMAS/er-3.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-3.png" alt="ER-3 — er-postgres-empresas-entregas" width="2600"></a>
+</div>
 
 <details>
 <summary>Fonte Mermaid</summary>
@@ -10662,7 +10668,9 @@ erDiagram
 
 **Arquivo:** `Entidade relacionamento/er-mongodb-keycloak-s3.mmd`
 
-![ER-4 — er-mongodb-keycloak-s3](VISAO-GERAL-DIAGRAMAS/er-4.png)
+<div class="er-scroll">
+<a href="VISAO-GERAL-DIAGRAMAS/er-4.png" target="_blank"><img src="VISAO-GERAL-DIAGRAMAS/er-4.png" alt="ER-4 — er-mongodb-keycloak-s3" width="2600"></a>
+</div>
 
 <details>
 <summary>Fonte Mermaid</summary>

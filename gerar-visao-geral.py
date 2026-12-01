@@ -291,7 +291,9 @@ def build_markdown() -> tuple[str, int, int]:
     )
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
-        "A fonte de cada diagrama fica em um bloco recolhível.\n"
+        "A fonte de cada diagrama fica em um bloco recolhível. "
+        "Nos diagramas ER, use as barras de rolagem horizontal e vertical; "
+        "clique na imagem para abrir em tamanho real.\n"
     )
     index.append(f"\n### [Parte XII — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
@@ -326,7 +328,15 @@ def build_markdown() -> tuple[str, int, int]:
             code = file.read_text(encoding="utf-8", errors="replace").strip()
             image_rel = f"VISAO-GERAL-DIAGRAMAS/{label.lower()}.png"
             if (ROOT / image_rel).exists():
-                visual = f"![{label} — {file.stem}]({image_rel})\n\n"
+                if group_title == "Modelo de dados / ER":
+                    visual = (
+                        '<div class="er-scroll">\n'
+                        f'<a href="{image_rel}" target="_blank">'
+                        f'<img src="{image_rel}" alt="{label} — {file.stem}" width="2600">'
+                        '</a>\n</div>\n\n'
+                    )
+                else:
+                    visual = f"![{label} — {file.stem}]({image_rel})\n\n"
                 source = (
                     "<details>\n<summary>Fonte Mermaid</summary>\n\n"
                     f"```text\n{code}\n```\n\n</details>\n"
@@ -389,6 +399,8 @@ def build_html(md_text: str) -> str:
   blockquote {{ border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }}
   a {{ color:var(--accent); }}
   img {{ max-width:100%; height:auto; }}
+  .er-scroll {{ overflow:auto; max-height:80vh; border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff; margin:1em 0; }}
+  .er-scroll img {{ max-width:none; height:auto; }}
 </style>
 <script src="Diagramas-C4-Completos/mermaid.min.js"></script>
 <script>
