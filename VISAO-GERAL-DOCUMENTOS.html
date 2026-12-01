@@ -1328,28 +1328,32 @@ flowchart TB
 <h1>Parte II — Gestão do projeto e governança</h1>
 <p><a id="doc-2"></a></p>
 <h2>2. Plano de Gerenciamento de Projeto — Raiji</h2>
-<p><strong>Versão:</strong> 2.1 · <strong>Data:</strong> 30/11/2026
-<strong>Projeto:</strong> Raiji
-<strong>Equipe:</strong> Alan David, Pablo Murilo e Fabricio Guilherme
-<strong>Gerência:</strong> compartilhada pelos três integrantes</p>
-<hr />
-<h4>1. Estratégia de gestão</h4>
-<p>A gestão do projeto adota uma abordagem <strong>híbrida</strong>:</p>
+<h4>1. Modelo de gestão adotado</h4>
+<p>A gerência foi <strong>compartilhada pelos três integrantes</strong>, com divisão por domínio:</p>
 <ul>
-<li><strong>macroplanejamento preditivo</strong> para escopo, marcos, prioridades e critérios de
-  aceite;</li>
-<li><strong>execução iterativa e incremental</strong> em sprints de duas semanas;</li>
-<li><strong>decisões colegiadas</strong> entre os três integrantes;</li>
-<li><strong>gerência compartilhada por domínio</strong> (cronograma, qualidade/riscos e
-  comunicação), sem concentrar todas as decisões em uma única pessoa.</li>
+<li><strong>Alan David</strong> — cronograma, indicadores e acompanhamento das entregas;</li>
+<li><strong>Pablo Murilo</strong> — comunicação, documentação e demonstrações;</li>
+<li><strong>Fabricio Guilherme</strong> — riscos, qualidade, testes e controle de mudanças.</li>
 </ul>
-<h5>1.1 Ciclo de acompanhamento</h5>
+<p>As decisões relevantes eram <strong>colegiadas</strong>. Cada integrante conduzia o domínio
+sob sua responsabilidade e levava decisões, impedimentos e riscos para o ponto
+de encontro semanal.</p>
+<p>A condução combinou <strong>planejamento macro</strong> (escopo, marcos e critérios de
+aceite) com <strong>execução iterativa em sprints de duas semanas</strong>, permitindo
+ajustar prioridades sem perder a data final.</p>
+<hr />
+<h4>2. Planejamento e acompanhamento</h4>
+<p>O trabalho foi organizado em <strong>backlog priorizado</strong> e acompanhado em <strong>Kanban no
+GitHub Projects</strong>, com colunas de backlog, a fazer, em andamento, em revisão e
+concluído. Cada card registrava atividade, responsável, status, progresso e
+datas.</p>
+<p>O ciclo de acompanhamento foi:</p>
 <table>
 <thead>
 <tr>
 <th>Ritual</th>
 <th>Frequência</th>
-<th>Objetivo</th>
+<th>Como era usado</th>
 </tr>
 </thead>
 <tbody>
@@ -1376,184 +1380,80 @@ flowchart TB
 <tr>
 <td>Retrospectiva</td>
 <td>Mensal</td>
-<td>Melhoria contínua do processo</td>
+<td>Ajustes no processo e lições aprendidas</td>
 </tr>
 </tbody>
 </table>
-<h5>1.2 Estratégias de qualidade e controle</h5>
+<p>O progresso era medido por <strong>aderência aos marcos</strong>, <strong>throughput do Kanban</strong>,
+<strong>status do pipeline</strong>, <strong>riscos abertos</strong> e <strong>pendências de documentação</strong>.
+Desvios de prazo ou de escopo eram tratados na reunião semanal.</p>
+<hr />
+<h4>3. Execução e colaboração</h4>
+<p>A execução seguiu <strong>Git Flow</strong>:</p>
 <ul>
-<li><strong>Git Flow</strong> com branches <code>main</code>, <code>develop</code>, <code>feature/*</code>, <code>test/*</code> e <code>fix/*</code>.</li>
-<li><strong>Pull Requests e code review</strong> antes da integração.</li>
-<li><strong>Pipeline de CI/CD</strong> como gate de build, testes, cobertura e imagem.</li>
-<li><strong>Definition of Done</strong> com critérios de aceite, revisão e documentação.</li>
-<li><strong>Gestão de riscos</strong> por registro, revisão periódica e plano de resposta.</li>
-<li><strong>Evidências versionadas</strong> de testes, cobertura, mutação, carga e deploy.</li>
-<li><strong>Documentação viva</strong> atualizada a cada entrega.</li>
+<li><code>main</code> — versão estável/homologação;</li>
+<li><code>develop</code> — integração;</li>
+<li><code>feature/*</code> — desenvolvimento por história;</li>
+<li><code>test/*</code> — cobertura, mensageria, carga, E2E e observabilidade;</li>
+<li><code>fix/*</code> — correções pontuais.</li>
 </ul>
+<p>As mudanças entravam por <strong>Pull Request</strong>, com revisão de outro integrante,
+build e testes antes do merge. Os commits seguiam convenção (<code>feat</code>, <code>fix</code>,
+<code>test</code>, <code>ci</code>, <code>docs</code>, <code>chore</code>).</p>
+<p>As ferramentas de apoio foram usadas para executar o processo, não como fim:
+GitHub para versionamento e revisão, GitHub Projects para o Kanban, GitHub
+Actions para os gates de CI/CD, Docker Compose para padronizar ambientes e
+Mermaid/draw.io para manter a documentação técnica sincronizada.</p>
+<p>A documentação era atualizada a cada entrega, com decisões, evidências e
+pendências registradas no repositório.</p>
 <hr />
-<h4>2. Ferramentas de gestão</h4>
-<table>
-<thead>
-<tr>
-<th>Ferramenta</th>
-<th>Uso no gerenciamento</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Git/GitHub</strong></td>
-<td>Versionamento, branches, histórico de commits e rastreabilidade</td>
-</tr>
-<tr>
-<td><strong>GitHub Pull Requests</strong></td>
-<td>Revisão de código, discussão e aprovação de mudanças</td>
-</tr>
-<tr>
-<td><strong>GitHub Projects (Kanban)</strong></td>
-<td>Backlog, priorização, status, responsáveis e prazos</td>
-</tr>
-<tr>
-<td><strong>GitHub Actions</strong></td>
-<td>Automação de build, testes, cobertura, imagem e deploy</td>
-</tr>
-<tr>
-<td><strong>Docker Compose</strong></td>
-<td>Padronização dos ambientes de desenvolvimento e homologação</td>
-</tr>
-<tr>
-<td><strong>Maven / Vitest / Playwright / Locust / StrykerJS</strong></td>
-<td>Execução e evidência dos gates de qualidade</td>
-</tr>
-<tr>
-<td><strong>Prometheus / Grafana</strong></td>
-<td>Monitoramento de saúde, latência e capacidade</td>
-</tr>
-<tr>
-<td><strong>Mermaid / draw.io</strong></td>
-<td>Diagramas de arquitetura, sequência, dados e casos de uso</td>
-</tr>
-<tr>
-<td><strong>Google Docs / Drive</strong></td>
-<td>Atas, decisões, relatórios e compartilhamento com a banca</td>
-</tr>
-<tr>
-<td><strong>Discord / WhatsApp</strong></td>
-<td>Comunicação diária, alinhamento e avisos rápidos</td>
-</tr>
-</tbody>
-</table>
+<h4>4. Controle de qualidade</h4>
+<p>A qualidade foi tratada como <strong>gate de processo</strong>:</p>
+<ul>
+<li>todo Pull Request passava por build, testes e revisão;</li>
+<li>o pipeline verificava compilação, testes, cobertura e imagem;</li>
+<li>a cobertura e a mutação eram acompanhadas como indicadores de eficácia;</li>
+<li>falhas de teste e incidentes eram registrados, classificados e priorizados;</li>
+<li>as evidências de execução eram arquivadas junto à documentação.</li>
+</ul>
+<p>A <strong>Definition of Done</strong> exigia critérios de aceite atendidos, revisão feita,
+testes verdes e documentação atualizada. Quando um gate falhava, o merge ou o
+deploy era bloqueado até a correção.</p>
 <hr />
-<h4>3. Partes interessadas e comunicação</h4>
-<table>
-<thead>
-<tr>
-<th>Parte interessada</th>
-<th>Interesse no projeto</th>
-<th>Canal</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Equipe</td>
-<td>Entregar o produto e cumprir os marcos</td>
-<td>Daily, reunião semanal e GitHub</td>
-</tr>
-<tr>
-<td>Professor/avaliador</td>
-<td>Acompanhar gestão, qualidade e evolução</td>
-<td>Demonstrações, relatórios e repositório</td>
-</tr>
-<tr>
-<td>Usuários-alvo</td>
-<td>Validar usabilidade e fluxos principais</td>
-<td>Sessões de demonstração</td>
-</tr>
-<tr>
-<td>Administrador</td>
-<td>Validar regras de operação e moderação</td>
-<td>Revisões de requisitos</td>
-</tr>
-<tr>
-<td>Provedores externos</td>
-<td>Disponibilidade das integrações</td>
-<td>Monitoramento e suporte</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Estratégia de comunicação:</strong> registrar decisões por escrito, manter o board
-atualizado, comunicar impedimentos no daily e apresentar o incremento nas
-revisões. Mudanças de escopo ou prazo são comunicadas na revisão seguinte.</p>
+<h4>5. Comunicação</h4>
+<p>A comunicação foi organizada em três níveis:</p>
+<ul>
+<li><strong>equipe:</strong> daily assíncrono, reunião semanal e revisão de sprint;</li>
+<li><strong>avaliador:</strong> demonstrações periódicas, relatórios e repositório atualizado;</li>
+<li><strong>usuários/validação:</strong> sessões de demonstração dos fluxos principais.</li>
+</ul>
+<p>Decisões e impedimentos eram registrados por escrito. Mudanças de prioridade
+eram comunicadas na revisão seguinte, com o impacto correspondente.</p>
 <hr />
-<h4>4. Controle de mudanças</h4>
+<h4>6. Gestão de riscos e mudanças</h4>
+<p>Os riscos eram mantidos em registro, revisados periodicamente e associados a um
+responsável e a uma resposta. Os principais riscos acompanhados envolveram
+prazo, ambiente, integrações externas, qualidade dos testes e continuidade do
+conhecimento.</p>
+<p>Mudanças seguiam o fluxo:</p>
 <ol>
-<li>Registrar a solicitação como issue.</li>
-<li>Avaliar impacto em prazo, escopo, qualidade e riscos.</li>
-<li>Decidir em colegiado, com o responsável do domínio impactado.</li>
-<li>Atualizar backlog, cronograma, plano de testes e registro de riscos.</li>
-<li>Comunicar a decisão na revisão de sprint.</li>
+<li>registro como issue;</li>
+<li>avaliação de impacto em prazo, escopo, qualidade e riscos;</li>
+<li>decisão colegiada;</li>
+<li>atualização do backlog, cronograma e plano de testes;</li>
+<li>comunicação na revisão seguinte.</li>
 </ol>
-<p><strong>Critério de prioridade:</strong> primeiro o que afeta dinheiro, identidade ou perda de
-dados; depois o fluxo principal do usuário; por último, melhorias secundárias.</p>
+<p>A prioridade era: primeiro dinheiro, identidade e perda de dados; depois o fluxo
+principal do usuário; por último, melhorias secundárias.</p>
 <hr />
-<h4>5. Indicadores de acompanhamento</h4>
-<table>
-<thead>
-<tr>
-<th>Indicador</th>
-<th>Como é acompanhado</th>
-<th>Uso na gestão</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Aderência aos marcos</td>
-<td>Datas planejadas × realizadas</td>
-<td>Acionar replanejamento ou corte de escopo</td>
-</tr>
-<tr>
-<td>Throughput do Kanban</td>
-<td>Cards concluídos por sprint</td>
-<td>Ajustar capacidade e prioridades</td>
-</tr>
-<tr>
-<td>Status do CI/CD</td>
-<td>Execuções do GitHub Actions</td>
-<td>Bloquear merge/deploy com pipeline vermelho</td>
-</tr>
-<tr>
-<td>Cobertura e mutação</td>
-<td>Relatórios dos gates</td>
-<td>Avaliar eficácia dos testes</td>
-</tr>
-<tr>
-<td>Riscos abertos</td>
-<td>Registro de riscos</td>
-<td>Definir respostas e responsáveis</td>
-</tr>
-<tr>
-<td>PRs e revisões</td>
-<td>Histórico do GitHub</td>
-<td>Medir fluxo de integração e code review</td>
-</tr>
-<tr>
-<td>Documentação</td>
-<td>Checklist de entrega</td>
-<td>Garantir evidências e rastreabilidade</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>6. Encerramento</h4>
-<p>O encerramento do projeto considera:</p>
-<ul>
-<li>critérios de aceite das entregas atendidos ou com ressalvas registradas;</li>
-<li>documentação, evidências e artefatos arquivados no repositório;</li>
-<li>apresentação final e demonstração do sistema;</li>
-<li>registro de lições aprendidas e pendências para evolução;</li>
-<li>transferência de conhecimento por meio dos documentos e do histórico Git.</li>
-</ul>
-<p><strong>Critério de aceite final:</strong> demonstração com smoke test aprovado, suíte de
-testes executada e ressalvas registradas no checklist de entrega.</p>
+<h4>7. Encerramento</h4>
+<p>O encerramento foi conduzido com checklist de entrega, conferência das
+evidências, atualização dos documentos e demonstração final. As pendências
+conhecidas foram registradas com impacto e ação, e as lições aprendidas foram
+incorporadas aos relatórios de qualidade.</p>
+<p>A entrega foi considerada concluída com a documentação consolidada, o histórico
+Git preservado e a demonstração do sistema realizada com as ressalvas
+registradas.</p>
 <hr />
 <p><a id="doc-3"></a></p>
 <h2>3. Diário de Bordo e Registro de Decisões — Raiji</h2>
