@@ -221,11 +221,9 @@ def build_markdown() -> tuple[str, int, int]:
         f'<a id="{part_anchor}"></a>\n\n# Parte V — Diagramas (fontes Mermaid)\n'
     )
     sections.append(
-        "**Visualizadores navegáveis:**\n\n"
-        "- C4 completos: `Diagramas-C4-Completos/index.html`\n"
-        "- Sequências: `Diagramas-Sequencia-Mermaid/index.html`\n"
-        "- Modelo ER: `Entidade relacionamento/Modelo-ER-Completo.html`\n\n"
-        "As seções seguintes trazem as fontes Mermaid incorporadas.\n"
+        "As seções seguintes trazem as fontes Mermaid incorporadas. "
+        "Os visualizadores HTML individuais foram removidos; os diagramas "
+        "renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.\n"
     )
     index.append(f"\n### [Parte V — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
@@ -337,9 +335,6 @@ def build_html(md_text: str) -> str:
 <body>
 <header>
   <a href="#top">↑ Topo</a>
-  <a href="Diagramas-C4-Completos/index.html">C4 completos</a>
-  <a href="Diagramas-Sequencia-Mermaid/index.html">Sequências</a>
-  <a href="Entidade relacionamento/Modelo-ER-Completo.html">Modelo ER</a>
 </header>
 <main id="top">
 {body}

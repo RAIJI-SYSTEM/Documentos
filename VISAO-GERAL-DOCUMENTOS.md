@@ -7101,13 +7101,7 @@ Os arquivos originais não foram alterados.
 
 # Parte V — Diagramas (fontes Mermaid)
 
-**Visualizadores navegáveis:**
-
-- C4 completos: `Diagramas-C4-Completos/index.html`
-- Sequências: `Diagramas-Sequencia-Mermaid/index.html`
-- Modelo ER: `Entidade relacionamento/Modelo-ER-Completo.html`
-
-As seções seguintes trazem as fontes Mermaid incorporadas.
+As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores HTML individuais foram removidos; os diagramas renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.
 
 ## C4 completos (6)
 
