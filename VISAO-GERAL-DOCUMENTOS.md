@@ -402,7 +402,7 @@ O ciclo de acompanhamento foi:
 | Ponto de encontro | Semanal | Decisões, riscos e prioridades |
 | Planejamento de sprint | Quinzenal | Seleção e detalhamento das atividades |
 | Revisão de sprint | Quinzenal | Demonstração do incremento |
-| Retrospectiva | Mensal | Ajustes no processo e lições aprendidas |
+| Retrospectiva | Quinzenal e mensal | Ajustes do processo ao fim de cada sprint e revisão consolidada mensal, com lições aprendidas |
 
 O progresso era medido por **aderência aos marcos**, **throughput do Kanban**,
 **status do pipeline**, **riscos abertos** e **pendências de documentação**.
