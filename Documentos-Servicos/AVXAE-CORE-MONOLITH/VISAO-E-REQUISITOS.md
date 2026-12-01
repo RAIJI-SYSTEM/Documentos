@@ -146,10 +146,6 @@ catálogo).
 
 ## 7. Arquitetura (resumo)
 
-O diagrama abaixo usa **Mermaid `flowchart TB`** com camadas (cliente → borda →
-núcleo → dados), o formato mais legível para este recorte de containers e
-dependências. O C4Container detalhado está em `Modelo-C4/`.
-
 ```mermaid
 flowchart TB
   subgraph CLIENTE["Cliente"]
