@@ -469,52 +469,6 @@ deploy era bloqueado até a correção.
 
 ---
 
-#### 5. Comunicação
-
-A comunicação foi organizada em três níveis:
-
-- **equipe:** daily assíncrono, reunião semanal e revisão de sprint;
-- **avaliador:** demonstrações periódicas, relatórios e repositório atualizado;
-- **usuários/validação:** sessões de demonstração dos fluxos principais.
-
-Decisões e impedimentos eram registrados por escrito. Mudanças de prioridade
-eram comunicadas na revisão seguinte, com o impacto correspondente.
-
----
-
-#### 6. Gestão de riscos e mudanças
-
-Os riscos eram mantidos em registro, revisados periodicamente e associados a um
-responsável e a uma resposta. Os principais riscos acompanhados envolveram
-prazo, ambiente, integrações externas, qualidade dos testes e continuidade do
-conhecimento.
-
-Mudanças seguiam o fluxo:
-
-1. registro como issue;
-2. avaliação de impacto em prazo, escopo, qualidade e riscos;
-3. decisão colegiada;
-4. atualização do backlog, cronograma e plano de testes;
-5. comunicação na revisão seguinte.
-
-A prioridade era: primeiro dinheiro, identidade e perda de dados; depois o fluxo
-principal do usuário; por último, melhorias secundárias.
-
----
-
-#### 7. Encerramento
-
-O encerramento foi conduzido com checklist de entrega, conferência das
-evidências, atualização dos documentos e demonstração final. As pendências
-conhecidas foram registradas com impacto e ação, e as lições aprendidas foram
-incorporadas aos relatórios de qualidade.
-
-A entrega foi considerada concluída com a documentação consolidada, o histórico
-Git preservado e a demonstração do sistema realizada com as ressalvas
-registradas.
-
----
-
 <a id="doc-3"></a>
 
 ## 3. Diário de Bordo e Registro de Decisões — Raiji
