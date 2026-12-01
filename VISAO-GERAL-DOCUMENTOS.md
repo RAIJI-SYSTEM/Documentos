@@ -419,7 +419,7 @@ e mais confiança entre as partes.
 
 #### 2. Escopo
 
-##### 3.1 Dentro do escopo entregue
+##### 2.1 Dentro do escopo entregue
 
 1. Identidade e perfil (Keycloak, PF/PJ, passageiro/motorista, veículos, CNH).
 2. Caronas: publicação, busca, reserva, bagagem, aceite, cancelamento, início/fim.
@@ -430,19 +430,6 @@ e mais confiança entre as partes.
 7. Observabilidade: Prometheus, Grafana, probe-exporter e 90 painéis.
 8. Qualidade: unitários, integração, E2E, carga, mutação e regressão.
 9. Deploy local/homologação com Docker Compose e CI/CD no GitHub Actions.
-
-##### 3.2 Fora do escopo
-
-- PIN de embarque, linhas recorrentes, POD, rastreio público e desvio de rota;
-- filtros com IA e recomendações por histórico;
-- aplicativo iOS;
-- operação em produção com SLA, HA e TLS gerenciado;
-- RDS/ElastiCache e backup automatizado.
-
-> Esses itens aparecem em documentos antigos (RajiMobi), mas **não foram
-> implementados** no código atual.
-
----
 
 #### 3. Partes interessadas
 
