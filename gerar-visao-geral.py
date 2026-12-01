@@ -151,10 +151,28 @@ def cell(text: str) -> str:
 
 
 def diagram_groups() -> list[tuple[str, list[Path]]]:
+    c4_order = [
+        "C4-Nivel-1-Contexto-Completo",
+        "C4-Nivel-2-Containers-Completo",
+        "C4-Nivel-3-Componentes-Completo",
+        "C4-Nivel-4-Codigo-Completo",
+        "C4-Dinamicas-Completo",
+        "C4-Implantacao-Completo",
+    ]
+    er_order = [
+        "modelo-er-completo",
+        "er-postgres-caronas-dinheiro",
+        "er-postgres-empresas-entregas",
+        "er-mongodb-keycloak-s3",
+    ]
+    c4_files = list((ROOT / "Diagramas-C4-Completos").glob("*.mmd"))
+    c4_files.sort(key=lambda p: c4_order.index(p.stem) if p.stem in c4_order else 99)
+    er_files = list((ROOT / "Entidade relacionamento").glob("*.mmd"))
+    er_files.sort(key=lambda p: er_order.index(p.stem) if p.stem in er_order else 99)
     groups = [
-        ("C4 completos", sorted((ROOT / "Diagramas-C4-Completos").glob("*.mmd"))),
+        ("C4 completos", c4_files),
         ("Sequências", sorted((ROOT / "Diagramas-Sequencia-Mermaid").glob("*.mmd"))),
-        ("Modelo de dados / ER", sorted((ROOT / "Entidade relacionamento").glob("*.mmd"))),
+        ("Modelo de dados / ER", er_files),
     ]
     used = {p for _, files in groups for p in files}
     others = sorted(
@@ -205,20 +223,38 @@ def build_markdown() -> tuple[str, int, int]:
         "As seções seguintes trazem as fontes Mermaid incorporadas.\n"
     )
     index.append(f"\n### [Parte V — Diagramas (fontes Mermaid)](#{part_anchor})\n")
-    index.append("| # | Diagrama | Arquivo | Abrir |")
-    index.append("|---:|---|---|---|")
+    index.append(
+        "Os diagramas estão separados por tipo: **C4**, **sequências** e "
+        "**modelo de dados/ER**.\n"
+    )
 
-    diagram_no = 0
+    prefixes = {
+        "C4 completos": ("C4", "diag-c4"),
+        "Sequências": ("SEQ", "diag-seq"),
+        "Modelo de dados / ER": ("ER", "diag-er"),
+    }
+
     for group_title, files in groups:
-        sections.append(f"## {group_title}\n")
-        for file in files:
-            diagram_no += 1
-            anchor = f"diag-{diagram_no}"
+        prefix, anchor_base = prefixes.get(group_title, ("D", "diag-outros"))
+        index.append(f"\n#### {group_title} ({len(files)})\n")
+        index.append("| # | Diagrama | Arquivo | Abrir |")
+        index.append("|---:|---|---|---|")
+        for i, file in enumerate(files, 1):
+            label = f"{prefix}-{i}"
+            anchor = f"{anchor_base}-{i}"
             rel = str(file.relative_to(ROOT))
-            index.append(f"| D{diagram_no} | {cell(file.stem)} | `{rel}` | [abrir](#{anchor}) |")
+            index.append(f"| {label} | {cell(file.stem)} | `{rel}` | [abrir](#{anchor}) |")
+
+    for group_title, files in groups:
+        prefix, anchor_base = prefixes.get(group_title, ("D", "diag-outros"))
+        sections.append(f"## {group_title} ({len(files)})\n")
+        for i, file in enumerate(files, 1):
+            label = f"{prefix}-{i}"
+            anchor = f"{anchor_base}-{i}"
+            rel = str(file.relative_to(ROOT))
             code = file.read_text(encoding="utf-8", errors="replace").strip()
             sections.append(
-                f'<a id="{anchor}"></a>\n\n### D{diagram_no}. {file.stem}\n\n'
+                f'<a id="{anchor}"></a>\n\n### {label}. {file.stem}\n\n'
                 f"**Arquivo:** `{rel}`\n\n````mermaid\n{code}\n````\n\n---\n"
             )
 

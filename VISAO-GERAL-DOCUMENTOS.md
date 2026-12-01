@@ -91,49 +91,64 @@
 
 ### [Parte V — Diagramas (fontes Mermaid)](#parte-5)
 
+Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
+
+
+#### C4 completos (6)
+
 | # | Diagrama | Arquivo | Abrir |
 |---:|---|---|---|
-| D1 | C4-Dinamicas-Completo | `Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd` | [abrir](#diag-1) |
-| D2 | C4-Implantacao-Completo | `Diagramas-C4-Completos/C4-Implantacao-Completo.mmd` | [abrir](#diag-2) |
-| D3 | C4-Nivel-1-Contexto-Completo | `Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd` | [abrir](#diag-3) |
-| D4 | C4-Nivel-2-Containers-Completo | `Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd` | [abrir](#diag-4) |
-| D5 | C4-Nivel-3-Componentes-Completo | `Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd` | [abrir](#diag-5) |
-| D6 | C4-Nivel-4-Codigo-Completo | `Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd` | [abrir](#diag-6) |
-| D7 | 01-Login-OIDC-PKCE | `Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd` | [abrir](#diag-7) |
-| D8 | 02-Publicacao-Busca-Carona | `Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd` | [abrir](#diag-8) |
-| D9 | 03-Reserva-Aceite-Pagamento | `Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd` | [abrir](#diag-9) |
-| D10 | 04-Ciclo-Carona-Grupo-Chat-Push | `Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd` | [abrir](#diag-10) |
-| D11 | 05-Encomenda-em-Carona | `Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd` | [abrir](#diag-11) |
-| D12 | 06-Mural-da-Regiao | `Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd` | [abrir](#diag-12) |
-| D13 | 07-Frete-Empresa | `Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd` | [abrir](#diag-13) |
-| D14 | 08-Chat-Anexos-S3-Push | `Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd` | [abrir](#diag-14) |
-| D15 | 09-CNH-Role-Driver | `Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd` | [abrir](#diag-15) |
-| D16 | 10-Empresa-CNPJ-Convite | `Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd` | [abrir](#diag-16) |
-| D17 | 11-Estorno | `Diagramas-Sequencia-Mermaid/11-Estorno.mmd` | [abrir](#diag-17) |
-| D18 | 12-Repasse-Motorista | `Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd` | [abrir](#diag-18) |
-| D19 | 13-Exclusao-Usuario | `Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd` | [abrir](#diag-19) |
-| D20 | 14-CI-CD-Deploy | `Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd` | [abrir](#diag-20) |
-| D21 | 15-Observabilidade | `Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd` | [abrir](#diag-21) |
-| D22 | 16-Cadastro-User-Created | `Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd` | [abrir](#diag-22) |
-| D23 | 17-Perfil-Tipo-Conta-Driver | `Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd` | [abrir](#diag-23) |
-| D24 | 18-Veiculos-Codigo-Motorista | `Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd` | [abrir](#diag-24) |
-| D25 | 19-Intencoes-Viagem | `Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd` | [abrir](#diag-25) |
-| D26 | 20-Gestao-Carona | `Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd` | [abrir](#diag-26) |
-| D27 | 21-Bagagem-Alteracao | `Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd` | [abrir](#diag-27) |
-| D28 | 22-Encomendas-Leitura | `Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd` | [abrir](#diag-28) |
-| D29 | 23-Mural-Frete-Cancelamentos | `Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd` | [abrir](#diag-29) |
-| D30 | 24-Notificacoes-Push | `Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd` | [abrir](#diag-30) |
-| D31 | 25-Recompensas-Cupons | `Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd` | [abrir](#diag-31) |
-| D32 | 26-Chat-Gestao | `Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd` | [abrir](#diag-32) |
-| D33 | 27-Empresa-Membros | `Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd` | [abrir](#diag-33) |
-| D34 | 28-Scheduler-Startup | `Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd` | [abrir](#diag-34) |
-| D35 | 29-RabbitMQ-DLQ-Reconexao | `Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd` | [abrir](#diag-35) |
-| D36 | 30-Sessao-Refresh-Logout | `Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd` | [abrir](#diag-36) |
-| D37 | 31-Consultas-Caronas | `Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd` | [abrir](#diag-37) |
-| D38 | er-mongodb-keycloak-s3 | `Entidade relacionamento/er-mongodb-keycloak-s3.mmd` | [abrir](#diag-38) |
-| D39 | er-postgres-caronas-dinheiro | `Entidade relacionamento/er-postgres-caronas-dinheiro.mmd` | [abrir](#diag-39) |
-| D40 | er-postgres-empresas-entregas | `Entidade relacionamento/er-postgres-empresas-entregas.mmd` | [abrir](#diag-40) |
-| D41 | modelo-er-completo | `Entidade relacionamento/modelo-er-completo.mmd` | [abrir](#diag-41) |
+| C4-1 | C4-Nivel-1-Contexto-Completo | `Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd` | [abrir](#diag-c4-1) |
+| C4-2 | C4-Nivel-2-Containers-Completo | `Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd` | [abrir](#diag-c4-2) |
+| C4-3 | C4-Nivel-3-Componentes-Completo | `Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd` | [abrir](#diag-c4-3) |
+| C4-4 | C4-Nivel-4-Codigo-Completo | `Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd` | [abrir](#diag-c4-4) |
+| C4-5 | C4-Dinamicas-Completo | `Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd` | [abrir](#diag-c4-5) |
+| C4-6 | C4-Implantacao-Completo | `Diagramas-C4-Completos/C4-Implantacao-Completo.mmd` | [abrir](#diag-c4-6) |
+
+#### Sequências (31)
+
+| # | Diagrama | Arquivo | Abrir |
+|---:|---|---|---|
+| SEQ-1 | 01-Login-OIDC-PKCE | `Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd` | [abrir](#diag-seq-1) |
+| SEQ-2 | 02-Publicacao-Busca-Carona | `Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd` | [abrir](#diag-seq-2) |
+| SEQ-3 | 03-Reserva-Aceite-Pagamento | `Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd` | [abrir](#diag-seq-3) |
+| SEQ-4 | 04-Ciclo-Carona-Grupo-Chat-Push | `Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd` | [abrir](#diag-seq-4) |
+| SEQ-5 | 05-Encomenda-em-Carona | `Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd` | [abrir](#diag-seq-5) |
+| SEQ-6 | 06-Mural-da-Regiao | `Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd` | [abrir](#diag-seq-6) |
+| SEQ-7 | 07-Frete-Empresa | `Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd` | [abrir](#diag-seq-7) |
+| SEQ-8 | 08-Chat-Anexos-S3-Push | `Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd` | [abrir](#diag-seq-8) |
+| SEQ-9 | 09-CNH-Role-Driver | `Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd` | [abrir](#diag-seq-9) |
+| SEQ-10 | 10-Empresa-CNPJ-Convite | `Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd` | [abrir](#diag-seq-10) |
+| SEQ-11 | 11-Estorno | `Diagramas-Sequencia-Mermaid/11-Estorno.mmd` | [abrir](#diag-seq-11) |
+| SEQ-12 | 12-Repasse-Motorista | `Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd` | [abrir](#diag-seq-12) |
+| SEQ-13 | 13-Exclusao-Usuario | `Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd` | [abrir](#diag-seq-13) |
+| SEQ-14 | 14-CI-CD-Deploy | `Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd` | [abrir](#diag-seq-14) |
+| SEQ-15 | 15-Observabilidade | `Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd` | [abrir](#diag-seq-15) |
+| SEQ-16 | 16-Cadastro-User-Created | `Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd` | [abrir](#diag-seq-16) |
+| SEQ-17 | 17-Perfil-Tipo-Conta-Driver | `Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd` | [abrir](#diag-seq-17) |
+| SEQ-18 | 18-Veiculos-Codigo-Motorista | `Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd` | [abrir](#diag-seq-18) |
+| SEQ-19 | 19-Intencoes-Viagem | `Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd` | [abrir](#diag-seq-19) |
+| SEQ-20 | 20-Gestao-Carona | `Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd` | [abrir](#diag-seq-20) |
+| SEQ-21 | 21-Bagagem-Alteracao | `Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd` | [abrir](#diag-seq-21) |
+| SEQ-22 | 22-Encomendas-Leitura | `Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd` | [abrir](#diag-seq-22) |
+| SEQ-23 | 23-Mural-Frete-Cancelamentos | `Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd` | [abrir](#diag-seq-23) |
+| SEQ-24 | 24-Notificacoes-Push | `Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd` | [abrir](#diag-seq-24) |
+| SEQ-25 | 25-Recompensas-Cupons | `Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd` | [abrir](#diag-seq-25) |
+| SEQ-26 | 26-Chat-Gestao | `Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd` | [abrir](#diag-seq-26) |
+| SEQ-27 | 27-Empresa-Membros | `Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd` | [abrir](#diag-seq-27) |
+| SEQ-28 | 28-Scheduler-Startup | `Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd` | [abrir](#diag-seq-28) |
+| SEQ-29 | 29-RabbitMQ-DLQ-Reconexao | `Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd` | [abrir](#diag-seq-29) |
+| SEQ-30 | 30-Sessao-Refresh-Logout | `Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd` | [abrir](#diag-seq-30) |
+| SEQ-31 | 31-Consultas-Caronas | `Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd` | [abrir](#diag-seq-31) |
+
+#### Modelo de dados / ER (4)
+
+| # | Diagrama | Arquivo | Abrir |
+|---:|---|---|---|
+| ER-1 | modelo-er-completo | `Entidade relacionamento/modelo-er-completo.mmd` | [abrir](#diag-er-1) |
+| ER-2 | er-postgres-caronas-dinheiro | `Entidade relacionamento/er-postgres-caronas-dinheiro.mmd` | [abrir](#diag-er-2) |
+| ER-3 | er-postgres-empresas-entregas | `Entidade relacionamento/er-postgres-empresas-entregas.mmd` | [abrir](#diag-er-3) |
+| ER-4 | er-mongodb-keycloak-s3 | `Entidade relacionamento/er-mongodb-keycloak-s3.mmd` | [abrir](#diag-er-4) |
 
 ---
 
@@ -7401,153 +7416,11 @@ Os arquivos originais não foram alterados.
 
 As seções seguintes trazem as fontes Mermaid incorporadas.
 
-## C4 completos
+## C4 completos (6)
 
-<a id="diag-1"></a>
+<a id="diag-c4-1"></a>
 
-### D1. C4-Dinamicas-Completo
-
-**Arquivo:** `Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd`
-
-````mermaid
-flowchart TB
-  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
-  classDef step fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
-  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:1px;
-  classDef outcome fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
-  classDef money fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
-
-  subgraph auth["1. Autenticação"]
-    U["«person»<br/>Usuário"] --> L["«step»<br/>login OIDC + PKCE"]
-    L --> FK["«container»<br/>Kong"]
-    FK --> KC["«container»<br/>Keycloak"]
-    KC --> JWT["«outcome»<br/>JWT e sessão"]
-  end
-
-  subgraph carona["2. Carona"]
-    BUSCA["«step»<br/>busca por rota<br/>PostGIS"] --> RES["«step»<br/>pedido de vaga<br/>PENDING"]
-    RES --> ACEITE["«step»<br/>aceite do motorista<br/>lock + CONFIRMED"]
-    ACEITE --> PAG["«step»<br/>pagamento<br/>Stripe PaymentIntent"]
-  end
-
-  subgraph chat["3. Chat e encomenda"]
-    GRUPO["«step»<br/>ride.synced<br/>grupo no chat"] --> MSG["«step»<br/>mensagens e anexos<br/>S3 + push"]
-    MSG --> ENC["«step»<br/>encomenda<br/>CONFIRMED"]
-    ENC --> COLETA["«step»<br/>coleta e entrega<br/>código + palavra-chave"]
-  end
-
-  subgraph dinheiro["4. Dinheiro e ciclo"]
-    PAGO["«money»<br/>PAID<br/>auditoria e cupom"] --> ESTORNO["«step»<br/>cancelamento<br/>Refund"]
-    PAGO --> REPASSE["«step»<br/>viagem concluída<br/>saldo - comissão"]
-    REPASSE --> PIX["«outcome»<br/>Pix registrado<br/>DRIVER_PAYOUT_SENT"]
-  end
-
-  JWT --> BUSCA
-  PAG --> GRUPO
-  COLETA --> PAGO
-  ESTORNO --> PIX
-
-  class U person
-  class L,BUSCA,RES,ACEITE,PAG,GRUPO,MSG,ENC,COLETA,ESTORNO,REPASSE step
-  class FK,KC container
-  class JWT,PIX outcome
-  class PAGO money
-````
-
----
-
-<a id="diag-2"></a>
-
-### D2. C4-Implantacao-Completo
-
-**Arquivo:** `Diagramas-C4-Completos/C4-Implantacao-Completo.mmd`
-
-````mermaid
-C4Deployment
-  title Implantação — local, AWS, CI/CD e observabilidade
-
-  Deployment_Node(local, "Ambiente local", "Host + Docker Compose") {
-    Container(front_local, "FRONT-PWA", "Next.js", ":3000 no host")
-    Container(kong_local, "Kong", "Kong 3.7", ":8000 público e :8001 local")
-    Container(app_local, "Monolito", "Spring Boot", ":8080 interno")
-    Container(chat_local, "Chat", "Bun + Fastify", ":3000 interno")
-    ContainerDb(pg_local, "PostgreSQL + PostGIS", "Postgres 17", ":5433 → 5432")
-    ContainerDb(mongo_local, "MongoDB", "Mongo 8", "interno")
-    ContainerQueue(rmq_local, "RabbitMQ", "RabbitMQ 4", "painel :15672")
-    ContainerDb(s3_local, "RustFS", "S3 local", ":9010 e :9001")
-  }
-
-  Deployment_Node(aws, "AWS", "EC2 + ECR + S3") {
-    Container(ecr, "ECR raiji-app", "Registry", "env-sha · env-current · env-previous")
-
-    Deployment_Node(ec2, "EC2 dev e homolog", "Docker Compose") {
-      Container(kong_aws, "Kong", "Kong 3.7", ":8000 dev · :9000 homolog")
-      Container(app_aws, "Monolito", "Spring Boot", "interno")
-      Container(chat_aws, "Chat", "Bun + Fastify", "interno")
-      ContainerDb(pg_aws, "PostgreSQL + PostGIS", "Postgres 17", "interno")
-      ContainerDb(mongo_aws, "MongoDB", "Mongo 8", "interno")
-      ContainerQueue(rmq_aws, "RabbitMQ", "RabbitMQ 4", "interno")
-    }
-
-    ContainerDb(s3_aws, "S3", "Object storage", "raiji-media e raiji-driver-docs")
-  }
-
-  Deployment_Node(ci, "GitHub Actions", "CI/CD") {
-    Container(pipeline, "Pipeline", "YAML", "testes, build, push e deploy")
-    Container(guardian, "Guardian", "YAML", "checagem a cada 10 min e rollback")
-  }
-
-  Deployment_Node(obs, "Observabilidade", "Prometheus + Grafana") {
-    Container(prom, "Prometheus", "2.55", ":9090")
-    Container(graf, "Grafana", "11.3", ":3300")
-    Container(probe, "probe-exporter", "Go", ":9101")
-  }
-
-  System_Ext(stripe, "Stripe", "Pagamentos")
-  System_Ext(fcm, "Firebase FCM", "Push")
-  System_Ext(infos, "Infosimples", "CNH")
-  System_Ext(brasil, "BrasilAPI", "CNPJ")
-  System_Ext(resend, "Resend", "E-mail")
-  System_Ext(admob, "AdMob", "SSV")
-
-  Rel(front_local, kong_local, "BFF")
-  Rel(kong_local, app_local, "/api")
-  Rel(kong_local, chat_local, "/chat")
-  Rel(app_local, pg_local, "JDBC")
-  Rel(app_local, rmq_local, "AMQP")
-  Rel(app_local, s3_local, "S3")
-  Rel(chat_local, mongo_local, "Mongoose")
-  Rel(chat_local, rmq_local, "AMQP")
-  Rel(chat_local, s3_local, "S3")
-
-  Rel(pipeline, ecr, "push")
-  Rel(pipeline, kong_aws, "SSH e compose pull")
-  Rel(guardian, ecr, "rollback")
-  Rel(kong_aws, app_aws, "/api")
-  Rel(kong_aws, chat_aws, "/chat")
-  Rel(app_aws, pg_aws, "JDBC")
-  Rel(app_aws, rmq_aws, "AMQP")
-  Rel(app_aws, s3_aws, "S3")
-  Rel(chat_aws, mongo_aws, "Mongoose")
-  Rel(chat_aws, rmq_aws, "AMQP")
-
-  Rel(app_aws, stripe, "cobra")
-  Rel(app_aws, fcm, "push")
-  Rel(app_aws, infos, "CNH")
-  Rel(app_aws, brasil, "CNPJ")
-  Rel(app_aws, resend, "e-mail")
-  Rel(app_aws, admob, "SSV")
-
-  Rel(prom, app_aws, "sondas")
-  Rel(probe, app_aws, "sondas")
-  Rel(graf, prom, "consulta")
-````
-
----
-
-<a id="diag-3"></a>
-
-### D3. C4-Nivel-1-Contexto-Completo
+### C4-1. C4-Nivel-1-Contexto-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd`
 
@@ -7590,9 +7463,9 @@ C4Context
 
 ---
 
-<a id="diag-4"></a>
+<a id="diag-c4-2"></a>
 
-### D4. C4-Nivel-2-Containers-Completo
+### C4-2. C4-Nivel-2-Containers-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd`
 
@@ -7694,9 +7567,9 @@ C4Container
 
 ---
 
-<a id="diag-5"></a>
+<a id="diag-c4-3"></a>
 
-### D5. C4-Nivel-3-Componentes-Completo
+### C4-3. C4-Nivel-3-Componentes-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd`
 
@@ -7797,9 +7670,9 @@ C4Component
 
 ---
 
-<a id="diag-6"></a>
+<a id="diag-c4-4"></a>
 
-### D6. C4-Nivel-4-Codigo-Completo
+### C4-4. C4-Nivel-4-Codigo-Completo
 
 **Arquivo:** `Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd`
 
@@ -7874,11 +7747,153 @@ flowchart LR
 
 ---
 
-## Sequências
+<a id="diag-c4-5"></a>
 
-<a id="diag-7"></a>
+### C4-5. C4-Dinamicas-Completo
 
-### D7. 01-Login-OIDC-PKCE
+**Arquivo:** `Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd`
+
+````mermaid
+flowchart TB
+  classDef person fill:#08427B,color:#FFFFFF,stroke:#052E56,stroke-width:2px;
+  classDef step fill:#85BBF0,color:#000000,stroke:#5D82A8,stroke-width:1px;
+  classDef container fill:#438DD5,color:#FFFFFF,stroke:#2E6295,stroke-width:1px;
+  classDef outcome fill:#C6EFCE,color:#000000,stroke:#548235,stroke-width:2px;
+  classDef money fill:#F5DA81,color:#000000,stroke:#B8A04F,stroke-width:1px;
+
+  subgraph auth["1. Autenticação"]
+    U["«person»<br/>Usuário"] --> L["«step»<br/>login OIDC + PKCE"]
+    L --> FK["«container»<br/>Kong"]
+    FK --> KC["«container»<br/>Keycloak"]
+    KC --> JWT["«outcome»<br/>JWT e sessão"]
+  end
+
+  subgraph carona["2. Carona"]
+    BUSCA["«step»<br/>busca por rota<br/>PostGIS"] --> RES["«step»<br/>pedido de vaga<br/>PENDING"]
+    RES --> ACEITE["«step»<br/>aceite do motorista<br/>lock + CONFIRMED"]
+    ACEITE --> PAG["«step»<br/>pagamento<br/>Stripe PaymentIntent"]
+  end
+
+  subgraph chat["3. Chat e encomenda"]
+    GRUPO["«step»<br/>ride.synced<br/>grupo no chat"] --> MSG["«step»<br/>mensagens e anexos<br/>S3 + push"]
+    MSG --> ENC["«step»<br/>encomenda<br/>CONFIRMED"]
+    ENC --> COLETA["«step»<br/>coleta e entrega<br/>código + palavra-chave"]
+  end
+
+  subgraph dinheiro["4. Dinheiro e ciclo"]
+    PAGO["«money»<br/>PAID<br/>auditoria e cupom"] --> ESTORNO["«step»<br/>cancelamento<br/>Refund"]
+    PAGO --> REPASSE["«step»<br/>viagem concluída<br/>saldo - comissão"]
+    REPASSE --> PIX["«outcome»<br/>Pix registrado<br/>DRIVER_PAYOUT_SENT"]
+  end
+
+  JWT --> BUSCA
+  PAG --> GRUPO
+  COLETA --> PAGO
+  ESTORNO --> PIX
+
+  class U person
+  class L,BUSCA,RES,ACEITE,PAG,GRUPO,MSG,ENC,COLETA,ESTORNO,REPASSE step
+  class FK,KC container
+  class JWT,PIX outcome
+  class PAGO money
+````
+
+---
+
+<a id="diag-c4-6"></a>
+
+### C4-6. C4-Implantacao-Completo
+
+**Arquivo:** `Diagramas-C4-Completos/C4-Implantacao-Completo.mmd`
+
+````mermaid
+C4Deployment
+  title Implantação — local, AWS, CI/CD e observabilidade
+
+  Deployment_Node(local, "Ambiente local", "Host + Docker Compose") {
+    Container(front_local, "FRONT-PWA", "Next.js", ":3000 no host")
+    Container(kong_local, "Kong", "Kong 3.7", ":8000 público e :8001 local")
+    Container(app_local, "Monolito", "Spring Boot", ":8080 interno")
+    Container(chat_local, "Chat", "Bun + Fastify", ":3000 interno")
+    ContainerDb(pg_local, "PostgreSQL + PostGIS", "Postgres 17", ":5433 → 5432")
+    ContainerDb(mongo_local, "MongoDB", "Mongo 8", "interno")
+    ContainerQueue(rmq_local, "RabbitMQ", "RabbitMQ 4", "painel :15672")
+    ContainerDb(s3_local, "RustFS", "S3 local", ":9010 e :9001")
+  }
+
+  Deployment_Node(aws, "AWS", "EC2 + ECR + S3") {
+    Container(ecr, "ECR raiji-app", "Registry", "env-sha · env-current · env-previous")
+
+    Deployment_Node(ec2, "EC2 dev e homolog", "Docker Compose") {
+      Container(kong_aws, "Kong", "Kong 3.7", ":8000 dev · :9000 homolog")
+      Container(app_aws, "Monolito", "Spring Boot", "interno")
+      Container(chat_aws, "Chat", "Bun + Fastify", "interno")
+      ContainerDb(pg_aws, "PostgreSQL + PostGIS", "Postgres 17", "interno")
+      ContainerDb(mongo_aws, "MongoDB", "Mongo 8", "interno")
+      ContainerQueue(rmq_aws, "RabbitMQ", "RabbitMQ 4", "interno")
+    }
+
+    ContainerDb(s3_aws, "S3", "Object storage", "raiji-media e raiji-driver-docs")
+  }
+
+  Deployment_Node(ci, "GitHub Actions", "CI/CD") {
+    Container(pipeline, "Pipeline", "YAML", "testes, build, push e deploy")
+    Container(guardian, "Guardian", "YAML", "checagem a cada 10 min e rollback")
+  }
+
+  Deployment_Node(obs, "Observabilidade", "Prometheus + Grafana") {
+    Container(prom, "Prometheus", "2.55", ":9090")
+    Container(graf, "Grafana", "11.3", ":3300")
+    Container(probe, "probe-exporter", "Go", ":9101")
+  }
+
+  System_Ext(stripe, "Stripe", "Pagamentos")
+  System_Ext(fcm, "Firebase FCM", "Push")
+  System_Ext(infos, "Infosimples", "CNH")
+  System_Ext(brasil, "BrasilAPI", "CNPJ")
+  System_Ext(resend, "Resend", "E-mail")
+  System_Ext(admob, "AdMob", "SSV")
+
+  Rel(front_local, kong_local, "BFF")
+  Rel(kong_local, app_local, "/api")
+  Rel(kong_local, chat_local, "/chat")
+  Rel(app_local, pg_local, "JDBC")
+  Rel(app_local, rmq_local, "AMQP")
+  Rel(app_local, s3_local, "S3")
+  Rel(chat_local, mongo_local, "Mongoose")
+  Rel(chat_local, rmq_local, "AMQP")
+  Rel(chat_local, s3_local, "S3")
+
+  Rel(pipeline, ecr, "push")
+  Rel(pipeline, kong_aws, "SSH e compose pull")
+  Rel(guardian, ecr, "rollback")
+  Rel(kong_aws, app_aws, "/api")
+  Rel(kong_aws, chat_aws, "/chat")
+  Rel(app_aws, pg_aws, "JDBC")
+  Rel(app_aws, rmq_aws, "AMQP")
+  Rel(app_aws, s3_aws, "S3")
+  Rel(chat_aws, mongo_aws, "Mongoose")
+  Rel(chat_aws, rmq_aws, "AMQP")
+
+  Rel(app_aws, stripe, "cobra")
+  Rel(app_aws, fcm, "push")
+  Rel(app_aws, infos, "CNH")
+  Rel(app_aws, brasil, "CNPJ")
+  Rel(app_aws, resend, "e-mail")
+  Rel(app_aws, admob, "SSV")
+
+  Rel(prom, app_aws, "sondas")
+  Rel(probe, app_aws, "sondas")
+  Rel(graf, prom, "consulta")
+````
+
+---
+
+## Sequências (31)
+
+<a id="diag-seq-1"></a>
+
+### SEQ-1. 01-Login-OIDC-PKCE
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd`
 
@@ -7917,9 +7932,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-8"></a>
+<a id="diag-seq-2"></a>
 
-### D8. 02-Publicacao-Busca-Carona
+### SEQ-2. 02-Publicacao-Busca-Carona
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd`
 
@@ -7961,9 +7976,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-9"></a>
+<a id="diag-seq-3"></a>
 
-### D9. 03-Reserva-Aceite-Pagamento
+### SEQ-3. 03-Reserva-Aceite-Pagamento
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd`
 
@@ -8041,9 +8056,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-10"></a>
+<a id="diag-seq-4"></a>
 
-### D10. 04-Ciclo-Carona-Grupo-Chat-Push
+### SEQ-4. 04-Ciclo-Carona-Grupo-Chat-Push
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd`
 
@@ -8089,9 +8104,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-11"></a>
+<a id="diag-seq-5"></a>
 
-### D11. 05-Encomenda-em-Carona
+### SEQ-5. 05-Encomenda-em-Carona
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd`
 
@@ -8165,9 +8180,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-12"></a>
+<a id="diag-seq-6"></a>
 
-### D12. 06-Mural-da-Regiao
+### SEQ-6. 06-Mural-da-Regiao
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd`
 
@@ -8227,9 +8242,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-13"></a>
+<a id="diag-seq-7"></a>
 
-### D13. 07-Frete-Empresa
+### SEQ-7. 07-Frete-Empresa
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd`
 
@@ -8303,9 +8318,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-14"></a>
+<a id="diag-seq-8"></a>
 
-### D14. 08-Chat-Anexos-S3-Push
+### SEQ-8. 08-Chat-Anexos-S3-Push
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd`
 
@@ -8363,9 +8378,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-15"></a>
+<a id="diag-seq-9"></a>
 
-### D15. 09-CNH-Role-Driver
+### SEQ-9. 09-CNH-Role-Driver
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd`
 
@@ -8422,9 +8437,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-16"></a>
+<a id="diag-seq-10"></a>
 
-### D16. 10-Empresa-CNPJ-Convite
+### SEQ-10. 10-Empresa-CNPJ-Convite
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd`
 
@@ -8486,9 +8501,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-17"></a>
+<a id="diag-seq-11"></a>
 
-### D17. 11-Estorno
+### SEQ-11. 11-Estorno
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/11-Estorno.mmd`
 
@@ -8527,9 +8542,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-18"></a>
+<a id="diag-seq-12"></a>
 
-### D18. 12-Repasse-Motorista
+### SEQ-12. 12-Repasse-Motorista
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd`
 
@@ -8576,9 +8591,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-19"></a>
+<a id="diag-seq-13"></a>
 
-### D19. 13-Exclusao-Usuario
+### SEQ-13. 13-Exclusao-Usuario
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd`
 
@@ -8615,9 +8630,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-20"></a>
+<a id="diag-seq-14"></a>
 
-### D20. 14-CI-CD-Deploy
+### SEQ-14. 14-CI-CD-Deploy
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd`
 
@@ -8662,9 +8677,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-21"></a>
+<a id="diag-seq-15"></a>
 
-### D21. 15-Observabilidade
+### SEQ-15. 15-Observabilidade
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd`
 
@@ -8703,9 +8718,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-22"></a>
+<a id="diag-seq-16"></a>
 
-### D22. 16-Cadastro-User-Created
+### SEQ-16. 16-Cadastro-User-Created
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd`
 
@@ -8741,9 +8756,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-23"></a>
+<a id="diag-seq-17"></a>
 
-### D23. 17-Perfil-Tipo-Conta-Driver
+### SEQ-17. 17-Perfil-Tipo-Conta-Driver
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd`
 
@@ -8802,9 +8817,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-24"></a>
+<a id="diag-seq-18"></a>
 
-### D24. 18-Veiculos-Codigo-Motorista
+### SEQ-18. 18-Veiculos-Codigo-Motorista
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd`
 
@@ -8863,9 +8878,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-25"></a>
+<a id="diag-seq-19"></a>
 
-### D25. 19-Intencoes-Viagem
+### SEQ-19. 19-Intencoes-Viagem
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd`
 
@@ -8916,9 +8931,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-26"></a>
+<a id="diag-seq-20"></a>
 
-### D26. 20-Gestao-Carona
+### SEQ-20. 20-Gestao-Carona
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd`
 
@@ -8990,9 +9005,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-27"></a>
+<a id="diag-seq-21"></a>
 
-### D27. 21-Bagagem-Alteracao
+### SEQ-21. 21-Bagagem-Alteracao
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd`
 
@@ -9048,9 +9063,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-28"></a>
+<a id="diag-seq-22"></a>
 
-### D28. 22-Encomendas-Leitura
+### SEQ-22. 22-Encomendas-Leitura
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd`
 
@@ -9096,9 +9111,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-29"></a>
+<a id="diag-seq-23"></a>
 
-### D29. 23-Mural-Frete-Cancelamentos
+### SEQ-23. 23-Mural-Frete-Cancelamentos
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd`
 
@@ -9170,9 +9185,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-30"></a>
+<a id="diag-seq-24"></a>
 
-### D30. 24-Notificacoes-Push
+### SEQ-24. 24-Notificacoes-Push
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd`
 
@@ -9237,9 +9252,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-31"></a>
+<a id="diag-seq-25"></a>
 
-### D31. 25-Recompensas-Cupons
+### SEQ-25. 25-Recompensas-Cupons
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd`
 
@@ -9296,9 +9311,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-32"></a>
+<a id="diag-seq-26"></a>
 
-### D32. 26-Chat-Gestao
+### SEQ-26. 26-Chat-Gestao
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd`
 
@@ -9375,9 +9390,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-33"></a>
+<a id="diag-seq-27"></a>
 
-### D33. 27-Empresa-Membros
+### SEQ-27. 27-Empresa-Membros
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd`
 
@@ -9438,9 +9453,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-34"></a>
+<a id="diag-seq-28"></a>
 
-### D34. 28-Scheduler-Startup
+### SEQ-28. 28-Scheduler-Startup
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd`
 
@@ -9488,9 +9503,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-35"></a>
+<a id="diag-seq-29"></a>
 
-### D35. 29-RabbitMQ-DLQ-Reconexao
+### SEQ-29. 29-RabbitMQ-DLQ-Reconexao
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd`
 
@@ -9538,9 +9553,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-36"></a>
+<a id="diag-seq-30"></a>
 
-### D36. 30-Sessao-Refresh-Logout
+### SEQ-30. 30-Sessao-Refresh-Logout
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd`
 
@@ -9581,9 +9596,9 @@ sequenceDiagram
 
 ---
 
-<a id="diag-37"></a>
+<a id="diag-seq-31"></a>
 
-### D37. 31-Consultas-Caronas
+### SEQ-31. 31-Consultas-Caronas
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd`
 
@@ -9635,13 +9650,13 @@ sequenceDiagram
 
 ---
 
-## Modelo de dados / ER
+## Modelo de dados / ER (4)
 
-<a id="diag-38"></a>
+<a id="diag-er-1"></a>
 
-### D38. er-mongodb-keycloak-s3
+### ER-1. modelo-er-completo
 
-**Arquivo:** `Entidade relacionamento/er-mongodb-keycloak-s3.mmd`
+**Arquivo:** `Entidade relacionamento/modelo-er-completo.mmd`
 
 ````mermaid
 erDiagram
@@ -9652,55 +9667,89 @@ erDiagram
   KC_ROLE ||--o{ KC_USER_ROLE : "atribuída"
   KC_USER ||--|| APP_USER : "sub = id"
 
+  APP_USER ||--o| USER_BUSINESS_PROFILE : "perfil"
+  APP_USER ||--o{ VEHICLE : "owner_sub"
+  APP_USER ||--o{ DRIVER_APPLICATION : "sub"
+  APP_USER ||--o{ RIDE : "driver_sub"
+  APP_USER ||--o{ RIDE_PASSENGER : "passenger_sub"
+  APP_USER ||--o{ RIDE_INTENT : "user_sub"
+  APP_USER ||--o{ NOTIFICATION : "recipient_sub"
+  APP_USER ||--o{ COMPANY_MEMBER : "user_sub"
+  APP_USER ||--o{ DELIVERY : "sender_sub"
+  APP_USER ||--o{ PUSH_DEVICE : "user_sub"
+  APP_USER ||--o{ COUPON : "user_sub"
+  APP_USER ||--o| REWARD_PROGRESS : "user_sub"
+  APP_USER ||--o{ REWARD_AD_CREDIT : "user_sub"
+  APP_USER ||--o{ DRIVER_PAYOUT : "driver_sub"
+  APP_USER ||--o| DRIVER_PIX_KEY : "driver_sub"
   APP_USER ||--o| MGO_USER : "keycloakId"
   APP_USER ||--o{ MGO_CONVERSATION_MEMBER : "userId"
   APP_USER ||--o{ MGO_GROUP : "createdBy"
   APP_USER ||--o{ MGO_MESSAGE : "senderId"
   APP_USER ||--o{ MGO_PENDING_ATTACHMENT : "uploaderId"
+  APP_USER ||--o{ FREIGHT_REQUEST : "created_by_sub"
+  APP_USER ||--o{ FREIGHT_REQUEST : "target_driver_sub"
+  APP_USER ||--o{ FREIGHT_OFFER : "driver_sub"
+  APP_USER ||--o{ BOARD_REQUEST : "requester_sub"
+  APP_USER ||--o{ BOARD_OFFER : "driver_sub"
+  APP_USER ||--o{ AUDIT_LOG : "actor_sub lógico"
+
+  VEHICLE ||--o{ RIDE : "vehicle_id lógico"
+  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
+  RIDE_PASSENGER ||--o{ BAGGAGE : "ride_passenger_id"
+  RIDE ||--o{ DELIVERY : "ride_id"
+  RIDE ||--o{ NOTIFICATION : "ride_id lógico"
+  RIDE ||--o{ RIDE_INTENT : "match lógico"
+  RIDE ||--o{ MGO_CONVERSATION : "rideId lógico"
+
+  COMPANY ||--o{ COMPANY_MEMBER : "company_id"
+  COMPANY ||--o{ DELIVERY : "company_id"
+  COMPANY ||--o{ FREIGHT_REQUEST : "company_id"
+  COMPANY ||--o{ BOARD_REQUEST : "company_id"
+
+  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : "request_id"
+  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : "accepted_offer_id lógico"
+  FREIGHT_REQUEST ||--o| RIDE : "ride_id"
+  FREIGHT_REQUEST ||--o| DELIVERY : "delivery_id"
+  FREIGHT_REQUEST ||--o{ DELIVERY : "freight_request_id lógico"
+  FREIGHT_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+  BOARD_REQUEST ||--o{ BOARD_OFFER : "request_id"
+  BOARD_REQUEST ||--o| BOARD_OFFER : "accepted_offer_id lógico"
+  BOARD_OFFER ||--o| VEHICLE : "vehicle_id lógico"
+  BOARD_REQUEST ||--o| RIDE : "ride_id"
+  BOARD_REQUEST ||--o| RIDE_PASSENGER : "booking_id"
+  BOARD_REQUEST ||--o| DELIVERY : "delivery_id"
+
+  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : "payout_id"
+  DRIVER_PAYOUT ||--o{ DELIVERY : "payout_id"
+  COUPON ||--o{ RIDE_PASSENGER : "coupon_id"
+  COUPON ||--o{ DELIVERY : "coupon_id"
 
   MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : "conversationId"
   MGO_CONVERSATION ||--o| MGO_GROUP : "conversationId"
   MGO_CONVERSATION ||--o{ MGO_MESSAGE : "conversationId"
-  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
   MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
+  MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
   MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : "key"
   MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : "key"
-
-  MGO_CONVERSATION ||--o| PG_RIDE : "rideId lógico"
-  MGO_CONVERSATION ||--o| PG_DELIVERY : "contextRefId lógico"
+  DRIVER_APPLICATION ||--o| S3_OBJECT : "image_key"
 
   KC_REALM {
     string id PK
     string name UK
-    boolean enabled
   }
-
   KC_CLIENT {
     string id PK
     string client_id UK
-    string name
-    boolean public_client
-    boolean service_accounts_enabled
-    text redirect_uris
   }
-
   KC_ROLE {
     string id PK
     string name UK
-    string description
   }
-
   KC_USER {
     string id PK
     string username UK
-    string email
-    boolean email_verified
-    string first_name
-    string last_name
-    boolean enabled
-    text attributes
   }
-
   KC_USER_ROLE {
     string user_id PK
     string role_id PK
@@ -9709,110 +9758,166 @@ erDiagram
   APP_USER {
     string sub PK
   }
-
-  PG_RIDE {
-    uuid id PK
-    varchar status
+  USER_BUSINESS_PROFILE {
+    string sub PK
   }
 
-  PG_DELIVERY {
+  VEHICLE {
     uuid id PK
-    varchar status
+    string owner_sub FK
+    string plate UK
+  }
+  RIDE {
+    uuid id PK
+    string driver_sub FK
+    uuid vehicle_id FK
+  }
+  RIDE_PASSENGER {
+    uuid id PK
+    uuid ride_id FK
+    string passenger_sub FK
+    uuid coupon_id FK
+    uuid payout_id FK
+  }
+  BAGGAGE {
+    uuid id PK
+    uuid ride_passenger_id FK
+  }
+  RIDE_INTENT {
+    uuid id PK
+    string user_sub FK
+  }
+  NOTIFICATION {
+    uuid id PK
+    string recipient_sub FK
+  }
+  AUDIT_LOG {
+    uuid id PK
+    string actor_sub FK
+  }
+  DRIVER_APPLICATION {
+    uuid id PK
+    string sub FK
+    string image_key FK
+  }
+  COMPANY {
+    uuid id PK
+    string cnpj UK
+  }
+  COMPANY_MEMBER {
+    uuid id PK
+    uuid company_id FK
+    string user_sub FK
+  }
+  DELIVERY {
+    uuid id PK
+    uuid ride_id FK
+    string sender_sub FK
+    uuid company_id FK
+    uuid freight_request_id FK
+    uuid coupon_id FK
+    uuid payout_id FK
+  }
+  FREIGHT_REQUEST {
+    uuid id PK
+    uuid company_id FK
+    string created_by_sub FK
+    string target_driver_sub FK
+    uuid accepted_offer_id FK
+    uuid ride_id FK
+    uuid delivery_id FK
+  }
+  FREIGHT_OFFER {
+    uuid id PK
+    uuid request_id FK
+    string driver_sub FK
+    uuid vehicle_id FK
+  }
+  BOARD_REQUEST {
+    uuid id PK
+    string requester_sub FK
+    uuid company_id FK
+    uuid accepted_offer_id FK
+    uuid ride_id FK
+    uuid booking_id FK
+    uuid delivery_id FK
+  }
+  BOARD_OFFER {
+    uuid id PK
+    uuid request_id FK
+    string driver_sub FK
+    uuid ride_id FK
+    uuid vehicle_id FK
+  }
+  DRIVER_PAYOUT {
+    uuid id PK
+    string driver_sub FK
+  }
+  DRIVER_PIX_KEY {
+    string driver_sub PK
+  }
+  PUSH_DEVICE {
+    string token PK
+    string user_sub FK
+  }
+  COUPON {
+    uuid id PK
+    string user_sub FK
+    string code UK
+  }
+  REWARD_PROGRESS {
+    string user_sub PK
+  }
+  REWARD_AD_CREDIT {
+    string transaction_id PK
+    string user_sub FK
   }
 
   MGO_USER {
     ObjectId id PK
     string keycloakId UK
-    string name
-    date createdAt
-    date updatedAt
   }
-
   MGO_CONVERSATION {
     ObjectId id PK
-    string type
     string directKey UK
     string rideId UK
-    date expiresAt
-    string contextKind
-    string contextRefId
-    string contextLabel
-    string contextOrigin
-    string contextDestination
-    string contextSubId
-    date createdAt
-    date updatedAt
   }
-
   MGO_CONVERSATION_MEMBER {
     ObjectId id PK
     ObjectId conversationId FK
     string userId FK
-    date joinedAt
-    string name
-    string role
-    date lastReadAt
-    date createdAt
-    date updatedAt
   }
-
   MGO_GROUP {
     ObjectId id PK
     ObjectId conversationId FK
-    string name
     string createdBy FK
-    date createdAt
-    date updatedAt
   }
-
   MGO_MESSAGE {
     ObjectId id PK
     ObjectId conversationId FK
     string senderId FK
-    string text
-    date createdAt
-    date updatedAt
   }
-
   MGO_MESSAGE_ATTACHMENT {
     ObjectId id PK
-    string type
-    string name
-    string mimeType
-    int sizeBytes
-    int durationSeconds
     string key FK
-    date expiresAt
   }
-
   MGO_PENDING_ATTACHMENT {
     ObjectId id PK
     ObjectId conversationId FK
     string uploaderId FK
-    string type
-    string name
-    string mimeType
-    int sizeBytes
-    int durationSeconds
     string key FK
-    date expiresAt
-    date createdAt
-    date updatedAt
   }
-
   S3_OBJECT {
     string bucket PK
     string key PK
-    string contentType
-    date expiresAt
   }
 ````
 
 ---
 
-<a id="diag-39"></a>
+<a id="diag-er-2"></a>
 
-### D39. er-postgres-caronas-dinheiro
+### ER-2. er-postgres-caronas-dinheiro
 
 **Arquivo:** `Entidade relacionamento/er-postgres-caronas-dinheiro.mmd`
 
@@ -10008,9 +10113,9 @@ erDiagram
 
 ---
 
-<a id="diag-40"></a>
+<a id="diag-er-3"></a>
 
-### D40. er-postgres-empresas-entregas
+### ER-3. er-postgres-empresas-entregas
 
 **Arquivo:** `Entidade relacionamento/er-postgres-empresas-entregas.mmd`
 
@@ -10272,11 +10377,11 @@ erDiagram
 
 ---
 
-<a id="diag-41"></a>
+<a id="diag-er-4"></a>
 
-### D41. modelo-er-completo
+### ER-4. er-mongodb-keycloak-s3
 
-**Arquivo:** `Entidade relacionamento/modelo-er-completo.mmd`
+**Arquivo:** `Entidade relacionamento/er-mongodb-keycloak-s3.mmd`
 
 ````mermaid
 erDiagram
@@ -10287,89 +10392,55 @@ erDiagram
   KC_ROLE ||--o{ KC_USER_ROLE : "atribuída"
   KC_USER ||--|| APP_USER : "sub = id"
 
-  APP_USER ||--o| USER_BUSINESS_PROFILE : "perfil"
-  APP_USER ||--o{ VEHICLE : "owner_sub"
-  APP_USER ||--o{ DRIVER_APPLICATION : "sub"
-  APP_USER ||--o{ RIDE : "driver_sub"
-  APP_USER ||--o{ RIDE_PASSENGER : "passenger_sub"
-  APP_USER ||--o{ RIDE_INTENT : "user_sub"
-  APP_USER ||--o{ NOTIFICATION : "recipient_sub"
-  APP_USER ||--o{ COMPANY_MEMBER : "user_sub"
-  APP_USER ||--o{ DELIVERY : "sender_sub"
-  APP_USER ||--o{ PUSH_DEVICE : "user_sub"
-  APP_USER ||--o{ COUPON : "user_sub"
-  APP_USER ||--o| REWARD_PROGRESS : "user_sub"
-  APP_USER ||--o{ REWARD_AD_CREDIT : "user_sub"
-  APP_USER ||--o{ DRIVER_PAYOUT : "driver_sub"
-  APP_USER ||--o| DRIVER_PIX_KEY : "driver_sub"
   APP_USER ||--o| MGO_USER : "keycloakId"
   APP_USER ||--o{ MGO_CONVERSATION_MEMBER : "userId"
   APP_USER ||--o{ MGO_GROUP : "createdBy"
   APP_USER ||--o{ MGO_MESSAGE : "senderId"
   APP_USER ||--o{ MGO_PENDING_ATTACHMENT : "uploaderId"
-  APP_USER ||--o{ FREIGHT_REQUEST : "created_by_sub"
-  APP_USER ||--o{ FREIGHT_REQUEST : "target_driver_sub"
-  APP_USER ||--o{ FREIGHT_OFFER : "driver_sub"
-  APP_USER ||--o{ BOARD_REQUEST : "requester_sub"
-  APP_USER ||--o{ BOARD_OFFER : "driver_sub"
-  APP_USER ||--o{ AUDIT_LOG : "actor_sub lógico"
-
-  VEHICLE ||--o{ RIDE : "vehicle_id lógico"
-  RIDE ||--o{ RIDE_PASSENGER : "ride_id"
-  RIDE_PASSENGER ||--o{ BAGGAGE : "ride_passenger_id"
-  RIDE ||--o{ DELIVERY : "ride_id"
-  RIDE ||--o{ NOTIFICATION : "ride_id lógico"
-  RIDE ||--o{ RIDE_INTENT : "match lógico"
-  RIDE ||--o{ MGO_CONVERSATION : "rideId lógico"
-
-  COMPANY ||--o{ COMPANY_MEMBER : "company_id"
-  COMPANY ||--o{ DELIVERY : "company_id"
-  COMPANY ||--o{ FREIGHT_REQUEST : "company_id"
-  COMPANY ||--o{ BOARD_REQUEST : "company_id"
-
-  FREIGHT_REQUEST ||--o{ FREIGHT_OFFER : "request_id"
-  FREIGHT_REQUEST ||--o| FREIGHT_OFFER : "accepted_offer_id lógico"
-  FREIGHT_REQUEST ||--o| RIDE : "ride_id"
-  FREIGHT_REQUEST ||--o| DELIVERY : "delivery_id"
-  FREIGHT_REQUEST ||--o{ DELIVERY : "freight_request_id lógico"
-  FREIGHT_OFFER ||--o| VEHICLE : "vehicle_id lógico"
-  BOARD_REQUEST ||--o{ BOARD_OFFER : "request_id"
-  BOARD_REQUEST ||--o| BOARD_OFFER : "accepted_offer_id lógico"
-  BOARD_OFFER ||--o| VEHICLE : "vehicle_id lógico"
-  BOARD_REQUEST ||--o| RIDE : "ride_id"
-  BOARD_REQUEST ||--o| RIDE_PASSENGER : "booking_id"
-  BOARD_REQUEST ||--o| DELIVERY : "delivery_id"
-
-  DRIVER_PAYOUT ||--o{ RIDE_PASSENGER : "payout_id"
-  DRIVER_PAYOUT ||--o{ DELIVERY : "payout_id"
-  COUPON ||--o{ RIDE_PASSENGER : "coupon_id"
-  COUPON ||--o{ DELIVERY : "coupon_id"
 
   MGO_CONVERSATION ||--o{ MGO_CONVERSATION_MEMBER : "conversationId"
   MGO_CONVERSATION ||--o| MGO_GROUP : "conversationId"
   MGO_CONVERSATION ||--o{ MGO_MESSAGE : "conversationId"
-  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
   MGO_CONVERSATION ||--o{ MGO_PENDING_ATTACHMENT : "conversationId"
+  MGO_MESSAGE ||--o{ MGO_MESSAGE_ATTACHMENT : "attachments[]"
   MGO_MESSAGE_ATTACHMENT ||--o| S3_OBJECT : "key"
   MGO_PENDING_ATTACHMENT ||--o| S3_OBJECT : "key"
-  DRIVER_APPLICATION ||--o| S3_OBJECT : "image_key"
+
+  MGO_CONVERSATION ||--o| PG_RIDE : "rideId lógico"
+  MGO_CONVERSATION ||--o| PG_DELIVERY : "contextRefId lógico"
 
   KC_REALM {
     string id PK
     string name UK
+    boolean enabled
   }
+
   KC_CLIENT {
     string id PK
     string client_id UK
+    string name
+    boolean public_client
+    boolean service_accounts_enabled
+    text redirect_uris
   }
+
   KC_ROLE {
     string id PK
     string name UK
+    string description
   }
+
   KC_USER {
     string id PK
     string username UK
+    string email
+    boolean email_verified
+    string first_name
+    string last_name
+    boolean enabled
+    text attributes
   }
+
   KC_USER_ROLE {
     string user_id PK
     string role_id PK
@@ -10378,158 +10449,102 @@ erDiagram
   APP_USER {
     string sub PK
   }
-  USER_BUSINESS_PROFILE {
-    string sub PK
+
+  PG_RIDE {
+    uuid id PK
+    varchar status
   }
 
-  VEHICLE {
+  PG_DELIVERY {
     uuid id PK
-    string owner_sub FK
-    string plate UK
-  }
-  RIDE {
-    uuid id PK
-    string driver_sub FK
-    uuid vehicle_id FK
-  }
-  RIDE_PASSENGER {
-    uuid id PK
-    uuid ride_id FK
-    string passenger_sub FK
-    uuid coupon_id FK
-    uuid payout_id FK
-  }
-  BAGGAGE {
-    uuid id PK
-    uuid ride_passenger_id FK
-  }
-  RIDE_INTENT {
-    uuid id PK
-    string user_sub FK
-  }
-  NOTIFICATION {
-    uuid id PK
-    string recipient_sub FK
-  }
-  AUDIT_LOG {
-    uuid id PK
-    string actor_sub FK
-  }
-  DRIVER_APPLICATION {
-    uuid id PK
-    string sub FK
-    string image_key FK
-  }
-  COMPANY {
-    uuid id PK
-    string cnpj UK
-  }
-  COMPANY_MEMBER {
-    uuid id PK
-    uuid company_id FK
-    string user_sub FK
-  }
-  DELIVERY {
-    uuid id PK
-    uuid ride_id FK
-    string sender_sub FK
-    uuid company_id FK
-    uuid freight_request_id FK
-    uuid coupon_id FK
-    uuid payout_id FK
-  }
-  FREIGHT_REQUEST {
-    uuid id PK
-    uuid company_id FK
-    string created_by_sub FK
-    string target_driver_sub FK
-    uuid accepted_offer_id FK
-    uuid ride_id FK
-    uuid delivery_id FK
-  }
-  FREIGHT_OFFER {
-    uuid id PK
-    uuid request_id FK
-    string driver_sub FK
-    uuid vehicle_id FK
-  }
-  BOARD_REQUEST {
-    uuid id PK
-    string requester_sub FK
-    uuid company_id FK
-    uuid accepted_offer_id FK
-    uuid ride_id FK
-    uuid booking_id FK
-    uuid delivery_id FK
-  }
-  BOARD_OFFER {
-    uuid id PK
-    uuid request_id FK
-    string driver_sub FK
-    uuid ride_id FK
-    uuid vehicle_id FK
-  }
-  DRIVER_PAYOUT {
-    uuid id PK
-    string driver_sub FK
-  }
-  DRIVER_PIX_KEY {
-    string driver_sub PK
-  }
-  PUSH_DEVICE {
-    string token PK
-    string user_sub FK
-  }
-  COUPON {
-    uuid id PK
-    string user_sub FK
-    string code UK
-  }
-  REWARD_PROGRESS {
-    string user_sub PK
-  }
-  REWARD_AD_CREDIT {
-    string transaction_id PK
-    string user_sub FK
+    varchar status
   }
 
   MGO_USER {
     ObjectId id PK
     string keycloakId UK
+    string name
+    date createdAt
+    date updatedAt
   }
+
   MGO_CONVERSATION {
     ObjectId id PK
+    string type
     string directKey UK
     string rideId UK
+    date expiresAt
+    string contextKind
+    string contextRefId
+    string contextLabel
+    string contextOrigin
+    string contextDestination
+    string contextSubId
+    date createdAt
+    date updatedAt
   }
+
   MGO_CONVERSATION_MEMBER {
     ObjectId id PK
     ObjectId conversationId FK
     string userId FK
+    date joinedAt
+    string name
+    string role
+    date lastReadAt
+    date createdAt
+    date updatedAt
   }
+
   MGO_GROUP {
     ObjectId id PK
     ObjectId conversationId FK
+    string name
     string createdBy FK
+    date createdAt
+    date updatedAt
   }
+
   MGO_MESSAGE {
     ObjectId id PK
     ObjectId conversationId FK
     string senderId FK
+    string text
+    date createdAt
+    date updatedAt
   }
+
   MGO_MESSAGE_ATTACHMENT {
     ObjectId id PK
+    string type
+    string name
+    string mimeType
+    int sizeBytes
+    int durationSeconds
     string key FK
+    date expiresAt
   }
+
   MGO_PENDING_ATTACHMENT {
     ObjectId id PK
     ObjectId conversationId FK
     string uploaderId FK
+    string type
+    string name
+    string mimeType
+    int sizeBytes
+    int durationSeconds
     string key FK
+    date expiresAt
+    date createdAt
+    date updatedAt
   }
+
   S3_OBJECT {
     string bucket PK
     string key PK
+    string contentType
+    date expiresAt
   }
 ````
 
