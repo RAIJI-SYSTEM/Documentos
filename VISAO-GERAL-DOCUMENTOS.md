@@ -7413,7 +7413,7 @@ As 2 falhas ocorreram no encerramento forçado do processo
 
 # Parte XII — Diagramas (fontes Mermaid)
 
-As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, use as barras de rolagem horizontal e vertical; clique na imagem para abrir em tamanho real.
+As imagens abaixo são a **renderização das fontes Mermaid**. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, a página rola verticalmente e o quadro rola horizontalmente; clique na imagem para abrir em tamanho real.
 
 ## C4 completos (6)
 

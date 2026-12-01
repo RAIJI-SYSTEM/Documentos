@@ -25,8 +25,11 @@
   blockquote { border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }
   a { color:var(--accent); }
   img { max-width:100%; height:auto; }
-  .er-scroll { overflow:auto; max-height:80vh; border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff; margin:1em 0; }
+  .er-scroll { overflow-x:auto; overflow-y:visible; border:1px solid var(--line); border-radius:10px; padding:8px; background:#fff; margin:1em 0; }
   .er-scroll img { max-width:none; height:auto; }
+  .er-tools { display:flex; gap:8px; align-items:center; margin:10px 0 4px; font-size:.82rem; color:var(--muted); }
+  .er-tools button { border:1px solid var(--line); background:#fff; color:var(--accent); border-radius:6px; padding:3px 8px; cursor:pointer; font-size:.8rem; }
+  .er-tools button:hover { background:#eef6ff; }
 </style>
 <script src="Diagramas-C4-Completos/mermaid.min.js"></script>
 <script>
@@ -17763,7 +17766,7 @@ RabbitMQ no IP do container.</p>
 <hr />
 <p><a id="parte-12"></a></p>
 <h1>Parte XII — Diagramas (fontes Mermaid)</h1>
-<p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, use as barras de rolagem horizontal e vertical; clique na imagem para abrir em tamanho real.</p>
+<p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. A fonte de cada diagrama fica em um bloco recolhível. Nos diagramas ER, a página rola verticalmente e o quadro rola horizontalmente; clique na imagem para abrir em tamanho real.</p>
 <h2>C4 completos (6)</h2>
 <p><a id="diag-c4-1"></a></p>
 <h3>C4-1. C4-Nivel-1-Contexto-Completo</h3>
@@ -21035,5 +21038,32 @@ RabbitMQ no IP do container.</p>
 
 <hr />
 </main>
+<script>
+document.querySelectorAll('.er-scroll').forEach((box) => {
+  const img = box.querySelector('img');
+  if (!img) return;
+  const tools = document.createElement('div');
+  tools.className = 'er-tools';
+  tools.innerHTML = '<span>Zoom do diagrama:</span> ' +
+    '<button data-zoom="fit">Ajustar</button> ' +
+    '<button data-zoom="100">100%</button> ' +
+    '<button data-zoom="200">200%</button>';
+  box.parentNode.insertBefore(tools, box);
+  const apply = (mode) => {
+    if (mode === 'fit') {
+      img.style.width = '100%';
+      box.style.overflowX = 'hidden';
+    } else {
+      img.style.width = (mode === '100' ? '2600' : '5200') + 'px';
+      box.style.overflowX = 'auto';
+    }
+  };
+  tools.addEventListener('click', (event) => {
+    const button = event.target.closest('button');
+    if (button) apply(button.dataset.zoom);
+  });
+  apply('fit');
+});
+</script>
 </body>
 </html>
