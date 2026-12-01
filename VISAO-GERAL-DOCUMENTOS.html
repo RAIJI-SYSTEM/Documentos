@@ -21079,7 +21079,7 @@ document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) =>
     '<span class="zoom-value">100%</span>' +
     '<button type="button" data-act="in">+10%</button>' +
     '<button type="button" data-act="fit">Ajustar</button>' +
-    '<span class="zoom-hint">arraste para mover</span>';
+    '<span class="zoom-hint">Ajustar = diagrama inteiro · arraste para mover</span>';
   const viewport = document.createElement('div');
   viewport.className = 'zoom-viewport';
   viewport.setAttribute('aria-label', 'Diagrama com zoom e arraste');
@@ -21098,18 +21098,25 @@ document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) =>
   const label = toolbar.querySelector('.zoom-value');
 
   const computeFit = () => {
-    fitScale = img.naturalWidth ? viewport.clientWidth / img.naturalWidth : 1;
+    if (!img.naturalWidth || !img.naturalHeight) { fitScale = 1; return; }
+    const sx = viewport.clientWidth / img.naturalWidth;
+    const sy = viewport.clientHeight / img.naturalHeight;
+    fitScale = Math.min(sx, sy, 1);
   };
   const apply = () => {
-    const scale = fitScale * zoom / 100;
+    const scale = zoom / 100;
     canvas.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
     label.textContent = `${zoom}%`;
   };
+  const center = () => {
+    const scale = zoom / 100;
+    tx = (viewport.clientWidth - img.naturalWidth * scale) / 2;
+    ty = (viewport.clientHeight - img.naturalHeight * scale) / 2;
+  };
   const reset = () => {
-    zoom = 100;
-    tx = 0;
-    ty = 0;
     computeFit();
+    zoom = Math.max(1, Math.floor(fitScale * 100));
+    center();
     apply();
   };
 
@@ -21119,16 +21126,29 @@ document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) =>
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => { computeFit(); apply(); }, 120);
+    resizeTimer = window.setTimeout(() => {
+      computeFit();
+      zoom = Math.max(1, Math.floor(fitScale * 100));
+      center();
+      apply();
+    }, 120);
   });
 
   toolbar.addEventListener('click', (event) => {
     const button = event.target.closest('button');
     if (!button) return;
     const act = button.dataset.act;
-    if (act === 'in') zoom = Math.min(1000, zoom + 10);
-    if (act === 'out') zoom = Math.max(10, zoom - 10);
     if (act === 'fit') { reset(); return; }
+    const oldScale = zoom / 100;
+    const cx = viewport.clientWidth / 2;
+    const cy = viewport.clientHeight / 2;
+    const ix = oldScale ? (cx - tx) / oldScale : 0;
+    const iy = oldScale ? (cy - ty) / oldScale : 0;
+    if (act === 'in') zoom = Math.min(1000, zoom + 10);
+    if (act === 'out') zoom = Math.max(1, zoom - 10);
+    const newScale = zoom / 100;
+    tx = cx - ix * newScale;
+    ty = cy - iy * newScale;
     apply();
   });
 
