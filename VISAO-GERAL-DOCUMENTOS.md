@@ -207,9 +207,6 @@ remetentes e empresas, com:
 
 **Público:** passageiros, motoristas, empresas (PJ) e administradores.
 
-**Fora do escopo:** transporte público, logística de longa distância, frota
-própria e marketplace de veículos.
-
 ---
 
 #### 3. Atores e casos de uso
