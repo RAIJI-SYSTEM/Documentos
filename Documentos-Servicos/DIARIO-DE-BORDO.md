@@ -1,4 +1,4 @@
-# Diário de Bordo e Registro de Decisões — Raiji
+# Diário de Bordo e Registro de Decisões
 
 **Data:** 30/11/2026
 **Equipe:** Alan David, Pablo Murilo e Fabricio Guilherme
@@ -112,5 +112,5 @@ As lições consolidadas estão no documento 15 (§3), que reúne as dez liçõe
 
 ## 5. Pendências e próximos passos
 
-A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
+A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (§8).
 

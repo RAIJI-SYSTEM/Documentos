@@ -1,4 +1,4 @@
-# Relatório de Teste de Mutação — Raiji
+# Relatório de Teste de Mutação
 
 **Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
 **Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`

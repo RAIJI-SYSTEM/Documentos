@@ -1,4 +1,4 @@
-# Plano de Teste — Raiji
+# Plano de Teste
 
 | Campo | Valor |
 |---|---|

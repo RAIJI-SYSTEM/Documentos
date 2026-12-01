@@ -1,4 +1,4 @@
-# Relatório de Carga, Escalabilidade e Gargalos — Raiji
+# Relatório de Carga, Escalabilidade e Gargalos
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
 **Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../testes/carga/RELATORIO-ESCALABILIDADE.md)

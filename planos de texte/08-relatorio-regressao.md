@@ -1,4 +1,4 @@
-# Relatório de Regressão e Análise de Falhas — Raiji
+# Relatório de Regressão e Análise de Falhas
 
 **Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
 **Evidências:** [`evidencias/regressao/regressao-chat.log`](../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](../evidencias/regressao/regressao-chat-revert.log)

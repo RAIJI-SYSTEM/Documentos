@@ -1,4 +1,4 @@
-# Comparativo de Escalabilidade 1 × N — Raiji
+# Comparativo de Escalabilidade 1 × N
 
 **Documento:** 19 · **Data:** 30/11/2026
 **Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust

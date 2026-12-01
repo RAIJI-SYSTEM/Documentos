@@ -1,4 +1,4 @@
-# Entrega, Governança e Rastreabilidade — Raiji
+# Entrega, Governança e Rastreabilidade
 
 **Data:** 30/11/2026
 **Base:** enunciado da 2ª entrega, histórico Git dos três repositórios
@@ -479,7 +479,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 ### 7.11 Log de decisões
 
 O registro cronológico de decisões está no **Diário de Bordo e Registro de
-Decisões — Raiji** (§2). O RACI mantém apenas a propriedade e as
+Decisões** (§2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.
 
 ## 8. Pendências e ações para a entrega

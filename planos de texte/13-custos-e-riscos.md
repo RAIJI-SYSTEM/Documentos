@@ -1,4 +1,4 @@
-# Estimativa de Custos e Análise de Riscos — Raiji
+# Estimativa de Custos e Análise de Riscos
 
 **Documento:** 13 · **Data:** 29/11/2026
 

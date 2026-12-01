@@ -1,4 +1,4 @@
-# Casos de Teste — Raiji
+# Casos de Teste
 
 **Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
 

@@ -1,4 +1,4 @@
-# Relatório Resumo de Teste (Test Summary Report) — Raiji
+# Relatório Resumo de Teste (Test Summary Report)
 
 **Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 **Elaborado por:** Equipe Raiji · **Aprovação:** ver última seção
@@ -96,7 +96,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 ## 6. Riscos residuais
 
-Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
+Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (§8).
 
 
 ## 7. Conclusão

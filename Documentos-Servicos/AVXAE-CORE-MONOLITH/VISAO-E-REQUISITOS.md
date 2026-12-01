@@ -1,4 +1,4 @@
-# Documento de Visão, Requisitos e Arquitetura — Raiji
+# Documento de Visão, Requisitos e Arquitetura
 
 ## 1. Objetivo do documento
 

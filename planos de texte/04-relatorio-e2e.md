@@ -1,4 +1,4 @@
-# Relatório de Testes de Sistema / E2E — Raiji
+# Relatório de Testes de Sistema / E2E
 
 **Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
 **Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](../evidencias/e2e/)

@@ -1,4 +1,4 @@
-# Plano de Gerenciamento de Projeto — Raiji
+# Plano de Gerenciamento de Projeto
 
 ## 1. Modelo de gestão adotado
 

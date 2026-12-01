@@ -1,4 +1,4 @@
-# Análise de Gargalos com Grafana — Raiji
+# Análise de Gargalos com Grafana
 
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter

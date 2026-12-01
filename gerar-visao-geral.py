@@ -453,7 +453,7 @@ def build_markdown() -> tuple[str, int, int]:
                 f"**Arquivo:** `{rel}`\n\n{visual}{source}\n---\n"
             )
 
-    header = f"""# Documento de Visão Geral — Raiji
+    header = f"""# Documento de Visão Geral
 
 ## Índice geral
 
@@ -481,7 +481,7 @@ def build_html(md_text: str) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Documento de Visão Geral — Raiji</title>
+<title>Documento de Visão Geral</title>
 <style>
   :root {{ --bg:#f4f7fb; --card:#fff; --ink:#172b4d; --muted:#5e6c84; --line:#d9e2ec; --accent:#0b5cad; }}
   * {{ box-sizing:border-box; }}

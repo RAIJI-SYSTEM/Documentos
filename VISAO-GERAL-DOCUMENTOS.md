@@ -1,4 +1,4 @@
-# Documento de Visão Geral — Raiji
+# Documento de Visão Geral
 
 ## Índice geral
 
@@ -7,66 +7,66 @@
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 1 | Documento de Visão, Requisitos e Arquitetura — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-1) |
+| 1 | Documento de Visão, Requisitos e Arquitetura | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-1) |
 
 ### [Parte II — Gestão do projeto e governança](#parte-2)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 2 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-2) |
-| 3 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-3) |
-| 4 | Entrega, Governança e Rastreabilidade — Raiji | `Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` | [abrir](#doc-4) |
+| 2 | Plano de Gerenciamento de Projeto | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-2) |
+| 3 | Diário de Bordo e Registro de Decisões | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-3) |
+| 4 | Entrega, Governança e Rastreabilidade | `Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` | [abrir](#doc-4) |
 
 ### [Parte III — Planejamento de testes](#parte-3)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
 | 5 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-5) |
-| 6 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-6) |
-| 7 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-7) |
-| 8 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-8) |
+| 6 | Plano de Teste | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-6) |
+| 7 | Casos de Teste | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-7) |
+| 8 | Técnicas de Teste por Nível | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-8) |
 
 ### [Parte IV — Execução, cobertura e sistema](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 9 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-9) |
-| 10 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-10) |
-| 11 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-11) |
+| 9 | Relatório de Cobertura de Código | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-9) |
+| 10 | Relatório de Testes de Sistema / E2E | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-10) |
+| 11 | Relatório de Mensageria e Resiliência | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-11) |
 
 ### [Parte V — Carga, desempenho e escalabilidade](#parte-5)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 12 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-12) |
-| 13 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-13) |
-| 14 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-14) |
+| 12 | Relatório de Carga, Escalabilidade e Gargalos | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-12) |
+| 13 | Comparativo de Escalabilidade 1 × N | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-13) |
+| 14 | Análise de Gargalos com Grafana | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-14) |
 | 15 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-15) |
 
 ### [Parte VI — Mutação, regressão e incidentes](#parte-6)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 16 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-16) |
-| 17 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-17) |
-| 18 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-18) |
+| 16 | Relatório de Teste de Mutação | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-16) |
+| 17 | Relatório de Regressão e Análise de Falhas | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-17) |
+| 18 | Relatório de Incidentes | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-18) |
 
 ### [Parte VII — Resumos e avaliação](#parte-7)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
 | 19 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-19) |
-| 20 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-20) |
+| 20 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-20) |
 | 21 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-21) |
 | 22 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-22) |
-| 23 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-23) |
+| 23 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-23) |
 
 ### [Parte VIII — CI/CD, infraestrutura e riscos](#parte-8)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 24 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-24) |
-| 25 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-25) |
+| 24 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-24) |
+| 25 | Estimativa de Custos e Análise de Riscos | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-25) |
 | 26 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-26) |
 
 ### [Parte IX — Análise estática e qualidade de código](#parte-9)
@@ -161,7 +161,7 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 
 <a id="doc-1"></a>
 
-## 1. Documento de Visão, Requisitos e Arquitetura — Raiji
+## 1. Documento de Visão, Requisitos e Arquitetura
 
 #### 1. Objetivo do documento
 
@@ -367,7 +367,7 @@ Detalhes em `Modelo-C4/`, `Diagramas-Sequencia-Mermaid/` e
 
 <a id="doc-2"></a>
 
-## 2. Plano de Gerenciamento de Projeto — Raiji
+## 2. Plano de Gerenciamento de Projeto
 
 #### 1. Modelo de gestão adotado
 
@@ -452,7 +452,7 @@ deploy era bloqueado até a correção.
 
 <a id="doc-3"></a>
 
-## 3. Diário de Bordo e Registro de Decisões — Raiji
+## 3. Diário de Bordo e Registro de Decisões
 
 **Data:** 30/11/2026
 **Equipe:** Alan David, Pablo Murilo e Fabricio Guilherme
@@ -566,13 +566,13 @@ As lições consolidadas estão no documento 15 (§3), que reúne as dez liçõe
 
 #### 5. Pendências e próximos passos
 
-A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
+A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (§8).
 
 ---
 
 <a id="doc-4"></a>
 
-## 4. Entrega, Governança e Rastreabilidade — Raiji
+## 4. Entrega, Governança e Rastreabilidade
 
 **Data:** 30/11/2026
 **Base:** enunciado da 2ª entrega, histórico Git dos três repositórios
@@ -1053,7 +1053,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 ##### 7.11 Log de decisões
 
 O registro cronológico de decisões está no **Diário de Bordo e Registro de
-Decisões — Raiji** (§2). O RACI mantém apenas a propriedade e as
+Decisões** (§2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.
 
 #### 8. Pendências e ações para a entrega
@@ -1147,7 +1147,7 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 #### Cobertura dos itens exigidos no enunciado
 
 O mapeamento entre as exigências do enunciado e os arquivos entregues está no
-documento **Entrega, Governança e Rastreabilidade — Raiji** (§1.1 e §1.2).
+documento **Entrega, Governança e Rastreabilidade** (§1.1 e §1.2).
 
 ---
 
@@ -1167,7 +1167,7 @@ Os comandos por camada estão no **documento 03 (§5)** e os de carga no
 
 <a id="doc-6"></a>
 
-## 6. Plano de Teste — Raiji
+## 6. Plano de Teste
 
 | Campo | Valor |
 |---|---|
@@ -1528,7 +1528,7 @@ O teste é considerado concluído quando:
 
 <a id="doc-7"></a>
 
-## 7. Casos de Teste — Raiji
+## 7. Casos de Teste
 
 **Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
 
@@ -1783,7 +1783,7 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 <a id="doc-8"></a>
 
-## 8. Técnicas de Teste por Nível — Raiji
+## 8. Técnicas de Teste por Nível
 
 **Documento:** 18 · **Data:** 30/11/2026
 **Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
@@ -1910,7 +1910,7 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 <a id="doc-9"></a>
 
-## 9. Relatório de Cobertura de Código — Raiji
+## 9. Relatório de Cobertura de Código
 
 **Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 
@@ -2117,7 +2117,7 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 
 <a id="doc-10"></a>
 
-## 10. Relatório de Testes de Sistema / E2E — Raiji
+## 10. Relatório de Testes de Sistema / E2E
 
 **Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
 **Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
@@ -2303,7 +2303,7 @@ A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login
 
 <a id="doc-11"></a>
 
-## 11. Relatório de Mensageria e Resiliência — Raiji
+## 11. Relatório de Mensageria e Resiliência
 
 **Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
 
@@ -2583,7 +2583,7 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 
 <a id="doc-12"></a>
 
-## 12. Relatório de Carga, Escalabilidade e Gargalos — Raiji
+## 12. Relatório de Carga, Escalabilidade e Gargalos
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
 **Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md)
@@ -2730,7 +2730,7 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 <a id="doc-13"></a>
 
-## 13. Comparativo de Escalabilidade 1 × N — Raiji
+## 13. Comparativo de Escalabilidade 1 × N
 
 **Documento:** 19 · **Data:** 30/11/2026
 **Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
@@ -2817,7 +2817,7 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 <a id="doc-14"></a>
 
-## 14. Análise de Gargalos com Grafana — Raiji
+## 14. Análise de Gargalos com Grafana
 
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
@@ -2945,7 +2945,7 @@ Método, resultados e gargalo medido: documento 06 (`planos de texte/06-relatori
 
 <a id="doc-16"></a>
 
-## 16. Relatório de Teste de Mutação — Raiji
+## 16. Relatório de Teste de Mutação
 
 **Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
 **Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
@@ -3099,7 +3099,7 @@ npx stryker run
 
 <a id="doc-17"></a>
 
-## 17. Relatório de Regressão e Análise de Falhas — Raiji
+## 17. Relatório de Regressão e Análise de Falhas
 
 **Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
 **Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
@@ -3255,7 +3255,7 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 
 <a id="doc-18"></a>
 
-## 18. Relatório de Incidentes — Raiji
+## 18. Relatório de Incidentes
 
 **Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
 
@@ -3932,7 +3932,7 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 <a id="doc-20"></a>
 
-## 20. Relatório Resumo de Teste (Test Summary Report) — Raiji
+## 20. Relatório Resumo de Teste (Test Summary Report)
 
 **Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 **Elaborado por:** Equipe Raiji · **Aprovação:** ver última seção
@@ -4030,7 +4030,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 #### 6. Riscos residuais
 
-Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
+Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (§8).
 
 
 #### 7. Conclusão
@@ -4114,7 +4114,7 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 As pendências, incidentes e ações estão consolidados em dois lugares: o
 **Relatório de Incidentes (documento 09)** para causa e correção, e o documento
-**Entrega, Governança e Rastreabilidade — Raiji** (§8) para a lista única de
+**Entrega, Governança e Rastreabilidade** (§8) para a lista única de
 pendências e responsáveis.
 
 
@@ -4130,7 +4130,7 @@ pendências e responsáveis.
 #### 7. Próximos passos
 
 As ações priorizadas estão na tabela única de pendências do documento
-**Entrega, Governança e Rastreabilidade — Raiji** (§8).
+**Entrega, Governança e Rastreabilidade** (§8).
 
 
 #### 8. Frase de encerramento
@@ -4279,7 +4279,7 @@ documento 10.
 
 <a id="doc-23"></a>
 
-## 23. Avaliação Técnica do Projeto — Raiji
+## 23. Avaliação Técnica do Projeto
 
 **Documento:** 16 · **Data:** 29/11/2026
 **Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
@@ -4407,7 +4407,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
 Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
-**Entrega, Governança e Rastreabilidade — Raiji** (§8).
+**Entrega, Governança e Rastreabilidade** (§8).
 
 Este backlog complementa aquela lista com o que é específico da avaliação
 técnica:
@@ -4434,7 +4434,7 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 <a id="doc-24"></a>
 
-## 24. Pipeline de CI/CD — Raiji
+## 24. Pipeline de CI/CD
 
 **Documento:** 12 · **Data:** 29/11/2026 · **Ferramentas:** GitHub Actions, Docker, AWS (ECR + EC2)
 
@@ -4587,7 +4587,7 @@ Adicionado nesta entrega:
 #### 7. Revisão e retenção
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-**Entrega, Governança e Rastreabilidade — Raiji** (§3).
+**Entrega, Governança e Rastreabilidade** (§3).
 
 ##### 7.1 Proteção de branch (recomendada)
 
@@ -4667,7 +4667,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 <a id="doc-25"></a>
 
-## 25. Estimativa de Custos e Análise de Riscos — Raiji
+## 25. Estimativa de Custos e Análise de Riscos
 
 **Documento:** 13 · **Data:** 29/11/2026
 

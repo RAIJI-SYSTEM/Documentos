@@ -1,6 +1,6 @@
 # Visão, Requisitos e Arquitetura — consolidado
 
-Este documento foi incorporado ao **Documento de Visão e Requisitos — Raiji**,
+Este documento foi incorporado ao **Documento de Visão e Requisitos**,
 que agora reúne a visão, os atores, os requisitos funcionais e não funcionais,
 as regras de negócio, a arquitetura, a rastreabilidade e as lacunas em um único
 artefato.

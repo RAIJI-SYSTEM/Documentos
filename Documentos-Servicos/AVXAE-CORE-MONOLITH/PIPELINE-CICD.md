@@ -1,6 +1,6 @@
 # Pipeline CI/CD — monólito (consolidado)
 
-Este documento foi incorporado ao **Pipeline de CI/CD — Raiji (documento 12)**,
+Este documento foi incorporado ao **Pipeline de CI/CD (documento 12)**,
 que descreve os workflows dos três repositórios, o deploy AWS, o histórico das
 últimas execuções remotas e a validação local.
 

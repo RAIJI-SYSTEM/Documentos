@@ -1,4 +1,4 @@
-# Relatório de Cobertura de Código — Raiji
+# Relatório de Cobertura de Código
 
 **Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
 

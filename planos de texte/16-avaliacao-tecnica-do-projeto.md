@@ -1,4 +1,4 @@
-# Avaliação Técnica do Projeto — Raiji
+# Avaliação Técnica do Projeto
 
 **Documento:** 16 · **Data:** 29/11/2026
 **Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
@@ -126,7 +126,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
 Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
-**Entrega, Governança e Rastreabilidade — Raiji** (§8).
+**Entrega, Governança e Rastreabilidade** (§8).
 
 Este backlog complementa aquela lista com o que é específico da avaliação
 técnica:
