@@ -1,0 +1,238 @@
+[32m00:09:33 (369181) INFO ProjectReader[39m Found 3 of 152 file(s) to be mutated.
+[32m00:09:34 (369181) INFO Instrumenter[39m Instrumented 3 source file(s) with 76 mutant(s)
+[32m00:09:35 (369181) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m00:09:35 (369181) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m00:09:36 (369181) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:09:52 (369181) INFO DryRunExecutor[39m Initial test run succeeded. Ran 120 tests in 16 seconds (net 4740.632223999997 ms, overhead 11310.367776000003 ms).
+[33m00:09:52 (369181) WARN MutantTestPlanner[39m Detected 59 static mutants (78% of total) that are estimated to take 99% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+Mutation testing 1% (elapsed: <1m, remaining: ~15m) 11/76 tested (2 survived, 0 timed out)
+Mutation testing 9% (elapsed: <1m, remaining: ~3m) 22/76 tested (2 survived, 0 timed out)
+Mutation testing 12% (elapsed: <1m, remaining: ~3m) 24/76 tested (4 survived, 0 timed out)
+Mutation testing 12% (elapsed: <1m, remaining: ~4m) 24/76 tested (4 survived, 0 timed out)
+Mutation testing 21% (elapsed: <1m, remaining: ~3m) 29/76 tested (5 survived, 0 timed out)
+Mutation testing 29% (elapsed: ~1m, remaining: ~2m) 34/76 tested (6 survived, 0 timed out)
+Mutation testing 31% (elapsed: ~1m, remaining: ~2m) 35/76 tested (7 survived, 0 timed out)
+Mutation testing 81% (elapsed: ~1m, remaining: <1m) 65/76 tested (7 survived, 0 timed out)
+Mutation testing 84% (elapsed: ~1m, remaining: <1m) 67/76 tested (9 survived, 0 timed out)
+
+All tests
+  integration
+    app.test.ts
+      ~ buildApp (composição real) > sobe sem RabbitMQ, responde /health e protege as rotas [line 17] (covered 59)
+    conversation.service.test.ts
+      ✘ buildDirectKey > não depende da ordem dos participantes [line 29] (covered 0)
+      ✘ addMembers > não faz nada sem usuários [line 36] (covered 0)
+      ✘ addMembers > ignora ids repetidos e é idempotente [line 42] (covered 0)
+      ✘ findOrCreateDirect > cria uma única conversa entre as mesmas pessoas [line 54] (covered 0)
+      ✘ createGroup > cria o grupo e todos os membros [line 67] (covered 0)
+      ✘ createGroup > desfaz a conversa quando o grupo falha [line 77] (covered 0)
+      ✘ deleteConversation > remove conversa, membros, grupo e mensagens [line 85] (covered 0)
+      ✘ requireConversation > responde 404 quando não existe [line 99] (covered 0)
+      ✘ requireConversation > libera para membros [line 106] (covered 0)
+      ✘ requireConversation > esconde a conversa de quem não é membro [line 112] (covered 0)
+      ✘ requireConversation > não mostra conversa expirada para membro comum [line 120] (covered 0)
+      ✘ requireConversation > admin acessa qualquer conversa, inclusive expirada [line 126] (covered 0)
+      ✘ requireGroup > 404 para conversa direta [line 135] (covered 0)
+      ✘ requireGroup > 404 quando falta o documento do grupo [line 143] (covered 0)
+      ✘ requireGroup > dá permissão ao criador e ao admin [line 152] (covered 0)
+      ✘ assertNotManagedByRide > bloqueia alterações de membros em grupos de carona [line 163] (covered 0)
+      ✘ assertNotManagedByRide > admin e grupos comuns passam [line 169] (covered 0)
+      ✘ listConversations > lista as conversas do usuário, com grupo e filtro por tipo [line 177] (covered 0)
+      ✘ openDirect > abre/reabre a conversa atualizando nomes, papéis e assunto [line 197] (covered 0)
+      ✘ openDirect > funciona sem nome, papel ou assunto [line 221] (covered 0)
+      ✘ markRead > grava lastReadAt do membro [line 231] (covered 0)
+      ✘ describeConversations > devolve lista vazia sem conversas [line 240] (covered 0)
+      ✘ describeConversations > descreve membros, nomes do cadastro, grupo, última mensagem e não lidas [line 244] (covered 0)
+      ✘ describeConversations > usa o nome informado na conversa quando o usuário ainda não tem cadastro [line 276] (covered 0)
+    expiration.job.test.ts
+      ✘ purgeExpiredConversations > remove só as conversas vencidas e devolve a quantidade [line 18] (covered 0)
+      ✘ purgeExpiredConversations > devolve 0 quando não há nada vencido [line 32] (covered 0)
+      ✘ startExpirationJob > executa o intervalo, protege contra execução simultânea e registra falhas [line 39] (covered 0)
+      ✘ startExpirationJob > ignora disparo enquanto a rodada anterior não terminou [line 66] (covered 0)
+    message.service.test.ts
+      ~ createUpload > recusa tipo não permitido [line 61] (covered 10)
+      ~ createUpload > recusa arquivo acima de 10 MB [line 68] (covered 9)
+      ~ createUpload > registra o anexo pendente e devolve o link de upload [line 74] (covered 7)
+      ~ createUpload > limita a duração do áudio ao máximo permitido [line 101] (covered 11)
+      ~ createUpload > áudio sem duração informada não grava o campo [line 113] (covered 11)
+      ✘ sendMessage > exige texto ou anexo [line 125] (covered 0)
+      ✘ sendMessage > recusa mais de 5 anexos [line 132] (covered 0)
+      ✘ sendMessage > recusa anexo de outra conversa/remetente [line 140] (covered 0)
+      ✘ sendMessage > recusa anexo expirado [line 146] (covered 0)
+      ✘ sendMessage > recusa anexo que não chegou ao S3 [line 153] (covered 0)
+      ✘ sendMessage > trata 403 do S3 como arquivo inexistente [line 161] (covered 0)
+      ✘ sendMessage > propaga outros erros do S3 [line 169] (covered 0)
+      ✘ sendMessage > recusa anexo com tamanho diferente do declarado [line 177] (covered 0)
+      ✘ sendMessage > envia mensagem só com texto [line 185] (covered 0)
+      ✘ sendMessage > envia mensagem com anexos validados e gera links de download [line 196] (covered 0)
+      ✘ listMessages > devolve em ordem cronológica e pagina para trás [line 216] (covered 0)
+      ✘ listMessages > mensagem sem texto devolve string vazia [line 231] (covered 0)
+      ✘ toPreviewDto > resume a última mensagem sem gerar links [line 240] (covered 0)
+      ✘ toPreviewDto > sem anexos devolve lista vazia [line 275] (covered 0)
+      ✘ deleteConversationMedia > apaga mensagens, pendentes e objetos no S3 [line 288] (covered 0)
+      ✘ deleteConversationMedia > não chama o S3 quando não há arquivos [line 305] (covered 0)
+      ✘ deleteConversationMedia > tolera falha do S3 (lifecycle do bucket limpa depois) [line 310] (covered 0)
+      ✘ contrato de erro > erros de validação são HttpError [line 319] (covered 0)
+    ride-events.test.ts
+      ✘ handleRideEvent — ride.created > cria a conversa, o grupo e os membros (motorista + passageiros) [line 16] (covered 0)
+      ✘ handleRideEvent — ride.created > usa o nome padrão e aceita evento sem passageiros [line 34] (covered 0)
+      ✘ handleRideEvent — ride.created > é idempotente (reentrega não duplica) [line 40] (covered 0)
+      ✘ handleRideEvent — participantes > entra no grupo da carona [line 50] (covered 0)
+      ✘ handleRideEvent — participantes > sai do grupo da carona [line 59] (covered 0)
+      ✘ handleRideEvent — participantes > devolve o evento à fila quando a carona ainda não tem conversa [line 67] (covered 0)
+      ✘ handleRideEvent — fim da carona > agenda a remoção do grupo 3 dias depois [line 78] (covered 0)
+      ✘ handleRideEvent — fim da carona > cancelamento segue a mesma regra [line 87] (covered 0)
+      ✘ handleRideEvent — fim da carona > reentrega de grupo já removido não volta para a fila se o prazo passou [line 94] (covered 0)
+      ✘ handleRideEvent — fim da carona > evento fora de ordem (prazo ainda no futuro) volta para a fila [line 100] (covered 0)
+      ✘ handleRideEvent — ride.synced > não cria grupo quando o motorista está sozinho e ainda não existe [line 126] (covered 0)
+      ✘ handleRideEvent — ride.synced > espelha a carona no grupo (contexto, nome, papéis) [line 131] (covered 0)
+      ✘ handleRideEvent — ride.synced > remove quem saiu da carona [line 148] (covered 0)
+      ✘ handleRideEvent — ride.synced > carona concluída/cancelada some 3 dias depois [line 157] (covered 0)
+      ✘ handleRideEvent — ride.synced > não grava nome nulo do motorista [line 164] (covered 0)
+      ✘ handleRideEvent — payload inválido > lança ZodError (vai para a DLQ, não adianta repetir) [line 174] (covered 0)
+    routes.test.ts
+      ✘ rotas de usuários > GET /users/me cria o usuário logado [line 55] (covered 0)
+      ✓ rotas de usuários > GET /users exige admin [line 61] (killed 3)
+      ✓ rotas de usuários > POST /users exige admin e cria o usuário informado [line 71] (killed 2)
+      ✘ rotas de usuários > GET /users/:id libera o próprio perfil e bloqueia terceiros [line 79] (covered 0)
+      ✘ rotas de usuários > DELETE /users/:id apaga em cascata (próprio ou admin) [line 94] (covered 0)
+      ✘ rotas de conversas > POST /conversations/direct cria/abre a conversa direta [line 105] (covered 0)
+      ✘ rotas de conversas > POST /conversations/direct recusa conversar consigo mesmo [line 119] (covered 0)
+      ✘ rotas de conversas > GET /conversations lista só as conversas do usuário [line 125] (covered 0)
+      ✓ rotas de conversas > GET /conversations/:id devolve a conversa e 404 para quem não participa [line 134] (killed 2)
+      ✘ rotas de conversas > GET /conversations/by-ride/:rideId encontra o grupo da carona [line 145] (covered 0)
+      ✘ rotas de conversas > POST /conversations/:id/read marca como lida [line 155] (covered 0)
+      ✘ rotas de conversas > PATCH /conversations/:id é só para admin [line 163] (covered 0)
+      ✘ rotas de conversas > DELETE /conversations/:id é só para admin [line 177] (covered 0)
+      ✓ rotas de conversas > GET/POST/DELETE de membros respeitam permissões [line 186] (killed 1)
+      ✘ rotas de conversas > bloqueia alteração de membros em grupo de carona [line 214] (covered 0)
+      ✘ rotas de grupos > POST /groups cria o grupo e GET lista [line 230] (covered 0)
+      ✘ rotas de grupos > PATCH/DELETE exigem permissão de gestão [line 244] (covered 0)
+      ✘ rotas de grupos > não deixa apagar grupo controlado por carona [line 259] (covered 0)
+      ✘ rotas de mensagens > GET /conversations/:id/messages lista e marca como lida [line 277] (covered 0)
+      ✘ rotas de mensagens > GET com 'before' não altera a marcação de lida [line 289] (covered 0)
+      ✘ rotas de mensagens > POST mensagem de texto publica message.created para os outros membros [line 298] (covered 0)
+      ✘ rotas de mensagens > POST mensagem vazia devolve 400 [line 312] (covered 0)
+      ✓ rotas de mensagens > POST /attachments devolve o link de upload [line 319] (killed 4)
+      ✓ rotas de mensagens > POST /attachments recusa tipo não permitido (415) [line 332] (killed 3)
+      ~ rotas de mensagens > envia mensagem com anexo já enviado ao S3 [line 342] (covered 7)
+      ✘ rotas de mensagens > protege todas as rotas de mensagens por participação [line 362] (covered 0)
+      ✘ rotas de mensagens > valida parâmetros de rota e de consulta [line 371] (covered 0)
+    user-events.test.ts
+      ✘ handleUserEvent > user.created cria o usuário (idempotente) [line 17] (covered 0)
+      ✘ handleUserEvent > user.deleted remove o usuário e o que dependia dele [line 26] (covered 0)
+      ✘ handleUserEvent > payload inválido lança ZodError [line 39] (covered 0)
+      ✘ handleUserEvent > ignora campos extras (realm, occurredAt) [line 44] (covered 0)
+    user.service.test.ts
+      ✘ rememberName > não grava quando o token não traz nome [line 14] (covered 0)
+      ✘ rememberName > grava o nome do token e ignora repetições iguais [line 19] (covered 0)
+      ✘ rememberName > atualiza quando o nome muda [line 28] (covered 0)
+      ✘ ensureUser > cria uma única vez [line 36] (covered 0)
+      ✘ deleteUserCascade > não falha quando o usuário não existe (reentrega de evento) [line 45] (covered 0)
+      ✘ deleteUserCascade > remove grupos criados, conversas diretas e participações [line 49] (covered 0)
+  unit
+    attachment-rules.test.ts
+      ✓ attachment-rules > normaliza o MIME (codecs, espaços e maiúsculas) [line 15] (killed 2)
+      ✓ attachment-rules > reconhece imagens permitidas [line 21] (killed 8)
+      ✓ attachment-rules > reconhece documentos permitidos [line 27] (killed 9)
+      ✓ attachment-rules > reconhece áudios permitidos [line 36] (killed 9)
+      ~ attachment-rules > recusa tipos perigosos ou desconhecidos [line 43] (covered 10)
+      ✓ attachment-rules > mantém os limites combinados com o app [line 50] (killed 7)
+    schemas.test.ts
+      ✘ schemas > aceita ObjectId de 24 dígitos hexadecimais [line 6] (covered 0)
+      ✘ schemas > recusa ObjectId inválido [line 11] (covered 0)
+      ✘ schemas > userId aceita de 1 a 255 caracteres [line 16] (covered 0)
+      ✘ schemas > paginação aplica padrões [line 22] (covered 0)
+      ✘ schemas > paginação converte strings e valida limites [line 26] (covered 0)
+      ✘ HttpError > carrega status e código [line 37] (covered 0)
+    storage.test.ts
+      ✓ config/storage > fica desligado sem S3_BUCKET (chat só com texto) [line 19] (killed 3)
+      ✓ config/storage > cria os clientes com bucket e defaults [line 25] (killed 5)
+      ✓ config/storage > usa endpoints e path style quando configurado (RustFS local) [line 38] (killed 8)
+
+[Survived] StringLiteral
+src/config/storage.ts:36:41
+-               requestChecksumCalculation: "WHEN_REQUIRED",
++               requestChecksumCalculation: "",
+Tests ran:
+    config/storage > usa endpoints e path style quando configurado (RustFS local)
+
+
+[Survived] StringLiteral
+src/config/storage.ts:37:41
+-               responseChecksumValidation: "WHEN_REQUIRED",
++               responseChecksumValidation: "",
+Tests ran:
+    config/storage > usa endpoints e path style quando configurado (RustFS local)
+
+
+[Survived] ConditionalExpression
+src/config/storage.ts:26:18
+-     const region = Bun.env.AWS_REGION || "us-east-1";
++     const region = true;
+Ran all tests for this mutant.
+
+[Survived] LogicalOperator
+src/config/storage.ts:26:18
+-     const region = Bun.env.AWS_REGION || "us-east-1";
++     const region = Bun.env.AWS_REGION && "us-east-1";
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+src/config/storage.ts:27:26
+-     const forcePathStyle = Bun.env.S3_FORCE_PATH_STYLE === "true";
++     const forcePathStyle = true;
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+src/config/storage.ts:42:28
+-     const internalEndpoint = Bun.env.S3_ENDPOINT || undefined;
++     const internalEndpoint = true;
+Ran all tests for this mutant.
+
+[Survived] ConditionalExpression
+src/config/storage.ts:46:20
+-       signer: client(Bun.env.S3_PUBLIC_ENDPOINT || internalEndpoint),
++       signer: client(true),
+Ran all tests for this mutant.
+
+[Survived] LogicalOperator
+src/config/storage.ts:46:20
+-       signer: client(Bun.env.S3_PUBLIC_ENDPOINT || internalEndpoint),
++       signer: client(Bun.env.S3_PUBLIC_ENDPOINT && internalEndpoint),
+Ran all tests for this mutant.
+
+[Survived] Regex
+src/shared/schemas.ts:3:48
+-   export const objectIdSchema = z.string().regex(/^[0-9a-f]{24}$/i);
++   export const objectIdSchema = z.string().regex(/[0-9a-f]{24}$/i);
+Ran all tests for this mutant.
+
+[Survived] Regex
+src/shared/schemas.ts:3:48
+-   export const objectIdSchema = z.string().regex(/^[0-9a-f]{24}$/i);
++   export const objectIdSchema = z.string().regex(/^[0-9a-f]{24}/i);
+Ran all tests for this mutant.
+
+Ran 11.29 tests per mutant on average.
+-----------------------|------------------|----------|-----------|------------|----------|----------|
+                       | % Mutation score |          |           |            |          |          |
+File                   |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+-----------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files              |  86.84 |   86.84 |       66 |         0 |         10 |        0 |        0 |
+ config                |  66.67 |   66.67 |       16 |         0 |          8 |        0 |        0 |
+  storage.ts           |  66.67 |   66.67 |       16 |         0 |          8 |        0 |        0 |
+ modules               | 100.00 |  100.00 |       42 |         0 |          0 |        0 |        0 |
+  messages             | 100.00 |  100.00 |       42 |         0 |          0 |        0 |        0 |
+   attachment-rules.ts | 100.00 |  100.00 |       42 |         0 |          0 |        0 |        0 |
+ shared                |  80.00 |   80.00 |        8 |         0 |          2 |        0 |        0 |
+  schemas.ts           |  80.00 |   80.00 |        8 |         0 |          2 |        0 |        0 |
+-----------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:11:31 (369181) INFO MutationTestReportHelper[39m Final mutation score of 86.84 is greater than or equal to break threshold 0
+[32m00:11:31 (369181) INFO JsonReporter[39m Your report can be found at: file:///home/pc/Documentos/integrador-raiji/MESSAGE-SERVICE/reports/mutation/chat/mutation.json
+[32m00:11:31 (369181) INFO HtmlReporter[39m Your report can be found at: file:///home/pc/Documentos/integrador-raiji/MESSAGE-SERVICE/reports/mutation/chat/index.html
+[32m00:11:31 (369181) INFO MutationTestExecutor[39m Done in 1 minute and 58 seconds.
+EXIT=0

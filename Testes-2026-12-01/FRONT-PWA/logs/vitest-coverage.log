@@ -1,0 +1,67 @@
+
+> raiji-app@0.1.0 coverage
+> vitest run --coverage
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+The plugin "vite-tsconfig-paths" is detected. Vite now supports tsconfig paths resolution natively via the resolve.tsconfigPaths option. You can remove the plugin and set resolve.tsconfigPaths: true in your Vite config instead.
+
+ RUN  v4.1.12 /home/pc/Documentos/integrador-raiji/FRONT-PWA
+      Coverage enabled with v8
+
+
+ Test Files  17 passed (17)
+      Tests  238 passed (238)
+   Start at  00:02:08
+   Duration  4.52s (transform 4.39s, setup 5.87s, import 7.68s, tests 3.24s, environment 16.30s)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   96.93 |    92.01 |   94.68 |    98.5 |                   
+ components        |   89.53 |    85.48 |   88.13 |    95.3 |                   
+  ActionBar.tsx    |   84.61 |       50 |      75 |     100 | 23                
+  AdSlot.tsx       |   86.36 |    88.88 |      75 |     100 | 52                
+  Carousel.tsx     |   74.28 |    64.28 |   81.81 |   80.64 | 42-46,127         
+  FlowTopBar.tsx   |     100 |       70 |     100 |     100 | 41-44             
+  Header.tsx       |    91.3 |       80 |      80 |     100 | 63,97-121         
+  RatingDialog.tsx |   94.28 |    94.28 |   91.66 |   96.66 | 88                
+ hooks             |   88.63 |    80.64 |   83.33 |    94.8 |                   
+  useHydrated.ts   |      80 |      100 |      75 |     100 |                   
+  ...mentalList.ts |    64.7 |    42.85 |   57.14 |   69.23 | 19-24             
+  usePolling.ts    |   91.66 |    77.77 |     100 |     100 | 28,33             
+  useSession.ts    |   66.66 |      100 |      50 |     100 |                   
+ services          |   98.64 |    91.98 |   96.26 |   99.24 |                   
+  auth.ts          |   96.69 |     93.5 |   88.57 |      99 | 302               
+  board.ts         |     100 |    91.66 |     100 |     100 | 44                
+  chat.ts          |   93.75 |       90 |      50 |     100 | 32-34             
+  deliveries.ts    |   97.91 |    85.71 |   92.85 |     100 | 68,103-115        
+  driverMode.ts    |   97.72 |    90.64 |   95.45 |   97.11 | 194-195,287       
+  history.ts       |     100 |    80.43 |     100 |     100 | 11,44-47,62-63    
+  mapbox.ts        |     100 |    93.54 |     100 |     100 | 70-71             
+  messages.ts      |     100 |    91.66 |     100 |     100 | 107,111,126-130   
+  notifications.ts |     100 |    97.82 |     100 |     100 | 43                
+ services/backend  |     100 |    94.73 |     100 |     100 |                   
+  client.ts        |     100 |    94.73 |     100 |     100 | 14,85-86          
+ utils             |   99.53 |    97.77 |     100 |     100 |                   
+  ...Validation.ts |     100 |    97.77 |     100 |     100 | 30                
+  simplifyRoute.ts |   96.96 |    84.61 |     100 |     100 | 46                
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 96.93% ( 1201/1239 )
+Branches     : 92.01% ( 876/952 )
+Functions    : 94.68% ( 356/376 )
+Lines        : 98.5% ( 985/1000 )
+================================================================================
+EXIT=0

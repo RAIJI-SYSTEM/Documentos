@@ -1,0 +1,74 @@
+<testsuites id="" name="" tests="26" failures="0" skipped="0" errors="0" time="30.568783">
+<testsuite name="01-auth.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="desktop-chromium" tests="4" failures="0" skipped="0" time="3.714" errors="0">
+<testcase name="Autenticação e sessão › rota protegida sem sessão redireciona para o login" classname="01-auth.spec.ts" time="0.675">
+</testcase>
+<testcase name="Autenticação e sessão › login com credenciais válidas retorna autenticado para a homepage" classname="01-auth.spec.ts" time="1.121">
+</testcase>
+<testcase name="Autenticação e sessão › credenciais inválidas exibem erro e não criam sessão" classname="01-auth.spec.ts" time="0.716">
+</testcase>
+<testcase name="Autenticação e sessão › sair da conta encerra a sessão e volta para o login" classname="01-auth.spec.ts" time="1.202">
+</testcase>
+</testsuite>
+<testsuite name="02-navegacao.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="desktop-chromium" tests="2" failures="0" skipped="0" time="3.762" errors="0">
+<testcase name="Navegação autenticada (smoke) › todas as rotas principais carregam sem erro de runtime" classname="02-navegacao.spec.ts" time="2.448">
+</testcase>
+<testcase name="Navegação autenticada (smoke) › busca mostra o formulário e o estado vazio da região" classname="02-navegacao.spec.ts" time="1.314">
+</testcase>
+</testsuite>
+<testsuite name="03-perfil.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="desktop-chromium" tests="2" failures="0" skipped="0" time="1.929" errors="0">
+<testcase name="Perfil e dados do usuário › perfil exibe nome, e-mail e seções de conta" classname="03-perfil.spec.ts" time="0.897">
+</testcase>
+<testcase name="Perfil e dados do usuário › notificações abrem com o estado vazio ou lista" classname="03-perfil.spec.ts" time="1.032">
+</testcase>
+</testsuite>
+<testsuite name="04-chat.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="desktop-chromium" tests="2" failures="0" skipped="0" time="1.963" errors="0">
+<testcase name="Mensageria no cliente (chat) › lista conversas e envia mensagem em um grupo" classname="04-chat.spec.ts" time="0.986">
+</testcase>
+<testcase name="Mensageria no cliente (chat) › composer bloqueia envio de mensagem vazia" classname="04-chat.spec.ts" time="0.977">
+</testcase>
+</testsuite>
+<testsuite name="05-validacao.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="desktop-chromium" tests="3" failures="0" skipped="0" time="3.304" errors="0">
+<testcase name="Validação dos fluxos de publicação › nova viagem exige rota antes de procurar motorista" classname="05-validacao.spec.ts" time="1.164">
+</testcase>
+<testcase name="Validação dos fluxos de publicação › nova encomenda exige rota antes de continuar" classname="05-validacao.spec.ts" time="1.119">
+</testcase>
+<testcase name="Validação dos fluxos de publicação › perfil não aceita celular com menos de 10 dígitos" classname="05-validacao.spec.ts" time="1.021">
+</testcase>
+</testsuite>
+<testsuite name="01-auth.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="mobile-chromium" tests="4" failures="0" skipped="0" time="3.422" errors="0">
+<testcase name="Autenticação e sessão › rota protegida sem sessão redireciona para o login" classname="01-auth.spec.ts" time="0.469">
+</testcase>
+<testcase name="Autenticação e sessão › login com credenciais válidas retorna autenticado para a homepage" classname="01-auth.spec.ts" time="0.976">
+</testcase>
+<testcase name="Autenticação e sessão › credenciais inválidas exibem erro e não criam sessão" classname="01-auth.spec.ts" time="0.812">
+</testcase>
+<testcase name="Autenticação e sessão › sair da conta encerra a sessão e volta para o login" classname="01-auth.spec.ts" time="1.165">
+</testcase>
+</testsuite>
+<testsuite name="02-navegacao.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="mobile-chromium" tests="2" failures="0" skipped="0" time="3.543" errors="0">
+<testcase name="Navegação autenticada (smoke) › todas as rotas principais carregam sem erro de runtime" classname="02-navegacao.spec.ts" time="2.104">
+</testcase>
+<testcase name="Navegação autenticada (smoke) › busca mostra o formulário e o estado vazio da região" classname="02-navegacao.spec.ts" time="1.439">
+</testcase>
+</testsuite>
+<testsuite name="03-perfil.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="mobile-chromium" tests="2" failures="0" skipped="0" time="1.851" errors="0">
+<testcase name="Perfil e dados do usuário › perfil exibe nome, e-mail e seções de conta" classname="03-perfil.spec.ts" time="0.966">
+</testcase>
+<testcase name="Perfil e dados do usuário › notificações abrem com o estado vazio ou lista" classname="03-perfil.spec.ts" time="0.885">
+</testcase>
+</testsuite>
+<testsuite name="04-chat.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="mobile-chromium" tests="2" failures="0" skipped="0" time="2.068" errors="0">
+<testcase name="Mensageria no cliente (chat) › lista conversas e envia mensagem em um grupo" classname="04-chat.spec.ts" time="1.038">
+</testcase>
+<testcase name="Mensageria no cliente (chat) › composer bloqueia envio de mensagem vazia" classname="04-chat.spec.ts" time="1.03">
+</testcase>
+</testsuite>
+<testsuite name="05-validacao.spec.ts" timestamp="2026-12-01T03:06:32.313Z" hostname="mobile-chromium" tests="3" failures="0" skipped="0" time="3.767" errors="0">
+<testcase name="Validação dos fluxos de publicação › nova viagem exige rota antes de procurar motorista" classname="05-validacao.spec.ts" time="1.367">
+</testcase>
+<testcase name="Validação dos fluxos de publicação › nova encomenda exige rota antes de continuar" classname="05-validacao.spec.ts" time="1.271">
+</testcase>
+<testcase name="Validação dos fluxos de publicação › perfil não aceita celular com menos de 10 dígitos" classname="05-validacao.spec.ts" time="1.129">
+</testcase>
+</testsuite>
+</testsuites>

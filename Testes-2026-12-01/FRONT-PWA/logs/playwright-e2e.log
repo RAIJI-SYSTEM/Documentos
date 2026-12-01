@@ -1,0 +1,32 @@
+
+Running 26 tests using 1 worker
+
+  ✓   1 [desktop-chromium] › tests/01-auth.spec.ts:5:3 › Autenticação e sessão › rota protegida sem sessão redireciona para o login (675ms)
+  ✓   2 [desktop-chromium] › tests/01-auth.spec.ts:11:3 › Autenticação e sessão › login com credenciais válidas retorna autenticado para a homepage (1.1s)
+  ✓   3 [desktop-chromium] › tests/01-auth.spec.ts:17:3 › Autenticação e sessão › credenciais inválidas exibem erro e não criam sessão (716ms)
+  ✓   4 [desktop-chromium] › tests/01-auth.spec.ts:31:3 › Autenticação e sessão › sair da conta encerra a sessão e volta para o login (1.2s)
+  ✓   5 [desktop-chromium] › tests/02-navegacao.spec.ts:17:3 › Navegação autenticada (smoke) › todas as rotas principais carregam sem erro de runtime (2.4s)
+  ✓   6 [desktop-chromium] › tests/02-navegacao.spec.ts:33:3 › Navegação autenticada (smoke) › busca mostra o formulário e o estado vazio da região (1.3s)
+  ✓   7 [desktop-chromium] › tests/03-perfil.spec.ts:5:3 › Perfil e dados do usuário › perfil exibe nome, e-mail e seções de conta (897ms)
+  ✓   8 [desktop-chromium] › tests/03-perfil.spec.ts:14:3 › Perfil e dados do usuário › notificações abrem com o estado vazio ou lista (1.0s)
+  ✓   9 [desktop-chromium] › tests/04-chat.spec.ts:5:3 › Mensageria no cliente (chat) › lista conversas e envia mensagem em um grupo (986ms)
+  ✓  10 [desktop-chromium] › tests/04-chat.spec.ts:26:3 › Mensageria no cliente (chat) › composer bloqueia envio de mensagem vazia (977ms)
+  ✓  11 [desktop-chromium] › tests/05-validacao.spec.ts:9:3 › Validação dos fluxos de publicação › nova viagem exige rota antes de procurar motorista (1.2s)
+  ✓  12 [desktop-chromium] › tests/05-validacao.spec.ts:20:3 › Validação dos fluxos de publicação › nova encomenda exige rota antes de continuar (1.1s)
+  ✓  13 [desktop-chromium] › tests/05-validacao.spec.ts:30:3 › Validação dos fluxos de publicação › perfil não aceita celular com menos de 10 dígitos (1.0s)
+  ✓  14 [mobile-chromium] › tests/01-auth.spec.ts:5:3 › Autenticação e sessão › rota protegida sem sessão redireciona para o login (469ms)
+  ✓  15 [mobile-chromium] › tests/01-auth.spec.ts:11:3 › Autenticação e sessão › login com credenciais válidas retorna autenticado para a homepage (976ms)
+  ✓  16 [mobile-chromium] › tests/01-auth.spec.ts:17:3 › Autenticação e sessão › credenciais inválidas exibem erro e não criam sessão (812ms)
+  ✓  17 [mobile-chromium] › tests/01-auth.spec.ts:31:3 › Autenticação e sessão › sair da conta encerra a sessão e volta para o login (1.2s)
+  ✓  18 [mobile-chromium] › tests/02-navegacao.spec.ts:17:3 › Navegação autenticada (smoke) › todas as rotas principais carregam sem erro de runtime (2.1s)
+  ✓  19 [mobile-chromium] › tests/02-navegacao.spec.ts:33:3 › Navegação autenticada (smoke) › busca mostra o formulário e o estado vazio da região (1.4s)
+  ✓  20 [mobile-chromium] › tests/03-perfil.spec.ts:5:3 › Perfil e dados do usuário › perfil exibe nome, e-mail e seções de conta (966ms)
+  ✓  21 [mobile-chromium] › tests/03-perfil.spec.ts:14:3 › Perfil e dados do usuário › notificações abrem com o estado vazio ou lista (885ms)
+  ✓  22 [mobile-chromium] › tests/04-chat.spec.ts:5:3 › Mensageria no cliente (chat) › lista conversas e envia mensagem em um grupo (1.0s)
+  ✓  23 [mobile-chromium] › tests/04-chat.spec.ts:26:3 › Mensageria no cliente (chat) › composer bloqueia envio de mensagem vazia (1.0s)
+  ✓  24 [mobile-chromium] › tests/05-validacao.spec.ts:9:3 › Validação dos fluxos de publicação › nova viagem exige rota antes de procurar motorista (1.4s)
+  ✓  25 [mobile-chromium] › tests/05-validacao.spec.ts:20:3 › Validação dos fluxos de publicação › nova encomenda exige rota antes de continuar (1.3s)
+  ✓  26 [mobile-chromium] › tests/05-validacao.spec.ts:30:3 › Validação dos fluxos de publicação › perfil não aceita celular com menos de 10 dígitos (1.1s)
+
+  26 passed (30.6s)
+EXIT=0

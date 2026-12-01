@@ -1,0 +1,700 @@
+[32m00:07:13 (364958) INFO ProjectReader[39m Found 5 of 375 file(s) to be mutated.
+[32m00:07:14 (364958) INFO Instrumenter[39m Instrumented 5 source file(s) with 355 mutant(s)
+[32m00:07:15 (364958) INFO ConcurrencyTokenProvider[39m Creating 2 test runner process(es).
+[32m00:07:15 (364958) INFO BroadcastReporter[39m Detected that current console does not support the "progress" reporter, downgrading to "progress-append-only" reporter
+[32m00:07:16 (364958) INFO DryRunExecutor[39m Starting initial test run (vitest test runner with "perTest" coverage analysis). This may take a while.
+[32m00:07:20 (364958) INFO DryRunExecutor[39m Initial test run succeeded. Ran 80 tests in 3 seconds (net 111.62630700000045 ms, overhead 3752.3736929999995 ms).
+[33m00:07:20 (364958) WARN MutantTestPlanner[39m Detected 58 static mutants (16% of total) that are estimated to take 95% of the time running the tests!
+  You might want to enable "ignoreStatic" to ignore these static mutants for your next run. 
+  For more information about static mutants visit: https://stryker-mutator.io/docs/mutation-testing-elements/static-mutants
+  (disable "warnings.slow" to ignore this warning)
+Mutation testing 0% (elapsed: <1m, remaining: ~45m) 26/355 tested (3 survived, 0 timed out)
+Mutation testing 0% (elapsed: <1m, remaining: ~37m) 56/355 tested (4 survived, 0 timed out)
+Mutation testing 1% (elapsed: <1m, remaining: ~43m) 86/355 tested (8 survived, 0 timed out)
+Mutation testing 1% (elapsed: <1m, remaining: ~34m) 116/355 tested (13 survived, 0 timed out)
+Mutation testing 2% (elapsed: <1m, remaining: ~31m) 147/355 tested (19 survived, 0 timed out)
+Mutation testing 3% (elapsed: ~1m, remaining: ~31m) 177/355 tested (29 survived, 0 timed out)
+Mutation testing 3% (elapsed: ~1m, remaining: ~31m) 205/355 tested (40 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~1m, remaining: ~29m) 235/355 tested (40 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~1m, remaining: ~30m) 263/355 tested (42 survived, 0 timed out)
+Mutation testing 4% (elapsed: ~1m, remaining: ~32m) 293/355 tested (42 survived, 0 timed out)
+Mutation testing 45% (elapsed: ~1m, remaining: ~2m) 322/355 tested (55 survived, 0 timed out)
+Mutation testing 95% (elapsed: ~2m, remaining: <1m) 352/355 tested (71 survived, 0 timed out)
+
+All tests
+  services-deliveries.test.ts
+    ✘ rascunho cria, guarda e lê o rascunho [line 59] (covered 0)
+    ✘ rascunho 404 para rascunho inexistente e sessionStorage corrompido [line 66] (covered 0)
+    ✘ rascunho detalhes do pacote buscam caronas que levam encomenda [line 72] (covered 0)
+    ✘ rascunho sem caronas, no_results [line 87] (covered 0)
+    ✘ publicar no mural exige detalhes e coleta agendada [line 95] (covered 0)
+    ✘ publicar no mural publica e guarda o id do mural [line 104] (covered 0)
+    ✘ pedir espaço na carona exige detalhes [line 117] (covered 0)
+    ✘ pedir espaço na carona envia o trecho quando a carona é parcial e guarda códigos [line 122] (covered 0)
+    ✘ pedir espaço na carona viagem inteira não envia trecho; encomenda sem resultado também funciona [line 138] (covered 0)
+    ✘ cancelar e listar cancela no backend quando já existe lá [line 152] (covered 0)
+    ✘ cancelar e listar cancela só localmente quando ainda é rascunho [line 166] (covered 0)
+    ✘ cancelar e listar lista encomendas do backend [line 172] (covered 0)
+  services-ride-search.test.ts
+    ✘ searchWindow 'agora' = próxima 1 hora [line 68] (covered 0)
+    ✘ searchWindow agendada = 1 h antes até 4 h depois [line 74] (covered 0)
+    ✘ searchWindow agendada no passado começa agora [line 81] (covered 0)
+    ✘ toOffer monta a oferta de vaga e de encomenda [line 88] (covered 0)
+    ✘ findRides / createRideSearch consulta o backend com os pontos e a janela [line 108] (covered 0)
+    ✘ findRides / createRideSearch cria a busca, ordena ofertas por preço e guarda na sessão [line 124] (covered 0)
+    ✘ findRides / createRideSearch sem ofertas, status no_results [line 144] (covered 0)
+    ✘ findRides / createRideSearch tolera sessionStorage corrompido [line 151] (covered 0)
+    ✘ busca guardada lê, acha o resultado e cancela [line 163] (covered 0)
+    ✘ busca guardada publica no mural quando é agendada [line 173] (covered 0)
+    ✘ busca guardada não publica busca 'agora' [line 181] (covered 0)
+    ✘ busca guardada erros para busca inexistente [line 186] (covered 0)
+    ✘ prepareDirectRequest monta o pedido da viagem inteira e devolve o link [line 194] (covered 0)
+  services-wrappers.test.ts
+    ✘ profile / rewards / payments chama os endpoints certos [line 29] (covered 0)
+    ✘ rides pedidos, listagem, detalhe, bagagem, cancelamento e prévia [line 63] (covered 0)
+    ✘ drivers busca viagens abertas por cidade/dia [line 86] (covered 0)
+    ✘ drivers busca sem destino nem data [line 98] (covered 0)
+    ✘ drivers acha motorista pelo código e filtra viagens fechadas [line 106] (covered 0)
+    ✘ drivers devolve o código do motorista [line 113] (covered 0)
+    ✓ board publica pedido convertendo lugares e detalhes [line 130] (killed 14)
+    ✓ board publica sem detalhes e sem empresa [line 158] (killed 1)
+    ✓ board chama todas as rotas do mural [line 164] (killed 30)
+    ✘ companies rotas de empresa, convites e frete [line 193] (covered 0)
+    ✘ payouts chama as rotas do motorista e do admin [line 256] (covered 0)
+  utils.test.ts
+    ✓ attachments normaliza e classifica MIME [line 23] (killed 20)
+    ✓ attachments monta os accepts dos inputs de arquivo [line 32] (killed 2)
+    ✓ attachments formata tamanho [line 38] (killed 16)
+    ✓ attachments formata duração [line 44] (killed 6)
+    ✓ attachments extrai a extensão do documento [line 50] (killed 6)
+    ✘ formatCurrency converte centavos em reais [line 58] (covered 0)
+    ✓ formatDate formata data e hora [line 68] (killed 9)
+    ✓ formatDate usa 'Hoje'/'Ontem' e horário na lista de conversas [line 73] (killed 26)
+    ✓ formatDate usa rótulos de dia no chat [line 84] (killed 15)
+    ✘ geo calcula distância em km (Haversine) [line 97] (covered 0)
+    ✘ money converte texto em centavos [line 107] (covered 0)
+    ✘ money mantém só dígitos, ponto e vírgula [line 116] (covered 0)
+    ✓ phone formata enquanto digita [line 122] (killed 28)
+    ✓ phone converte para E.164 e de volta [line 133] (killed 13)
+    ✘ ratingTags escolhe elogios ou problemas pela nota [line 143] (covered 0)
+    ✘ routes monta rotas com id na query string [line 154] (covered 0)
+    ✘ text normaliza acentos e caixa [line 164] (covered 0)
+    ✘ simplifyRoute mantém traçados curtos intactos [line 171] (covered 0)
+    ✘ simplifyRoute remove pontos colineares [line 179] (covered 0)
+    ✘ simplifyRoute respeita o máximo de pontos (aumenta a tolerância) [line 192] (covered 0)
+    ✘ stableLinks reaproveita o link enquanto vale [line 204] (covered 0)
+    ✘ stableLinks troca o link quando está perto de vencer [line 211] (covered 0)
+    ✘ stableLinks usa validade curta quando a URL não informa X-Amz-Expires [line 218] (covered 0)
+    ✘ stableLinks tolera URL inválida [line 225] (covered 0)
+    ✘ stableLinks limita o mapa a 500 links [line 230] (covered 0)
+  validation-and-files.test.ts
+    ✓ driverValidation — placa normaliza para maiúsculas, sem símbolos e com 7 caracteres [line 16] (killed 5)
+    ✓ driverValidation — placa aceita placa antiga e Mercosul [line 21] (killed 7)
+    ✓ driverValidation — placa formata a placa para leitura [line 28] (killed 7)
+    ✓ driverValidation — CNH não aponta erros quando está tudo certo [line 42] (killed 14)
+    ✓ driverValidation — CNH valida número (11 dígitos, sem sequência repetida) [line 46] (killed 5)
+    ✓ driverValidation — CNH exige categoria válida [line 52] (killed 2)
+    ✓ driverValidation — CNH exige validade futura [line 57] (killed 4)
+    ✓ driverValidation — CNH exige a observação EAR [line 63] (killed 1)
+    ✓ driverValidation — veículo não aponta erros quando está tudo certo [line 71] (killed 25)
+    ✓ driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares [line 75] (killed 16)
+    ✓ driverValidation — veículo respeita o máximo de lugares de cada tipo [line 85] (killed 8)
+    ✓ clearFieldErrors remove os erros dos campos alterados [line 95] (killed 2)
+    ✘ shrinkImage devolve o mesmo arquivo quando é pequeno [line 109] (covered 0)
+    ✘ shrinkImage devolve o mesmo arquivo quando não é imagem [line 114] (covered 0)
+    ✘ shrinkImage reduz uma foto grande para JPEG [line 119] (covered 0)
+    ✘ shrinkImage mantém o original quando o JPEG não compensa [line 133] (covered 0)
+    ✘ shrinkImage mantém o original quando não consegue abrir a imagem (HEIC, por exemplo) [line 144] (covered 0)
+    ✘ preloadWhenIdle usa requestIdleCallback quando existe [line 160] (covered 0)
+    ✘ preloadWhenIdle cai para setTimeout no iOS e ignora falhas [line 170] (covered 0)
+
+[Survived] MethodExpression
+src/services/board.ts:18:12
+-     address: (p.address ? `${p.name}, ${p.address}` : p.name).slice(0, 255),
++     address: p.address ? `${p.name}, ${p.address}` : p.name,
+Tests ran:
+    board publica pedido convertendo lugares e detalhes
+    board publica sem detalhes e sem empresa
+
+
+[Survived] StringLiteral
+src/services/board.ts:18:25
+-     address: (p.address ? `${p.name}, ${p.address}` : p.name).slice(0, 255),
++     address: (p.address ? `` : p.name).slice(0, 255),
+Tests ran:
+    board publica pedido convertendo lugares e detalhes
+    board publica sem detalhes e sem empresa
+
+
+[Survived] StringLiteral
+src/services/board.ts:33:13
+-       method: 'POST',
++       method: "",
+Tests ran:
+    board publica pedido convertendo lugares e detalhes
+    board publica sem detalhes e sem empresa
+
+
+[Survived] EqualityOperator
+src/utils/attachments.ts:37:7
+-     if (bytes < 1024) return `${bytes} B`;
++     if (bytes <= 1024) return `${bytes} B`;
+Tests ran:
+    attachments formata tamanho
+
+
+[Survived] EqualityOperator
+src/utils/attachments.ts:38:7
+-     if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
++     if (bytes <= 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+Tests ran:
+    attachments formata tamanho
+
+
+[Survived] ConditionalExpression
+src/utils/attachments.ts:51:10
+-     return ext && ext !== name ? ext.toUpperCase() : 'ARQUIVO';
++     return true ? ext.toUpperCase() : 'ARQUIVO';
+Tests ran:
+    attachments extrai a extensão do documento
+
+
+[Survived] LogicalOperator
+src/utils/attachments.ts:51:10
+-     return ext && ext !== name ? ext.toUpperCase() : 'ARQUIVO';
++     return ext || ext !== name ? ext.toUpperCase() : 'ARQUIVO';
+Tests ran:
+    attachments extrai a extensão do documento
+
+
+[Survived] ConditionalExpression
+src/utils/attachments.ts:51:17
+-     return ext && ext !== name ? ext.toUpperCase() : 'ARQUIVO';
++     return ext && true ? ext.toUpperCase() : 'ARQUIVO';
+Tests ran:
+    attachments extrai a extensão do documento
+
+
+[Survived] ArithmeticOperator
+src/utils/attachments.ts:4:37
+-   export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
++   export const MAX_ATTACHMENT_BYTES = 10 * 1024 / 1024; // 10 MB
+Ran all tests for this mutant.
+
+[Survived] ArithmeticOperator
+src/utils/attachments.ts:4:37
+-   export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
++   export const MAX_ATTACHMENT_BYTES = 10 / 1024 * 1024; // 10 MB
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:9:36
+-   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
++   const IMAGE_TYPES = ['image/jpeg', "", 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:9:49
+-   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
++   const IMAGE_TYPES = ['image/jpeg', 'image/png', "", 'image/gif', 'image/heic', 'image/heif'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:9:63
+-   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
++   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', "", 'image/heic', 'image/heif'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:9:76
+-   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
++   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', "", 'image/heif'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:9:90
+-   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', 'image/heif'];
++   const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/heic', ""];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:12:3
+-     'text/plain',
++     "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:13:3
+-     'application/msword',
++     "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:14:3
+-     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
++     "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:15:3
+-     'application/vnd.ms-excel',
++     "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:16:3
+-     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
++     "",
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:18:22
+-   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/aac'];
++   const AUDIO_TYPES = ["", 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/aac'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:18:49
+-   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/aac'];
++   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', "", 'audio/mpeg', 'audio/wav', 'audio/aac'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:18:62
+-   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/aac'];
++   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', "", 'audio/wav', 'audio/aac'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:18:76
+-   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/aac'];
++   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', "", 'audio/aac'];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:18:89
+-   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', 'audio/aac'];
++   const AUDIO_TYPES = ['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg', 'audio/wav', ""];
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:21:47
+-   export const ACCEPT_IMAGES = IMAGE_TYPES.join(',');
++   export const ACCEPT_IMAGES = IMAGE_TYPES.join("");
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:22:53
+-   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
++   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, "", '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:22:61
+-   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
++   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', "", '.xls', '.xlsx', '.pdf', '.txt'].join(',');
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:22:70
+-   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
++   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', "", '.xlsx', '.pdf', '.txt'].join(',');
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:22:78
+-   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
++   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', "", '.pdf', '.txt'].join(',');
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:22:95
+-   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
++   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', ""].join(',');
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/attachments.ts:22:108
+-   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join(',');
++   export const ACCEPT_DOCUMENTS = [...DOCUMENT_TYPES, '.doc', '.docx', '.xls', '.xlsx', '.pdf', '.txt'].join("");
+Ran all tests for this mutant.
+
+[NoCoverage] StringLiteral
+src/utils/driverValidation.ts:30:33
+-     const digits = (cnh.number ?? '').replace(/\D/g, '');
++     const digits = (cnh.number ?? "Stryker was here!").replace(/\D/g, '');
+
+[Survived] Regex
+src/utils/driverValidation.ts:5:48
+-   export const isValidPlate = (plate: string) => /^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(normalizePlate(plate));
++   export const isValidPlate = (plate: string) => /[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(normalizePlate(plate));
+Tests ran:
+    driverValidation — placa aceita placa antiga e Mercosul
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+  and 1 more test!
+
+
+[Survived] Regex
+src/utils/driverValidation.ts:5:48
+-   export const isValidPlate = (plate: string) => /^[A-Z]{3}\d[A-Z0-9]\d{2}$/.test(normalizePlate(plate));
++   export const isValidPlate = (plate: string) => /^[A-Z]{3}\d[A-Z0-9]\d{2}/.test(normalizePlate(plate));
+Tests ran:
+    driverValidation — placa aceita placa antiga e Mercosul
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+  and 1 more test!
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:30:52
+-     const digits = (cnh.number ?? '').replace(/\D/g, '');
++     const digits = (cnh.number ?? '').replace(/\D/g, "Stryker was here!");
+Tests ran:
+    driverValidation — CNH não aponta erros quando está tudo certo
+    driverValidation — CNH valida número (11 dígitos, sem sequência repetida)
+    driverValidation — CNH exige categoria válida
+  and 2 more tests!
+
+
+[Survived] Regex
+src/utils/driverValidation.ts:33:31
+-     if (digits.length !== 11 || /^(\d)\1{10}$/.test(digits)) errors.number = 'O número da CNH tem 11 dígitos.';
++     if (digits.length !== 11 || /(\d)\1{10}$/.test(digits)) errors.number = 'O número da CNH tem 11 dígitos.';
+Tests ran:
+    driverValidation — CNH não aponta erros quando está tudo certo
+    driverValidation — CNH valida número (11 dígitos, sem sequência repetida)
+    driverValidation — CNH exige categoria válida
+  and 2 more tests!
+
+
+[Survived] Regex
+src/utils/driverValidation.ts:33:31
+-     if (digits.length !== 11 || /^(\d)\1{10}$/.test(digits)) errors.number = 'O número da CNH tem 11 dígitos.';
++     if (digits.length !== 11 || /^(\d)\1{10}/.test(digits)) errors.number = 'O número da CNH tem 11 dígitos.';
+Tests ran:
+    driverValidation — CNH não aponta erros quando está tudo certo
+    driverValidation — CNH valida número (11 dígitos, sem sequência repetida)
+    driverValidation — CNH exige categoria válida
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:33:76
+-     if (digits.length !== 11 || /^(\d)\1{10}$/.test(digits)) errors.number = 'O número da CNH tem 11 dígitos.';
++     if (digits.length !== 11 || /^(\d)\1{10}$/.test(digits)) errors.number = "";
+Tests ran:
+    driverValidation — CNH valida número (11 dígitos, sem sequência repetida)
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:34:82
+-     if (!cnh.category || !CNH_CATEGORIES.includes(cnh.category)) errors.category = 'Escolha a categoria.';
++     if (!cnh.category || !CNH_CATEGORIES.includes(cnh.category)) errors.category = "";
+Tests ran:
+    driverValidation — CNH exige categoria válida
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:35:85
+-     if (!cnh.expiresAt || Number.isNaN(Date.parse(cnh.expiresAt))) errors.expiresAt = 'Informe a validade.';
++     if (!cnh.expiresAt || Number.isNaN(Date.parse(cnh.expiresAt))) errors.expiresAt = "";
+Tests ran:
+    driverValidation — CNH exige validade futura
+
+
+[Survived] EqualityOperator
+src/utils/driverValidation.ts:36:12
+-     else if (new Date(`${cnh.expiresAt}T23:59:59`) < today) errors.expiresAt = 'Esta CNH está vencida.';
++     else if (new Date(`${cnh.expiresAt}T23:59:59`) <= today) errors.expiresAt = 'Esta CNH está vencida.';
+Tests ran:
+    driverValidation — CNH não aponta erros quando está tudo certo
+    driverValidation — CNH valida número (11 dígitos, sem sequência repetida)
+    driverValidation — CNH exige categoria válida
+  and 2 more tests!
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:36:78
+-     else if (new Date(`${cnh.expiresAt}T23:59:59`) < today) errors.expiresAt = 'Esta CNH está vencida.';
++     else if (new Date(`${cnh.expiresAt}T23:59:59`) < today) errors.expiresAt = "";
+Tests ran:
+    driverValidation — CNH exige validade futura
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:37:30
+-     if (!cnh.ear) errors.ear = 'Para dirigir por aplicativo, a CNH precisa ter a observação EAR.';
++     if (!cnh.ear) errors.ear = "";
+Tests ran:
+    driverValidation — CNH exige a observação EAR
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:44:28
+-     if (!type) errors.type = 'Escolha o tipo de veículo.';
++     if (!type) errors.type = "";
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+
+
+[Survived] OptionalChaining
+src/utils/driverValidation.ts:45:8
+-     if (!vehicle.model?.trim()) errors.model = 'Informe marca e modelo.';
++     if (!vehicle.model.trim()) errors.model = 'Informe marca e modelo.';
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:45:46
+-     if (!vehicle.model?.trim()) errors.model = 'Informe marca e modelo.';
++     if (!vehicle.model?.trim()) errors.model = "";
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+
+
+[Survived] EqualityOperator
+src/utils/driverValidation.ts:46:24
+-     if (!vehicle.year || vehicle.year < MIN_VEHICLE_YEAR || vehicle.year > currentYear + 1)
++     if (!vehicle.year || vehicle.year <= MIN_VEHICLE_YEAR || vehicle.year > currentYear + 1)
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] EqualityOperator
+src/utils/driverValidation.ts:46:59
+-     if (!vehicle.year || vehicle.year < MIN_VEHICLE_YEAR || vehicle.year > currentYear + 1)
++     if (!vehicle.year || vehicle.year < MIN_VEHICLE_YEAR || vehicle.year >= currentYear + 1)
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] ArithmeticOperator
+src/utils/driverValidation.ts:46:74
+-     if (!vehicle.year || vehicle.year < MIN_VEHICLE_YEAR || vehicle.year > currentYear + 1)
++     if (!vehicle.year || vehicle.year < MIN_VEHICLE_YEAR || vehicle.year > currentYear - 1)
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:47:19
+-       errors.year = `Aceitamos veículos a partir de ${MIN_VEHICLE_YEAR}.`;
++       errors.year = ``;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] MethodExpression
+src/utils/driverValidation.ts:48:8
+-     if (!vehicle.color?.trim()) errors.color = 'Informe a cor.';
++     if (!vehicle.color) errors.color = 'Informe a cor.';
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:48:46
+-     if (!vehicle.color?.trim()) errors.color = 'Informe a cor.';
++     if (!vehicle.color?.trim()) errors.color = "";
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+
+
+[Survived] OptionalChaining
+src/utils/driverValidation.ts:48:8
+-     if (!vehicle.color?.trim()) errors.color = 'Informe a cor.';
++     if (!vehicle.color.trim()) errors.color = 'Informe a cor.';
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:49:70
+-     if (!vehicle.plate || !isValidPlate(vehicle.plate)) errors.plate = 'Placa inválida (ex.: ABC1D23).';
++     if (!vehicle.plate || !isValidPlate(vehicle.plate)) errors.plate = "";
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+
+
+[Survived] LogicalOperator
+src/utils/driverValidation.ts:50:16
+-     if (type && (!vehicle.seats || vehicle.seats < 1 || vehicle.seats > type.maxSeats))
++     if (type && (!vehicle.seats && vehicle.seats < 1 || vehicle.seats > type.maxSeats))
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] ConditionalExpression
+src/utils/driverValidation.ts:50:34
+-     if (type && (!vehicle.seats || vehicle.seats < 1 || vehicle.seats > type.maxSeats))
++     if (type && (!vehicle.seats || false || vehicle.seats > type.maxSeats))
+Tests ran:
+    driverValidation — veículo não aponta erros quando está tudo certo
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:51:20
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = ``;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] ConditionalExpression
+src/utils/driverValidation.ts:51:52
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = `De 1 a ${type.maxSeats} lugar${true ? '' : 'es'} para ${type.label.toLowerCase()}.`;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] ConditionalExpression
+src/utils/driverValidation.ts:51:52
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = `De 1 a ${type.maxSeats} lugar${false ? '' : 'es'} para ${type.label.toLowerCase()}.`;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] EqualityOperator
+src/utils/driverValidation.ts:51:52
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats !== 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:51:74
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? "Stryker was here!" : 'es'} para ${type.label.toLowerCase()}.`;
+Tests ran:
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:51:79
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : ""} para ${type.label.toLowerCase()}.`;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] MethodExpression
+src/utils/driverValidation.ts:51:92
+-       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toLowerCase()}.`;
++       errors.seats = `De 1 a ${type.maxSeats} lugar${type.maxSeats === 1 ? '' : 'es'} para ${type.label.toUpperCase()}.`;
+Tests ran:
+    driverValidation — veículo valida tipo, modelo, ano, cor, placa e lugares
+    driverValidation — veículo respeita o máximo de lugares de cada tipo
+
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:13:26
+-     { value: 'car', label: 'Carro', maxSeats: 6 },
++     { value: 'car', label: "", maxSeats: 6 },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:14:26
+-     { value: 'van', label: 'Van', maxSeats: 15 },
++     { value: 'van', label: "", maxSeats: 15 },
+Ran all tests for this mutant.
+
+[Survived] StringLiteral
+src/utils/driverValidation.ts:15:33
+-     { value: 'motorcycle', label: 'Moto', maxSeats: 1 },
++     { value: 'motorcycle', label: "", maxSeats: 1 },
+Ran all tests for this mutant.
+
+[Survived] ObjectLiteral
+src/utils/formatDate.ts:2:42
+-     return new Intl.DateTimeFormat(locale, { day: '2-digit', month: 'short' }).format(new Date(isoDate));
++     return new Intl.DateTimeFormat(locale, {}).format(new Date(isoDate));
+Tests ran:
+    formatDate formata data e hora
+
+
+[Survived] ObjectLiteral
+src/utils/formatDate.ts:26:42
+-     return new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit' }).format(date);
++     return new Intl.DateTimeFormat(locale, {}).format(date);
+Tests ran:
+    formatDate usa 'Hoje'/'Ontem' e horário na lista de conversas
+
+
+[Survived] StringLiteral
+src/utils/phone.ts:3:39
+-     const digits = value.replace(/\D/g, '').slice(0, 11);
++     const digits = value.replace(/\D/g, "Stryker was here!").slice(0, 11);
+Tests ran:
+    phone formata enquanto digita
+    phone converte para E.164 e de volta
+
+
+[Survived] StringLiteral
+src/utils/phone.ts:17:85
+-   export const fromE164 = (value: string | null | undefined) => formatPhone((value ?? '').replace(/^\+55/, ''));
++   export const fromE164 = (value: string | null | undefined) => formatPhone((value ?? "Stryker was here!").replace(/^\+55/, ''));
+Tests ran:
+    phone converte para E.164 e de volta
+
+
+[Survived] Regex
+src/utils/phone.ts:17:97
+-   export const fromE164 = (value: string | null | undefined) => formatPhone((value ?? '').replace(/^\+55/, ''));
++   export const fromE164 = (value: string | null | undefined) => formatPhone((value ?? '').replace(/\+55/, ''));
+Tests ran:
+    phone converte para E.164 e de volta
+
+
+[Survived] StringLiteral
+src/utils/phone.ts:17:106
+-   export const fromE164 = (value: string | null | undefined) => formatPhone((value ?? '').replace(/^\+55/, ''));
++   export const fromE164 = (value: string | null | undefined) => formatPhone((value ?? '').replace(/^\+55/, "Stryker was here!"));
+Tests ran:
+    phone converte para E.164 e de volta
+
+
+Ran 3.52 tests per mutant on average.
+----------------------|------------------|----------|-----------|------------|----------|----------|
+                      | % Mutation score |          |           |            |          |          |
+File                  |  total | covered | # killed | # timeout | # survived | # no cov | # errors |
+----------------------|--------|---------|----------|-----------|------------|----------|----------|
+All files             |  79.44 |   79.66 |      282 |         0 |         72 |        1 |        0 |
+ services             |  93.75 |   93.75 |       45 |         0 |          3 |        0 |        0 |
+  board.ts            |  93.75 |   93.75 |       45 |         0 |          3 |        0 |        0 |
+ utils                |  77.20 |   77.45 |      237 |         0 |         69 |        1 |        0 |
+  attachments.ts      |  63.29 |   63.29 |       50 |         0 |         29 |        0 |        0 |
+  driverValidation.ts |  73.28 |   73.85 |       96 |         0 |         34 |        1 |        0 |
+  formatDate.ts       |  96.15 |   96.15 |       50 |         0 |          2 |        0 |        0 |
+  phone.ts            |  91.11 |   91.11 |       41 |         0 |          4 |        0 |        0 |
+----------------------|--------|---------|----------|-----------|------------|----------|----------|
+[32m00:09:21 (364958) INFO MutationTestReportHelper[39m Final mutation score of 79.44 is greater than or equal to break threshold 0
+[32m00:09:21 (364958) INFO JsonReporter[39m Your report can be found at: file:///home/pc/Documentos/integrador-raiji/FRONT-PWA/reports/mutation/front/mutation.json
+[32m00:09:21 (364958) INFO HtmlReporter[39m Your report can be found at: file:///home/pc/Documentos/integrador-raiji/FRONT-PWA/reports/mutation/front/index.html
+[32m00:09:21 (364958) INFO MutationTestExecutor[39m Done in 2 minutes and 8 seconds.
+EXIT=0
