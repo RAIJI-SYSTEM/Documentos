@@ -84,6 +84,13 @@ const html = `<!doctype html>
   body { margin:0; background:#fff; }
   pre.mermaid { margin:0; padding:12px; background:#fff; display:inline-block; width:max-content; max-width:none; }
   pre.mermaid svg { max-width:none !important; height:auto; }
+  pre.mermaid svg .messageText,
+  pre.mermaid svg .loopText,
+  pre.mermaid svg .labelText { fill:#172b4d !important; }
+  pre.mermaid svg .messageLine0,
+  pre.mermaid svg .messageLine1 { stroke:#172b4d !important; }
+  pre.mermaid svg text.actor.actor-man,
+  pre.mermaid svg text.actor.actor-man > tspan { fill:#172b4d !important; }
 </style>
 <script src="file://${MERMAID_JS}"></script>
 <script>
@@ -127,7 +134,9 @@ fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null,
   for (const item of manifest) {
     const pre = page.locator(`#${item.id}`);
     const svg = await pre.locator("svg").first().evaluate((el) => el.outerHTML);
-    fs.writeFileSync(path.join(OUT, `${item.slug}.svg`), `<?xml version="1.0" encoding="UTF-8"?>\n${svg}`, "utf8");
+    const fix = '<style>.messageText,.loopText,.labelText{fill:#172b4d !important}.messageLine0,.messageLine1{stroke:#172b4d !important}text.actor.actor-man,text.actor.actor-man>tspan{fill:#172b4d !important}</style>';
+    const svgFixed = svg.replace('</svg>', `${fix}</svg>`);
+    fs.writeFileSync(path.join(OUT, `${item.slug}.svg`), `<?xml version="1.0" encoding="UTF-8"?>\n${svgFixed}`, "utf8");
     await pre.evaluate((el) => {
       const svg = el.querySelector("svg");
       const vb = svg && svg.viewBox && svg.viewBox.baseVal;
