@@ -34,10 +34,6 @@ HTML_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.html"
 def ordered_markdown() -> list[tuple[str, list[str]]]:
     parts: list[tuple[str, list[str]]] = [
         ("Parte I — Índices, visão geral, gestão e entrega", [
-            "00-LEIA-ME.md",
-            "README.md",
-            "Documentos-Servicos/README.md",
-            "Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md",
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
             "Documentos-Servicos/DIARIO-DE-BORDO.md",
             "Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md",
@@ -91,13 +87,22 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         used.update(unique)
         expanded.append((title, unique))
 
+    # Documentos removidos do índice/compilação a pedido (os arquivos originais
+    # continuam no disco).
+    excluded = {
+        "00-LEIA-ME.md",
+        "README.md",
+        "Documentos-Servicos/README.md",
+        "Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md",
+    }
+
     # Qualquer .md novo que não esteja nas listas acima entra no fim.
     all_md = sorted(
         str(p.relative_to(ROOT))
         for p in ROOT.rglob("*.md")
         if ".git" not in p.parts and p.name != MD_OUT.name
     )
-    remaining = [p for p in all_md if p not in used]
+    remaining = [p for p in all_md if p not in used and p not in excluded]
     if remaining:
         expanded.append(("Parte VI — Outros documentos", remaining))
 

@@ -1,7 +1,7 @@
 # Documento de Visão Geral — Raiji
 
 **Gerado em:** 30/11/2026
-**Escopo:** todos os 54 arquivos Markdown e as 41 fontes Mermaid de `Documentos-Consolidados`.
+**Escopo:** todos os 50 arquivos Markdown e as 41 fontes Mermaid de `Documentos-Consolidados`.
 **Como navegar:** use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.
 
 > **Arquivo estático.** Alterações nos arquivos originais **não** atualizam este
@@ -19,75 +19,71 @@
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 1 | Documentos Consolidados — Projeto Raiji | `00-LEIA-ME.md` | [abrir](#doc-1) |
-| 2 | Documentos | `README.md` | [abrir](#doc-2) |
-| 3 | Documentos por serviço — entrega final | `Documentos-Servicos/README.md` | [abrir](#doc-3) |
-| 4 | Análise dos documentos anexados | `Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md` | [abrir](#doc-4) |
-| 5 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-5) |
-| 6 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-6) |
-| 7 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-7) |
-| 8 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-8) |
-| 9 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-9) |
-| 10 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-10) |
-| 11 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-11) |
+| 1 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-1) |
+| 2 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-2) |
+| 3 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-3) |
+| 4 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-4) |
+| 5 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-5) |
+| 6 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-6) |
+| 7 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-7) |
 
 ### [Parte II — Planejamento, qualidade e testes](#parte-2)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 12 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-12) |
-| 13 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-13) |
-| 14 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-14) |
-| 15 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-15) |
-| 16 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-16) |
-| 17 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-17) |
-| 18 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-18) |
-| 19 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-19) |
-| 20 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-20) |
-| 21 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-21) |
-| 22 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-22) |
-| 23 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-23) |
-| 24 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-24) |
-| 25 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-25) |
-| 26 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-26) |
-| 27 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-27) |
-| 28 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-28) |
-| 29 | Visão, Requisitos e Arquitetura — Síntese | `planos de texte/17-visao-requisitos-arquitetura.md` | [abrir](#doc-29) |
-| 30 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-30) |
-| 31 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-31) |
-| 32 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-32) |
-| 33 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-33) |
+| 8 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-8) |
+| 9 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-9) |
+| 10 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-10) |
+| 11 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-11) |
+| 12 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-12) |
+| 13 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-13) |
+| 14 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-14) |
+| 15 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-15) |
+| 16 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-16) |
+| 17 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-17) |
+| 18 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-18) |
+| 19 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
+| 20 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-20) |
+| 21 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-21) |
+| 22 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-22) |
+| 23 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-23) |
+| 24 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-24) |
+| 25 | Visão, Requisitos e Arquitetura — Síntese | `planos de texte/17-visao-requisitos-arquitetura.md` | [abrir](#doc-25) |
+| 26 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-26) |
+| 27 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-27) |
+| 28 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-28) |
+| 29 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-29) |
 
 ### [Parte III — Documentos por serviço](#parte-3)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 34 | Documento de Visão e Requisitos — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-34) |
-| 35 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-35) |
-| 36 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-36) |
-| 37 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-37) |
-| 38 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-38) |
-| 39 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-39) |
-| 40 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-40) |
-| 41 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-41) |
-| 42 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-42) |
-| 43 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-43) |
-| 44 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-44) |
-| 45 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-45) |
-| 46 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-46) |
-| 47 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-47) |
+| 30 | Documento de Visão e Requisitos — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-30) |
+| 31 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-31) |
+| 32 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-32) |
+| 33 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-33) |
+| 34 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-34) |
+| 35 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-35) |
+| 36 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-36) |
+| 37 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-37) |
+| 38 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-38) |
+| 39 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-39) |
+| 40 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-40) |
+| 41 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-41) |
+| 42 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-42) |
+| 43 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-43) |
 
 ### [Parte IV — Evidências, dados e índices de diagramas](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 48 | Índice de Evidências | `testes/README.md` | [abrir](#doc-48) |
-| 49 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-49) |
-| 50 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-50) |
-| 51 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-51) |
-| 52 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-52) |
-| 53 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-53) |
-| 54 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-54) |
+| 44 | Índice de Evidências | `testes/README.md` | [abrir](#doc-44) |
+| 45 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-45) |
+| 46 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-46) |
+| 47 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-47) |
+| 48 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-48) |
+| 49 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-49) |
+| 50 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-50) |
 
 ### [Parte V — Diagramas (fontes Mermaid)](#parte-5)
 
@@ -158,310 +154,7 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 
 <a id="doc-1"></a>
 
-## 1. Documentos Consolidados — Projeto Raiji
-
-**Arquivo:** `00-LEIA-ME.md`
-
----
-
-**Pasta única com toda a documentação do projeto** (cópia fiel dos originais).
-**Consolidado em:** 30/11/2026
-**Total:** 384 arquivos (383 copiados + este índice) · ~48 MB
-
-> Os arquivos originais **permanecem intactos** em `Documentos/`, `projetos/`,
-> `AVXAE-CORE-MONOLITH/`, `FRONT-PWA/` e `MESSAGE-SERVICE/`.
-> A cópia preserva a estrutura interna de cada pasta para não quebrar links
-> relativos (HTMLs que carregam `mermaid.min.js` e `.mmd`, READMEs que apontam
-> para diagramas etc.).
-> Foram excluídas apenas dependências e artefatos de build:
-> `node_modules`, `.venv`, `.git`, `.next`, `target`, `coverage`, `__pycache__`, `*.pyc`.
-
----
-
-#### 1. Estrutura
-
-```
-Documentos-Consolidados/
-├── 00-LEIA-ME.md                ← este índice
-├── 01-Documentos/               ← Documentos/ (qualidade, evidências, C4, sequência, ER)
-├── 02-Projetos/                 ← projetos/ (C4 em .drawio, casos de uso, análise geral)
-└── 03-Repositorios/             ← documentação interna de cada repositório
-    ├── AVXAE-CORE-MONOLITH/
-    ├── FRONT-PWA/
-    └── MESSAGE-SERVICE/
-```
-
-| Pasta | Arquivos | Conteúdo |
-|---|---:|---|
-| `01-Documentos/` | 286 | 21 docs de qualidade, evidências de testes, C4 (.drawio), C4 Mermaid (HTML interativo), 31 diagramas de sequência, modelo de dados ER |
-| `02-Projetos/` | 82 | Modelo C4 completo (29 `.drawio`), 42 casos de uso (PlantUML/SVG/PNG), análise geral do sistema |
-| `03-Repositorios/` | 15 | READMEs, API, arquitetura, deploy, observabilidade, testes de carga e guias de agentes de cada repo |
-
----
-
-#### 2. O que há em cada seção
-
-##### 2.1 `01-Documentos/`
-
-| Caminho | Conteúdo |
-|---|---|
-| `README.md` | Porta de entrada da documentação, números principais e reprodução rápida |
-| `RESUMO-GERAL-DOCUMENTOS.md` | **Resumo de todos os documentos** (mapa, números-chave, riscos e conclusão) |
-| `RELATORIO-TESTES.md` | Relatório técnico da 1ª rodada de qualidade |
-| `qualidade/` | **21 documentos**: plano de teste, casos, cobertura, E2E, mensageria/resiliência, carga, mutação, regressão, incidentes, resumos, CI/CD, custos/riscos, RACI, avaliação técnica, visão/requisitos, técnicas por nível, comparativo 1×N, gargalos Grafana, governança/Git Flow/Kanban |
-| `evidencias/` | Logs e relatórios reais: cobertura (JSON/log), mutação (HTML/JSON), E2E (HTML/XML/JSON), Java IT, mensageria/DLQ, regressão, carga/escalabilidade, workflows de CI |
-| `Modelo-C4/` | **Versão mais recente (30/11, 00:56)** do modelo C4: 38 `.drawio` + análise do sistema + fontes Mermaid |
-| `Modelo-C4-Mermaid/` | Versão navegável em HTML (abre no navegador, sem instalar nada): `index.html`, `todos.html`, `C4-Por-Nivel.html` e páginas por nível |
-| `Diagramas-Sequencia/` | 31 sequências `.mmd` + `Sequencias-Projeto-Completo.html` + cobertura |
-| `Modelo-Dados/` | ER PostgreSQL (caronas/dinheiro, empresas/entregas), MongoDB/Keycloak/S3 e `Modelo-ER-Completo.html` |
-
-##### 2.2 `02-Projetos/`
-
-| Caminho | Conteúdo |
-|---|---|
-| `README.md` | Visão do modelo C4, níveis, como abrir no draw.io |
-| `00-analise-geral.md` | Análise geral: repositórios, serviços, integrações, dados, decisões e riscos |
-| `01-contexto/` … `06-implantacao/` | 29 diagramas `.drawio` (contexto, containers, componentes, código, dinâmicas, implantação) |
-| `07-casos-de-uso/` | Diagrama único com **42 casos de uso** (`.puml/.svg/.png`) + 6 diagramas por módulo em `detalhados/` |
-
-> **Atenção — duas gerações de C4:** `02-Projetos/` é a geração anterior (30/11, 00:08);
-> `01-Documentos/Modelo-C4/` é a mais recente (30/11, 00:56) e tem mais diagramas.
-> Ambas foram preservadas para não perder histórico.
-
-##### 2.3 `03-Repositorios/`
-
-| Repositório | Arquivos |
-|---|---|
-| `AVXAE-CORE-MONOLITH/` | `README.md`, `docs/API.md`, `docs/ARQUITETURA.md`, `docs/DEPLOY.md`, `observability/README.md`, `observability/RELATORIO-ESCALABILIDADE.md` |
-| `FRONT-PWA/` | `README.md`, `AGENTS.md`, `CLAUDE.md`, `ai/claude.md`, `tree.txt`, `load-tests/README.md`, `load-tests/SCALE.md` |
-| `MESSAGE-SERVICE/` | `load-tests/README.md`, `load-tests/SCALE.md` (o repositório não possui README próprio) |
-
----
-
-#### 3. Por onde começar
-
-1. **Banca / visão executiva:** `01-Documentos/qualidade/11-resumo-executivo.md`
-2. **Apresentação/demo:** `01-Documentos/qualidade/15-resultados-parciais-licoes-demo.md`
-3. **Arquitetura navegável (abrir no navegador):** `01-Documentos/Modelo-C4-Mermaid/index.html`
-4. **Diagramas editáveis:** `01-Documentos/Modelo-C4/**/*.drawio` (draw.io) e `02-Projetos/07-casos-de-uso/`
-5. **Qualidade e evidências:** `01-Documentos/qualidade/` + `01-Documentos/evidencias/`
-6. **Diagnóstico técnico:** `01-Documentos/qualidade/16-avaliacao-tecnica-do-projeto.md`
-
----
-
-#### 4. Números principais do projeto
-
-| Indicador | Resultado |
-|---|---:|
-| Execuções automatizadas | 893 |
-| Taxa de sucesso | 98,32% (877/892, 1 ignorado) |
-| Cobertura de linhas (front / chat) | 98,5% / 89,9% |
-| Mutação (front / chat) | 79,4% / 86,8% |
-| E2E (desktop + mobile) | 26/26 |
-| Regressão (quebra proposital) | 5/134 = 3,73% |
-| Carga 1×N (moderada) | 321 → 632 → 1.225 req/s |
-
----
-
-#### 5. Inventário por tipo de arquivo
-
-| Tipo | Qtd. | Uso |
-|---|---:|---|
-| `.mmd` | 130 | Fontes Mermaid (C4 + sequências + dados) |
-| `.drawio` | 67 | Diagramas editáveis no draw.io |
-| `.md` | 62 | Relatórios, READMEs, planos e análises |
-| `.html` | 52 | Visualizações navegáveis e relatórios de evidência |
-| `.svg` / `.png` | 8 / 8 | Casos de uso renderizados |
-| `.puml` | 8 | Fontes PlantUML dos casos de uso |
-| `.log` / `.json` / `.xml` | 9 / 6 / 1 | Evidências de execução (testes, mutação, E2E) |
-| `.yml` | 5 | Workflows de CI copiados como evidência |
-| `.py` | 13 | Geradores das fontes Mermaid/ER (em `_fontes/`) |
-| `.js` | 8 | `mermaid.min.js` (biblioteca offline dos HTMLs) |
-| `.txt` | 1 | `FRONT-PWA/tree.txt` (árvore do front) |
-
----
-
-#### 6. Observações da análise
-
-- **Duplicação intencional:** `mermaid.min.js` é repetido em cada subpasta HTML
-  (~3,5 MB cada) para que as páginas funcionem offline/portáteis. Isso explica a
-  maior parte dos ~48 MB.
-- **Links relativos preservados:** os HTMLs continuam funcionando ao abrir
-  diretamente no navegador a partir desta pasta.
-- **Nada foi removido nem movido:** esta pasta é somente uma consolidação por cópia;
-  os repositórios e suas documentações originais seguem inalterados.
-
----
-
-<a id="doc-2"></a>
-
-## 2. Documentos
-
-**Arquivo:** `README.md`
-
----
-
-
-
----
-
-<a id="doc-3"></a>
-
-## 3. Documentos por serviço — entrega final
-
-**Arquivo:** `Documentos-Servicos/README.md`
-
----
-
-**Data da geração:** 30/11/2026
-**Projeto:** Raiji — plataforma de caronas e entregas
-**Serviços:** `AVXAE-CORE-MONOLITH`, `FRONT-PWA`, `MESSAGE-SERVICE`
-
-Esta pasta reúne os documentos que faltavam para a **2ª entrega** do Projeto
-Integrador, gerados a partir da execução real do sistema na máquina local
-(homologação local) e das evidências coletadas em 30/11/2026.
-
-#### Estrutura
-
-```
-Documentos-Servicos/
-├── ANALISE-DOCUMENTOS-ANEXADOS.md
-├── CHECKLIST-ENTREGA-FINAL.md
-├── DEPLOY-TRES-SERVICOS.md
-├── DIARIO-DE-BORDO.md
-├── PLANO-DE-GERENCIAMENTO-DE-PROJETO.md
-├── AVXAE-CORE-MONOLITH/
-│   ├── VISAO-E-REQUISITOS.md
-│   ├── QUALIDADE-E-COBERTURA.md
-│   ├── ANALISE-ESTATICA.md
-│   ├── PIPELINE-CICD.md
-│   ├── DEPLOY-E-DEMONSTRACAO.md
-│   └── KANBAN-E-CODE-REVIEW.md
-├── FRONT-PWA/
-│   ├── QUALIDADE-E-COBERTURA.md
-│   ├── E2E-SISTEMA.md
-│   ├── ANALISE-ESTATICA.md
-│   └── PIPELINE-CICD.md
-├── MESSAGE-SERVICE/
-│   ├── QUALIDADE-E-COBERTURA.md
-│   ├── MENSAGERIA-E-RESILIENCIA.md
-│   ├── ANALISE-ESTATICA.md
-│   └── PIPELINE-CICD.md
-└── _evidencias/          logs, resultados e JSONs usados nos relatórios
-```
-
-#### Resultados desta rodada
-
-| Verificação | Resultado |
-|---|---|
-| Stack local (monólito + Keycloak + Kong + RabbitMQ + RustFS + chat + front) | No ar |
-| Smoke test (health, realm, token, `/api/me`) | **4/4 PASS** |
-| Front — Vitest | **238/238**, cobertura de linhas **98,50%** |
-| Chat — Vitest | **134/134**, cobertura de linhas **89,88%** |
-| Monólito — unitários | **340 executados / 339 passam / 1 falha conhecida** (`DeliveryServiceTest`) |
-| Front — E2E Playwright | **26/26**, desktop + mobile, 36,1 s |
-| Front — lint | **0 erros**, 25 avisos |
-| Chat — typecheck | **0 erros** |
-| Monólito — PMD 7.3 | **10 violações** (6 em `raiji-rides`, 4 em `raiji-deliveries`) |
-| Front — build de produção | **Sucesso** |
-| GitHub Actions (remoto) | Últimas execuções: **failure** (ver cada `PIPELINE-CICD.md`) |
-
-> **Transparência:** a execução foi feita em ambiente local/homologação. Não
-> houve deploy nem demonstração na URL de produção da AWS. Os documentos
-> registram essa limitação em vez de declarar produção não comprovada.
-
-#### Evidências
-
-Os arquivos brutos usados nos relatórios estão em [`_evidencias/`](_evidencias/):
-
-- `front-coverage.log`, `chat-coverage.log`, `monolith-test.log`;
-- `front-lint.log`, `chat-tsc.log`, `monolith-pmd.log`, `front-build.log`;
-- `e2e.log`, `e2e-results.json`, `e2e-results.xml`;
-- `smoke-test.log`, `docker-ps.txt`, `docker-compose-ps.txt`;
-- `gh-runs-*.json` e `gh-prs-*.json` (GitHub Actions e Pull Requests);
-- `pmd-rides.xml`, `pmd-deliveries.xml`.
-
----
-
-<a id="doc-4"></a>
-
-## 4. Análise dos documentos anexados
-
-**Arquivo:** `Documentos-Servicos/ANALISE-DOCUMENTOS-ANEXADOS.md`
-
----
-
-**Data:** 30/11/2026
-**Objetivo:** verificar, para cada PDF/imagem enviado, se já existe um documento
-equivalente no repositório atual. Quando existe, nada foi recriado. Quando não
-existe, foi gerada uma versão alinhada ao código atual.
-
----
-
-#### 1. Resultado da verificação
-
-| Documento anexado | Equivalente atual | Existe? | Ação |
-|---|---|---|---|
-| `Documento de Visão e Especificação do Sistema RajiMobi.pdf` | `planos de texte/17-visao-requisitos-arquitetura.md` e `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | **Sim** | **Nada foi recriado** |
-| `Plano de Gerenciamento de Projeto.pdf` | — | **Não** | **Criado** `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` |
-| `raiji-casos-de-uso-completo(2).pdf` | `projetos/07-casos-de-uso/` (42 casos) | **Sim** | **Nada foi recriado** |
-| `raiji-der-slide.pdf` | `Entidade relacionamento/` e `Documentos/Modelo-Dados/` | **Sim** | **Nada foi recriado** |
-| `Raiji_Plano_de_Testes.pdf` | `planos de texte/01-plano-de-teste.md` | **Sim** | **Nada foi recriado** |
-| `Untitled - Untitled.pdf` (Diário de Bordo) | — | **Não** | **Criado** `DIARIO-DE-BORDO.md` |
-| Imagem `raiji-containers(4).png` (C4 containers) | `Documentos/Modelo-C4/`, `Modelo-C4-Mermaid/` e `Diagramas-C4-Completos/` | **Sim** | **Nada foi recriado** |
-| Imagem `raiji-relacional-2.png` (DER) | `Entidade relacionamento/` | **Sim** | **Nada foi recriado** |
-
----
-
-#### 2. Por que os documentos existentes não foram recriados
-
-Os PDFs anexados são de uma **versão anterior/planejada** do projeto e não
-descrevem o código atual:
-
-| Tema | PDF antigo | Projeto atual |
-|---|---|---|
-| Mensageria | Kafka / Redis | **RabbitMQ** (sem Kafka/Redis) |
-| Chat | Node.js + Socket.IO + Redis | **Bun + Fastify + MongoDB** |
-| Armazenamento | MinIO | **RustFS/S3** |
-| Testes | Jest, K6, PIT | **Vitest, Playwright, Locust, StrykerJS** |
-| Modelo de dados | 8 entidades conceituais (`usuario`, `motorista`, `item`, `espaco_carga`, `mensagem` etc.) | **22 tabelas PostgreSQL + 6 coleções MongoDB** |
-| Funcionalidades | PIN de embarque, linhas recorrentes, POD, rastreio público, desvio de rota, filtros com IA | **não implementadas** no código atual |
-| Nome | RajiMobi | **Raiji** |
-
-Recriar os PDFs antigos “como estão” faria a documentação divergir do código.
-Os documentos atuais já refletem o projeto recente e foram mantidos.
-
----
-
-#### 3. Documentos criados
-
-##### `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md`
-
-Não havia um plano de gerenciamento integrado. O documento cobre:
-
-- identificação, problema, objetivo e valor;
-- escopo dentro/fora do MVP atual;
-- partes interessadas;
-- abordagem e ciclo de vida;
-- cronograma e marcos reais;
-- papéis e RACI (resumo);
-- riscos atuais;
-- qualidade e testes;
-- comunicação, mudanças e indicadores;
-- situação atual e checklist de encerramento.
-
-##### `DIARIO-DE-BORDO.md`
-
-Não havia um diário de bordo/registro de decisões. O documento reconstrói a
-linha do tempo e registra as decisões **realmente adotadas**, incluindo as
-mudanças em relação ao plano original (RabbitMQ em vez de Kafka, MongoDB em vez
-de Redis, RustFS em vez de MinIO etc.).
-
----
-
-<a id="doc-5"></a>
-
-## 5. Plano de Gerenciamento de Projeto — Raiji
+## 1. Plano de Gerenciamento de Projeto — Raiji
 
 **Arquivo:** `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md`
 
@@ -681,9 +374,9 @@ as ressalvas registradas no `CHECKLIST-ENTREGA-FINAL.md`.
 
 ---
 
-<a id="doc-6"></a>
+<a id="doc-2"></a>
 
-## 6. Diário de Bordo e Registro de Decisões — Raiji
+## 2. Diário de Bordo e Registro de Decisões — Raiji
 
 **Arquivo:** `Documentos-Servicos/DIARIO-DE-BORDO.md`
 
@@ -821,9 +514,9 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ---
 
-<a id="doc-7"></a>
+<a id="doc-3"></a>
 
-## 7. Checklist da 2ª entrega — o que está pronto e o que falta
+## 3. Checklist da 2ª entrega — o que está pronto e o que falta
 
 **Arquivo:** `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md`
 
@@ -899,9 +592,9 @@ smoke e deploy local dos três serviços.
 
 ---
 
-<a id="doc-8"></a>
+<a id="doc-4"></a>
 
-## 8. Deploy dos três serviços — execução local
+## 4. Deploy dos três serviços — execução local
 
 **Arquivo:** `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md`
 
@@ -980,9 +673,9 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 
 ---
 
-<a id="doc-9"></a>
+<a id="doc-5"></a>
 
-## 9. Índice dos Documentos da Entrega — Raiji
+## 5. Índice dos Documentos da Entrega — Raiji
 
 **Arquivo:** `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md`
 
@@ -1050,9 +743,9 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 
 ---
 
-<a id="doc-10"></a>
+<a id="doc-6"></a>
 
-## 10. Resumo Geral dos Documentos do Projeto — Raiji
+## 6. Resumo Geral dos Documentos do Projeto — Raiji
 
 **Arquivo:** `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md`
 
@@ -1180,9 +873,9 @@ O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resi
 
 ---
 
-<a id="doc-11"></a>
+<a id="doc-7"></a>
 
-## 11. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+## 7. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
 
 **Arquivo:** `Documentos-Entrega/RELATORIO-TESTES.md`
 
@@ -1603,9 +1296,9 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 # Parte II — Planejamento, qualidade e testes
 
-<a id="doc-12"></a>
+<a id="doc-8"></a>
 
-## 12. Qualidade de Software — Projeto Integrador Raiji
+## 8. Qualidade de Software — Projeto Integrador Raiji
 
 **Arquivo:** `planos de texte/README.md`
 
@@ -1725,9 +1418,9 @@ cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
 
 ---
 
-<a id="doc-13"></a>
+<a id="doc-9"></a>
 
-## 13. Plano de Teste — Raiji
+## 9. Plano de Teste — Raiji
 
 **Arquivo:** `planos de texte/01-plano-de-teste.md`
 
@@ -2097,9 +1790,9 @@ O teste é considerado concluído quando:
 
 ---
 
-<a id="doc-14"></a>
+<a id="doc-10"></a>
 
-## 14. Casos de Teste — Raiji
+## 10. Casos de Teste — Raiji
 
 **Arquivo:** `planos de texte/02-casos-de-teste.md`
 
@@ -2342,9 +2035,9 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 
 ---
 
-<a id="doc-15"></a>
+<a id="doc-11"></a>
 
-## 15. Relatório de Cobertura de Código — Raiji
+## 11. Relatório de Cobertura de Código — Raiji
 
 **Arquivo:** `planos de texte/03-relatorio-cobertura.md`
 
@@ -2553,9 +2246,9 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 
 ---
 
-<a id="doc-16"></a>
+<a id="doc-12"></a>
 
-## 16. Relatório de Testes de Sistema / E2E — Raiji
+## 12. Relatório de Testes de Sistema / E2E — Raiji
 
 **Arquivo:** `planos de texte/04-relatorio-e2e.md`
 
@@ -2740,9 +2433,9 @@ A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login
 
 ---
 
-<a id="doc-17"></a>
+<a id="doc-13"></a>
 
-## 17. Relatório de Mensageria e Resiliência — Raiji
+## 13. Relatório de Mensageria e Resiliência — Raiji
 
 **Arquivo:** `planos de texte/05-relatorio-mensageria-resiliencia.md`
 
@@ -3005,9 +2698,9 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 
 ---
 
-<a id="doc-18"></a>
+<a id="doc-14"></a>
 
-## 18. Relatório de Carga, Escalabilidade e Gargalos — Raiji
+## 14. Relatório de Carga, Escalabilidade e Gargalos — Raiji
 
 **Arquivo:** `planos de texte/06-relatorio-carga-escalabilidade.md`
 
@@ -3173,9 +2866,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-19"></a>
+<a id="doc-15"></a>
 
-## 19. Relatório de Teste de Mutação — Raiji
+## 15. Relatório de Teste de Mutação — Raiji
 
 **Arquivo:** `planos de texte/07-relatorio-mutacao.md`
 
@@ -3331,9 +3024,9 @@ npx stryker run
 
 ---
 
-<a id="doc-20"></a>
+<a id="doc-16"></a>
 
-## 20. Relatório de Regressão e Análise de Falhas — Raiji
+## 16. Relatório de Regressão e Análise de Falhas — Raiji
 
 **Arquivo:** `planos de texte/08-relatorio-regressao.md`
 
@@ -3491,9 +3184,9 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 
 ---
 
-<a id="doc-21"></a>
+<a id="doc-17"></a>
 
-## 21. Relatório de Incidentes — Raiji
+## 17. Relatório de Incidentes — Raiji
 
 **Arquivo:** `planos de texte/09-relatorio-incidentes.md`
 
@@ -3749,9 +3442,9 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-<a id="doc-22"></a>
+<a id="doc-18"></a>
 
-## 22. Relatório Resumo de Teste (Test Summary Report) — Raiji
+## 18. Relatório Resumo de Teste (Test Summary Report) — Raiji
 
 **Arquivo:** `planos de texte/10-resumo-de-teste.md`
 
@@ -3900,9 +3593,9 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ---
 
-<a id="doc-23"></a>
+<a id="doc-19"></a>
 
-## 23. Resumo Executivo — Qualidade do Produto Raiji
+## 19. Resumo Executivo — Qualidade do Produto Raiji
 
 **Arquivo:** `planos de texte/11-resumo-executivo.md`
 
@@ -3999,9 +3692,9 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-<a id="doc-24"></a>
+<a id="doc-20"></a>
 
-## 24. Pipeline de CI/CD — Raiji
+## 20. Pipeline de CI/CD — Raiji
 
 **Arquivo:** `planos de texte/12-cicd.md`
 
@@ -4231,9 +3924,9 @@ Adicionado nesta entrega:
 
 ---
 
-<a id="doc-25"></a>
+<a id="doc-21"></a>
 
-## 25. Estimativa de Custos e Análise de Riscos — Raiji
+## 21. Estimativa de Custos e Análise de Riscos — Raiji
 
 **Arquivo:** `planos de texte/13-custos-e-riscos.md`
 
@@ -4407,9 +4100,9 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 ---
 
-<a id="doc-26"></a>
+<a id="doc-22"></a>
 
-## 26. Matriz RACI por Etapa — Projeto Raiji
+## 22. Matriz RACI por Etapa — Projeto Raiji
 
 **Arquivo:** `planos de texte/14-matriz-raci-por-etapa.md`
 
@@ -4671,9 +4364,9 @@ A matriz mostra uma equipe **funcionalmente distribuída por domínio** — Pabl
 
 ---
 
-<a id="doc-27"></a>
+<a id="doc-23"></a>
 
-## 27. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+## 23. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
 **Arquivo:** `planos de texte/15-resultados-parciais-licoes-demo.md`
 
@@ -4818,9 +4511,9 @@ A entrega evoluiu de **planejamento documental** para **execução medida**: 893
 
 ---
 
-<a id="doc-28"></a>
+<a id="doc-24"></a>
 
-## 28. Avaliação Técnica do Projeto — Raiji
+## 24. Avaliação Técnica do Projeto — Raiji
 
 **Arquivo:** `planos de texte/16-avaliacao-tecnica-do-projeto.md`
 
@@ -4968,9 +4661,9 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 ---
 
-<a id="doc-29"></a>
+<a id="doc-25"></a>
 
-## 29. Visão, Requisitos e Arquitetura — Síntese
+## 25. Visão, Requisitos e Arquitetura — Síntese
 
 **Arquivo:** `planos de texte/17-visao-requisitos-arquitetura.md`
 
@@ -5140,9 +4833,9 @@ A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
 
 ---
 
-<a id="doc-30"></a>
+<a id="doc-26"></a>
 
-## 30. Técnicas de Teste por Nível — Raiji
+## 26. Técnicas de Teste por Nível — Raiji
 
 **Arquivo:** `planos de texte/18-tecnicas-de-teste-por-nivel.md`
 
@@ -5281,9 +4974,9 @@ A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
 
 ---
 
-<a id="doc-31"></a>
+<a id="doc-27"></a>
 
-## 31. Comparativo de Escalabilidade 1 × N — Raiji
+## 27. Comparativo de Escalabilidade 1 × N — Raiji
 
 **Arquivo:** `planos de texte/19-comparativo-1xN.md`
 
@@ -5390,9 +5083,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-32"></a>
+<a id="doc-28"></a>
 
-## 32. Análise de Gargalos com Grafana — Raiji
+## 28. Análise de Gargalos com Grafana — Raiji
 
 **Arquivo:** `planos de texte/20-analise-gargalos-grafana.md`
 
@@ -5483,9 +5176,9 @@ Acesso local: `http://localhost:3300` (admin/admin).
 
 ---
 
-<a id="doc-33"></a>
+<a id="doc-29"></a>
 
-## 33. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
+## 29. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
 
 **Arquivo:** `planos de texte/21-governanca-gitflow-kanban.md`
 
@@ -5625,9 +5318,9 @@ git log --merges --oneline | head -30
 
 # Parte III — Documentos por serviço
 
-<a id="doc-34"></a>
+<a id="doc-30"></a>
 
-## 34. Documento de Visão e Requisitos — Raiji
+## 30. Documento de Visão e Requisitos — Raiji
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md`
 
@@ -5777,9 +5470,9 @@ O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
 
 ---
 
-<a id="doc-35"></a>
+<a id="doc-31"></a>
 
-## 35. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
+## 31. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md`
 
@@ -5878,9 +5571,9 @@ JaCoCo.
 
 ---
 
-<a id="doc-36"></a>
+<a id="doc-32"></a>
 
-## 36. Análise Estática — AVXAE-CORE-MONOLITH
+## 32. Análise Estática — AVXAE-CORE-MONOLITH
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md`
 
@@ -5961,9 +5654,9 @@ de falha; ele apenas gera o relatório).
 
 ---
 
-<a id="doc-37"></a>
+<a id="doc-33"></a>
 
-## 37. Pipeline CI/CD — AVXAE-CORE-MONOLITH
+## 33. Pipeline CI/CD — AVXAE-CORE-MONOLITH
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md`
 
@@ -6047,9 +5740,9 @@ Consulta feita com `gh run list` em 30/11/2026:
 
 ---
 
-<a id="doc-38"></a>
+<a id="doc-34"></a>
 
-## 38. Deploy e Demonstração — AVXAE-CORE-MONOLITH
+## 34. Deploy e Demonstração — AVXAE-CORE-MONOLITH
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md`
 
@@ -6155,9 +5848,9 @@ E2E_BASE_URL=https://<host> npx playwright test
 
 ---
 
-<a id="doc-39"></a>
+<a id="doc-35"></a>
 
-## 39. Kanban e Code Review — Raiji
+## 35. Kanban e Code Review — Raiji
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md`
 
@@ -6274,9 +5967,9 @@ Nenhum PR retornado pela API (`gh pr list` vazio).
 
 ---
 
-<a id="doc-40"></a>
+<a id="doc-36"></a>
 
-## 40. Qualidade e Cobertura — FRONT-PWA
+## 36. Qualidade e Cobertura — FRONT-PWA
 
 **Arquivo:** `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md`
 
@@ -6356,9 +6049,9 @@ nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
 
 ---
 
-<a id="doc-41"></a>
+<a id="doc-37"></a>
 
-## 41. Teste de Sistema / E2E — FRONT-PWA
+## 37. Teste de Sistema / E2E — FRONT-PWA
 
 **Arquivo:** `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md`
 
@@ -6447,9 +6140,9 @@ E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
 
 ---
 
-<a id="doc-42"></a>
+<a id="doc-38"></a>
 
-## 42. Análise Estática — FRONT-PWA
+## 38. Análise Estática — FRONT-PWA
 
 **Arquivo:** `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md`
 
@@ -6510,9 +6203,9 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 
 ---
 
-<a id="doc-43"></a>
+<a id="doc-39"></a>
 
-## 43. Pipeline CI/CD — FRONT-PWA
+## 39. Pipeline CI/CD — FRONT-PWA
 
 **Arquivo:** `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md`
 
@@ -6578,9 +6271,9 @@ não foi enviada ao remoto nesta rodada.
 
 ---
 
-<a id="doc-44"></a>
+<a id="doc-40"></a>
 
-## 44. Qualidade e Cobertura — MESSAGE-SERVICE
+## 40. Qualidade e Cobertura — MESSAGE-SERVICE
 
 **Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md`
 
@@ -6680,9 +6373,9 @@ Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
 
 ---
 
-<a id="doc-45"></a>
+<a id="doc-41"></a>
 
-## 45. Mensageria e Resiliência — MESSAGE-SERVICE
+## 41. Mensageria e Resiliência — MESSAGE-SERVICE
 
 **Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md`
 
@@ -6755,9 +6448,9 @@ ponto arquitetural em aberto é o **outbox**.
 
 ---
 
-<a id="doc-46"></a>
+<a id="doc-42"></a>
 
-## 46. Análise Estática — MESSAGE-SERVICE
+## 42. Análise Estática — MESSAGE-SERVICE
 
 **Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md`
 
@@ -6812,9 +6505,9 @@ O projeto **não possui ESLint configurado**; a análise estática disponível �
 
 ---
 
-<a id="doc-47"></a>
+<a id="doc-43"></a>
 
-## 47. Pipeline CI/CD — MESSAGE-SERVICE
+## 43. Pipeline CI/CD — MESSAGE-SERVICE
 
 **Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md`
 
@@ -6882,9 +6575,9 @@ não foi enviada ao remoto nesta rodada.
 
 # Parte IV — Evidências, dados e índices de diagramas
 
-<a id="doc-48"></a>
+<a id="doc-44"></a>
 
-## 48. Índice de Evidências
+## 44. Índice de Evidências
 
 **Arquivo:** `testes/README.md`
 
@@ -6936,9 +6629,9 @@ cd ../FRONT-PWA && npx stryker run
 
 ---
 
-<a id="doc-49"></a>
+<a id="doc-45"></a>
 
-## 49. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
+## 45. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
 
 **Arquivo:** `testes/carga/RELATORIO-ESCALABILIDADE.md`
 
@@ -7056,9 +6749,9 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ---
 
-<a id="doc-50"></a>
+<a id="doc-46"></a>
 
-## 50. Escalabilidade (1×N) — MESSAGE-SERVICE
+## 46. Escalabilidade (1×N) — MESSAGE-SERVICE
 
 **Arquivo:** `testes/carga/SCALE-chat.md`
 
@@ -7095,9 +6788,9 @@ Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELA
 
 ---
 
-<a id="doc-51"></a>
+<a id="doc-47"></a>
 
-## 51. Evidência — DLQ, retenção e reprocessamento
+## 47. Evidência — DLQ, retenção e reprocessamento
 
 **Arquivo:** `testes/mensageria/dlq-e-retencao.md`
 
@@ -7208,9 +6901,9 @@ chat.user-events.dlq  0      ← DLQ zerada
 
 ---
 
-<a id="doc-52"></a>
+<a id="doc-48"></a>
 
-## 52. Modelo de dados — ER completo
+## 48. Modelo de dados — ER completo
 
 **Arquivo:** `Entidade relacionamento/README.md`
 
@@ -7278,9 +6971,9 @@ python3 Documentos/Modelo-Dados/_fontes/gerar.py
 
 ---
 
-<a id="doc-53"></a>
+<a id="doc-49"></a>
 
-## 53. Diagramas C4 completos (Mermaid JS)
+## 49. Diagramas C4 completos (Mermaid JS)
 
 **Arquivo:** `Diagramas-C4-Completos/README.md`
 
@@ -7345,9 +7038,9 @@ não foram alterados.
 
 ---
 
-<a id="doc-54"></a>
+<a id="doc-50"></a>
 
-## 54. Diagramas de sequência (Mermaid JS)
+## 50. Diagramas de sequência (Mermaid JS)
 
 **Arquivo:** `Diagramas-Sequencia-Mermaid/README.md`
 
