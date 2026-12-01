@@ -1415,228 +1415,7 @@ e mais confiança entre as partes.</p>
 <p><strong>Ferramentas:</strong> GitHub, GitHub Actions, GitHub Projects (Kanban), Docker
 Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.</p>
 <hr />
-<h4>5. Cronograma e marcos</h4>
-<table>
-<thead>
-<tr>
-<th>Fase</th>
-<th>Período</th>
-<th>Entrega</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Planejamento e arquitetura</td>
-<td>01/09–30/09</td>
-<td>Visão, requisitos, C4, casos de uso, plano de teste</td>
-</tr>
-<tr>
-<td>Desenvolvimento — front</td>
-<td>05/10–23/11</td>
-<td>PWA, BFF, login, caronas, entregas, chat</td>
-</tr>
-<tr>
-<td>Desenvolvimento — monólito</td>
-<td>11/10–23/11</td>
-<td>Users, rides, deliveries, pagamentos, repasses</td>
-</tr>
-<tr>
-<td>Desenvolvimento — chat</td>
-<td>06/11–22/11</td>
-<td>Conversas, grupos, anexos, eventos</td>
-</tr>
-<tr>
-<td>Qualidade</td>
-<td>24–30/11</td>
-<td>Cobertura, E2E, mutação, regressão, carga, DLQ</td>
-</tr>
-<tr>
-<td>Entrega final</td>
-<td>29–30/11</td>
-<td>Documentação, evidências e demonstração</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Marcos de controle:</strong></p>
-<ul>
-<li><strong>M1 — 29–30/09:</strong> 1ª entrega (planejamento/arquitetura).</li>
-<li><strong>M2 — 23/11:</strong> integração dos três serviços.</li>
-<li><strong>M3 — 27/11:</strong> suítes de qualidade executadas.</li>
-<li><strong>M4 — 30/11:</strong> entrega final e demonstração local.</li>
-</ul>
-<hr />
-<h4>6. Papéis e RACI (resumo)</h4>
-<table>
-<thead>
-<tr>
-<th>Integrante</th>
-<th>Foco técnico</th>
-<th>Domínio de gerência</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Alan David</td>
-<td>Entregas, fretes, usuários/veículos, reservas</td>
-<td>Cronograma e indicadores</td>
-</tr>
-<tr>
-<td>Pablo Murilo</td>
-<td>Front/PWA, BFF, chat, integrações, pagamentos</td>
-<td>Comunicação e demonstrações</td>
-</tr>
-<tr>
-<td>Fabricio Guilherme</td>
-<td>Monólito (rides/users), infraestrutura, CI/CD, observabilidade</td>
-<td>Riscos, qualidade e mudanças</td>
-</tr>
-</tbody>
-</table>
-<p>A matriz completa está em <code>planos de texte/14-matriz-raci-por-etapa.md</code>.</p>
-<hr />
-<h4>7. Riscos atuais</h4>
-<table>
-<thead>
-<tr>
-<th>ID</th>
-<th>Risco</th>
-<th>Prob.</th>
-<th>Impacto</th>
-<th>Resposta</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>R1</td>
-<td>CI remoto vermelho</td>
-<td>Alta</td>
-<td>Alto</td>
-<td>Corrigir workflows/testes e publicar branch</td>
-</tr>
-<tr>
-<td>R2</td>
-<td>Deploy AWS não comprovado</td>
-<td>Alta</td>
-<td>Alto</td>
-<td>Deploy em homologação ou declarar demo local</td>
-</tr>
-<tr>
-<td>R3</td>
-<td>Sem outbox</td>
-<td>Média</td>
-<td>Alto</td>
-<td>Outbox transacional/reconciliação</td>
-</tr>
-<tr>
-<td>R4</td>
-<td>14 ITs e 1 unitário vermelhos</td>
-<td>Média</td>
-<td>Médio</td>
-<td>Corrigir fakes de CNH/Stripe e mock de save</td>
-</tr>
-<tr>
-<td>R5</td>
-<td>Sem TLS/SSH restrito</td>
-<td>Alta</td>
-<td>Alto</td>
-<td>ALB/ACM e security group restrito</td>
-</tr>
-<tr>
-<td>R6</td>
-<td>Sem backup automatizado</td>
-<td>Média</td>
-<td>Alto</td>
-<td>Snapshot + pg_dump/mongodump</td>
-</tr>
-<tr>
-<td>R7</td>
-<td>Front/chat fora do compose de deploy</td>
-<td>Alta</td>
-<td>Médio</td>
-<td>Compose completo</td>
-</tr>
-<tr>
-<td>R8</td>
-<td>Kanban/code review sem evidência exportada</td>
-<td>Média</td>
-<td>Médio</td>
-<td>Exportar board e registrar revisões</td>
-</tr>
-<tr>
-<td>R9</td>
-<td>Mutação do front 79,44%</td>
-<td>Baixa</td>
-<td>Baixo</td>
-<td>Casos de valor-limite</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>8. Qualidade e testes</h4>
-<table>
-<thead>
-<tr>
-<th>Camada</th>
-<th>Ferramenta</th>
-<th>Resultado atual</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Front unit/UI</td>
-<td>Vitest</td>
-<td>238/238, 98,50% linhas</td>
-</tr>
-<tr>
-<td>Chat unit/integração</td>
-<td>Vitest</td>
-<td>134/134, 89,88% linhas</td>
-</tr>
-<tr>
-<td>Monólito unitário</td>
-<td>JUnit/Mockito</td>
-<td>340/339 (1 falha conhecida)</td>
-</tr>
-<tr>
-<td>Monólito IT</td>
-<td>Testcontainers</td>
-<td>140/155 (14 falhas de stub)</td>
-</tr>
-<tr>
-<td>E2E</td>
-<td>Playwright</td>
-<td>26/26</td>
-</tr>
-<tr>
-<td>Carga</td>
-<td>Locust</td>
-<td>321 → 632 → 1.225 req/s</td>
-</tr>
-<tr>
-<td>Mutação</td>
-<td>StrykerJS</td>
-<td>79,44% front / 86,84% chat</td>
-</tr>
-<tr>
-<td>Regressão</td>
-<td>quebra proposital</td>
-<td>5/134 = 3,73%</td>
-</tr>
-<tr>
-<td>Mensageria</td>
-<td>RabbitMQ/DLQ</td>
-<td>retenção, DLQ e reprocesso</td>
-</tr>
-<tr>
-<td>Estática</td>
-<td>PMD/ESLint/tsc</td>
-<td>10 violações PMD; 0 erros lint/tsc</td>
-</tr>
-</tbody>
-</table>
-<p>Detalhes em <code>Documentos-Servicos/</code> e <code>planos de texte/</code>.</p>
-<hr />
-<h4>9. Comunicação</h4>
+<h4>5. Comunicação</h4>
 <table>
 <thead>
 <tr>
@@ -1669,7 +1448,7 @@ Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.</p>
 </tbody>
 </table>
 <hr />
-<h4>10. Controle de mudanças</h4>
+<h4>6. Controle de mudanças</h4>
 <ol>
 <li>Registrar a mudança como issue.</li>
 <li>Avaliar impacto em escopo, prazo, qualidade e riscos.</li>
@@ -1678,7 +1457,7 @@ Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.</p>
 <li>Comunicar na revisão seguinte.</li>
 </ol>
 <hr />
-<h4>11. Indicadores</h4>
+<h4>7. Indicadores</h4>
 <table>
 <thead>
 <tr>
@@ -1731,7 +1510,7 @@ Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.</p>
 </tbody>
 </table>
 <hr />
-<h4>12. Encerramento</h4>
+<h4>8. Encerramento</h4>
 <p><strong>Entregue:</strong> três serviços integrados, testes, observabilidade, documentação e
 evidências locais.</p>
 <p><strong>Pendências para produção:</strong> CI remoto verde, deploy AWS, E2E em produção,

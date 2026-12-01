@@ -71,74 +71,7 @@ Compose, Maven, Vitest, Playwright, Locust, StrykerJS, Prometheus/Grafana.
 
 ---
 
-## 5. Cronograma e marcos
-
-| Fase | Período | Entrega |
-|---|---|---|
-| Planejamento e arquitetura | 01/09–30/09 | Visão, requisitos, C4, casos de uso, plano de teste |
-| Desenvolvimento — front | 05/10–23/11 | PWA, BFF, login, caronas, entregas, chat |
-| Desenvolvimento — monólito | 11/10–23/11 | Users, rides, deliveries, pagamentos, repasses |
-| Desenvolvimento — chat | 06/11–22/11 | Conversas, grupos, anexos, eventos |
-| Qualidade | 24–30/11 | Cobertura, E2E, mutação, regressão, carga, DLQ |
-| Entrega final | 29–30/11 | Documentação, evidências e demonstração |
-
-**Marcos de controle:**
-
-- **M1 — 29–30/09:** 1ª entrega (planejamento/arquitetura).
-- **M2 — 23/11:** integração dos três serviços.
-- **M3 — 27/11:** suítes de qualidade executadas.
-- **M4 — 30/11:** entrega final e demonstração local.
-
----
-
-## 6. Papéis e RACI (resumo)
-
-| Integrante | Foco técnico | Domínio de gerência |
-|---|---|---|
-| Alan David | Entregas, fretes, usuários/veículos, reservas | Cronograma e indicadores |
-| Pablo Murilo | Front/PWA, BFF, chat, integrações, pagamentos | Comunicação e demonstrações |
-| Fabricio Guilherme | Monólito (rides/users), infraestrutura, CI/CD, observabilidade | Riscos, qualidade e mudanças |
-
-A matriz completa está em `planos de texte/14-matriz-raci-por-etapa.md`.
-
----
-
-## 7. Riscos atuais
-
-| ID | Risco | Prob. | Impacto | Resposta |
-|---|---|---|---|---|
-| R1 | CI remoto vermelho | Alta | Alto | Corrigir workflows/testes e publicar branch |
-| R2 | Deploy AWS não comprovado | Alta | Alto | Deploy em homologação ou declarar demo local |
-| R3 | Sem outbox | Média | Alto | Outbox transacional/reconciliação |
-| R4 | 14 ITs e 1 unitário vermelhos | Média | Médio | Corrigir fakes de CNH/Stripe e mock de save |
-| R5 | Sem TLS/SSH restrito | Alta | Alto | ALB/ACM e security group restrito |
-| R6 | Sem backup automatizado | Média | Alto | Snapshot + pg_dump/mongodump |
-| R7 | Front/chat fora do compose de deploy | Alta | Médio | Compose completo |
-| R8 | Kanban/code review sem evidência exportada | Média | Médio | Exportar board e registrar revisões |
-| R9 | Mutação do front 79,44% | Baixa | Baixo | Casos de valor-limite |
-
----
-
-## 8. Qualidade e testes
-
-| Camada | Ferramenta | Resultado atual |
-|---|---|---|
-| Front unit/UI | Vitest | 238/238, 98,50% linhas |
-| Chat unit/integração | Vitest | 134/134, 89,88% linhas |
-| Monólito unitário | JUnit/Mockito | 340/339 (1 falha conhecida) |
-| Monólito IT | Testcontainers | 140/155 (14 falhas de stub) |
-| E2E | Playwright | 26/26 |
-| Carga | Locust | 321 → 632 → 1.225 req/s |
-| Mutação | StrykerJS | 79,44% front / 86,84% chat |
-| Regressão | quebra proposital | 5/134 = 3,73% |
-| Mensageria | RabbitMQ/DLQ | retenção, DLQ e reprocesso |
-| Estática | PMD/ESLint/tsc | 10 violações PMD; 0 erros lint/tsc |
-
-Detalhes em `Documentos-Servicos/` e `planos de texte/`.
-
----
-
-## 9. Comunicação
+## 5. Comunicação
 
 | Quem | Frequência | Formato |
 |---|---|---|
@@ -149,7 +82,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-## 10. Controle de mudanças
+## 6. Controle de mudanças
 
 1. Registrar a mudança como issue.
 2. Avaliar impacto em escopo, prazo, qualidade e riscos.
@@ -159,7 +92,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-## 11. Indicadores
+## 7. Indicadores
 
 | Indicador | Meta | Situação |
 |---|---|---|
@@ -174,7 +107,7 @@ Detalhes em `Documentos-Servicos/` e `planos de texte/`.
 
 ---
 
-## 12. Encerramento
+## 8. Encerramento
 
 **Entregue:** três serviços integrados, testes, observabilidade, documentação e
 evidências locais.
