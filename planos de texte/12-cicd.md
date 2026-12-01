@@ -148,19 +148,10 @@ Adicionado nesta entrega:
 
 ---
 
-## 7. Git Flow e revisão
+## 7. Revisão e retenção
 
-| Branch | Papel |
-|---|---|
-| `main` | Produção/homologação; deploy automático |
-| `develop` | Integração; deploy automático em dev |
-| `feature/*` | Desenvolvimento por história |
-| `test/*` | Trabalho de qualidade (`test/entrega-final` integra tudo) |
-| `fix/*` | Correções |
-
-- Commits seguem convenção (`feat:`, `fix:`, `test:`, `chore:`, `docs:`).
-- Todo merge passa por **Pull Request com code review**.
-- O professor acompanha contribuição por commit e pelo board Kanban.
+As branches, a convenção de commits e o fluxo de Pull Request estão no documento
+**Entrega, Governança e Rastreabilidade — Raiji** (§3).
 
 ### 7.1 Proteção de branch (recomendada)
 
@@ -201,14 +192,14 @@ Adicionado nesta entrega:
 | Etapa do workflow | Comando | Resultado |
 |---|---|---|
 | Typecheck do chat | `bunx tsc --noEmit` | ✅ sem erros |
-| Testes do chat | `bun run coverage` | ✅ 134/134 |
-| Lint do front | `npm run lint` | ✅ 0 erros (25 avisos) |
-| Testes do front | `npm run coverage` | ✅ 238/238 |
+| Testes do chat | `bun run coverage` | ✅ todos passam |
+| Lint do front | `npm run lint` | ✅ 0 erros (avisos) |
+| Testes do front | `npm run coverage` | ✅ todos passam |
 | Build do front | `npm run build` | ✅ sucesso |
-| E2E | `npx playwright test` | ✅ 26/26 |
-| Mutação | `npx stryker run` | ✅ 79,44% / 86,84% |
-| Unitários Java | `mvn test` | ⚠️ 339/340 |
-| ITs Java | `mvn verify -Dit.test='*IT'` | ⚠️ 140/155 |
+| E2E | `npx playwright test` | ✅ todos passam |
+| Mutação | `npx stryker run` | ✅ acima do mínimo |
+| Unitários Java | `mvn test` | ⚠️ 1 falha de teste (INC-01) |
+| ITs Java | `mvn verify -Dit.test='*IT'` | ⚠️ falhas de stub (INC-02/09) |
 
 **Conclusão:** o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.
 

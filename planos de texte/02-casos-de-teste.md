@@ -6,7 +6,7 @@ Os casos abaixo foram derivados das histórias de usuário e regras de negócio 
 
 **Legenda de status:** ✅ automatizado e executado (nesta entrega ou em entrega anterior) · ⚠️ automatizado com falha conhecida · 🔜 planejado (não automatizado nesta versão)
 
-> **Escopo executado nesta entrega:** 238 testes de front, 134 do chat, 340 unitários Java, **155 ITs** (140 passam, 14 falham, 1 ignorado) e 26 E2E. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09).
+> **Escopo executado nesta entrega:** os totais por suíte estão no documento 10. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09), detalhadas no documento 09.
 
 ### Requisitos citados nos casos
 

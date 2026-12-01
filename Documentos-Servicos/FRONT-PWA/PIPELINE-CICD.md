@@ -16,17 +16,9 @@
 
 Artefatos: `front-coverage/`, `front-e2e-report/` e `front-mutation/`.
 
-## 2. Validação local executada em 30/11/2026
+## 2. Validação local
 
-| Etapa | Comando | Resultado |
-|---|---|---|
-| Lint | `npm run lint` | **0 erros**, 25 avisos |
-| Testes + cobertura | `npm run coverage` | **238/238**, 98,50% linhas |
-| Build | `npm run build` | **Sucesso**, 45 rotas |
-| E2E | `npx playwright test` | **26/26**, 36,1 s |
-| Mutação (evidência anterior) | `npx stryker run` | **79,44%** |
-
-Logs em `_evidencias/`.
+Os comandos e resultados da validação local de 30/11 estão no documento 12 (§8.1).
 
 ## 3. Situação no GitHub Actions
 
@@ -40,20 +32,7 @@ Consulta `gh run list` em 30/11/2026:
 **As duas últimas execuções remotas falharam.** A branch `test/entrega-final`
 não foi enviada ao remoto nesta rodada.
 
-## 4. Lacunas
+## 4. Lacunas e ações
 
-1. **CI remoto vermelho** — o workflow existe, mas não está verde no GitHub.
-2. **Branch local não publicada** — o workflow, o E2E e o Stryker foram
-   commitados localmente em `54d7140`, mas a branch `test/entrega-final` ainda
-   não foi enviada ao GitHub.
-3. **E2E e mutação são manuais**, não rodam em todo PR.
-4. **Sem deploy** — o front não faz parte do compose/pipeline de deploy da AWS.
-5. **Cobertura não inclui `src/app`/`src/features`** (decisão documentada).
+As lacunas e as ações dos pipelines estão consolidadas no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
 
-## 5. Ações recomendadas
-
-- Publicar a branch `test/entrega-final` (o commit local já contém `.github/`, `e2e/` e `stryker.conf.json`).
-- Publicar a branch `test/entrega-final`.
-- Rodar o E2E contra a URL de produção.
-- Incluir front no compose de deploy.
-- Zerar os 25 avisos de lint.

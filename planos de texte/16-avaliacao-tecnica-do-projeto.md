@@ -12,10 +12,10 @@
 | Arquitetura | **4,0** | Serviços bem separados por responsabilidade; falta outbox e HA |
 | Código e domínio | **4,0** | Regras ricas e testadas; alguns pontos de acoplamento e código morto |
 | Segurança | **3,5** | JWT/roles/PKCE e anexos bem tratados; faltam TLS, rate limit e gestão de segredos |
-| Testes | **4,0** | 893 execuções, boa pirâmide; stubs de IT desatualizados |
+| Testes | **4,0** | Boa pirâmide; stubs de IT desatualizados |
 | Observabilidade | **4,0** | Prometheus/Grafana completos; falta tracing/logs centralizados |
 | DevOps | **4,5** | CI/CD, deploy, smoke, guardian e rollback acima da média |
-| Documentação | **4,5** | 21 documentos + evidências; ainda sem ADRs formais |
+| Documentação | **4,5** | Documentos e evidências completos; ainda sem ADRs formais |
 | **Média** | **4,1** | Projeto sólido, com lacunas conhecidas e endereçáveis |
 
 ---
@@ -54,7 +54,7 @@
 | Migrações Flyway | 26 (V1–V27) |
 | Páginas do front | 45 |
 | Arquivos-fonte do chat | ~30 |
-| Testes automatizados | 893 execuções |
+
 
 **Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
 
@@ -84,15 +84,18 @@
 
 ## 5. Testes e qualidade
 
-- **Pirâmide real:** 712 unitários/integração de serviço + 155 ITs + 26 E2E.
-- **Cobertura:** 98,5% front, 89,9% chat, 93,6% deliveries.
-- **Mutação:** 86,8% chat, 79,4% front — o front é o ponto de atenção.
-- **Resiliência:** DLQ, retenção e reprocessamento comprovados.
-- **Carga:** curva 1×N medida; gargalo no gerador, não no serviço.
+A avaliação detalhada dos resultados de teste — execuções, cobertura, mutação,
+resiliência e carga — está no **Relatório Resumo de Teste (documento 10)**. Do
+ponto de vista de avaliação técnica, os pontos relevantes são:
 
-**Lacuna principal:** 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é defeito de produção, mas impede o gate de CI de ficar 100% verde.
+- pirâmide real, com unitários, integração e E2E em camadas distintas;
+- cobertura acima das metas nos três serviços;
+- mutação forte no chat e ponto de atenção no front;
+- resiliência e carga comprovadas com evidência.
 
----
+**Lacuna principal:** 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é
+defeito de produção, mas impede o gate de CI de ficar 100% verde.
+
 
 ## 6. Observabilidade e operação
 

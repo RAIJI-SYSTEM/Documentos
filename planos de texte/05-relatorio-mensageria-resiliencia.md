@@ -234,7 +234,22 @@ docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
 
 ---
 
-## 9. Limitações
+## 9. Estado do runtime em 30/11/2026
+
+| Container | Status |
+|---|---|
+| `raiji-chat` | **Up (healthy)** |
+| `raiji-chat-mongo` | **Up (healthy)** |
+| `raiji-rabbitmq` | **Up (healthy)** |
+
+O chat respondeu `{"status":"ok"}` em `/health` e registrou o consumo das filas
+`chat.user-events` e `chat.ride-events`. Nesta rodada o stack foi subido e o
+chat ficou saudável com Mongo/Rabbit; os cenários de falha anteriores não foram
+reexecutados — a evidência permanece a das seções 3 a 5.
+
+---
+
+## 10. Limitações
 
 1. **Sem outbox**: se o RabbitMQ cair entre o commit e o publish, o evento pode ser perdido (risco registrado no documento 13).
 2. **DLQ sem reprocessador automático**: o reprocessamento é manual/operacional (runbook acima).
@@ -243,7 +258,7 @@ docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
 
 ---
 
-## 10. Conclusão
+## 11. Conclusão
 
 O comportamento esperado de um sistema distribuído está comprovado:
 

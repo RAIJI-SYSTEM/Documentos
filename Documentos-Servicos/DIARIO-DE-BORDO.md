@@ -58,7 +58,7 @@ em relação ao plano inicial. É uma versão atualizada do diário de setembro 
 ### 29–30/11/2026 — entrega final
 
 - Execução local dos três serviços.
-- Smoke 4/4, E2E 26/26, cobertura 98,5% front e 89,9% chat.
+- Smoke e E2E verdes, cobertura alta nos três serviços (números no doc. 10).
 - Documentos consolidados e checklist final.
 - Pendências registradas: CI remoto vermelho, deploy AWS não comprovado,
   Kanban não exportado, revisões formais ausentes.
@@ -107,25 +107,10 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ## 4. Lições aprendidas
 
-1. **Escopo precisa ser cortado cedo.** O documento de visão era amplo; o MVP
-   priorizou o fluxo essencial.
-2. **Stub de teste também é contrato.** O fake de CNH sem validade derrubou 12
-   ITs em cascata.
-3. **Cobertura não é detecção.** O front tem 98,5% de linha e 79,4% de mutação.
-4. **Observabilidade acelera diagnóstico.** O Grafana mostrou que o gargalo do
-   1×N era o gerador, não o chat.
-5. **Ambiente reproduzível vale ouro.** Docker Compose + scripts + seed.
-6. **Documentar durante o processo** evita reconstruir números no fim.
-7. **Transparência fortalece a entrega.** Registrar falhas e metas não atingidas
-   é mais defensável do que esconder.
+As lições consolidadas estão no documento 15 (§3), que reúne as dez lições do projeto.
 
----
 
 ## 5. Pendências e próximos passos
 
-1. Corrigir INC-01, INC-02 e INC-09 e deixar a suíte 100% verde.
-2. Publicar a branch `test/entrega-final` e obter CI remoto verde.
-3. Fazer deploy em homologação/produção e rodar E2E contra a URL.
-4. Exportar o Kanban e registrar revisões nos PRs.
-5. Adicionar TLS, backup e outbox.
-6. Evoluir observabilidade com tracing/logs centralizados.
+A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
+

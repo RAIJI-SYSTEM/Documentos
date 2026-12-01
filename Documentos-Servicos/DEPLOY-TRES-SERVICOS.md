@@ -68,5 +68,5 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 2. Abrir `http://localhost:3000`.
 3. Login `teste/teste123`.
 4. Demonstrar carona, encomenda, chat e repasse.
-5. Mostrar o smoke 4/4 e o E2E 26/26.
+5. Mostrar o smoke e o E2E (resultados no doc. 04).
 6. Se houver URL AWS, rodar `E2E_BASE_URL=https://<host> npx playwright test`.

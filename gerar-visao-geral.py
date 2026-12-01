@@ -159,17 +159,11 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "planos de texte/03-relatorio-cobertura.md",
             "planos de texte/04-relatorio-e2e.md",
             "planos de texte/05-relatorio-mensageria-resiliencia.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md",
-            "Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md",
-            "Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md",
-            "Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md",
-            "Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md",
         ]),
         ("Parte V — Carga, desempenho e escalabilidade", [
             "planos de texte/06-relatorio-carga-escalabilidade.md",
             "planos de texte/19-comparativo-1xN.md",
             "planos de texte/20-analise-gargalos-grafana.md",
-            "testes/carga/RELATORIO-ESCALABILIDADE.md",
             "testes/carga/SCALE-chat.md",
         ]),
         ("Parte VI — Mutação, regressão e incidentes", [
@@ -189,7 +183,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "planos de texte/13-custos-e-riscos.md",
             "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md",
             "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
             "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
         ]),
@@ -241,6 +234,13 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "planos de texte/14-matriz-raci-por-etapa.md",
         "planos de texte/21-governanca-gitflow-kanban.md",
         "Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md",
+        "Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md",
+        "Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md",
+        "Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md",
+        "Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md",
+        "Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md",
+        "Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md",
+        "testes/carga/RELATORIO-ESCALABILIDADE.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.

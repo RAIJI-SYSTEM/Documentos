@@ -31,46 +31,17 @@ Smoke de infraestrutura:
 
 ## 2. Resultados consolidados
 
-| Suíte | Execuções | Passaram | Falharam | Ignoradas | Taxa |
-|---|---:|---:|---:|---:|---:|
-| Front — Vitest (unit/UI) | 238 | 238 | 0 | 0 | 100% |
-| Front — Playwright E2E | 26 | 26 | 0 | 0 | 100% |
-| Chat — Vitest | 134 | 134 | 0 | 0 | 100% |
-| Monólito — unitários | 340 | 339 | 1 | 0 | 99,7% |
-| Monólito — integração (IT) | 155 | 140 | 14 | 1 | 90,3% |
-| **Total** | **893** | **877** | **15** | **1** | **98,32%** |
+Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
+única: **Relatório Resumo de Teste (documento 10)**.
 
-> A taxa de 98,32% considera 877 sucessos em 892 execuções válidas (1 ignorada).
+Cobertura detalhada: documento 03. Mutação: documento 07.
 
-### Mutação
-
-| Serviço | Escore | Mutantes mortos | Sobreviventes | Sem cobertura |
-|---|---:|---:|---:|---:|
-| FRONT-PWA | **79,44%** | 282 | 72 | 1 |
-| MESSAGE-SERVICE | **86,84%** | 66 | 10 | 0 |
-
-### Verificações complementares
-
-| Verificação | Resultado |
-|---|---|
-| Front — ESLint | 0 erros, 25 avisos |
-| Front — build de produção | sucesso |
-| Chat — `tsc --noEmit` | 0 erros |
-
----
 
 ## 3. Falhas encontradas
 
-| Origem | Qtd. | Causa | Incidente |
-|---|---:|---|---|
-| `DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos` | 1 | mock de `save` retorna `null` | INC-01 |
-| `DriverVerificationApiIT` | 6 | fake de OCR sem `validade` da CNH | INC-02 |
-| `ReservaE2EIT` | 5 | motorista nunca fica `APPROVED` (mesma causa) | INC-02 |
-| `ApiCatalogIT` | 1 | endpoint de CNH responde 409 em vez de 2xx | INC-02 |
-| `StripeRefundApiIT` | 2 | fake de Stripe não registra o estorno | INC-09 |
-| **Total** | **15** | falhas de teste/ambiente, não de produção | — |
+As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
+Incidentes (documento 09)** e no detalhe do documento 10 (§2.1).
 
----
 
 ## 4. Relatórios detalhados
 
@@ -92,7 +63,9 @@ Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSA
 
 ## 6. Conclusão
 
-- As suítes funcionais dos três serviços executaram **893 vezes**, com **877 sucessos (98,32%)**.
-- As 15 falhas são **conhecidas e de teste/ambiente** (stubs de CNH/Stripe e mock de `save`), não defeitos de produção.
-- A cobertura é alta no front (98,50%) e no chat (89,88%); a mutação é forte no chat (86,84%) e fica ligeiramente abaixo da meta no front (79,44%).
-- E2E, lint, build e typecheck passaram.
+- As suítes funcionais dos três serviços executaram **893 vezes**, com
+  **877 sucessos** — consolidado no documento 10.
+- As 15 falhas são **conhecidas e de teste/ambiente** (stubs de CNH/Stripe e
+  mock de `save`), não defeitos de produção; detalhe no documento 09.
+- Cobertura e mutação estão nos documentos 03 e 07.
+- E2E, lint, build e typecheck passaram nesta rodada.

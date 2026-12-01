@@ -77,7 +77,7 @@
 |---|---|---|
 | **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
 | **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
-| **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | 321 → 632 → 1.225 req/s |
+| **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | Resultado no documento 06 |
 | **Locust distribuído** | 8 processos para vencer o gerador | 12.390 → 11.470 → 11.283 req/s |
 
 **Critério de dados:** massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.
@@ -91,9 +91,9 @@
 | Técnica | Como foi aplicada | Exemplo real |
 |---|---|---|
 | **Mutação** | Operadores de literal, condicional, aritmético e regex | `>` → `>=`, remoção de `^`/`$` |
-| **Escore** | `mortos / (mortos + sobreviventes)` | Front 79,44%; chat 86,84% |
+| **Escore** | `mortos / (mortos + sobreviventes)` | Resultado no documento 07 |
 | **Quebra controlada** | Alterar regra e medir detecção | Limite 10 → 20 MB + SVG permitido |
-| **Regressão** | Rodar suíte completa e medir falhas | 5/134 = 3,73% |
+| **Regressão** | Rodar suíte completa e medir falhas | Resultado no documento 08 |
 
 **Critério de dados:** código de regra pura (sem I/O) para mutação; quebra realista para regressão.
 
@@ -116,17 +116,3 @@
 | Mutação | Código puro, sem I/O |
 
 ---
-
-## 8. Rastreabilidade
-
-| Nível | Onde está |
-|---|---|
-| Unitário | `*/src/test`, `test/unit` |
-| Integração | `raiji-app/src/test/java/com/raiji/it`, `test/integration` |
-| Mensageria | `load-tests/messaging_locustfile.py`, `test/integration/*-events` |
-| E2E | `FRONT-PWA/e2e/tests` |
-| Carga | `*/load-tests` |
-| Mutação | `stryker.conf.json` |
-| Regressão | `Documentos/qualidade/08-relatorio-regressao.md` |
-
-> Este documento complementa o Plano de Teste (01) e os Casos de Teste (02).

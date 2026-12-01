@@ -6,27 +6,27 @@ Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos doc
 
 | Pasta | Arquivo | O que comprova | Como foi gerado |
 |---|---|---|---|
-| `cobertura/` | `front-vitest.log` | 238 testes, 98,50% de linhas no front | `cd FRONT-PWA && npx vitest run --coverage` |
-| `cobertura/` | `chat-vitest.log` | 134 testes, 89,88% de linhas no chat | `cd MESSAGE-SERVICE && bun run coverage` |
+| `cobertura/` | `front-vitest.log` | Suíte e cobertura do front (resultado no doc. 03) | `cd FRONT-PWA && npx vitest run --coverage` |
+| `cobertura/` | `chat-vitest.log` | Suíte e cobertura do chat (resultado no doc. 03) | `cd MESSAGE-SERVICE && bun run coverage` |
 | `cobertura/` | `front-coverage-summary.json` | Cobertura por arquivo (formato JSON) | `@vitest/coverage-v8` |
 | `cobertura/` | `chat-coverage-summary.json` | Cobertura por arquivo (formato JSON) | `@vitest/coverage-v8` |
 | `cobertura/` | `front-lint.log` | ESLint sem erros (25 avisos) | `npm run lint` |
 | `cobertura/` | `front-build.log` | Build de produção do Next concluído | `npm run build` |
-| `e2e/` | `index.html` | Relatório navegável dos 26 cenários | `npx playwright test` |
-| `e2e/` | `results.json` | Estatísticas: 26 expected, 0 unexpected, 0 flaky | Reporter JSON |
+| `e2e/` | `index.html` | Relatório navegável dos cenários E2E | `npx playwright test` |
+| `e2e/` | `results.json` | Estatísticas da execução (expected/unexpected/flaky) | Reporter JSON |
 | `e2e/` | `results.xml` | Resultado em JUnit XML para CI | Reporter JUnit |
-| `java-it/` | `unitarias-deliveries.log` | `Tests run: 142, Failures: 1` | `mvn -pl raiji-deliveries -am test` |
+| `java-it/` | `unitarias-deliveries.log` | Unitários de `raiji-deliveries` | `mvn -pl raiji-deliveries -am test` |
 | `java-it/` | `it-keycloak.log` | Amostra de ITs com Testcontainers (1 passa, 5 falham) | `mvn verify -Dit.test=JornadaCompletaE2EIT,ReservaE2EIT` |
-| `java-it/` | `it-full.log` | Execução completa dos 155 ITs (140 passam, 14 falham, 1 ignorado) | `mvn verify -Dit.test='*IT'` |
-| `mutacao-front/` | `mutation.json` | Escore 79,44% e mutantes sobreviventes | `npx stryker run` |
+| `java-it/` | `it-full.log` | Execução completa dos ITs (resultado no doc. 03) | `mvn verify -Dit.test='*IT'` |
+| `mutacao-front/` | `mutation.json` | Escore e mutantes sobreviventes do front (doc. 07) | `npx stryker run` |
 | `mutacao-front/` | `index.html` | Relatório HTML navegável | Stryker HTML reporter |
-| `mutacao-chat/` | `mutation.json` | Escore 86,84% e mutantes sobreviventes | `npx stryker run` |
+| `mutacao-chat/` | `mutation.json` | Escore e mutantes sobreviventes do chat (doc. 07) | `npx stryker run` |
 | `mutacao-chat/` | `index.html` | Relatório HTML navegável | Stryker HTML reporter |
-| `regressao/` | `regressao-chat.log` | 5 falhas em 134 testes (3,73%) após quebra proposital | `bun run test` com código alterado |
-| `regressao/` | `regressao-chat-revert.log` | 134/134 após reverter a alteração | `bun run test` |
+| `regressao/` | `regressao-chat.log` | Falhas detectadas após quebra proposital (doc. 08) | `bun run test` com código alterado |
+| `regressao/` | `regressao-chat-revert.log` | Suíte verde após reverter a alteração | `bun run test` |
 | `mensageria/` | `dlq-e-retencao.md` | Retenção, DLQ e reprocessamento com comandos e saídas | RabbitMQ Management API + `rabbitmqctl` |
 | `carga/` | `SCALE-chat.md` | Metodologia e resultados do comparativo 1×N | Relatório da suíte Locust |
-| `carga/` | `RELATORIO-ESCALABILIDADE.md` | Análise de gargalo com CPU/memória/latência | Coleta do probe-exporter → Grafana |
+| `carga/` | `RELATORIO-ESCALABILIDADE.md` | Ponte para os documentos 06 e 20 (relatório completo e análise no Grafana) | — |
 | `ci/` | `monolito-ci.yml`, `monolito-deploy.yml`, `monolito-guardian.yml` | Pipeline, deploy, guardian e rollback | Workflows do repositório |
 | `ci/` | `chat-ci.yml`, `front-ci.yml` | CI criado nesta entrega | Workflows novos |
 

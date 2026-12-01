@@ -1,7 +1,7 @@
 # Relatório Resumo de Teste (Test Summary Report) — Raiji
 
 **Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
-**Elaborado por:** Equipe Raiji · **Aprovação:** ver seção 8
+**Elaborado por:** Equipe Raiji · **Aprovação:** ver última seção
 
 ---
 
@@ -96,14 +96,8 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 ## 6. Riscos residuais
 
-| Risco | Severidade | Situação |
-|---|---|---|
-| Perda de evento sem outbox | Alta | Aceito, documentado (INC-08) |
-| Front/chat fora do compose de deploy | Média | Aberto (INC-07) |
-| Conflito de peer dependency no front | Média | Mitigado com `--legacy-peer-deps` |
-| Mutação do front abaixo da meta | Baixa | Ação planejada |
+Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
 
----
 
 ## 7. Conclusão
 
@@ -121,17 +115,8 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ## 8. Lições aprendidas
 
-| Lição | Evidência |
-|---|---|
-| Cobertura não é suficiência | Front 98,5% de linha × 79,44% de mutação |
-| Integração revela o que o unitário não vê | 14 falhas de IT só apareceram com Testcontainers |
-| Stub desatualizado derruba suíte inteira | 12 falhas por 1 campo ausente no fake de OCR |
-| Observabilidade encurta diagnóstico | Gargalo identificado como gerador, não como serviço |
-| Transparência é defensável | Falhas e metas não atingidas registradas com causa e ação |
+As lições aprendidas consolidadas estão no documento 15 (§3).
 
-> O detalhamento e o roteiro de demonstração estão no [documento 15](15-resultados-parciais-licoes-demo.md).
-
----
 
 ## 9. Aprovação
 

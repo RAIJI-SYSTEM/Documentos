@@ -171,6 +171,9 @@ No GitHub Actions, o job `e2e` do workflow do front recebe `base_url` por `workf
 
 > **Cuidado em produção:** a suíte de chat envia uma mensagem real. Use um usuário/grupo de demonstração e um ambiente de homologação, ou marque o teste com `test.skip` quando `E2E_BASE_URL` for produção.
 
+**Reexecução de 30/11/2026:** 26/26 execuções verdes em 36,1 s, com o mesmo
+stack local (front, Kong, Keycloak, PostgreSQL, MongoDB e RabbitMQ).
+
 ---
 
 ## 10. Conclusão

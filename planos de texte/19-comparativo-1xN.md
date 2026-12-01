@@ -47,44 +47,26 @@ Espera de 50–200 ms, 1 processo Locust.
 
 ---
 
-## 4. Experimento B — saturação com 1 gerador
+## 4. Saturação e gerador distribuído
 
-Sem espera (0–5 ms), 100 usuários/instância.
-
-| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 2.182 | 46 ms | 54 ms | 0 | 23% |
-| 2 | 200 | 2.098 | 92 ms | 99 ms | 0 | 11% |
-| 4 | 400 | 2.022 | 180 ms | 190 ms | 0 | 5–23% |
-
-**Leitura:** a vazão **para de crescer** (~2 mil req/s) e a latência dobra a cada aumento; CPU do serviço/host fica baixa. O limitante é o **gerador**.
+Os experimentos B (saturação com um gerador) e C (Locust distribuído em 8
+processos) estão no **documento 06**, que é o relatório completo de carga. Eles
+mostram que a vazão estabiliza porque o **gerador** satura, não o serviço.
 
 ---
 
-## 5. Experimento C — Locust distribuído (8 processos)
-
-Mesma carga do B, 8 workers, conexão direta no IP do container.
-
-| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | **12.390** | 6 ms | 7 ms | 0 | 100% (1 core) | 1,00 |
-| 2 | 200 | **11.470** | 15 ms | 18 ms | 0 | ~68% | 0,46 |
-| 4 | 400 | **11.283** | 33 ms | 39 ms | 0 | 68–73% | 0,23 |
-
-Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
-
----
-
-## 6. Conclusão
+## 5. Conclusão
 
 - **Carga moderada:** 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.
-- **Saturação:** a vazão estabiliza porque o **gerador de carga** (8 workers no mesmo host) consome ~8 cores; as réplicas do chat ficam em 68–73% de 1 core, com folga.
-- **Não é gargalo do serviço:** softirq baixo, memória estável (113–134 MB), sem falhas.
+- **Saturação:** a vazão estabiliza porque o **gerador de carga** satura; as
+  réplicas do chat ficam com folga (detalhe no documento 06).
+- **Não é gargalo do serviço:** sem saturação de rede, memória estável e sem
+  falhas.
 - **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
 
 ---
 
-## 7. Reprodução
+## 6. Reprodução
 
 ```bash
 cd AVXAE-CORE-MONOLITH/observability

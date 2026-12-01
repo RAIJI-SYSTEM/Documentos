@@ -27,19 +27,9 @@
 
 ---
 
-## 2. Validação local executada em 30/11/2026
+## 2. Validação local
 
-| Etapa | Comando | Resultado |
-|---|---|---|
-| Unitários | `mvn -B -ntp test` | **340 executados / 339 passam / 1 falha** (INC-01) |
-| Análise estática | `mvn ... maven-pmd-plugin:3.25.0:pmd` | **BUILD SUCCESS**, 10 violações |
-| Smoke test | `BASE_URL=http://localhost:8000 ./scripts/smoke-test.sh` | **4/4 PASS** |
-| Stack | `docker compose up -d` + `--profile chat` | App, Keycloak, Kong, PostgreSQL, RabbitMQ, RustFS, chat e Mongo no ar |
-| E2E do front | `npx playwright test` (localhost:3000) | **26/26 PASS** |
-
-Os logs estão em `_evidencias/`.
-
----
+Os comandos e resultados da validação local de 30/11 estão no documento 12 (§8.1).
 
 ## 3. Situação no GitHub Actions
 
@@ -58,20 +48,7 @@ Consulta feita com `gh run list` em 30/11/2026:
 
 ---
 
-## 4. Lacunas
+## 4. Lacunas e ações
 
-1. **CI remoto vermelho** — o pipeline existe, mas não está “verde” no GitHub.
-2. **Sem análise estática Java no CI** — PMD/SpotBugs não estão no `pom.xml`;
-   o PMD desta rodada foi executado manualmente.
-3. **Deploy cobre só o monólito** — front e chat não fazem parte do compose de
-   deploy da AWS.
-4. **ITs vermelhos por stubs** — 14 falhas de teste impedem um gate 100% verde.
-5. **Branch de entrega não publicada** — os workflows de front/chat também
-   estão untracked (ver documentos dos respectivos serviços).
+As lacunas e as ações dos pipelines estão consolidadas no documento **Entrega, Governança e Rastreabilidade — Raiji** (§8).
 
-## 5. Ações recomendadas
-
-- Corrigir INC-01/INC-02/INC-09 e rodar `mvn verify` limpo.
-- Adicionar PMD/SpotBugs ao `ci.yml` e publicar o relatório.
-- Publicar a branch `test/entrega-final` e os workflows de front/chat.
-- Incluir front/chat no compose de deploy.

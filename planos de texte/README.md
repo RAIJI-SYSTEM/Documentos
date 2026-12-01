@@ -20,7 +20,7 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 | 5 | [Relatório de Mensageria e Resiliência](05-relatorio-mensageria-resiliencia.md) | DLQ, consumidor parado, retenção e reprocessamento (evidência real) |
 | 6 | [Relatório de Carga e Escalabilidade](06-relatorio-carga-escalabilidade.md) | Locust 1×N, latência, gargalo explicado com métricas |
 | 7 | [Relatório de Mutação](07-relatorio-mutacao.md) | StrykerJS no chat e no front, escore e mutantes sobreviventes |
-| 8 | [Relatório de Regressão](08-relatorio-regressao.md) | Quebra proposital, 5/134 falhas (3,73%) e reversão |
+| 8 | [Relatório de Regressão](08-relatorio-regressao.md) | Quebra proposital, falhas medidas e reversão |
 | 9 | [Relatório de Incidentes](09-relatorio-incidentes.md) | Defeitos e riscos encontrados, severidade, status e correção |
 | 10 | [Resumo de Teste](10-resumo-de-teste.md) | Consolidação dos resultados e decisão de saída |
 | 11 | [Resumo Executivo de Qualidade](11-resumo-executivo.md) | Síntese para a banca |
@@ -70,22 +70,10 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 
 ## Números da entrega
 
-| Indicador | Resultado |
-|---|---|
-| Testes unitários/integração — FRONT-PWA | **238** (17 arquivos) — todos passando |
-| Testes unitários/integração — MESSAGE-SERVICE | **134** (13 arquivos) — todos passando |
-| Testes unitários — monólito (users/rides/deliveries) | **340** — 339 passando, 1 falha de teste |
-| Testes de integração Java (`raiji-app`) | **155 executados** — 140 passam (90,3%), 14 falham por stubs de teste |
-| Testes E2E — Playwright | **13 cenários × 2 dispositivos = 26 execuções**, todas passando |
-| **Total de execuções** | **893** — 877 com sucesso (98,32%, excluindo 1 ignorado) |
-| Cobertura de linhas — front / chat | **98,50%** / **89,88%** |
-| Cobertura de linhas — `raiji-deliveries` | **93,6%** (medição JaCoCo da entrega anterior) |
-| Mutação — front / chat | **79,44%** / **86,84%** |
-| Regressão (quebra proposital) | **5 falhas em 134 testes = 3,73%**; revertido para 134/134 |
-| Carga — 1×N (moderada) | 321 → 632 → 1.225 req/s; eficiência 1,00 / 0,98 / 0,95 |
-| Mensageria | 202 amostras, 0 falhas; DLQ e retenção comprovadas |
+Os indicadores consolidados — execuções, taxa de sucesso, cobertura, mutação,
+regressão, carga e mensageria — estão na fonte única: **[Relatório Resumo de
+Teste (documento 10)](10-resumo-de-teste.md)**.
 
----
 
 ## Como reproduzir
 

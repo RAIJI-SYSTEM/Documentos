@@ -25,12 +25,8 @@ O projeto **não possui ESLint configurado**; a análise estática disponível �
 
 ## 2. Cobertura e mutação
 
-| Métrica | Resultado |
-|---|---:|
-| Cobertura de linhas | 89,88% |
-| Cobertura de branches | 88,16% |
-| Mutação | 86,84% |
-| `attachment-rules.ts` (mutação) | 100% |
+Cobertura e mutação do serviço estão nos documentos 03 e 07. Este documento
+trata apenas de typecheck e lint.
 
 ## 3. Interpretação
 

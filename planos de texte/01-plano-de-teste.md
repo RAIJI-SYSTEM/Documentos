@@ -130,7 +130,7 @@ PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ─�
 | E2E | **Dois viewports** | Desktop e mobile | Chrome + Pixel 7 |
 | Carga | **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
 | Carga | **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
-| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | 321 → 632 → 1.225 req/s |
+| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | Resultado no documento 06 |
 | Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex | `>` → `>=`, remoção de `^`/`$` |
 | Regressão | **Quebra controlada** | Altera regra e mede detecção | Limite 10→20 MB + SVG permitido |
 
@@ -253,17 +253,10 @@ PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ─�
 
 ### 6.8 Escopo executado nesta entrega
 
-| Suíte | Comando | Execuções | Resultado | Evidência |
-|---|---|---:|---|---|
-| Front (Vitest) | `npm run coverage` | 238 | ✅ 238/238 | `../evidencias/cobertura/front-vitest.log` |
-| Chat (Vitest) | `bun run coverage` | 134 | ✅ 134/134 | `../evidencias/cobertura/chat-vitest.log` |
-| Monólito (unit) | `mvn test` | 340 | ⚠️ 339/340 | `../evidencias/java-it/unitarias-deliveries.log` |
-| Monólito (IT) | `mvn verify -Dit.test='*IT'` | 155 | ⚠️ 140/155 (14 falhas, 1 skip) | `../evidencias/java-it/it-full.log` |
-| E2E (Playwright) | `npx playwright test` | 26 | ✅ 26/26 | `../evidencias/e2e/` |
-| Mutação (front/chat) | `npx stryker run` | 2 alvos | ✅ 79,44% / 86,84% | `../evidencias/mutacao-*` |
-| Regressão | `bun run test` (com quebra) | 134 | ✅ detectou 5 falhas (3,73%) | `../evidencias/regressao/` |
-| Mensageria/DLQ | RabbitMQ Management API | 3 cenários | ✅ retenção, DLQ e reprocesso | `../evidencias/mensageria/` |
-| **Total** | — | **893** | **98,32%** | — |
+O plano define as camadas e os critérios; os resultados da execução estão no
+**Relatório Resumo de Teste (documento 10)**, com o detalhe por suíte nos
+documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação) e
+08 (regressão).
 
 ---
 

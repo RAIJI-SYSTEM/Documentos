@@ -11,8 +11,8 @@
 |---|---|---|
 | Escopo | Definição de escopo, pirâmide e critérios | Escopo executado e medido |
 | Ferramentas | Escolha da stack | Stack em uso com evidências |
-| Casos de teste | Casos iniciais derivados das histórias | 893 execuções automatizadas |
-| Cobertura | Meta definida (80% monólito, 70% front) | 98,5% front, 89,9% chat, 93,6% deliveries |
+| Casos de teste | Casos iniciais derivados das histórias | Suítes automatizadas em execução (doc. 10) |
+| Cobertura | Meta definida (80% monólito, 70% front) | Meta superada nos três serviços (doc. 03) |
 | Mensageria | Plano de DLQ/retry | DLQ, retenção e reprocessamento comprovados |
 | Carga | Parâmetros planejados | Curva 1×N executada e gargalo explicado |
 | Qualidade avançada | Métricas previstas | Mutação e regressão medidas |
@@ -33,23 +33,14 @@
 
 ### 2.1 Problemas encontrados e correções
 
-| Problema | Correção aplicada | Situação |
-|---|---|---|
-| Conflito de peer dependency no front | `npm ci --legacy-peer-deps` no CI e na documentação | Mitigado (INC-03) |
-| Stryker incompatível com TypeScript 7 | Pin `typescript@5.9.3` no `devDependencies` | Mitigado (INC-04) |
-| ESLint varrendo `.venv` e artefatos | `globalIgnores` para `load-tests`, `e2e`, `coverage` | Corrigido |
-| E2E sem suíte de navegador | Suíte Playwright com 13 cenários | Corrigido |
-| Sem CI no chat/front | Workflows `ci.yml` criados | Corrigido |
-| IDs de casos duplicados | Documentado para renumerar | Aberto (INC-05) |
-| Modelo de usuário morto no chat | Documentado para remoção | Aberto (INC-06) |
-| Fake de OCR desatualizado | Diagnóstico e correção documentados | Aberto (INC-02) |
-| Fake de Stripe sem registro de refund | Diagnóstico documentado | Aberto (INC-09) |
+A tabela completa de incidentes, com causa raiz, correção e status, está no
+**Relatório de Incidentes (documento 09)**.
 
 ---
 
 ## 3. Lições aprendidas
 
-1. **Cobertura não é qualidade.** O front tem 98,5% de linha e 79,44% de mutação — 72 mutantes sobreviveram. A métrica de mutação mudou a priorização dos testes.
+1. **Cobertura não é qualidade.** O front executa quase toda a linha, mas a mutação revelou mutantes sobreviventes; a métrica mudou a priorização dos testes (doc. 07).
 2. **Teste de integração é obrigatório em arquitetura distribuída.** O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.
 3. **Stub de teste também é código.** O fake de OCR sem o campo `validade` derrubou 12 ITs em cascata — o contrato fake × serviço precisa ser versionado junto com a regra de negócio.
 4. **Ambiente reproduzível vale ouro.** Docker Compose + seed + scripts reduziram o “na minha máquina funciona”.
@@ -116,7 +107,7 @@ docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
 | “Como provam a DLQ?” | Evidência real: fila retém com consumidor parado; payload inválido vai para `chat.user-events.dlq`; reprocessamento cria o usuário e zera a DLQ. |
 | “Qual o gargalo?” | No pico, o gerador de carga (8 workers no mesmo host) satura; as réplicas do chat ficam em 68–73% de 1 core. |
 | “O que falta para produção?” | Outbox, TLS, backup, RDS, compose completo de front/chat e testes de caos. |
-| “Qual o custo?” | ~US$ 39–43/mês para dois ambientes; ~US$ 117–128 em 3 meses. |
+| “Qual o custo?” | Ver a estimativa detalhada no documento 13 (dois ambientes e projeção de 3 meses). |
 | “O que vocês fariam diferente?” | Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front. |
 
 ---
@@ -135,4 +126,8 @@ docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
 
 ## 7. Conclusão
 
-A entrega evoluiu de **planejamento documental** para **execução medida**: 893 execuções, 98,32% de sucesso, evidências de resiliência e um pipeline que automatiza o ciclo. As lições aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que foi aprendido e como defender o resultado.
+A entrega evoluiu de **planejamento documental** para **execução medida**, com
+evidências de resiliência e um pipeline que automatiza o ciclo. As lições
+aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
+foi aprendido e como defender o resultado. Os números consolidados ficam no
+documento 10.
