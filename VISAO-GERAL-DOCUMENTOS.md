@@ -185,14 +185,8 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 #### 1. Objetivo do documento
 
 Consolidar, em um único artefato, a visão do produto, os atores, os casos de uso,
-os requisitos funcionais e não funcionais, as regras de negócio, a arquitetura,
-a rastreabilidade e as lacunas identificadas. Este documento substitui a antiga
-síntese `17-visao-requisitos-arquitetura.md` e serve de base para o Plano de
-Teste e para a matriz de rastreabilidade.
-
-Complementa o modelo C4 (`Modelo-C4/`), os diagramas de sequência
-(`Diagramas-Sequencia-Mermaid/`), o modelo de dados
-(`Entidade relacionamento/`) e o `docs/ARQUITETURA.md` do monólito.
+os requisitos funcionais e não funcionais, as regras de negócio, a arquitetura
+e a rastreabilidade.
 
 ---
 
