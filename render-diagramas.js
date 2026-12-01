@@ -91,6 +91,10 @@ const html = `<!doctype html>
   pre.mermaid svg .messageLine1 { stroke:#172b4d !important; }
   pre.mermaid svg text.actor.actor-man,
   pre.mermaid svg text.actor.actor-man > tspan { fill:#172b4d !important; }
+  pre.mermaid svg g[data-type="database"] text.actor,
+  pre.mermaid svg g[data-type="database"] text.actor > tspan,
+  pre.mermaid svg text.actor.db-label,
+  pre.mermaid svg text.actor.db-label > tspan { fill:#172b4d !important; }
 </style>
 <script src="file://${MERMAID_JS}"></script>
 <script>
@@ -130,11 +134,23 @@ fs.writeFileSync(path.join(OUT, "manifest.json"), JSON.stringify(manifest, null,
     { timeout: 120000 },
   );
   await page.waitForTimeout(1000);
+  await page.evaluate(() => {
+    document.querySelectorAll("pre.mermaid").forEach((pre) => {
+      const names = new Set(
+        [...pre.querySelectorAll('g[data-type="database"] text.actor')]
+          .map((t) => t.textContent.trim())
+          .filter(Boolean),
+      );
+      pre.querySelectorAll("text.actor.actor-box").forEach((t) => {
+        if (names.has(t.textContent.trim())) t.classList.add("db-label");
+      });
+    });
+  });
 
   for (const item of manifest) {
     const pre = page.locator(`#${item.id}`);
     const svg = await pre.locator("svg").first().evaluate((el) => el.outerHTML);
-    const fix = '<style>.messageText,.loopText,.labelText{fill:#172b4d !important}.messageLine0,.messageLine1{stroke:#172b4d !important}text.actor.actor-man,text.actor.actor-man>tspan{fill:#172b4d !important}</style>';
+    const fix = '<style>.messageText,.loopText,.labelText{fill:#172b4d !important}.messageLine0,.messageLine1{stroke:#172b4d !important}text.actor.actor-man,text.actor.actor-man>tspan{fill:#172b4d !important}g[data-type="database"] text.actor,g[data-type="database"] text.actor>tspan,text.actor.db-label,text.actor.db-label>tspan{fill:#172b4d !important}</style>';
     const svgFixed = svg.replace('</svg>', `${fix}</svg>`);
     fs.writeFileSync(path.join(OUT, `${item.slug}.svg`), `<?xml version="1.0" encoding="UTF-8"?>\n${svgFixed}`, "utf8");
     await pre.evaluate((el) => {
