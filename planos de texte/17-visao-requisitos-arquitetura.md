@@ -55,52 +55,52 @@ O detalhamento visual está em `projetos/05-dinamicas/` (9 diagramas de sequênc
 
 > Numeração conforme aparece no código/testes; não é exaustiva.
 
-| ID | Requisito | O que faz no sistema | Evidência de teste |
-|---|---|---|---|
-| RF02 | Cadastro de veículos | Mantém modelo, placa e capacidade do veículo usados na publicação de caronas. | `VehicleApiIT`, `VehicleServiceTest` |
-| RF06 | Solicitação de reservas | Permite ao passageiro pedir vaga e ao motorista aceitar ou recusar. | `RideRequestApiIT`, `ReservaE2EIT` |
-| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | Cria a encomenda, aceita no espaço de carga e acompanha coleta/entrega. | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
-| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. | `EmpresaFreteFluxoApiIT`, `BoardServiceTest` |
-| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. | `PerfilUsuarioApiIT` (CT-011/012) |
-| — | Busca de caronas com filtros | Filtra caronas por rota, data, preço, vagas e proximidade. | `RideSearchApiIT` (CT-040..047) |
-| — | Pagamento e estorno | Cobra a reserva no Stripe e devolve o valor em cancelamentos previstos. | `PaymentServiceTest`, `StripeRefundApiIT` |
-| — | Chat e anexos | Permite conversar e enviar foto, áudio ou documento com validação de tipo/tamanho. | `routes.test.ts`, `attachment-rules.test.ts` |
-| — | Grupos de carona por evento | Cria e atualiza o grupo do chat conforme a carona e seus passageiros. | `ride-events.test.ts`, `RideChatSnapshotTest` |
-| — | Notificações/push | Registra avisos no banco e envia push para o dispositivo do usuário. | `NotificationServiceTest`, `message-events.test.ts` |
+| ID | Requisito | O que faz no sistema |
+|---|---|---|
+| RF02 | Cadastro de veículos | Mantém modelo, placa e capacidade do veículo usados na publicação de caronas. |
+| RF06 | Solicitação de reservas | Permite ao passageiro pedir vaga e ao motorista aceitar ou recusar. |
+| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | Cria a encomenda, aceita no espaço de carga e acompanha coleta/entrega. |
+| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. |
+| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
+| — | Busca de caronas com filtros | Filtra caronas por rota, data, preço, vagas e proximidade. |
+| — | Pagamento e estorno | Cobra a reserva no Stripe e devolve o valor em cancelamentos previstos. |
+| — | Chat e anexos | Permite conversar e enviar foto, áudio ou documento com validação de tipo/tamanho. |
+| — | Grupos de carona por evento | Cria e atualiza o grupo do chat conforme a carona e seus passageiros. |
+| — | Notificações/push | Registra avisos no banco e envia push para o dispositivo do usuário. |
 
 ---
 
 ## 4. Regras de negócio relevantes
 
-| ID | Regra | O que faz no sistema | Onde é testada |
-|---|---|---|---|
-| RN01 | Perfil define papel e tipo (PF/PJ) | Define o papel e o tipo de conta que controlam as permissões e a experiência. | `PerfilUsuarioApiIT` |
-| RN02 | Dados incompletos → 400 | Impede cadastro de carona quando faltam dados obrigatórios. | `RideApiIT` (CT-038) |
-| RN03 | Assentos ≤ capacidade do veículo | Garante que as vagas não ultrapassem a capacidade do veículo. | `RideApiIT` (CT-034), `CapacityLockApiIT` |
-| RN08 | Preço pode ser alterado em `PLANNED` | Permite mudar o preço somente enquanto a carona está planejada. | `RideApiIT` (CT-037) |
-| RN10 | Carona até 3 meses à frente | Limita o agendamento a três meses de antecedência. | `RideApiIT` (CT-033) |
-| RN12 | Carga ≤ capacidade | Bloqueia o aceite quando peso/volume excedem a capacidade. | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
-| RN20 | Primeiro acesso é passageiro sem PF/PJ | Inicia o usuário como passageiro e exige a definição do perfil. | `PerfilUsuarioApiIT` (CT-010) |
-| RN21 | JWT validado por JWKS | Valida a assinatura do token com as chaves do Keycloak. | `AutenticacaoApiIT` (CT-006) |
-| RN22 | Admin exige role `admin` | Restringe endpoints administrativos à role `admin`. | `AutorizacaoAdminApiIT` (CT-019) |
-| — | Anexo ≤ 10 MB e MIME permitido | Recusa arquivos acima do limite ou com tipo perigoso. | `attachment-rules`, `message.service` |
-| — | Conversa expira 3 dias após a carona | Remove o grupo da carona três dias após o fim da viagem. | `expiration.job.test.ts` |
+| ID | Regra | O que faz no sistema |
+|---|---|---|
+| RN01 | Perfil define papel e tipo (PF/PJ) | Define o papel e o tipo de conta que controlam as permissões e a experiência. |
+| RN02 | Dados incompletos → 400 | Impede cadastro de carona quando faltam dados obrigatórios. |
+| RN03 | Assentos ≤ capacidade do veículo | Garante que as vagas não ultrapassem a capacidade do veículo. |
+| RN08 | Preço pode ser alterado em `PLANNED` | Permite mudar o preço somente enquanto a carona está planejada. |
+| RN10 | Carona até 3 meses à frente | Limita o agendamento a três meses de antecedência. |
+| RN12 | Carga ≤ capacidade | Bloqueia o aceite quando peso/volume excedem a capacidade. |
+| RN20 | Primeiro acesso é passageiro sem PF/PJ | Inicia o usuário como passageiro e exige a definição do perfil. |
+| RN21 | JWT validado por JWKS | Valida a assinatura do token com as chaves do Keycloak. |
+| RN22 | Admin exige role `admin` | Restringe endpoints administrativos à role `admin`. |
+| — | Anexo ≤ 10 MB e MIME permitido | Recusa arquivos acima do limite ou com tipo perigoso. |
+| — | Conversa expira 3 dias após a carona | Remove o grupo da carona três dias após o fim da viagem. |
 
 ---
 
 ## 5. Requisitos não funcionais
 
-| Categoria | Requisito | O que faz no sistema | Como foi verificado |
-|---|---|---|---|
-| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Garante autenticação e autorização em todas as camadas. | Testes de auth + E2E de login |
-| Segurança | Bloqueio de SVG/HTML e limite de anexo | Impede upload de arquivos perigosos ou acima do limite. | Unitário + integração + mutação 100% |
-| Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas sob carga moderada. | Locust: 321 req/s com p95 1 ms (1 réplica) |
-| Escalabilidade | Escala horizontal ~linear | Permite aumentar a capacidade adicionando réplicas. | 1×N: eficiência 0,95–0,98 |
-| Disponibilidade | Chat sobe sem broker | Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa. | `app.test.ts` |
-| Resiliência | DLQ, retry e reprocessamento | Recupera eventos e evita perda quando o consumidor falha. | Evidência real (documento 05) |
-| Observabilidade | Métricas de serviço, container, banco e fila | Permite acompanhar saúde, latência e recursos no Grafana. | Prometheus/Grafana (90 painéis) |
-| Manutenibilidade | Cobertura e mutação mínimas | Mantém as regras protegidas por testes e mutação. | 98,5%/89,9%; 79,4%/86,8% |
-| Portabilidade | Docker Compose + PWA/Android | Permite executar em containers, web e Android. | Compose local + Capacitor |
+| Categoria | Requisito | O que faz no sistema |
+|---|---|---|
+| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Garante autenticação e autorização em todas as camadas. |
+| Segurança | Bloqueio de SVG/HTML e limite de anexo | Impede upload de arquivos perigosos ou acima do limite. |
+| Desempenho | p95 baixo em carga moderada | Mantém respostas rápidas sob carga moderada. |
+| Escalabilidade | Escala horizontal ~linear | Permite aumentar a capacidade adicionando réplicas. |
+| Disponibilidade | Chat sobe sem broker | Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa. |
+| Resiliência | DLQ, retry e reprocessamento | Recupera eventos e evita perda quando o consumidor falha. |
+| Observabilidade | Métricas de serviço, container, banco e fila | Permite acompanhar saúde, latência e recursos no Grafana. |
+| Manutenibilidade | Cobertura e mutação mínimas | Mantém as regras protegidas por testes e mutação. |
+| Portabilidade | Docker Compose + PWA/Android | Permite executar em containers, web e Android. |
 
 ---
 

@@ -861,7 +861,6 @@ própria e marketplace de veículos.</p>
 <th>ID</th>
 <th>Requisito</th>
 <th>O que faz no sistema</th>
-<th>Evidência principal</th>
 </tr>
 </thead>
 <tbody>
@@ -869,127 +868,106 @@ própria e marketplace de veículos.</p>
 <td>RF01</td>
 <td>Autenticar via OIDC Authorization Code + PKCE</td>
 <td>Permite entrar com segurança, obter token JWT e acessar as rotas protegidas.</td>
-<td><code>AutenticacaoApiIT</code>, E2E <code>01-auth</code></td>
 </tr>
 <tr>
 <td>RF02</td>
 <td>Cadastrar e gerenciar veículos</td>
 <td>Mantém os veículos do motorista (modelo, placa e capacidade) usados na publicação de caronas.</td>
-<td><code>VehicleApiIT</code>, <code>VehicleServiceTest</code></td>
 </tr>
 <tr>
 <td>RF03</td>
 <td>Enviar CNH e obter decisão de verificação</td>
 <td>Recebe a foto da CNH, valida os dados e libera a role <code>DRIVER</code> quando aprovada.</td>
-<td><code>DriverVerificationApiIT</code>, <code>CnhDecision</code></td>
 </tr>
 <tr>
 <td>RF04</td>
 <td>Completar perfil e definir PF/PJ e papel</td>
 <td>Registra telefone, foto, tipo PF/PJ e papel para personalizar permissões e telas.</td>
-<td><code>PerfilUsuarioApiIT</code></td>
 </tr>
 <tr>
 <td>RF05</td>
 <td>Publicar carona com preço, assentos e carga</td>
 <td>Cria a oferta com origem, destino, data, preço, vagas e limites de carga.</td>
-<td><code>RideApiIT</code></td>
 </tr>
 <tr>
 <td>RF06</td>
 <td>Solicitar reserva e aceitar/recusar</td>
 <td>Permite ao passageiro pedir vaga e ao motorista decidir, com controle de capacidade.</td>
-<td><code>RideRequestApiIT</code>, <code>ReservaE2EIT</code></td>
 </tr>
 <tr>
 <td>RF07</td>
 <td>Cancelar reserva e liberar vaga</td>
 <td>Cancela a reserva, devolve a vaga e dispara estorno quando a carona foi paga.</td>
-<td><code>RideCancelApiIT</code></td>
 </tr>
 <tr>
 <td>RF08</td>
 <td>Pagar reserva e encomenda via Stripe</td>
 <td>Cria a cobrança no Stripe e confirma o pagamento de reservas e encomendas.</td>
-<td><code>PaymentServiceTest</code>, <code>StripeRefundApiIT</code></td>
 </tr>
 <tr>
 <td>RF09</td>
 <td>Estornar pagamento em cancelamento</td>
 <td>Devolve o valor pago quando a reserva ou encomenda é cancelada dentro da regra.</td>
-<td><code>RideRefundServiceTest</code></td>
 </tr>
 <tr>
 <td>RF10</td>
 <td>Iniciar/finalizar carona e scheduler de status</td>
 <td>Controla o ciclo da carona: bloqueia reservas, inicia, finaliza e promove o status automaticamente.</td>
-<td><code>RideStatusSchedulerTest</code></td>
 </tr>
 <tr>
 <td>RF11</td>
 <td>Buscar caronas com filtros e geolocalização</td>
 <td>Busca caronas por rota, data, preço, vagas e proximidade geográfica.</td>
-<td><code>RideSearchApiIT</code>, PostGIS</td>
 </tr>
 <tr>
 <td>RF12</td>
 <td>Criar encomenda em carona</td>
 <td>Permite enviar uma encomenda no espaço de carga de uma carona publicada.</td>
-<td><code>EncomendaFluxoApiIT</code></td>
 </tr>
 <tr>
 <td>RF13</td>
 <td>Publicar pedido no mural e receber ofertas</td>
 <td>Publica pedidos no mural da região e permite que motoristas enviem ofertas.</td>
-<td><code>MuralFluxoApiIT</code>, <code>BoardServiceTest</code></td>
 </tr>
 <tr>
 <td>RF14</td>
 <td>Criar frete de empresa (direto/público)</td>
 <td>Permite à empresa criar frete direto ou público e receber ofertas de motoristas.</td>
-<td><code>EmpresaFreteFluxoApiIT</code>, <code>FreightServiceTest</code></td>
 </tr>
 <tr>
 <td>RF15</td>
 <td>Validar coleta/entrega por código e palavra-chave</td>
 <td>Confirma a coleta e a entrega somente com o código e a palavra-chave corretos.</td>
-<td><code>DeliveryCodesTest</code></td>
 </tr>
 <tr>
 <td>RF16</td>
 <td>Gerenciar empresas, membros e convites</td>
 <td>Mantém empresas, membros, convites e papéis (<code>OWNER</code>/<code>MEMBER</code>).</td>
-<td><code>CompanyController</code>, <code>CompanyService</code></td>
 </tr>
 <tr>
 <td>RF17</td>
 <td>Gerenciar repasses e chaves Pix</td>
 <td>Calcula o saldo do motorista, registra a chave Pix e marca repasses pagos.</td>
-<td><code>DriverPayoutController</code>, <code>DriverPayoutServiceTest</code></td>
 </tr>
 <tr>
 <td>RF18</td>
 <td>Conceder cupons e recompensas</td>
 <td>Concede cupons de boas-vindas/anúncio e controla uso e restauração.</td>
-<td><code>RewardsController</code>, <code>CouponServiceTest</code></td>
 </tr>
 <tr>
 <td>RF19</td>
 <td>Notificar e enviar push</td>
 <td>Cria notificações no banco e envia push para o dispositivo do usuário.</td>
-<td><code>NotificationServiceTest</code>, <code>FcmSenderTest</code></td>
 </tr>
 <tr>
 <td>RF20</td>
 <td>Sincronizar grupos de carona com o chat</td>
 <td>Mantém o grupo de chat alinhado ao motorista e aos passageiros confirmados.</td>
-<td><code>RideChatSnapshotTest</code>, <code>ride-events</code></td>
 </tr>
 <tr>
 <td>RF21</td>
 <td>Excluir usuário e cascatear no chat</td>
 <td>Remove o usuário e propaga a exclusão para conversas, grupos e mídia.</td>
-<td><code>user-events</code>, <code>deleteUserCascade</code></td>
 </tr>
 </tbody>
 </table>
@@ -1001,7 +979,6 @@ própria e marketplace de veículos.</p>
 <th>ID</th>
 <th>Regra</th>
 <th>O que faz no sistema</th>
-<th>Onde é testada</th>
 </tr>
 </thead>
 <tbody>
@@ -1009,97 +986,81 @@ própria e marketplace de veículos.</p>
 <td>RN01</td>
 <td>Perfil define papel e tipo (PF/PJ)</td>
 <td>Define o papel e o tipo de conta que controlam as permissões e a experiência do usuário.</td>
-<td><code>PerfilUsuarioApiIT</code></td>
 </tr>
 <tr>
 <td>RN02</td>
 <td>Dados incompletos retornam 400</td>
 <td>Impede o cadastro de carona quando faltam dados obrigatórios.</td>
-<td><code>RideApiIT</code></td>
 </tr>
 <tr>
 <td>RN03</td>
 <td>Assentos não podem exceder a capacidade</td>
 <td>Garante que o número de vagas não ultrapasse a capacidade do veículo.</td>
-<td><code>RideApiIT</code>, <code>CapacityLockApiIT</code></td>
 </tr>
 <tr>
 <td>RN04</td>
 <td>Cancelamento de carona paga gera estorno</td>
 <td>Dispara o estorno automático quando uma carona paga é cancelada.</td>
-<td><code>RideRefundServiceTest</code></td>
 </tr>
 <tr>
 <td>RN05</td>
 <td>Carona vira <code>IN_PROGRESS</code> no horário de partida</td>
 <td>Muda o status da carona para Em viagem no horário agendado.</td>
-<td><code>RideStatusSchedulerTest</code></td>
 </tr>
 <tr>
 <td>RN06</td>
 <td>Cancelamento só antes do início</td>
 <td>Impede o cancelamento depois que a viagem começou.</td>
-<td><code>RideCancelApiIT</code></td>
 </tr>
 <tr>
 <td>RN07</td>
 <td>Preço e pagamento são calculados no servidor</td>
 <td>Calcula o preço e confirma o pagamento no servidor, sem confiar no cliente.</td>
-<td><code>PaymentServiceTest</code></td>
 </tr>
 <tr>
 <td>RN08</td>
 <td>Preço pode ser alterado em <code>PLANNED</code></td>
 <td>Permite alterar o preço somente enquanto a carona está planejada.</td>
-<td><code>RideApiIT</code></td>
 </tr>
 <tr>
 <td>RN09</td>
 <td>Busca não expõe localização em tempo real</td>
 <td>Não revela a posição atual do motorista nos resultados de busca.</td>
-<td><code>RideSearchApiIT</code></td>
 </tr>
 <tr>
 <td>RN10</td>
 <td>Carona pode ser publicada até 3 meses à frente</td>
 <td>Limita o agendamento a três meses de antecedência.</td>
-<td><code>RideApiIT</code></td>
 </tr>
 <tr>
 <td>RN11</td>
 <td>Bagagem tem tipo, quantidade e dimensões válidas</td>
 <td>Valida tipo, quantidade e dimensões da bagagem declarada.</td>
-<td><code>BaggageApiIT</code></td>
 </tr>
 <tr>
 <td>RN12</td>
 <td>Peso/volume não podem exceder a capacidade</td>
 <td>Bloqueia o aceite quando peso ou volume excedem a capacidade da carona/veículo.</td>
-<td><code>CapacityLockApiIT</code></td>
 </tr>
 <tr>
 <td>RN13</td>
 <td>Encomenda segue código de coleta e palavra-chave</td>
 <td>Confirma coleta e entrega somente com código e palavra-chave corretos.</td>
-<td><code>DeliveryCodesTest</code></td>
 </tr>
 <tr>
 <td>RN14</td>
 <td>Repasse usa preço cheio; cupom é da plataforma</td>
 <td>Calcula o repasse sobre o preço cheio; o desconto do cupom fica com a plataforma.</td>
-<td><code>DriverPayoutServiceTest</code></td>
 </tr>
 <tr>
 <td>RN15</td>
 <td>Admin exige role <code>admin</code></td>
 <td>Exige a role <code>admin</code> para acessar endpoints administrativos.</td>
-<td><code>AutorizacaoAdminApiIT</code></td>
 </tr>
 <tr>
 <td>RN16</td>
 <td>JWT é validado por JWKS</td>
 <td>Valida a assinatura do JWT com as chaves públicas do Keycloak em toda requisição protegida.</td>
-<td><code>AutenticacaoApiIT</code></td>
 </tr>
 </tbody>
 </table>
@@ -1111,7 +1072,6 @@ própria e marketplace de veículos.</p>
 <th>Categoria</th>
 <th>Requisito</th>
 <th>O que faz no sistema</th>
-<th>Verificação</th>
 </tr>
 </thead>
 <tbody>
@@ -1119,49 +1079,41 @@ própria e marketplace de veículos.</p>
 <td>Segurança</td>
 <td>JWT RS256, papéis, PKCE e URLs assinadas</td>
 <td>Garante que só usuários autenticados e autorizados acessem cada operação.</td>
-<td>Testes de auth + E2E</td>
 </tr>
 <tr>
 <td>Segurança</td>
 <td>Bloqueio de SVG/HTML e limite de 10 MB no chat</td>
 <td>Impede upload de arquivos perigosos e acima do limite permitido.</td>
-<td>Unitário + integração + mutação</td>
 </tr>
 <tr>
 <td>Desempenho</td>
 <td>p95 baixo em carga moderada</td>
 <td>Mantém respostas rápidas quando o sistema recebe carga moderada.</td>
-<td>Locust, docs 06/19/20</td>
 </tr>
 <tr>
 <td>Escalabilidade</td>
 <td>Ganho quase linear de 1 → N réplicas</td>
 <td>Permite aumentar a capacidade adicionando réplicas do chat.</td>
-<td>Comparativo 1×N</td>
 </tr>
 <tr>
 <td>Resiliência</td>
 <td>DLQ, retry e reprocessamento</td>
 <td>Mantém o sistema funcionando e recupera eventos quando há falha no consumo.</td>
-<td>Evidência de mensageria</td>
 </tr>
 <tr>
 <td>Observabilidade</td>
 <td>Métricas de serviço, container, banco e fila</td>
 <td>Permite monitorar saúde, latência, filas e uso de recursos.</td>
-<td>Prometheus/Grafana</td>
 </tr>
 <tr>
 <td>Portabilidade</td>
 <td>Docker Compose + PWA/Android</td>
 <td>Permite executar o sistema em containers, navegador e Android.</td>
-<td>Compose + Capacitor</td>
 </tr>
 <tr>
 <td>Manutenibilidade</td>
 <td>Cobertura e mutação mínimas</td>
 <td>Garante que as regras continuem protegidas por testes automatizados.</td>
-<td>Vitest/JaCoCo/Stryker</td>
 </tr>
 </tbody>
 </table>
@@ -1332,7 +1284,6 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <th>ID</th>
 <th>Requisito</th>
 <th>O que faz no sistema</th>
-<th>Evidência de teste</th>
 </tr>
 </thead>
 <tbody>
@@ -1340,61 +1291,51 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <td>RF02</td>
 <td>Cadastro de veículos</td>
 <td>Mantém modelo, placa e capacidade do veículo usados na publicação de caronas.</td>
-<td><code>VehicleApiIT</code>, <code>VehicleServiceTest</code></td>
 </tr>
 <tr>
 <td>RF06</td>
 <td>Solicitação de reservas</td>
 <td>Permite ao passageiro pedir vaga e ao motorista aceitar ou recusar.</td>
-<td><code>RideRequestApiIT</code>, <code>ReservaE2EIT</code></td>
 </tr>
 <tr>
 <td>RF21/RF25/RF30</td>
 <td>Entregas: pedido, aceite, ciclo</td>
 <td>Cria a encomenda, aceita no espaço de carga e acompanha coleta/entrega.</td>
-<td><code>EncomendaFluxoApiIT</code>, <code>DeliveryServiceTest</code></td>
 </tr>
 <tr>
 <td>RF22/RF23</td>
 <td>Entrega no percurso / frete exclusivo</td>
 <td>Permite entregar no caminho da carona ou realizar um frete só de carga.</td>
-<td><code>EmpresaFreteFluxoApiIT</code>, <code>BoardServiceTest</code></td>
 </tr>
 <tr>
 <td>RF34</td>
 <td>Papéis no token (PASSENGER/DRIVER/PF/PJ)</td>
 <td>Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas.</td>
-<td><code>PerfilUsuarioApiIT</code> (CT-011/012)</td>
 </tr>
 <tr>
 <td>—</td>
 <td>Busca de caronas com filtros</td>
 <td>Filtra caronas por rota, data, preço, vagas e proximidade.</td>
-<td><code>RideSearchApiIT</code> (CT-040..047)</td>
 </tr>
 <tr>
 <td>—</td>
 <td>Pagamento e estorno</td>
 <td>Cobra a reserva no Stripe e devolve o valor em cancelamentos previstos.</td>
-<td><code>PaymentServiceTest</code>, <code>StripeRefundApiIT</code></td>
 </tr>
 <tr>
 <td>—</td>
 <td>Chat e anexos</td>
 <td>Permite conversar e enviar foto, áudio ou documento com validação de tipo/tamanho.</td>
-<td><code>routes.test.ts</code>, <code>attachment-rules.test.ts</code></td>
 </tr>
 <tr>
 <td>—</td>
 <td>Grupos de carona por evento</td>
 <td>Cria e atualiza o grupo do chat conforme a carona e seus passageiros.</td>
-<td><code>ride-events.test.ts</code>, <code>RideChatSnapshotTest</code></td>
 </tr>
 <tr>
 <td>—</td>
 <td>Notificações/push</td>
 <td>Registra avisos no banco e envia push para o dispositivo do usuário.</td>
-<td><code>NotificationServiceTest</code>, <code>message-events.test.ts</code></td>
 </tr>
 </tbody>
 </table>
@@ -1406,7 +1347,6 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <th>ID</th>
 <th>Regra</th>
 <th>O que faz no sistema</th>
-<th>Onde é testada</th>
 </tr>
 </thead>
 <tbody>
@@ -1414,67 +1354,56 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <td>RN01</td>
 <td>Perfil define papel e tipo (PF/PJ)</td>
 <td>Define o papel e o tipo de conta que controlam as permissões e a experiência.</td>
-<td><code>PerfilUsuarioApiIT</code></td>
 </tr>
 <tr>
 <td>RN02</td>
 <td>Dados incompletos → 400</td>
 <td>Impede cadastro de carona quando faltam dados obrigatórios.</td>
-<td><code>RideApiIT</code> (CT-038)</td>
 </tr>
 <tr>
 <td>RN03</td>
 <td>Assentos ≤ capacidade do veículo</td>
 <td>Garante que as vagas não ultrapassem a capacidade do veículo.</td>
-<td><code>RideApiIT</code> (CT-034), <code>CapacityLockApiIT</code></td>
 </tr>
 <tr>
 <td>RN08</td>
 <td>Preço pode ser alterado em <code>PLANNED</code></td>
 <td>Permite mudar o preço somente enquanto a carona está planejada.</td>
-<td><code>RideApiIT</code> (CT-037)</td>
 </tr>
 <tr>
 <td>RN10</td>
 <td>Carona até 3 meses à frente</td>
 <td>Limita o agendamento a três meses de antecedência.</td>
-<td><code>RideApiIT</code> (CT-033)</td>
 </tr>
 <tr>
 <td>RN12</td>
 <td>Carga ≤ capacidade</td>
 <td>Bloqueia o aceite quando peso/volume excedem a capacidade.</td>
-<td><code>CapacityLockApiIT</code>, <code>DeliveryRideBookingsTest</code></td>
 </tr>
 <tr>
 <td>RN20</td>
 <td>Primeiro acesso é passageiro sem PF/PJ</td>
 <td>Inicia o usuário como passageiro e exige a definição do perfil.</td>
-<td><code>PerfilUsuarioApiIT</code> (CT-010)</td>
 </tr>
 <tr>
 <td>RN21</td>
 <td>JWT validado por JWKS</td>
 <td>Valida a assinatura do token com as chaves do Keycloak.</td>
-<td><code>AutenticacaoApiIT</code> (CT-006)</td>
 </tr>
 <tr>
 <td>RN22</td>
 <td>Admin exige role <code>admin</code></td>
 <td>Restringe endpoints administrativos à role <code>admin</code>.</td>
-<td><code>AutorizacaoAdminApiIT</code> (CT-019)</td>
 </tr>
 <tr>
 <td>—</td>
 <td>Anexo ≤ 10 MB e MIME permitido</td>
 <td>Recusa arquivos acima do limite ou com tipo perigoso.</td>
-<td><code>attachment-rules</code>, <code>message.service</code></td>
 </tr>
 <tr>
 <td>—</td>
 <td>Conversa expira 3 dias após a carona</td>
 <td>Remove o grupo da carona três dias após o fim da viagem.</td>
-<td><code>expiration.job.test.ts</code></td>
 </tr>
 </tbody>
 </table>
@@ -1486,7 +1415,6 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <th>Categoria</th>
 <th>Requisito</th>
 <th>O que faz no sistema</th>
-<th>Como foi verificado</th>
 </tr>
 </thead>
 <tbody>
@@ -1494,55 +1422,46 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <td>Segurança</td>
 <td>JWT RS256, papéis, PKCE, URLs assinadas</td>
 <td>Garante autenticação e autorização em todas as camadas.</td>
-<td>Testes de auth + E2E de login</td>
 </tr>
 <tr>
 <td>Segurança</td>
 <td>Bloqueio de SVG/HTML e limite de anexo</td>
 <td>Impede upload de arquivos perigosos ou acima do limite.</td>
-<td>Unitário + integração + mutação 100%</td>
 </tr>
 <tr>
 <td>Desempenho</td>
 <td>p95 baixo em carga moderada</td>
 <td>Mantém respostas rápidas sob carga moderada.</td>
-<td>Locust: 321 req/s com p95 1 ms (1 réplica)</td>
 </tr>
 <tr>
 <td>Escalabilidade</td>
 <td>Escala horizontal ~linear</td>
 <td>Permite aumentar a capacidade adicionando réplicas.</td>
-<td>1×N: eficiência 0,95–0,98</td>
 </tr>
 <tr>
 <td>Disponibilidade</td>
 <td>Chat sobe sem broker</td>
 <td>Mantém o chat no ar mesmo sem RabbitMQ, com degradação graciosa.</td>
-<td><code>app.test.ts</code></td>
 </tr>
 <tr>
 <td>Resiliência</td>
 <td>DLQ, retry e reprocessamento</td>
 <td>Recupera eventos e evita perda quando o consumidor falha.</td>
-<td>Evidência real (documento 05)</td>
 </tr>
 <tr>
 <td>Observabilidade</td>
 <td>Métricas de serviço, container, banco e fila</td>
 <td>Permite acompanhar saúde, latência e recursos no Grafana.</td>
-<td>Prometheus/Grafana (90 painéis)</td>
 </tr>
 <tr>
 <td>Manutenibilidade</td>
 <td>Cobertura e mutação mínimas</td>
 <td>Mantém as regras protegidas por testes e mutação.</td>
-<td>98,5%/89,9%; 79,4%/86,8%</td>
 </tr>
 <tr>
 <td>Portabilidade</td>
 <td>Docker Compose + PWA/Android</td>
 <td>Permite executar em containers, web e Android.</td>
-<td>Compose local + Capacitor</td>
 </tr>
 </tbody>
 </table>
