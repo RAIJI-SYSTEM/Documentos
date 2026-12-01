@@ -31,8 +31,11 @@
   mermaid.initialize({ startOnLoad: true, theme: "base", securityLevel: "loose",
     fontFamily: "Trebuchet MS, Verdana, Arial",
     flowchart: { htmlLabels: true, useMaxWidth: true },
-    themeVariables: { primaryColor:"#438DD5", primaryTextColor:"#FFFFFF", primaryBorderColor:"#2E6295",
-      lineColor:"#5E6E85", secondaryColor:"#F5DA81", tertiaryColor:"#FFFFFF", fontSize:"14px" } });
+    themeVariables: { primaryColor:"#DCEBFA", primaryTextColor:"#172b4d", primaryBorderColor:"#2E6295",
+      lineColor:"#5E6E85", secondaryColor:"#F5DA81", tertiaryColor:"#FFFFFF",
+      tertiaryTextColor:"#172b4d", edgeLabelBackground:"#FFFFFF",
+      clusterBkg:"#F4F7FB", clusterBorder:"#9AA8B8", titleColor:"#172b4d",
+      fontSize:"14px" } });
 </script>
 </head>
 <body>
@@ -1232,16 +1235,55 @@ catálogo).</p>
 </table>
 <hr />
 <h4>7. Arquitetura (resumo)</h4>
-<pre><code>Cliente (PWA/Android)
-   │ HTTPS (produção) / HTTP (homolog)
-   ▼
-Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-   │                │                    │
-   │                ├──► Chat (Bun) ─────┼──► MongoDB
-   │                │                    └──► RabbitMQ
-   └──► Keycloak ◄──┘                         │
-                                        S3/RustFS (mídia)
-</code></pre>
+<p>O diagrama abaixo usa <strong>Mermaid <code>flowchart TB</code></strong> com camadas (cliente → borda →
+núcleo → dados), o formato mais legível para este recorte de containers e
+dependências. O C4Container detalhado está em <code>Modelo-C4/</code>.</p>
+<pre class="mermaid">
+flowchart TB
+  subgraph CLIENTE["Cliente"]
+    direction LR
+    PWA["PWA / Navegador"]
+    AND["App Android"]
+  end
+
+  subgraph BORDA["Borda"]
+    direction LR
+    BFF["Next.js BFF"]
+    KONG["Kong :8000"]
+  end
+
+  subgraph NUCLEO["Núcleo"]
+    direction LR
+    MON["Monólito&lt;br/&gt;Spring Boot"]
+    CHAT["Chat&lt;br/&gt;Bun + Fastify"]
+    KC["Keycloak"]
+  end
+
+  subgraph DADOS["Dados e eventos"]
+    direction LR
+    PG[("PostgreSQL/PostGIS")]
+    MGO[("MongoDB")]
+    RMQ["RabbitMQ"]
+    S3[("S3 / RustFS")]
+  end
+
+  PWA --&gt;|HTTPS/HTTP| BFF
+  AND --&gt;|HTTPS/HTTP| BFF
+  BFF --&gt;|API| KONG
+  BFF --&gt;|OIDC| KC
+  KONG --&gt;|/api| MON
+  KONG --&gt;|/chat| CHAT
+  KONG --&gt;|/realms| KC
+  MON --&gt;|JDBC| PG
+  MON --&gt;|JWKS/Admin| KC
+  MON &lt;--&gt;|eventos| RMQ
+  MON --&gt;|mídia/CNH| S3
+  CHAT --&gt;|Mongoose| MGO
+  CHAT --&gt;|JWKS| KC
+  CHAT &lt;--&gt;|eventos| RMQ
+  CHAT --&gt;|mídia| S3
+</pre>
+
 <table>
 <thead>
 <tr>

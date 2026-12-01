@@ -355,11 +355,11 @@ def build_html(md_text: str) -> str:
     blocks: list[str] = []
 
     def repl(match: re.Match[str]) -> str:
-        code = html.escape(match.group(1).strip(), quote=False)
+        code = html.escape(match.group(2).strip(), quote=False)
         blocks.append(code)
         return f'\n<pre class="mermaid">\n{code}\n</pre>\n'
 
-    md = re.sub(r"````mermaid\n(.*?)\n````", repl, md_text, flags=re.S)
+    md = re.sub(r"(`{3,4})mermaid\n(.*?)\n\1", repl, md_text, flags=re.S)
     body = markdown.markdown(md, extensions=["tables", "fenced_code", "sane_lists"])
 
     return f"""<!doctype html>
@@ -395,8 +395,11 @@ def build_html(md_text: str) -> str:
   mermaid.initialize({{ startOnLoad: true, theme: "base", securityLevel: "loose",
     fontFamily: "Trebuchet MS, Verdana, Arial",
     flowchart: {{ htmlLabels: true, useMaxWidth: true }},
-    themeVariables: {{ primaryColor:"#438DD5", primaryTextColor:"#FFFFFF", primaryBorderColor:"#2E6295",
-      lineColor:"#5E6E85", secondaryColor:"#F5DA81", tertiaryColor:"#FFFFFF", fontSize:"14px" }} }});
+    themeVariables: {{ primaryColor:"#DCEBFA", primaryTextColor:"#172b4d", primaryBorderColor:"#2E6295",
+      lineColor:"#5E6E85", secondaryColor:"#F5DA81", tertiaryColor:"#FFFFFF",
+      tertiaryTextColor:"#172b4d", edgeLabelBackground:"#FFFFFF",
+      clusterBkg:"#F4F7FB", clusterBorder:"#9AA8B8", titleColor:"#172b4d",
+      fontSize:"14px" }} }});
 </script>
 </head>
 <body>

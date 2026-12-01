@@ -328,16 +328,54 @@ catálogo).
 
 #### 7. Arquitetura (resumo)
 
-```
-Cliente (PWA/Android)
-   │ HTTPS (produção) / HTTP (homolog)
-   ▼
-Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-   │                │                    │
-   │                ├──► Chat (Bun) ─────┼──► MongoDB
-   │                │                    └──► RabbitMQ
-   └──► Keycloak ◄──┘                         │
-                                        S3/RustFS (mídia)
+O diagrama abaixo usa **Mermaid `flowchart TB`** com camadas (cliente → borda →
+núcleo → dados), o formato mais legível para este recorte de containers e
+dependências. O C4Container detalhado está em `Modelo-C4/`.
+
+```mermaid
+flowchart TB
+  subgraph CLIENTE["Cliente"]
+    direction LR
+    PWA["PWA / Navegador"]
+    AND["App Android"]
+  end
+
+  subgraph BORDA["Borda"]
+    direction LR
+    BFF["Next.js BFF"]
+    KONG["Kong :8000"]
+  end
+
+  subgraph NUCLEO["Núcleo"]
+    direction LR
+    MON["Monólito<br/>Spring Boot"]
+    CHAT["Chat<br/>Bun + Fastify"]
+    KC["Keycloak"]
+  end
+
+  subgraph DADOS["Dados e eventos"]
+    direction LR
+    PG[("PostgreSQL/PostGIS")]
+    MGO[("MongoDB")]
+    RMQ["RabbitMQ"]
+    S3[("S3 / RustFS")]
+  end
+
+  PWA -->|HTTPS/HTTP| BFF
+  AND -->|HTTPS/HTTP| BFF
+  BFF -->|API| KONG
+  BFF -->|OIDC| KC
+  KONG -->|/api| MON
+  KONG -->|/chat| CHAT
+  KONG -->|/realms| KC
+  MON -->|JDBC| PG
+  MON -->|JWKS/Admin| KC
+  MON <-->|eventos| RMQ
+  MON -->|mídia/CNH| S3
+  CHAT -->|Mongoose| MGO
+  CHAT -->|JWKS| KC
+  CHAT <-->|eventos| RMQ
+  CHAT -->|mídia| S3
 ```
 
 | Decisão | Justificativa |
