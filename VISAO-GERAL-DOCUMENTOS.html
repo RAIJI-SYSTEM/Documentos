@@ -40,8 +40,8 @@
 </header>
 <main id="top">
 <h1>Documento de Visão Geral — Raiji</h1>
-<p><strong>Gerado em:</strong> 30/11/2026
-<strong>Escopo:</strong> todos os 50 arquivos Markdown e as 41 fontes Mermaid de <code>Documentos-Consolidados</code>.
+<p><strong>Gerado em:</strong> 01/12/2026
+<strong>Escopo:</strong> todos os 54 arquivos Markdown e as 41 fontes Mermaid de <code>Documentos-Consolidados</code>.
 <strong>Como navegar:</strong> use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.</p>
 <blockquote>
 <p><strong>Arquivo estático.</strong> Alterações nos arquivos originais <strong>não</strong> atualizam este
@@ -404,7 +404,44 @@ originais, não para este arquivo único.</p>
 </tr>
 </tbody>
 </table>
-<h3><a href="#parte-5">Parte V — Diagramas (fontes Mermaid)</a></h3>
+<h3><a href="#parte-5">Parte V — Resultados dos testes (01/12/2026)</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Documento</th>
+<th>Arquivo</th>
+<th>Abrir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">51</td>
+<td>Resumo Geral dos Testes — 01/12/2026</td>
+<td><code>Testes-2026-12-01/RESUMO-GERAL-TESTES.md</code></td>
+<td><a href="#doc-51">abrir</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">52</td>
+<td>Relatório de Testes — FRONT-PWA</td>
+<td><code>Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md</code></td>
+<td><a href="#doc-52">abrir</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td>Relatório de Testes — AVXAE-CORE-MONOLITH</td>
+<td><code>Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md</code></td>
+<td><a href="#doc-53">abrir</a></td>
+</tr>
+<tr>
+<td style="text-align: right;">54</td>
+<td>Relatório de Testes — MESSAGE-SERVICE</td>
+<td><code>Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md</code></td>
+<td><a href="#doc-54">abrir</a></td>
+</tr>
+</tbody>
+</table>
+<h3><a href="#parte-6">Parte VI — Diagramas (fontes Mermaid)</a></h3>
 <p>Os diagramas estão separados por tipo: <strong>C4</strong>, <strong>sequências</strong> e <strong>modelo de dados/ER</strong>.</p>
 <h4>C4 completos (6)</h4>
 <table>
@@ -3431,7 +3468,7 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 <strong>Repositórios:</strong> <code>AVXAE-CORE-MONOLITH</code>, <code>MESSAGE-SERVICE</code>, <code>FRONT-PWA</code>
 <strong>Branch de entrega:</strong> <code>test/entrega-final</code> (integra os testes, a carga, a observabilidade e o E2E)
 <strong>Data de referência:</strong> 29/11/2026</p>
-<p>Este diretório reúne os artefatos de qualidade das <strong>duas entregas</strong> do Projeto Integrador (planejamento, execução, métricas e governança). Cada documento aponta para a evidência correspondente em <a href="../evidencias/"><code>evidencias/</code></a>.</p>
+<p>Este diretório reúne os artefatos de qualidade das <strong>duas entregas</strong> do Projeto Integrador (planejamento, execução, métricas e governança). Cada documento aponta para a evidência correspondente em <a href="planos de texte/../evidencias"><code>evidencias/</code></a>.</p>
 <hr />
 <h4>Índice dos documentos</h4>
 <table>
@@ -3445,113 +3482,113 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 <tbody>
 <tr>
 <td>1</td>
-<td><a href="01-plano-de-teste.md">Plano de Teste</a></td>
+<td><a href="planos de texte/01-plano-de-teste.md">Plano de Teste</a></td>
 <td>Escopo, pirâmide, ferramentas, critérios de entrada/saída, ambientes, cronograma, riscos e matriz de rastreabilidade</td>
 </tr>
 <tr>
 <td>2</td>
-<td><a href="02-casos-de-teste.md">Casos de Teste</a></td>
+<td><a href="planos de texte/02-casos-de-teste.md">Casos de Teste</a></td>
 <td>Casos derivados das histórias, com IDs, pré-condições, passos e resultados esperados</td>
 </tr>
 <tr>
 <td>3</td>
-<td><a href="03-relatorio-cobertura.md">Relatório de Cobertura</a></td>
+<td><a href="planos de texte/03-relatorio-cobertura.md">Relatório de Cobertura</a></td>
 <td>Vitest/JaCoCo por serviço, percentuais e lacunas</td>
 </tr>
 <tr>
 <td>4</td>
-<td><a href="04-relatorio-e2e.md">Relatório E2E</a></td>
+<td><a href="planos de texte/04-relatorio-e2e.md">Relatório E2E</a></td>
 <td>Suíte Playwright, 26 execuções (desktop + mobile), fluxos cobertos</td>
 </tr>
 <tr>
 <td>5</td>
-<td><a href="05-relatorio-mensageria-resiliencia.md">Relatório de Mensageria e Resiliência</a></td>
+<td><a href="planos de texte/05-relatorio-mensageria-resiliencia.md">Relatório de Mensageria e Resiliência</a></td>
 <td>DLQ, consumidor parado, retenção e reprocessamento (evidência real)</td>
 </tr>
 <tr>
 <td>6</td>
-<td><a href="06-relatorio-carga-escalabilidade.md">Relatório de Carga e Escalabilidade</a></td>
+<td><a href="planos de texte/06-relatorio-carga-escalabilidade.md">Relatório de Carga e Escalabilidade</a></td>
 <td>Locust 1×N, latência, gargalo explicado com métricas</td>
 </tr>
 <tr>
 <td>7</td>
-<td><a href="07-relatorio-mutacao.md">Relatório de Mutação</a></td>
+<td><a href="planos de texte/07-relatorio-mutacao.md">Relatório de Mutação</a></td>
 <td>StrykerJS no chat e no front, escore e mutantes sobreviventes</td>
 </tr>
 <tr>
 <td>8</td>
-<td><a href="08-relatorio-regressao.md">Relatório de Regressão</a></td>
+<td><a href="planos de texte/08-relatorio-regressao.md">Relatório de Regressão</a></td>
 <td>Quebra proposital, 5/134 falhas (3,73%) e reversão</td>
 </tr>
 <tr>
 <td>9</td>
-<td><a href="09-relatorio-incidentes.md">Relatório de Incidentes</a></td>
+<td><a href="planos de texte/09-relatorio-incidentes.md">Relatório de Incidentes</a></td>
 <td>Defeitos e riscos encontrados, severidade, status e correção</td>
 </tr>
 <tr>
 <td>10</td>
-<td><a href="10-resumo-de-teste.md">Resumo de Teste</a></td>
+<td><a href="planos de texte/10-resumo-de-teste.md">Resumo de Teste</a></td>
 <td>Consolidação dos resultados e decisão de saída</td>
 </tr>
 <tr>
 <td>11</td>
-<td><a href="11-resumo-executivo.md">Resumo Executivo de Qualidade</a></td>
+<td><a href="planos de texte/11-resumo-executivo.md">Resumo Executivo de Qualidade</a></td>
 <td>Síntese para a banca</td>
 </tr>
 <tr>
 <td>12</td>
-<td><a href="12-cicd.md">CI/CD</a></td>
+<td><a href="planos de texte/12-cicd.md">CI/CD</a></td>
 <td>Pipeline do monólito, chat e front; deploy, guardian e rollback</td>
 </tr>
 <tr>
 <td>13</td>
-<td><a href="13-custos-e-riscos.md">Custos e Riscos</a></td>
+<td><a href="planos de texte/13-custos-e-riscos.md">Custos e Riscos</a></td>
 <td>Estimativa AWS e análise de riscos do projeto</td>
 </tr>
 <tr>
 <td>14</td>
-<td><a href="14-matriz-raci-por-etapa.md">Matriz RACI por Etapa</a></td>
+<td><a href="planos de texte/14-matriz-raci-por-etapa.md">Matriz RACI por Etapa</a></td>
 <td>Responsabilidades por etapa, inferidas dos serviços e dos commits</td>
 </tr>
 <tr>
 <td>15</td>
-<td><a href="15-resultados-parciais-licoes-demo.md">Resultados Parciais, Lições e Demonstração</a></td>
+<td><a href="planos de texte/15-resultados-parciais-licoes-demo.md">Resultados Parciais, Lições e Demonstração</a></td>
 <td>Evolução, lições aprendidas, roteiro de demo e perguntas da banca</td>
 </tr>
 <tr>
 <td>16</td>
-<td><a href="16-avaliacao-tecnica-do-projeto.md">Avaliação Técnica do Projeto</a></td>
+<td><a href="planos de texte/16-avaliacao-tecnica-do-projeto.md">Avaliação Técnica do Projeto</a></td>
 <td>Diagnóstico do projeto por dimensão, notas e backlog priorizado</td>
 </tr>
 <tr>
 <td>17</td>
-<td><a href="17-visao-requisitos-arquitetura.md">Visão, Requisitos e Arquitetura</a></td>
+<td><a href="planos de texte/17-visao-requisitos-arquitetura.md">Visão, Requisitos e Arquitetura</a></td>
 <td>Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade</td>
 </tr>
 <tr>
 <td>18</td>
-<td><a href="18-tecnicas-de-teste-por-nivel.md">Técnicas de Teste por Nível</a></td>
+<td><a href="planos de texte/18-tecnicas-de-teste-por-nivel.md">Técnicas de Teste por Nível</a></td>
 <td>Técnicas, critérios de dados e exemplos por nível</td>
 </tr>
 <tr>
 <td>19</td>
-<td><a href="19-comparativo-1xN.md">Comparativo 1×N</a></td>
+<td><a href="planos de texte/19-comparativo-1xN.md">Comparativo 1×N</a></td>
 <td>Relatório dedicado de escalabilidade 1×N</td>
 </tr>
 <tr>
 <td>20</td>
-<td><a href="20-analise-gargalos-grafana.md">Análise de Gargalos (Grafana)</a></td>
+<td><a href="planos de texte/20-analise-gargalos-grafana.md">Análise de Gargalos (Grafana)</a></td>
 <td>CPU, memória, latência e explicação do gargalo</td>
 </tr>
 <tr>
 <td>21</td>
-<td><a href="21-governanca-gitflow-kanban.md">Governança, Git Flow e Kanban</a></td>
+<td><a href="planos de texte/21-governanca-gitflow-kanban.md">Governança, Git Flow e Kanban</a></td>
 <td>Branches, commits por integrante, PRs/code review e Kanban</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p>As evidências brutas (logs, HTML, JSON, XML) estão indexadas em <a href="../evidencias/README.md"><code>evidencias/README.md</code></a>.</p>
+<p>As evidências brutas (logs, HTML, JSON, XML) estão indexadas em <a href="planos de texte/../evidencias/README.md"><code>evidencias/README.md</code></a>.</p>
 </blockquote>
 <hr />
 <h4>Cobertura dos itens exigidos no enunciado</h4>
@@ -4511,7 +4548,7 @@ cd MESSAGE-SERVICE/load-tests &amp;&amp; ./run-messaging.sh smoke
 <li>a cobertura atender aos limites da seção 6.1;</li>
 <li>o escore de mutação estiver acima do mínimo;</li>
 <li>o pipeline de CI/CD estiver verde;</li>
-<li>o <a href="10-resumo-de-teste.md">Resumo de Teste</a> estiver assinado pela equipe.</li>
+<li>o <a href="planos de texte/10-resumo-de-teste.md">Resumo de Teste</a> estiver assinado pela equipe.</li>
 </ol>
 <hr />
 <h4>8. Cronograma</h4>
@@ -6069,7 +6106,7 @@ cd MESSAGE-SERVICE/load-tests &amp;&amp; ./run-messaging.sh smoke
 </table>
 <p>* medição JaCoCo via CLI registrada no relatório da entrega anterior (<code>Documentos/RELATORIO-TESTES.md</code>); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
 ** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do <code>raiji-app</code> (gate de 80%).</p>
-<p><strong>Evidências:</strong> <a href="../evidencias/cobertura/front-vitest.log"><code>evidencias/cobertura/front-vitest.log</code></a>, <a href="../evidencias/cobertura/chat-vitest.log"><code>evidencias/cobertura/chat-vitest.log</code></a>, <code>FRONT-PWA/coverage/</code>, <code>MESSAGE-SERVICE/coverage/</code>.</p>
+<p><strong>Evidências:</strong> <a href="planos de texte/../evidencias/cobertura/front-vitest.log"><code>evidencias/cobertura/front-vitest.log</code></a>, <a href="planos de texte/../evidencias/cobertura/chat-vitest.log"><code>evidencias/cobertura/chat-vitest.log</code></a>, <code>FRONT-PWA/coverage/</code>, <code>MESSAGE-SERVICE/coverage/</code>.</p>
 <hr />
 <h4>2. FRONT-PWA</h4>
 <h5>2.1 Comando</h5>
@@ -6416,7 +6453,7 @@ mvn -B -ntp test
 </tbody>
 </table>
 <p><strong>Diagnóstico:</strong> nenhuma falha é de código de produção; são <strong>stubs de teste desatualizados</strong> em relação às regras atuais (validade obrigatória da CNH e auditoria de estorno). Estão registradas como INC-02 e INC-09.</p>
-<p>Evidência: <a href="../evidencias/java-it/it-full.log"><code>evidencias/java-it/it-full.log</code></a>.</p>
+<p>Evidência: <a href="planos de texte/../evidencias/java-it/it-full.log"><code>evidencias/java-it/it-full.log</code></a>.</p>
 <hr />
 <h4>5. Como reproduzir a medição</h4>
 <pre><code class="language-bash"># front
@@ -6451,7 +6488,7 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 <p><strong>Arquivo:</strong> <code>planos de texte/04-relatorio-e2e.md</code></p>
 <hr />
 <p><strong>Documento:</strong> 04 · <strong>Data:</strong> 29/11/2026 · <strong>Ferramenta:</strong> Playwright 1.65.1
-<strong>Suíte:</strong> <code>FRONT-PWA/e2e</code> · <strong>Evidência:</strong> <a href="../evidencias/e2e/"><code>evidencias/e2e/</code></a></p>
+<strong>Suíte:</strong> <code>FRONT-PWA/e2e</code> · <strong>Evidência:</strong> <a href="planos de texte/../evidencias/e2e"><code>evidencias/e2e/</code></a></p>
 <hr />
 <h4>1. Objetivo</h4>
 <p>Demonstrar, no navegador, os fluxos críticos do Raiji <strong>do ponto de vista do usuário</strong>, contra o sistema completo (PWA + BFF + Kong + Keycloak + monólito + chat), em <strong>desktop e mobile</strong>.</p>
@@ -6725,15 +6762,15 @@ O workflow <code>.github/workflows/ci.yml</code> do front expõe o input <code>b
 </thead>
 <tbody>
 <tr>
-<td><a href="../evidencias/e2e/index.html"><code>evidencias/e2e/index.html</code></a></td>
+<td><a href="planos de texte/../evidencias/e2e/index.html"><code>evidencias/e2e/index.html</code></a></td>
 <td>Relatório HTML navegável (passos, tempo, anexos)</td>
 </tr>
 <tr>
-<td><a href="../evidencias/e2e/results.json"><code>evidencias/e2e/results.json</code></a></td>
+<td><a href="planos de texte/../evidencias/e2e/results.json"><code>evidencias/e2e/results.json</code></a></td>
 <td>Resultado estruturado do Playwright</td>
 </tr>
 <tr>
-<td><a href="../evidencias/e2e/results.xml"><code>evidencias/e2e/results.xml</code></a></td>
+<td><a href="planos de texte/../evidencias/e2e/results.xml"><code>evidencias/e2e/results.xml</code></a></td>
 <td>JUnit XML (integração com CI)</td>
 </tr>
 <tr>
@@ -7205,7 +7242,7 @@ docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
 <p><strong>Arquivo:</strong> <code>planos de texte/06-relatorio-carga-escalabilidade.md</code></p>
 <hr />
 <p><strong>Documento:</strong> 06 · <strong>Data:</strong> 29/11/2026 · <strong>Ferramenta:</strong> Locust 2.32+ (pika para AMQP)
-<strong>Serviço avaliado:</strong> MESSAGE-SERVICE (chat) · <strong>Fonte primária:</strong> <a href="../evidencias/carga/SCALE-chat.md"><code>evidencias/carga/SCALE-chat.md</code></a> e <a href="../evidencias/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
+<strong>Serviço avaliado:</strong> MESSAGE-SERVICE (chat) · <strong>Fonte primária:</strong> <a href="planos de texte/../evidencias/carga/SCALE-chat.md"><code>evidencias/carga/SCALE-chat.md</code></a> e <a href="planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
 <hr />
 <h4>1. Objetivo</h4>
 <p>Responder três perguntas:</p>
@@ -7644,7 +7681,7 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 </tr>
 </tbody>
 </table>
-<p>Arquivos: <a href="../../FRONT-PWA/stryker.conf.json"><code>FRONT-PWA/stryker.conf.json</code></a>, <a href="../../MESSAGE-SERVICE/stryker.conf.json"><code>MESSAGE-SERVICE/stryker.conf.json</code></a>.</p>
+<p>Arquivos: <a href="planos de texte/../../FRONT-PWA/stryker.conf.json"><code>FRONT-PWA/stryker.conf.json</code></a>, <a href="planos de texte/../../MESSAGE-SERVICE/stryker.conf.json"><code>MESSAGE-SERVICE/stryker.conf.json</code></a>.</p>
 <hr />
 <h4>3. Resultado — FRONT-PWA</h4>
 <p><strong>Escopo:</strong> <code>phone.ts</code>, <code>formatDate.ts</code>, <code>driverValidation.ts</code>, <code>attachments.ts</code>, <code>board.ts</code> (regras puras e validações usadas por várias telas).</p>
@@ -7956,7 +7993,7 @@ npx stryker run
 <p><strong>Arquivo:</strong> <code>planos de texte/08-relatorio-regressao.md</code></p>
 <hr />
 <p><strong>Documento:</strong> 08 · <strong>Data:</strong> 29/11/2026 · <strong>Alvo:</strong> MESSAGE-SERVICE (chat)
-<strong>Evidências:</strong> <a href="../evidencias/regressao/regressao-chat.log"><code>evidencias/regressao/regressao-chat.log</code></a>, <a href="../evidencias/regressao/regressao-chat-revert.log"><code>regressao-chat-revert.log</code></a></p>
+<strong>Evidências:</strong> <a href="planos de texte/../evidencias/regressao/regressao-chat.log"><code>evidencias/regressao/regressao-chat.log</code></a>, <a href="planos de texte/../evidencias/regressao/regressao-chat-revert.log"><code>regressao-chat-revert.log</code></a></p>
 <hr />
 <h4>1. Objetivo</h4>
 <p>Cumprir o exercício formal da disciplina: <strong>quebrar propositalmente uma funcionalidade</strong>, executar a suíte de regressão automatizada e reportar <strong>quantos casos falharam e qual o percentual</strong> em relação ao total.</p>
@@ -8310,7 +8347,7 @@ bun run test
 </tbody>
 </table>
 <p><strong>Descrição:</strong> o teste <code>exigeCaronaQueLevaEncomendaEAceitaPedidos</code> falha com <code>NullPointerException</code> em <code>DeliveryService.java:102</code>, porque o mock de <code>deliveries.save(...)</code> não está configurado para devolver a entidade salva (<code>save</code> retorna <code>null</code>).</p>
-<p><strong>Evidência:</strong> <code>Tests run: 142, Failures: 1</code> em <a href="../evidencias/java-it/unitarias-deliveries.log"><code>evidencias/java-it/unitarias-deliveries.log</code></a>.</p>
+<p><strong>Evidência:</strong> <code>Tests run: 142, Failures: 1</code> em <a href="planos de texte/../evidencias/java-it/unitarias-deliveries.log"><code>evidencias/java-it/unitarias-deliveries.log</code></a>.</p>
 <p><strong>Impacto:</strong> nenhum no código de produção; 1 de 142 testes do módulo fica vermelho e impede o gate.</p>
 <p><strong>Causa raiz:</strong> teste escrito antes do retorno mockado; dependência de <code>save</code> sem <code>when(...).thenAnswer(...)</code>.</p>
 <p><strong>Ação corretiva:</strong> configurar <code>when(deliveries.save(any())).thenAnswer(inv -&gt; inv.getArgument(0))</code> e reexecutar o módulo.</p>
@@ -8376,7 +8413,7 @@ bun run test
 </tr>
 </tbody>
 </table>
-<p><strong>Evidência:</strong> <a href="../evidencias/java-it/it-full.log"><code>evidencias/java-it/it-full.log</code></a> (155 executados, 14 falhas).</p>
+<p><strong>Evidência:</strong> <a href="planos de texte/../evidencias/java-it/it-full.log"><code>evidencias/java-it/it-full.log</code></a> (155 executados, 14 falhas).</p>
 <p><strong>Impacto:</strong> o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.</p>
 <p><strong>Causa raiz:</strong> o stub foi escrito antes da regra que passou a exigir validade lida na foto; o contrato fake × serviço divergiu.</p>
 <p><strong>Ação corretiva:</strong> adicionar <code>"validade": {"valor": "31/12/2027"}</code> ao bloco <code>campos</code> da resposta de OCR do fake e reexecutar <code>DriverVerificationApiIT</code>, <code>ReservaE2EIT</code> e <code>ApiCatalogIT</code>.</p>
@@ -9066,7 +9103,7 @@ bun run test
 </tbody>
 </table>
 <blockquote>
-<p>O detalhamento e o roteiro de demonstração estão no <a href="15-resultados-parciais-licoes-demo.md">documento 15</a>.</p>
+<p>O detalhamento e o roteiro de demonstração estão no <a href="planos de texte/15-resultados-parciais-licoes-demo.md">documento 15</a>.</p>
 </blockquote>
 <hr />
 <h4>9. Aprovação</h4>
@@ -9648,22 +9685,22 @@ guardian (cron */10) → smoke → rollback automático ou issue
 <tr>
 <td><code>ci.yml</code> do monólito</td>
 <td>Existente e usado nas entregas anteriores</td>
-<td><a href="../evidencias/ci/monolito-ci.yml"><code>evidencias/ci/monolito-ci.yml</code></a></td>
+<td><a href="planos de texte/../evidencias/ci/monolito-ci.yml"><code>evidencias/ci/monolito-ci.yml</code></a></td>
 </tr>
 <tr>
 <td><code>deploy*.yml</code>, <code>guardian.yml</code></td>
 <td>Existentes, com smoke e rollback</td>
-<td><a href="../evidencias/ci/"><code>evidencias/ci/</code></a></td>
+<td><a href="planos de texte/../evidencias/ci"><code>evidencias/ci/</code></a></td>
 </tr>
 <tr>
 <td><code>ci.yml</code> do chat</td>
 <td>Criado nesta entrega; comandos validados localmente</td>
-<td><a href="../evidencias/ci/chat-ci.yml"><code>evidencias/ci/chat-ci.yml</code></a></td>
+<td><a href="planos de texte/../evidencias/ci/chat-ci.yml"><code>evidencias/ci/chat-ci.yml</code></a></td>
 </tr>
 <tr>
 <td><code>ci.yml</code> do front</td>
 <td>Criado nesta entrega; lint/test/build/E2E validados localmente</td>
-<td><a href="../evidencias/ci/front-ci.yml"><code>evidencias/ci/front-ci.yml</code></a></td>
+<td><a href="planos de texte/../evidencias/ci/front-ci.yml"><code>evidencias/ci/front-ci.yml</code></a></td>
 </tr>
 <tr>
 <td>Execução no GitHub</td>
@@ -12855,7 +12892,7 @@ Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► Pos
 <hr />
 <p><strong>Documento:</strong> 19 · <strong>Data:</strong> 30/11/2026
 <strong>Serviço:</strong> MESSAGE-SERVICE (chat) · <strong>Ferramenta:</strong> Locust
-<strong>Evidência:</strong> <a href="../evidencias/carga/SCALE-chat.md"><code>evidencias/carga/SCALE-chat.md</code></a> e <a href="../evidencias/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
+<strong>Evidência:</strong> <a href="planos de texte/../evidencias/carga/SCALE-chat.md"><code>evidencias/carga/SCALE-chat.md</code></a> e <a href="planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
 <hr />
 <h4>1. Objetivo</h4>
 <p>Medir o ganho de vazão ao passar de <strong>1 para N instâncias</strong> do chat e calcular a <strong>eficiência de escala</strong>:</p>
@@ -13080,7 +13117,7 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 <hr />
 <p><strong>Documento:</strong> 20 · <strong>Data:</strong> 30/11/2026
 <strong>Stack:</strong> Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-<strong>Evidência:</strong> <a href="../evidencias/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
+<strong>Evidência:</strong> <a href="planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
 <hr />
 <h4>1. Objetivo</h4>
 <p>Correlacionar <strong>CPU, memória e latência</strong> durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.</p>
@@ -13921,7 +13958,7 @@ domínio, MongoDB para o chat e S3 para mídia.</p>
 <hr />
 <p><strong>Data da execução:</strong> 30/11/2026
 <strong>Ambiente:</strong> local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
-<strong>Evidências:</strong> <a href="../_evidencias/monolith-test.log"><code>../_evidencias/monolith-test.log</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-test.log"><code>../_evidencias/monolith-test.log</code></a></p>
 <hr />
 <h4>1. Unitários (Maven Surefire)</h4>
 <p>Comando executado:</p>
@@ -14096,9 +14133,9 @@ JaCoCo.</p>
 </code></pre>
 <p><strong>Resultado do build:</strong> <code>BUILD SUCCESS</code> (o PMD não está configurado como gate
 de falha; ele apenas gera o relatório).</p>
-<p><strong>Evidências:</strong> <a href="../_evidencias/monolith-pmd.log"><code>../_evidencias/monolith-pmd.log</code></a>,
-<a href="../_evidencias/pmd-rides.xml"><code>pmd-rides.xml</code></a> e
-<a href="../_evidencias/pmd-deliveries.xml"><code>pmd-deliveries.xml</code></a>.</p>
+<p><strong>Evidências:</strong> <a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-pmd.log"><code>../_evidencias/monolith-pmd.log</code></a>,
+<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-rides.xml"><code>pmd-rides.xml</code></a> e
+<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-deliveries.xml"><code>pmd-deliveries.xml</code></a>.</p>
 <hr />
 <h4>1. Resumo</h4>
 <table>
@@ -14242,7 +14279,7 @@ de falha; ele apenas gera o relatório).</p>
 <p><strong>Data:</strong> 30/11/2026
 <strong>Workflows versionados:</strong> <code>.github/workflows/ci.yml</code>, <code>deploy-dev.yml</code>,
 <code>deploy-homolog.yml</code>, <code>deploy.yml</code>, <code>guardian.yml</code>, <code>rollback.yml</code>
-<strong>Evidências:</strong> <a href="../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json"><code>../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json"><code>../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json</code></a></p>
 <hr />
 <h4>1. O que o pipeline faz</h4>
 <table>
@@ -14405,9 +14442,9 @@ de falha; ele apenas gera o relatório).</p>
 <hr />
 <p><strong>Data:</strong> 30/11/2026
 <strong>Ambiente:</strong> local/homologação (Docker Compose na máquina da equipe)
-<strong>Evidências:</strong> <a href="../_evidencias/docker-ps.txt"><code>../_evidencias/docker-ps.txt</code></a>,
-<a href="../_evidencias/docker-compose-ps.txt"><code>../_evidencias/docker-compose-ps.txt</code></a>,
-<a href="../_evidencias/smoke-test.log"><code>../_evidencias/smoke-test.log</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/docker-ps.txt"><code>../_evidencias/docker-ps.txt</code></a>,
+<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/docker-compose-ps.txt"><code>../_evidencias/docker-compose-ps.txt</code></a>,
+<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/smoke-test.log"><code>../_evidencias/smoke-test.log</code></a></p>
 <hr />
 <h4>1. Stack executado</h4>
 <p>Comando principal:</p>
@@ -14549,9 +14586,9 @@ formalmente que a demonstração será feita no ambiente local.</p>
 <strong>Base:</strong> histórico Git dos três repositórios, Pull Requests no GitHub e
 documentos <code>planos de texte/14-matriz-raci-por-etapa.md</code> e
 <code>21-governanca-gitflow-kanban.md</code>.
-<strong>Evidências:</strong> <a href="../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json"><code>../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json</code></a>,
-<a href="../_evidencias/gh-prs-MESSAGE-SERVICE.json"><code>gh-prs-MESSAGE-SERVICE.json</code></a>,
-<a href="../_evidencias/gh-prs-FRONT-PWA.json"><code>gh-prs-FRONT-PWA.json</code></a>.</p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json"><code>../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json</code></a>,
+<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-MESSAGE-SERVICE.json"><code>gh-prs-MESSAGE-SERVICE.json</code></a>,
+<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-FRONT-PWA.json"><code>gh-prs-FRONT-PWA.json</code></a>.</p>
 <hr />
 <h4>1. Git Flow</h4>
 <table>
@@ -14837,9 +14874,9 @@ status, progresso, datas de início/fim e autor de cada card.</p>
 <hr />
 <p><strong>Data da execução:</strong> 30/11/2026
 <strong>Ambiente:</strong> Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
-<strong>Evidências:</strong> <a href="../_evidencias/front-coverage.log"><code>../_evidencias/front-coverage.log</code></a>,
-<a href="../_evidencias/front-lint.log"><code>front-lint.log</code></a>,
-<a href="../_evidencias/front-build.log"><code>front-build.log</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/FRONT-PWA/../_evidencias/front-coverage.log"><code>../_evidencias/front-coverage.log</code></a>,
+<a href="Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log"><code>front-lint.log</code></a>,
+<a href="Documentos-Servicos/FRONT-PWA/../_evidencias/front-build.log"><code>front-build.log</code></a></p>
 <hr />
 <h4>1. Testes automatizados</h4>
 <p>Comando:</p>
@@ -14975,9 +15012,9 @@ nulo). O detalhamento está em <code>planos de texte/07-relatorio-mutacao.md</co
 <p><strong>Data da execução:</strong> 30/11/2026
 <strong>Ferramenta:</strong> Playwright 1.65.1 (Chromium)
 <strong>Suíte:</strong> <code>FRONT-PWA/e2e</code>
-<strong>Evidências:</strong> <a href="../_evidencias/e2e.log"><code>../_evidencias/e2e.log</code></a>,
-<a href="../_evidencias/e2e-results.json"><code>e2e-results.json</code></a>,
-<a href="../_evidencias/e2e-results.xml"><code>e2e-results.xml</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/FRONT-PWA/../_evidencias/e2e.log"><code>../_evidencias/e2e.log</code></a>,
+<a href="Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.json"><code>e2e-results.json</code></a>,
+<a href="Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.xml"><code>e2e-results.xml</code></a></p>
 <hr />
 <h4>1. Comando</h4>
 <pre><code class="language-bash">cd FRONT-PWA/e2e
@@ -15164,7 +15201,7 @@ ou declarar formalmente que a demonstração será local.</p>
 <strong>Comando:</strong></p>
 <pre><code class="language-bash">npm run lint
 </code></pre>
-<p><strong>Evidência:</strong> <a href="../_evidencias/front-lint.log"><code>../_evidencias/front-lint.log</code></a></p>
+<p><strong>Evidência:</strong> <a href="Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log"><code>../_evidencias/front-lint.log</code></a></p>
 <hr />
 <h4>1. Resultado</h4>
 <table>
@@ -15234,7 +15271,7 @@ ou declarar formalmente que a demonstração será local.</p>
 <hr />
 <p><strong>Data:</strong> 30/11/2026
 <strong>Workflow:</strong> <code>.github/workflows/ci.yml</code>
-<strong>Evidências:</strong> <a href="../_evidencias/gh-runs-FRONT-PWA.json"><code>../_evidencias/gh-runs-FRONT-PWA.json</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/FRONT-PWA/../_evidencias/gh-runs-FRONT-PWA.json"><code>../_evidencias/gh-runs-FRONT-PWA.json</code></a></p>
 <hr />
 <h4>1. O que o workflow faz</h4>
 <table>
@@ -15355,8 +15392,8 @@ não foi enviada ao remoto nesta rodada.</p>
 <hr />
 <p><strong>Data da execução:</strong> 30/11/2026
 <strong>Ambiente:</strong> Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
-<strong>Evidências:</strong> <a href="../_evidencias/chat-coverage.log"><code>../_evidencias/chat-coverage.log</code></a>,
-<a href="../_evidencias/chat-tsc.log"><code>chat-tsc.log</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-coverage.log"><code>../_evidencias/chat-coverage.log</code></a>,
+<a href="Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log"><code>chat-tsc.log</code></a></p>
 <hr />
 <h4>1. Testes automatizados</h4>
 <p>Comando:</p>
@@ -15544,7 +15581,7 @@ coberto pela evidência de mensageria e pelo E2E de chat.</p>
 <hr />
 <p><strong>Data:</strong> 30/11/2026
 <strong>Runtime verificado:</strong> <code>raiji-chat</code> + <code>raiji-chat-mongo</code> + <code>raiji-rabbitmq</code>
-<strong>Evidências:</strong> <a href="../_evidencias/docker-ps.txt"><code>../_evidencias/docker-ps.txt</code></a>,
+<strong>Evidências:</strong> <a href="Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/docker-ps.txt"><code>../_evidencias/docker-ps.txt</code></a>,
 <code>testes/mensageria/dlq-e-retencao.md</code>, <code>planos de texte/05-relatorio-mensageria-resiliencia.md</code></p>
 <hr />
 <h4>1. Arquitetura de eventos</h4>
@@ -15668,7 +15705,7 @@ ponto arquitetural em aberto é o <strong>outbox</strong>.</p>
 <strong>Comando:</strong></p>
 <pre><code class="language-bash">bunx tsc --noEmit
 </code></pre>
-<p><strong>Evidência:</strong> <a href="../_evidencias/chat-tsc.log"><code>../_evidencias/chat-tsc.log</code></a></p>
+<p><strong>Evidência:</strong> <a href="Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log"><code>../_evidencias/chat-tsc.log</code></a></p>
 <hr />
 <h4>1. Resultado</h4>
 <table>
@@ -15744,7 +15781,7 @@ ponto arquitetural em aberto é o <strong>outbox</strong>.</p>
 <hr />
 <p><strong>Data:</strong> 30/11/2026
 <strong>Workflow:</strong> <code>.github/workflows/ci.yml</code>
-<strong>Evidências:</strong> <a href="../_evidencias/gh-runs-MESSAGE-SERVICE.json"><code>../_evidencias/gh-runs-MESSAGE-SERVICE.json</code></a></p>
+<strong>Evidências:</strong> <a href="Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/gh-runs-MESSAGE-SERVICE.json"><code>../_evidencias/gh-runs-MESSAGE-SERVICE.json</code></a></p>
 <hr />
 <h4>1. O que o workflow faz</h4>
 <table>
@@ -16434,7 +16471,7 @@ chat.user-events.dlq  0      ← DLQ zerada
 <li><strong>PostgreSQL — Empresas, entregas, mural e frete</strong> — empresas, membros, CNH, encomendas, fretes, mural e ofertas;</li>
 <li><strong>MongoDB + Keycloak + S3</strong> — conversas, mensagens, anexos, identidade e objetos de mídia.</li>
 </ol>
-<p>📄 <strong>Arquivo principal:</strong> <a href="Modelo-ER-Completo.html"><code>Modelo-ER-Completo.html</code></a></p>
+<p>📄 <strong>Arquivo principal:</strong> <a href="Entidade relacionamento/Modelo-ER-Completo.html"><code>Modelo-ER-Completo.html</code></a></p>
 <h4>Estado analisado</h4>
 <table>
 <thead>
@@ -16509,13 +16546,13 @@ chat.user-events.dlq  0      ← DLQ zerada
 </blockquote>
 <h4>Fontes Mermaid</h4>
 <ul>
-<li><a href="modelo-er-completo.mmd"><code>modelo-er-completo.mmd</code></a> — visão integrada;</li>
-<li><a href="er-postgres-caronas-dinheiro.mmd"><code>er-postgres-caronas-dinheiro.mmd</code></a>;</li>
-<li><a href="er-postgres-empresas-entregas.mmd"><code>er-postgres-empresas-entregas.mmd</code></a>;</li>
-<li><a href="er-mongodb-keycloak-s3.mmd"><code>er-mongodb-keycloak-s3.mmd</code></a>.</li>
+<li><a href="Entidade relacionamento/modelo-er-completo.mmd"><code>modelo-er-completo.mmd</code></a> — visão integrada;</li>
+<li><a href="Entidade relacionamento/er-postgres-caronas-dinheiro.mmd"><code>er-postgres-caronas-dinheiro.mmd</code></a>;</li>
+<li><a href="Entidade relacionamento/er-postgres-empresas-entregas.mmd"><code>er-postgres-empresas-entregas.mmd</code></a>;</li>
+<li><a href="Entidade relacionamento/er-mongodb-keycloak-s3.mmd"><code>er-mongodb-keycloak-s3.mmd</code></a>.</li>
 </ul>
 <h4>Como abrir</h4>
-<p>Abra <a href="Modelo-ER-Completo.html"><code>Modelo-ER-Completo.html</code></a> no navegador. O Mermaid JS vai embutido no arquivo.</p>
+<p>Abra <a href="Entidade relacionamento/Modelo-ER-Completo.html"><code>Modelo-ER-Completo.html</code></a> no navegador. O Mermaid JS vai embutido no arquivo.</p>
 <p>Use <strong>Ajustar</strong> para a visão geral e <strong>100%</strong> para ler as colunas com rolagem.</p>
 <h4>Regenerar</h4>
 <pre><code class="language-bash">python3 Documentos/Modelo-Dados/_fontes/gerar.py
@@ -16527,7 +16564,7 @@ chat.user-events.dlq  0      ← DLQ zerada
 <hr />
 <p>Pasta com <strong>apenas os diagramas C4 agregados</strong>, ou seja, os que reúnem todos os diagramas do mesmo nível/visão em uma única página. Os 38 diagramas individuais <strong>não</strong> foram copiados para cá.</p>
 <h4>Arquivo único com tudo</h4>
-<p>Abra <a href="index.html"><code>index.html</code></a> no navegador. Ele reúne, em uma só página:</p>
+<p>Abra <a href="Diagramas-C4-Completos/index.html"><code>index.html</code></a> no navegador. Ele reúne, em uma só página:</p>
 <ul>
 <li>Nível 1 — Contexto</li>
 <li>Nível 2 — Containers</li>
@@ -16548,27 +16585,27 @@ chat.user-events.dlq  0      ← DLQ zerada
 <tbody>
 <tr>
 <td>Nível 1 — Contexto</td>
-<td><a href="C4-Nivel-1-Contexto-Completo.mmd"><code>C4-Nivel-1-Contexto-Completo.mmd</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd"><code>C4-Nivel-1-Contexto-Completo.mmd</code></a></td>
 </tr>
 <tr>
 <td>Nível 2 — Containers</td>
-<td><a href="C4-Nivel-2-Containers-Completo.mmd"><code>C4-Nivel-2-Containers-Completo.mmd</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd"><code>C4-Nivel-2-Containers-Completo.mmd</code></a></td>
 </tr>
 <tr>
 <td>Nível 3 — Componentes</td>
-<td><a href="C4-Nivel-3-Componentes-Completo.mmd"><code>C4-Nivel-3-Componentes-Completo.mmd</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd"><code>C4-Nivel-3-Componentes-Completo.mmd</code></a></td>
 </tr>
 <tr>
 <td>Nível 4 — Código</td>
-<td><a href="C4-Nivel-4-Codigo-Completo.mmd"><code>C4-Nivel-4-Codigo-Completo.mmd</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd"><code>C4-Nivel-4-Codigo-Completo.mmd</code></a></td>
 </tr>
 <tr>
 <td>Dinâmicas</td>
-<td><a href="C4-Dinamicas-Completo.mmd"><code>C4-Dinamicas-Completo.mmd</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd"><code>C4-Dinamicas-Completo.mmd</code></a></td>
 </tr>
 <tr>
 <td>Implantação</td>
-<td><a href="C4-Implantacao-Completo.mmd"><code>C4-Implantacao-Completo.mmd</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Implantacao-Completo.mmd"><code>C4-Implantacao-Completo.mmd</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -16586,27 +16623,27 @@ em qualquer ferramenta compatível.</p>
 <tbody>
 <tr>
 <td>Nível 1 — Contexto</td>
-<td><a href="C4-Nivel-1-Contexto-Completo.html"><code>C4-Nivel-1-Contexto-Completo.html</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.html"><code>C4-Nivel-1-Contexto-Completo.html</code></a></td>
 </tr>
 <tr>
 <td>Nível 2 — Containers</td>
-<td><a href="C4-Nivel-2-Containers-Completo.html"><code>C4-Nivel-2-Containers-Completo.html</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.html"><code>C4-Nivel-2-Containers-Completo.html</code></a></td>
 </tr>
 <tr>
 <td>Nível 3 — Componentes</td>
-<td><a href="C4-Nivel-3-Componentes-Completo.html"><code>C4-Nivel-3-Componentes-Completo.html</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.html"><code>C4-Nivel-3-Componentes-Completo.html</code></a></td>
 </tr>
 <tr>
 <td>Nível 4 — Código</td>
-<td><a href="C4-Nivel-4-Codigo-Completo.html"><code>C4-Nivel-4-Codigo-Completo.html</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.html"><code>C4-Nivel-4-Codigo-Completo.html</code></a></td>
 </tr>
 <tr>
 <td>Dinâmicas</td>
-<td><a href="C4-Dinamicas-Completo.html"><code>C4-Dinamicas-Completo.html</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Dinamicas-Completo.html"><code>C4-Dinamicas-Completo.html</code></a></td>
 </tr>
 <tr>
 <td>Implantação</td>
-<td><a href="C4-Implantacao-Completo.html"><code>C4-Implantacao-Completo.html</code></a></td>
+<td><a href="Diagramas-C4-Completos/C4-Implantacao-Completo.html"><code>C4-Implantacao-Completo.html</code></a></td>
 </tr>
 </tbody>
 </table>
@@ -16631,7 +16668,7 @@ não foram alterados.</p>
 <p>Pasta única, na raiz do projeto, com os <strong>31 diagramas de sequência</strong> em Mermaid (<code>.mmd</code>).</p>
 <h4>Como visualizar</h4>
 <ul>
-<li><strong>Todos de uma vez:</strong> abra <a href="index.html"><code>index.html</code></a> no navegador. É um arquivo autossuficiente (Mermaid embutido), não precisa de servidor nem de internet.</li>
+<li><strong>Todos de uma vez:</strong> abra <a href="Diagramas-Sequencia-Mermaid/index.html"><code>index.html</code></a> no navegador. É um arquivo autossuficiente (Mermaid embutido), não precisa de servidor nem de internet.</li>
 <li><strong>Individualmente:</strong> abra um <code>.mmd</code> no <a href="https://mermaid.live">Mermaid Live Editor</a>, no VS Code (extensão Markdown Preview Mermaid Support) ou em qualquer ferramenta compatível com Mermaid.</li>
 </ul>
 <h4>Índice</h4>
@@ -16646,157 +16683,157 @@ não foram alterados.</p>
 <tbody>
 <tr>
 <td style="text-align: right;">01</td>
-<td><a href="01-Login-OIDC-PKCE.mmd"><code>01-Login-OIDC-PKCE.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd"><code>01-Login-OIDC-PKCE.mmd</code></a></td>
 <td>Login OIDC + PKCE (web, Android, BFF, Kong, Keycloak, JWT)</td>
 </tr>
 <tr>
 <td style="text-align: right;">02</td>
-<td><a href="02-Publicacao-Busca-Carona.mmd"><code>02-Publicacao-Busca-Carona.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd"><code>02-Publicacao-Busca-Carona.mmd</code></a></td>
 <td>Publicação e busca de carona (Mapbox, PostGIS)</td>
 </tr>
 <tr>
 <td style="text-align: right;">03</td>
-<td><a href="03-Reserva-Aceite-Pagamento.mmd"><code>03-Reserva-Aceite-Pagamento.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd"><code>03-Reserva-Aceite-Pagamento.mmd</code></a></td>
 <td>Reserva, aceite, bagagem, capacidade, Stripe e push</td>
 </tr>
 <tr>
 <td style="text-align: right;">04</td>
-<td><a href="04-Ciclo-Carona-Grupo-Chat-Push.mmd"><code>04-Ciclo-Carona-Grupo-Chat-Push.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd"><code>04-Ciclo-Carona-Grupo-Chat-Push.mmd</code></a></td>
 <td>Ciclo da carona, <code>ride.synced</code>, grupo do chat e push</td>
 </tr>
 <tr>
 <td style="text-align: right;">05</td>
-<td><a href="05-Encomenda-em-Carona.mmd"><code>05-Encomenda-em-Carona.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd"><code>05-Encomenda-em-Carona.mmd</code></a></td>
 <td>Encomenda em carona: pedido, aceite, pagamento, coleta e entrega</td>
 </tr>
 <tr>
 <td style="text-align: right;">06</td>
-<td><a href="06-Mural-da-Regiao.mmd"><code>06-Mural-da-Regiao.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd"><code>06-Mural-da-Regiao.mmd</code></a></td>
 <td>Mural da região: pedido, ofertas e confirmação</td>
 </tr>
 <tr>
 <td style="text-align: right;">07</td>
-<td><a href="07-Frete-Empresa.mmd"><code>07-Frete-Empresa.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd"><code>07-Frete-Empresa.mmd</code></a></td>
 <td>Frete de empresa: direto/público, ofertas e viagem CARGO</td>
 </tr>
 <tr>
 <td style="text-align: right;">08</td>
-<td><a href="08-Chat-Anexos-S3-Push.mmd"><code>08-Chat-Anexos-S3-Push.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd"><code>08-Chat-Anexos-S3-Push.mmd</code></a></td>
 <td>Chat, upload em 3 passos no S3 e <code>message.created</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">09</td>
-<td><a href="09-CNH-Role-Driver.mmd"><code>09-CNH-Role-Driver.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd"><code>09-CNH-Role-Driver.mmd</code></a></td>
 <td>CNH, OCR/SENATRAN, role <code>DRIVER</code>, e-mail e Keycloak Admin</td>
 </tr>
 <tr>
 <td style="text-align: right;">10</td>
-<td><a href="10-Empresa-CNPJ-Convite.mmd"><code>10-Empresa-CNPJ-Convite.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd"><code>10-Empresa-CNPJ-Convite.mmd</code></a></td>
 <td>Empresa PJ, CNPJ, membros e convite</td>
 </tr>
 <tr>
 <td style="text-align: right;">11</td>
-<td><a href="11-Estorno.mmd"><code>11-Estorno.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/11-Estorno.mmd"><code>11-Estorno.mmd</code></a></td>
 <td>Estorno após pagamento, auditoria e cupom</td>
 </tr>
 <tr>
 <td style="text-align: right;">12</td>
-<td><a href="12-Repasse-Motorista.mmd"><code>12-Repasse-Motorista.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd"><code>12-Repasse-Motorista.mmd</code></a></td>
 <td>Repasse ao motorista: saldo, Pix e notificação</td>
 </tr>
 <tr>
 <td style="text-align: right;">13</td>
-<td><a href="13-Exclusao-Usuario.mmd"><code>13-Exclusao-Usuario.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd"><code>13-Exclusao-Usuario.mmd</code></a></td>
 <td>Exclusão de usuário: Keycloak, RabbitMQ e cascata no chat</td>
 </tr>
 <tr>
 <td style="text-align: right;">14</td>
-<td><a href="14-CI-CD-Deploy.mmd"><code>14-CI-CD-Deploy.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd"><code>14-CI-CD-Deploy.mmd</code></a></td>
 <td>CI/CD, ECR, EC2, Kong, smoke e Guardian</td>
 </tr>
 <tr>
 <td style="text-align: right;">15</td>
-<td><a href="15-Observabilidade.mmd"><code>15-Observabilidade.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd"><code>15-Observabilidade.mmd</code></a></td>
 <td>Observabilidade: sondas, Prometheus, Grafana e alertas</td>
 </tr>
 <tr>
 <td style="text-align: right;">16</td>
-<td><a href="16-Cadastro-User-Created.mmd"><code>16-Cadastro-User-Created.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd"><code>16-Cadastro-User-Created.mmd</code></a></td>
 <td>Cadastro e <code>user.created</code> até o <code>ensureUser</code> no chat</td>
 </tr>
 <tr>
 <td style="text-align: right;">17</td>
-<td><a href="17-Perfil-Tipo-Conta-Driver.mmd"><code>17-Perfil-Tipo-Conta-Driver.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd"><code>17-Perfil-Tipo-Conta-Driver.mmd</code></a></td>
 <td>Perfil, PF/PJ, contato e entrada/saída de motorista</td>
 </tr>
 <tr>
 <td style="text-align: right;">18</td>
-<td><a href="18-Veiculos-Codigo-Motorista.mmd"><code>18-Veiculos-Codigo-Motorista.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd"><code>18-Veiculos-Codigo-Motorista.mmd</code></a></td>
 <td>Veículos e código do motorista</td>
 </tr>
 <tr>
 <td style="text-align: right;">19</td>
-<td><a href="19-Intencoes-Viagem.mmd"><code>19-Intencoes-Viagem.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd"><code>19-Intencoes-Viagem.mmd</code></a></td>
 <td>Intenções de viagem (passageiro/motorista, PostGIS)</td>
 </tr>
 <tr>
 <td style="text-align: right;">20</td>
-<td><a href="20-Gestao-Carona.mmd"><code>20-Gestao-Carona.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd"><code>20-Gestao-Carona.mmd</code></a></td>
 <td>Gestão da carona: preço, close-bookings, start, finish e accept-all</td>
 </tr>
 <tr>
 <td style="text-align: right;">21</td>
-<td><a href="21-Bagagem-Alteracao.mmd"><code>21-Bagagem-Alteracao.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd"><code>21-Bagagem-Alteracao.mmd</code></a></td>
 <td>Alteração, aprovação e recusa de bagagem</td>
 </tr>
 <tr>
 <td style="text-align: right;">22</td>
-<td><a href="22-Encomendas-Leitura.mmd"><code>22-Encomendas-Leitura.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd"><code>22-Encomendas-Leitura.mmd</code></a></td>
 <td>Encomendas: histórico, detalhe, <code>driving</code> e por carona</td>
 </tr>
 <tr>
 <td style="text-align: right;">23</td>
-<td><a href="23-Mural-Frete-Cancelamentos.mmd"><code>23-Mural-Frete-Cancelamentos.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd"><code>23-Mural-Frete-Cancelamentos.mmd</code></a></td>
 <td>Mural e frete: cancelamentos, recusa e retirada de oferta</td>
 </tr>
 <tr>
 <td style="text-align: right;">24</td>
-<td><a href="24-Notificacoes-Push.mmd"><code>24-Notificacoes-Push.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd"><code>24-Notificacoes-Push.mmd</code></a></td>
 <td>Notificações e push: caixa, não lidas, devices e FCM</td>
 </tr>
 <tr>
 <td style="text-align: right;">25</td>
-<td><a href="25-Recompensas-Cupons.mmd"><code>25-Recompensas-Cupons.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd"><code>25-Recompensas-Cupons.mmd</code></a></td>
 <td>Recompensas e cupons: boas-vindas, anúncio, SSV e restauração</td>
 </tr>
 <tr>
 <td style="text-align: right;">26</td>
-<td><a href="26-Chat-Gestao.mmd"><code>26-Chat-Gestao.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd"><code>26-Chat-Gestao.mmd</code></a></td>
 <td>Chat: lista, leitura, grupos, membros e <code>chat-admin</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">27</td>
-<td><a href="27-Empresa-Membros.mmd"><code>27-Empresa-Membros.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd"><code>27-Empresa-Membros.mmd</code></a></td>
 <td>Empresa: membros, convite, remoção, saída e OWNER</td>
 </tr>
 <tr>
 <td style="text-align: right;">28</td>
-<td><a href="28-Scheduler-Startup.mmd"><code>28-Scheduler-Startup.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd"><code>28-Scheduler-Startup.mmd</code></a></td>
 <td>Startup, Flyway e scheduler <code>PLANNED → IN_PROGRESS</code></td>
 </tr>
 <tr>
 <td style="text-align: right;">29</td>
-<td><a href="29-RabbitMQ-DLQ-Reconexao.mmd"><code>29-RabbitMQ-DLQ-Reconexao.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd"><code>29-RabbitMQ-DLQ-Reconexao.mmd</code></a></td>
 <td>RabbitMQ: falha temporária, DLQ e reconexão</td>
 </tr>
 <tr>
 <td style="text-align: right;">30</td>
-<td><a href="30-Sessao-Refresh-Logout.mmd"><code>30-Sessao-Refresh-Logout.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd"><code>30-Sessao-Refresh-Logout.mmd</code></a></td>
 <td>Sessão: refresh, logout e preferências do BFF</td>
 </tr>
 <tr>
 <td style="text-align: right;">31</td>
-<td><a href="31-Consultas-Caronas.mmd"><code>31-Consultas-Caronas.mmd</code></a></td>
+<td><a href="Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd"><code>31-Consultas-Caronas.mmd</code></a></td>
 <td>Consultas e históricos de caronas</td>
 </tr>
 </tbody>
@@ -16807,7 +16844,1082 @@ não foram alterados.</p>
 Os arquivos originais não foram alterados.</p>
 <hr />
 <p><a id="parte-5"></a></p>
-<h1>Parte V — Diagramas (fontes Mermaid)</h1>
+<h1>Parte V — Resultados dos testes (01/12/2026)</h1>
+<p><a id="doc-51"></a></p>
+<h2>51. Resumo Geral dos Testes — 01/12/2026</h2>
+<p><strong>Arquivo:</strong> <code>Testes-2026-12-01/RESUMO-GERAL-TESTES.md</code></p>
+<hr />
+<p><strong>Projeto:</strong> Raiji — <code>FRONT-PWA</code>, <code>AVXAE-CORE-MONOLITH</code> e <code>MESSAGE-SERVICE</code>
+<strong>Data da execução:</strong> 01/12/2026
+<strong>Ambiente:</strong> local/homologação com Docker Compose
+<strong>Pasta de evidências:</strong> <code>Testes-2026-12-01/</code></p>
+<hr />
+<h4>1. Stack utilizado</h4>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Versão/estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>OpenJDK 21.0.13</td>
+</tr>
+<tr>
+<td>Maven</td>
+<td>3.8.7</td>
+</tr>
+<tr>
+<td>Node.js</td>
+<td>22.23.4</td>
+</tr>
+<tr>
+<td>Bun</td>
+<td>1.4.5</td>
+</tr>
+<tr>
+<td>Playwright</td>
+<td>1.65.1</td>
+</tr>
+<tr>
+<td>Vitest</td>
+<td>4.1.12 (front) / 5.1 (chat)</td>
+</tr>
+<tr>
+<td>StrykerJS</td>
+<td>10.1.1</td>
+</tr>
+<tr>
+<td>Containers</td>
+<td>monólito, PostgreSQL, Keycloak, Kong, RabbitMQ, RustFS, chat, MongoDB e front <strong>up</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Smoke de infraestrutura:</p>
+<ul>
+<li><code>GET /actuator/health</code> via Kong → <code>200 {"status":"UP"}</code></li>
+<li><code>GET /realms/raiji</code> → <code>200</code></li>
+<li>front <code>http://localhost:3000</code> → <code>200</code></li>
+<li>chat <code>/health</code> → <code>{"status":"ok"}</code></li>
+</ul>
+<hr />
+<h4>2. Resultados consolidados</h4>
+<table>
+<thead>
+<tr>
+<th>Suíte</th>
+<th style="text-align: right;">Execuções</th>
+<th style="text-align: right;">Passaram</th>
+<th style="text-align: right;">Falharam</th>
+<th style="text-align: right;">Ignoradas</th>
+<th style="text-align: right;">Taxa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front — Vitest (unit/UI)</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">238</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Front — Playwright E2E</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Chat — Vitest</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td>Monólito — unitários</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">99,7%</td>
+</tr>
+<tr>
+<td>Monólito — integração (IT)</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">90,3%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>893</strong></td>
+<td style="text-align: right;"><strong>877</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td style="text-align: right;"><strong>98,32%</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>A taxa de 98,32% considera 877 sucessos em 892 execuções válidas (1 ignorada).</p>
+</blockquote>
+<h5>Mutação</h5>
+<table>
+<thead>
+<tr>
+<th>Serviço</th>
+<th style="text-align: right;">Escore</th>
+<th style="text-align: right;">Mutantes mortos</th>
+<th style="text-align: right;">Sobreviventes</th>
+<th style="text-align: right;">Sem cobertura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FRONT-PWA</td>
+<td style="text-align: right;"><strong>79,44%</strong></td>
+<td style="text-align: right;">282</td>
+<td style="text-align: right;">72</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>MESSAGE-SERVICE</td>
+<td style="text-align: right;"><strong>86,84%</strong></td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<h5>Verificações complementares</h5>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Front — ESLint</td>
+<td>0 erros, 25 avisos</td>
+</tr>
+<tr>
+<td>Front — build de produção</td>
+<td>sucesso</td>
+</tr>
+<tr>
+<td>Chat — <code>tsc --noEmit</code></td>
+<td>0 erros</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>3. Falhas encontradas</h4>
+<table>
+<thead>
+<tr>
+<th>Origem</th>
+<th style="text-align: right;">Qtd.</th>
+<th>Causa</th>
+<th>Incidente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos</code></td>
+<td style="text-align: right;">1</td>
+<td>mock de <code>save</code> retorna <code>null</code></td>
+<td>INC-01</td>
+</tr>
+<tr>
+<td><code>DriverVerificationApiIT</code></td>
+<td style="text-align: right;">6</td>
+<td>fake de OCR sem <code>validade</code> da CNH</td>
+<td>INC-02</td>
+</tr>
+<tr>
+<td><code>ReservaE2EIT</code></td>
+<td style="text-align: right;">5</td>
+<td>motorista nunca fica <code>APPROVED</code> (mesma causa)</td>
+<td>INC-02</td>
+</tr>
+<tr>
+<td><code>ApiCatalogIT</code></td>
+<td style="text-align: right;">1</td>
+<td>endpoint de CNH responde 409 em vez de 2xx</td>
+<td>INC-02</td>
+</tr>
+<tr>
+<td><code>StripeRefundApiIT</code></td>
+<td style="text-align: right;">2</td>
+<td>fake de Stripe não registra o estorno</td>
+<td>INC-09</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td>falhas de teste/ambiente, não de produção</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>4. Relatórios detalhados</h4>
+<ul>
+<li><a href="Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md"><code>FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md</code></a></li>
+<li><a href="Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md"><code>AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md</code></a></li>
+<li><a href="Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md"><code>MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md</code></a></li>
+</ul>
+<p>Os logs brutos estão em <code>FRONT-PWA/logs/</code>, <code>AVXAE-CORE-MONOLITH/logs/</code> e <code>MESSAGE-SERVICE/logs/</code>.</p>
+<hr />
+<h4>5. O que não foi reexecutado</h4>
+<ul>
+<li><strong>Carga 1×N</strong> — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em <code>testes/carga/</code> e <code>planos de texte/06</code>, <code>19</code> e <code>20</code>.</li>
+<li><strong>Regressão proposital</strong> — exercício que altera o código de propósito; evidência anterior em <code>planos de texte/08</code> e <code>testes/regressao/</code>.</li>
+<li><strong>Smoke de mensageria AMQP</strong> — foi iniciado, gerou 614 ações e 2 falhas no encerramento (<code>ride.synced</code> e <code>user.deleted</code>), mas o processo não finalizou normalmente; por isso <strong>não é contabilizado</strong> como suíte aprovada. Estatísticas em <code>MESSAGE-SERVICE/logs/messaging-smoke-stats.csv</code>.</li>
+</ul>
+<hr />
+<h4>6. Conclusão</h4>
+<ul>
+<li>As suítes funcionais dos três serviços executaram <strong>893 vezes</strong>, com <strong>877 sucessos (98,32%)</strong>.</li>
+<li>As 15 falhas são <strong>conhecidas e de teste/ambiente</strong> (stubs de CNH/Stripe e mock de <code>save</code>), não defeitos de produção.</li>
+<li>A cobertura é alta no front (98,50%) e no chat (89,88%); a mutação é forte no chat (86,84%) e fica ligeiramente abaixo da meta no front (79,44%).</li>
+<li>E2E, lint, build e typecheck passaram.</li>
+</ul>
+<hr />
+<p><a id="doc-52"></a></p>
+<h2>52. Relatório de Testes — FRONT-PWA</h2>
+<p><strong>Arquivo:</strong> <code>Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md</code></p>
+<hr />
+<p><strong>Data:</strong> 01/12/2026
+<strong>Serviço:</strong> <code>FRONT-PWA</code> (Next.js 16 + React 19 + MUI 9 + Capacitor 8)
+<strong>Logs:</strong> <a href="Testes-2026-12-01/FRONT-PWA/logs"><code>logs/</code></a></p>
+<hr />
+<h4>1. Ambiente</h4>
+<ul>
+<li>Node.js 22.23.4</li>
+<li>Vitest 4.1.12 + <code>@vitest/coverage-v8</code></li>
+<li>Playwright 1.65.1 (Chromium, desktop + Pixel 7)</li>
+<li>StrykerJS 10.1.1</li>
+<li>Front em <code>http://localhost:3000</code>; API via Kong <code>http://localhost:8000</code></li>
+<li>Stack Docker com Keycloak, PostgreSQL, RabbitMQ, monólito, chat e MongoDB no ar</li>
+</ul>
+<hr />
+<h4>2. Testes unitários e de UI (Vitest)</h4>
+<p><strong>Comando:</strong></p>
+<pre><code class="language-bash">npm run coverage
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquivos de teste</td>
+<td style="text-align: right;"><strong>17</strong></td>
+</tr>
+<tr>
+<td>Testes executados</td>
+<td style="text-align: right;"><strong>238</strong></td>
+</tr>
+<tr>
+<td>Aprovados</td>
+<td style="text-align: right;"><strong>238</strong></td>
+</tr>
+<tr>
+<td>Falhas</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Duração</td>
+<td style="text-align: right;"><strong>4,52 s</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>Cobertura</h5>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linhas</td>
+<td style="text-align: right;"><strong>98,50%</strong> (985/1000)</td>
+</tr>
+<tr>
+<td>Statements</td>
+<td style="text-align: right;"><strong>96,93%</strong> (1201/1239)</td>
+</tr>
+<tr>
+<td>Funções</td>
+<td style="text-align: right;"><strong>94,68%</strong> (356/376)</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td style="text-align: right;"><strong>92,01%</strong> (876/952)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Escopo:</strong> <code>src/utils</code>, <code>src/hooks</code>, <code>src/services</code>, <code>src/server</code> e <code>src/components</code>.
+<code>src/app</code> e <code>src/features</code> ficam fora da cobertura unitária e são exercitados pelo E2E.</p>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/FRONT-PWA/logs/vitest-coverage.log"><code>logs/vitest-coverage.log</code></a>,
+<a href="Testes-2026-12-01/FRONT-PWA/logs/coverage-summary.json"><code>logs/coverage-summary.json</code></a></p>
+<hr />
+<h4>3. Testes de sistema / E2E (Playwright)</h4>
+<p><strong>Comando:</strong></p>
+<pre><code class="language-bash">cd e2e
+E2E_BASE_URL=http://localhost:3000 npx playwright test
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cenários</td>
+<td style="text-align: right;"><strong>13</strong></td>
+</tr>
+<tr>
+<td>Execuções (desktop + mobile)</td>
+<td style="text-align: right;"><strong>26</strong></td>
+</tr>
+<tr>
+<td>Aprovadas</td>
+<td style="text-align: right;"><strong>26</strong></td>
+</tr>
+<tr>
+<td>Falhas</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Flaky</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Duração</td>
+<td style="text-align: right;"><strong>30,6 s</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>Cenários</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Arquivo</th>
+<th>Cenário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>01-auth</code></td>
+<td>Rota protegida redireciona para login</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>01-auth</code></td>
+<td>Login válido retorna à homepage</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>01-auth</code></td>
+<td>Credenciais inválidas não criam sessão</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>01-auth</code></td>
+<td>Logout encerra a sessão</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>02-navegacao</code></td>
+<td>9 rotas principais sem erro de console</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>02-navegacao</code></td>
+<td>Busca exibe as três abas</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>03-perfil</code></td>
+<td>Perfil exibe nome, e-mail e seções</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>03-perfil</code></td>
+<td>Notificações abrem com estado vazio/lista</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>04-chat</code></td>
+<td>Envia mensagem em grupo e vê no log</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>04-chat</code></td>
+<td>Composer vazio não permite enviar</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>05-validacao</code></td>
+<td>Nova viagem exige rota confirmada</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>05-validacao</code></td>
+<td>Nova encomenda exige rota confirmada</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>05-validacao</code></td>
+<td>Telefone inválido é rejeitado</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/FRONT-PWA/logs/playwright-e2e.log"><code>logs/playwright-e2e.log</code></a>,
+<a href="Testes-2026-12-01/FRONT-PWA/logs/e2e-results.json"><code>logs/e2e-results.json</code></a>,
+<a href="Testes-2026-12-01/FRONT-PWA/logs/e2e-results.xml"><code>logs/e2e-results.xml</code></a></p>
+<blockquote>
+<p>A execução foi contra <code>localhost:3000</code>, não contra a URL de produção da AWS.</p>
+</blockquote>
+<hr />
+<h4>4. Teste de mutação (StrykerJS)</h4>
+<p><strong>Comando:</strong></p>
+<pre><code class="language-bash">npx stryker run
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escore total</td>
+<td style="text-align: right;"><strong>79,44%</strong></td>
+</tr>
+<tr>
+<td>Escore coberto</td>
+<td style="text-align: right;">79,66%</td>
+</tr>
+<tr>
+<td>Mutantes mortos</td>
+<td style="text-align: right;">282</td>
+</tr>
+<tr>
+<td>Mutantes sobreviventes</td>
+<td style="text-align: right;">72</td>
+</tr>
+<tr>
+<td>Sem cobertura</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Duração</td>
+<td style="text-align: right;">2 min 8 s</td>
+</tr>
+</tbody>
+</table>
+<h5>Por arquivo</h5>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th style="text-align: right;">Escore</th>
+<th style="text-align: right;">Mortos</th>
+<th style="text-align: right;">Sobreviventes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>services/board.ts</code></td>
+<td style="text-align: right;">93,75%</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><code>utils/formatDate.ts</code></td>
+<td style="text-align: right;">96,15%</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>utils/phone.ts</code></td>
+<td style="text-align: right;">91,11%</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>utils/driverValidation.ts</code></td>
+<td style="text-align: right;">73,28%</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">34 (+1 sem cobertura)</td>
+</tr>
+<tr>
+<td><code>utils/attachments.ts</code></td>
+<td style="text-align: right;">63,29%</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>79,44%</strong></td>
+<td style="text-align: right;"><strong>282</strong></td>
+<td style="text-align: right;"><strong>72 (+1)</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/FRONT-PWA/logs/stryker-mutation.log"><code>logs/stryker-mutation.log</code></a>,
+<a href="Testes-2026-12-01/FRONT-PWA/logs/mutation.json"><code>logs/mutation.json</code></a></p>
+<hr />
+<h4>5. Verificações complementares</h4>
+<table>
+<thead>
+<tr>
+<th>Verificação</th>
+<th>Comando</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lint</td>
+<td><code>npm run lint</code></td>
+<td><strong>0 erros</strong>, 25 avisos (<code>no-unused-vars</code> em mocks de teste)</td>
+</tr>
+<tr>
+<td>Build de produção</td>
+<td><code>npm run build</code></td>
+<td><strong>Sucesso</strong></td>
+</tr>
+<tr>
+<td>Typecheck</td>
+<td>embutido no <code>next build</code></td>
+<td><strong>Sucesso</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidências:</strong> <a href="Testes-2026-12-01/FRONT-PWA/logs/eslint.log"><code>logs/eslint.log</code></a>,
+<a href="Testes-2026-12-01/FRONT-PWA/logs/build.log"><code>logs/build.log</code></a></p>
+<hr />
+<h4>6. Conclusão</h4>
+<ul>
+<li><strong>238/238</strong> testes unitários/UI e <strong>26/26</strong> E2E.</li>
+<li>Cobertura de linhas <strong>98,50%</strong> na camada de lógica/serviços.</li>
+<li>Mutação <strong>79,44%</strong>, 0,56 p.p. abaixo da meta de 80%.</li>
+<li>Lint sem erros e build de produção OK.</li>
+<li><strong>Ressalvas:</strong> cobertura não inclui <code>src/app</code>/<code>src/features</code>; E2E foi local, não em produção.</li>
+</ul>
+<hr />
+<p><a id="doc-53"></a></p>
+<h2>53. Relatório de Testes — AVXAE-CORE-MONOLITH</h2>
+<p><strong>Arquivo:</strong> <code>Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md</code></p>
+<hr />
+<p><strong>Data:</strong> 01/12/2026
+<strong>Serviço:</strong> <code>AVXAE-CORE-MONOLITH</code> (Java 21 + Spring Boot 3.5 + Maven)
+<strong>Logs:</strong> <a href="Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs"><code>logs/</code></a></p>
+<hr />
+<h4>1. Ambiente</h4>
+<ul>
+<li>OpenJDK 21.0.13</li>
+<li>Maven 3.8.7</li>
+<li>Spring Boot 3.5.0</li>
+<li>Testcontainers (PostgreSQL/PostGIS + Keycloak) para os ITs</li>
+<li>Docker API configurada (<code>DOCKER_API_VERSION=1.45</code>)</li>
+</ul>
+<hr />
+<h4>2. Testes unitários (Surefire)</h4>
+<p><strong>Comando:</strong></p>
+<pre><code class="language-bash">mvn -B -ntp test
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Módulo</th>
+<th style="text-align: right;">Executados</th>
+<th style="text-align: right;">Falhas</th>
+<th>Situação</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>raiji-users</code></td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">0</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>raiji-rides</code></td>
+<td style="text-align: right;">131</td>
+<td style="text-align: right;">0</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>raiji-deliveries</code></td>
+<td style="text-align: right;">142</td>
+<td style="text-align: right;">1</td>
+<td>⚠️</td>
+</tr>
+<tr>
+<td><code>raiji-app</code></td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>não executou (reactor parou em deliveries)</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>340</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+<td><strong>339/340 = 99,7%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Duração:</strong> 21,1 s.</p>
+<h5>Falha</h5>
+<p><code>DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos</code>
+(<code>DeliveryServiceTest.java:155</code>):</p>
+<pre><code>NullPointerException: Cannot invoke &quot;com.raiji.deliveries.domain.Delivery.getId()&quot;
+because &quot;d&quot; is null
+  at DeliveryService.request(DeliveryService.java:102)
+</code></pre>
+<p><strong>Causa:</strong> o mock de <code>deliveries.save(...)</code> não devolve a entidade salva.
+<strong>Incidente:</strong> INC-01. Não é falha de código de produção.</p>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs/unit-test.log"><code>logs/unit-test.log</code></a></p>
+<hr />
+<h4>3. Testes de integração (Failsafe/Testcontainers)</h4>
+<p>Os ITs foram executados separadamente, porque o <code>mvn test</code> para no módulo
+<code>raiji-deliveries</code> por causa da falha acima:</p>
+<pre><code class="language-bash">mvn -B -ntp -DskipTests -Djacoco.skip=true install
+mvn -B -ntp -pl raiji-app -DskipTests=false \
+  failsafe:integration-test failsafe:verify -Dit.test='*IT'
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testes executados</td>
+<td style="text-align: right;"><strong>155</strong></td>
+</tr>
+<tr>
+<td>Aprovados</td>
+<td style="text-align: right;"><strong>140</strong></td>
+</tr>
+<tr>
+<td>Falhas</td>
+<td style="text-align: right;"><strong>14</strong></td>
+</tr>
+<tr>
+<td>Ignorados</td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+<tr>
+<td>Taxa</td>
+<td style="text-align: right;"><strong>90,3%</strong></td>
+</tr>
+<tr>
+<td>Duração</td>
+<td style="text-align: right;">~1 min 58 s</td>
+</tr>
+</tbody>
+</table>
+<h5>Falhas por classe</h5>
+<table>
+<thead>
+<tr>
+<th>Classe</th>
+<th style="text-align: right;">Falhas</th>
+<th>Causa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DriverVerificationApiIT</code></td>
+<td style="text-align: right;">6</td>
+<td>fake de OCR sem o campo <code>validade</code> da CNH</td>
+</tr>
+<tr>
+<td><code>ReservaE2EIT</code></td>
+<td style="text-align: right;">5</td>
+<td>motorista nunca fica <code>APPROVED</code> (mesma causa)</td>
+</tr>
+<tr>
+<td><code>ApiCatalogIT</code></td>
+<td style="text-align: right;">1</td>
+<td><code>POST /api/users/me/driver</code> responde 409 em vez de 2xx</td>
+</tr>
+<tr>
+<td><code>StripeRefundApiIT</code></td>
+<td style="text-align: right;">2</td>
+<td>fake de Stripe não registra a chamada de estorno</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>14</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Incidentes:</strong> INC-02 (CNH, 12 falhas) e INC-09 (Stripe, 2 falhas).</p>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs/it-test.log"><code>logs/it-test.log</code></a>,
+<a href="Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs/failsafe-summary.xml"><code>logs/failsafe-summary.xml</code></a></p>
+<hr />
+<h4>4. Consolidado do monólito</h4>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th style="text-align: right;">Execuções</th>
+<th style="text-align: right;">Passaram</th>
+<th style="text-align: right;">Falharam</th>
+<th style="text-align: right;">Ignoradas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unitários</td>
+<td style="text-align: right;">340</td>
+<td style="text-align: right;">339</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Integração</td>
+<td style="text-align: right;">155</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>495</strong></td>
+<td style="text-align: right;"><strong>479</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>1</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Taxa de sucesso:</strong> <strong>479/494 = 96,96%</strong> (excluindo 1 ignorado).</p>
+<hr />
+<h4>5. Conclusão</h4>
+<ul>
+<li><strong>Ponto forte:</strong> 339/340 unitários e 140/155 ITs aprovados; regras de carona,
+  reserva, pagamento, entrega, mural, frete e autorização cobertas.</li>
+<li><strong>Ponto de atenção:</strong> 1 unitário vermelho (INC-01) e 14 ITs vermelhos por
+  stubs desatualizados (INC-02/INC-09).</li>
+<li><strong>Ação:</strong> corrigir o mock de <code>save</code> e os fakes de OCR/Stripe para deixar a
+  suíte 100% verde.</li>
+</ul>
+<hr />
+<p><a id="doc-54"></a></p>
+<h2>54. Relatório de Testes — MESSAGE-SERVICE</h2>
+<p><strong>Arquivo:</strong> <code>Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md</code></p>
+<hr />
+<p><strong>Data:</strong> 01/12/2026
+<strong>Serviço:</strong> <code>MESSAGE-SERVICE</code> (Bun + Fastify 5 + MongoDB)
+<strong>Logs:</strong> <a href="Testes-2026-12-01/MESSAGE-SERVICE/logs"><code>logs/</code></a></p>
+<hr />
+<h4>1. Ambiente</h4>
+<ul>
+<li>Bun 1.4.5</li>
+<li>Fastify 5.12</li>
+<li>Vitest 5.1 + <code>@vitest/coverage-v8</code></li>
+<li>MongoDB 8 em memória nos testes (<code>mongodb-memory-server</code>)</li>
+<li>StrykerJS 10.1.1</li>
+<li>Runtime Docker com <code>raiji-chat</code>, <code>raiji-chat-mongo</code> e <code>raiji-rabbitmq</code> <strong>healthy</strong></li>
+</ul>
+<hr />
+<h4>2. Testes unitários e de integração (Vitest)</h4>
+<p><strong>Comando:</strong></p>
+<pre><code class="language-bash">bun run coverage
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arquivos de teste</td>
+<td style="text-align: right;"><strong>13</strong></td>
+</tr>
+<tr>
+<td>Testes executados</td>
+<td style="text-align: right;"><strong>134</strong></td>
+</tr>
+<tr>
+<td>Aprovados</td>
+<td style="text-align: right;"><strong>134</strong></td>
+</tr>
+<tr>
+<td>Falhas</td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+<tr>
+<td>Duração</td>
+<td style="text-align: right;"><strong>14,02 s</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>Cobertura</h5>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linhas</td>
+<td style="text-align: right;"><strong>89,88%</strong> (453/504)</td>
+</tr>
+<tr>
+<td>Statements</td>
+<td style="text-align: right;"><strong>89,48%</strong> (519/580)</td>
+</tr>
+<tr>
+<td>Funções</td>
+<td style="text-align: right;"><strong>90,55%</strong> (115/127)</td>
+</tr>
+<tr>
+<td>Branches</td>
+<td style="text-align: right;"><strong>88,16%</strong> (231/262)</td>
+</tr>
+</tbody>
+</table>
+<h5>Cobertura por área</h5>
+<table>
+<thead>
+<tr>
+<th>Arquivo/área</th>
+<th style="text-align: right;">Linhas</th>
+<th style="text-align: right;">Branches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>conversation.service.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">98,1%</td>
+</tr>
+<tr>
+<td><code>expiration.job.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><code>attachment-rules.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><code>message-events.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><code>ride-events.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><code>user-events.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><code>auth.ts</code></td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td><code>app.ts</code></td>
+<td style="text-align: right;">72,7%</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr>
+<td><code>rabbitmq.ts</code></td>
+<td style="text-align: right;"><strong>22,2%</strong></td>
+<td style="text-align: right;">33,3%</td>
+</tr>
+</tbody>
+</table>
+<p><code>rabbitmq.ts</code> tem baixa cobertura unitária porque o teste de <code>app</code> sobe o
+serviço <strong>sem broker</strong> de propósito; o caminho real é coberto pela evidência de
+mensageria e pelo E2E de chat.</p>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/vitest-coverage.log"><code>logs/vitest-coverage.log</code></a>,
+<a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/coverage-summary.json"><code>logs/coverage-summary.json</code></a></p>
+<hr />
+<h4>3. Teste de mutação (StrykerJS)</h4>
+<p><strong>Comando:</strong></p>
+<pre><code class="language-bash">npx stryker run
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Escore total</td>
+<td style="text-align: right;"><strong>86,84%</strong></td>
+</tr>
+<tr>
+<td>Mutantes mortos</td>
+<td style="text-align: right;">66</td>
+</tr>
+<tr>
+<td>Mutantes sobreviventes</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>Sem cobertura</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Duração</td>
+<td style="text-align: right;">1 min 58 s</td>
+</tr>
+</tbody>
+</table>
+<h5>Por arquivo</h5>
+<table>
+<thead>
+<tr>
+<th>Arquivo</th>
+<th style="text-align: right;">Escore</th>
+<th style="text-align: right;">Mortos</th>
+<th style="text-align: right;">Sobreviventes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>attachment-rules.ts</code></td>
+<td style="text-align: right;"><strong>100%</strong></td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><code>schemas.ts</code></td>
+<td style="text-align: right;">80,00%</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><code>storage.ts</code></td>
+<td style="text-align: right;">66,67%</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>86,84%</strong></td>
+<td style="text-align: right;"><strong>66</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/stryker-mutation.log"><code>logs/stryker-mutation.log</code></a>,
+<a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/mutation.json"><code>logs/mutation.json</code></a></p>
+<hr />
+<h4>4. Typecheck</h4>
+<pre><code class="language-bash">bunx tsc --noEmit
+</code></pre>
+<p>Resultado: <strong>0 erros</strong>.
+<strong>Evidência:</strong> <a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/tsc.log"><code>logs/tsc.log</code></a></p>
+<hr />
+<h4>5. Smoke de mensageria AMQP (complementar)</h4>
+<p>Foi executado <code>./run-messaging.sh smoke</code> com 5 usuários por 20 s, contra o
+RabbitMQ no IP do container.</p>
+<table>
+<thead>
+<tr>
+<th>Métrica</th>
+<th style="text-align: right;">Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ações AMQP</td>
+<td style="text-align: right;"><strong>638</strong></td>
+</tr>
+<tr>
+<td>Falhas</td>
+<td style="text-align: right;"><strong>2</strong></td>
+</tr>
+<tr>
+<td><code>publish ride.synced</code></td>
+<td style="text-align: right;">134 (1 falha)</td>
+</tr>
+<tr>
+<td><code>publish user.deleted</code></td>
+<td style="text-align: right;">130 (1 falha)</td>
+</tr>
+<tr>
+<td><code>publish user.created</code></td>
+<td style="text-align: right;">131 (0)</td>
+</tr>
+<tr>
+<td><code>publish ride.created</code></td>
+<td style="text-align: right;">42 (0)</td>
+</tr>
+<tr>
+<td><code>publish ride.participant_joined</code></td>
+<td style="text-align: right;">38 (0)</td>
+</tr>
+<tr>
+<td>Probe <code>raiji.chat</code></td>
+<td style="text-align: right;">59 (0)</td>
+</tr>
+</tbody>
+</table>
+<p>As 2 falhas ocorreram no encerramento forçado do processo
+(<code>GreenletExit</code>), não durante a execução normal. Por isso o smoke é
+<strong>inconclusivo</strong> e não foi contabilizado como suíte aprovada.</p>
+<p><strong>Evidência:</strong> <a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/messaging-smoke.log"><code>logs/messaging-smoke.log</code></a>,
+<a href="Testes-2026-12-01/MESSAGE-SERVICE/logs/messaging-smoke-stats.csv"><code>logs/messaging-smoke-stats.csv</code></a></p>
+<hr />
+<h4>6. Conclusão</h4>
+<ul>
+<li><strong>134/134</strong> testes do chat aprovados, com <strong>89,88%</strong> de cobertura de linhas.</li>
+<li>Mutação <strong>86,84%</strong>, acima da meta de 80%; <code>attachment-rules.ts</code> com <strong>100%</strong>.</li>
+<li>Typecheck limpo.</li>
+<li><strong>Ponto de atenção:</strong> <code>rabbitmq.ts</code> com 22,2% de cobertura unitária e smoke de
+  mensageria inconclusivo.</li>
+</ul>
+<hr />
+<p><a id="parte-6"></a></p>
+<h1>Parte VI — Diagramas (fontes Mermaid)</h1>
 <p>As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores HTML individuais foram removidos; os diagramas renderizam no próprio <code>VISAO-GERAL-DOCUMENTOS.html</code>.</p>
 <h2>C4 completos (6)</h2>
 <p><a id="diag-c4-1"></a></p>

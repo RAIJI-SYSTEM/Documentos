@@ -1,7 +1,7 @@
 # Documento de Visão Geral — Raiji
 
-**Gerado em:** 30/11/2026
-**Escopo:** todos os 50 arquivos Markdown e as 41 fontes Mermaid de `Documentos-Consolidados`.
+**Gerado em:** 01/12/2026
+**Escopo:** todos os 54 arquivos Markdown e as 41 fontes Mermaid de `Documentos-Consolidados`.
 **Como navegar:** use o índice abaixo; cada item aponta para a seção onde o documento foi incorporado.
 
 > **Arquivo estático.** Alterações nos arquivos originais **não** atualizam este
@@ -85,7 +85,16 @@
 | 49 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-49) |
 | 50 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-50) |
 
-### [Parte V — Diagramas (fontes Mermaid)](#parte-5)
+### [Parte V — Resultados dos testes (01/12/2026)](#parte-5)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 51 | Resumo Geral dos Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-51) |
+| 52 | Relatório de Testes — FRONT-PWA | `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md` | [abrir](#doc-52) |
+| 53 | Relatório de Testes — AVXAE-CORE-MONOLITH | `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md` | [abrir](#doc-53) |
+| 54 | Relatório de Testes — MESSAGE-SERVICE | `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md` | [abrir](#doc-54) |
+
+### [Parte VI — Diagramas (fontes Mermaid)](#parte-6)
 
 Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
 
@@ -1309,7 +1318,7 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 **Branch de entrega:** `test/entrega-final` (integra os testes, a carga, a observabilidade e o E2E)
 **Data de referência:** 29/11/2026
 
-Este diretório reúne os artefatos de qualidade das **duas entregas** do Projeto Integrador (planejamento, execução, métricas e governança). Cada documento aponta para a evidência correspondente em [`evidencias/`](../evidencias/).
+Este diretório reúne os artefatos de qualidade das **duas entregas** do Projeto Integrador (planejamento, execução, métricas e governança). Cada documento aponta para a evidência correspondente em [`evidencias/`](planos de texte/../evidencias).
 
 ---
 
@@ -1317,29 +1326,29 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 
 | # | Documento | O que entrega |
 |---|---|---|
-| 1 | [Plano de Teste](01-plano-de-teste.md) | Escopo, pirâmide, ferramentas, critérios de entrada/saída, ambientes, cronograma, riscos e matriz de rastreabilidade |
-| 2 | [Casos de Teste](02-casos-de-teste.md) | Casos derivados das histórias, com IDs, pré-condições, passos e resultados esperados |
-| 3 | [Relatório de Cobertura](03-relatorio-cobertura.md) | Vitest/JaCoCo por serviço, percentuais e lacunas |
-| 4 | [Relatório E2E](04-relatorio-e2e.md) | Suíte Playwright, 26 execuções (desktop + mobile), fluxos cobertos |
-| 5 | [Relatório de Mensageria e Resiliência](05-relatorio-mensageria-resiliencia.md) | DLQ, consumidor parado, retenção e reprocessamento (evidência real) |
-| 6 | [Relatório de Carga e Escalabilidade](06-relatorio-carga-escalabilidade.md) | Locust 1×N, latência, gargalo explicado com métricas |
-| 7 | [Relatório de Mutação](07-relatorio-mutacao.md) | StrykerJS no chat e no front, escore e mutantes sobreviventes |
-| 8 | [Relatório de Regressão](08-relatorio-regressao.md) | Quebra proposital, 5/134 falhas (3,73%) e reversão |
-| 9 | [Relatório de Incidentes](09-relatorio-incidentes.md) | Defeitos e riscos encontrados, severidade, status e correção |
-| 10 | [Resumo de Teste](10-resumo-de-teste.md) | Consolidação dos resultados e decisão de saída |
-| 11 | [Resumo Executivo de Qualidade](11-resumo-executivo.md) | Síntese para a banca |
-| 12 | [CI/CD](12-cicd.md) | Pipeline do monólito, chat e front; deploy, guardian e rollback |
-| 13 | [Custos e Riscos](13-custos-e-riscos.md) | Estimativa AWS e análise de riscos do projeto |
-| 14 | [Matriz RACI por Etapa](14-matriz-raci-por-etapa.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits |
-| 15 | [Resultados Parciais, Lições e Demonstração](15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
-| 16 | [Avaliação Técnica do Projeto](16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
-| 17 | [Visão, Requisitos e Arquitetura](17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
-| 18 | [Técnicas de Teste por Nível](18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
-| 19 | [Comparativo 1×N](19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
-| 20 | [Análise de Gargalos (Grafana)](20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
-| 21 | [Governança, Git Flow e Kanban](21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
+| 1 | [Plano de Teste](planos de texte/01-plano-de-teste.md) | Escopo, pirâmide, ferramentas, critérios de entrada/saída, ambientes, cronograma, riscos e matriz de rastreabilidade |
+| 2 | [Casos de Teste](planos de texte/02-casos-de-teste.md) | Casos derivados das histórias, com IDs, pré-condições, passos e resultados esperados |
+| 3 | [Relatório de Cobertura](planos de texte/03-relatorio-cobertura.md) | Vitest/JaCoCo por serviço, percentuais e lacunas |
+| 4 | [Relatório E2E](planos de texte/04-relatorio-e2e.md) | Suíte Playwright, 26 execuções (desktop + mobile), fluxos cobertos |
+| 5 | [Relatório de Mensageria e Resiliência](planos de texte/05-relatorio-mensageria-resiliencia.md) | DLQ, consumidor parado, retenção e reprocessamento (evidência real) |
+| 6 | [Relatório de Carga e Escalabilidade](planos de texte/06-relatorio-carga-escalabilidade.md) | Locust 1×N, latência, gargalo explicado com métricas |
+| 7 | [Relatório de Mutação](planos de texte/07-relatorio-mutacao.md) | StrykerJS no chat e no front, escore e mutantes sobreviventes |
+| 8 | [Relatório de Regressão](planos de texte/08-relatorio-regressao.md) | Quebra proposital, 5/134 falhas (3,73%) e reversão |
+| 9 | [Relatório de Incidentes](planos de texte/09-relatorio-incidentes.md) | Defeitos e riscos encontrados, severidade, status e correção |
+| 10 | [Resumo de Teste](planos de texte/10-resumo-de-teste.md) | Consolidação dos resultados e decisão de saída |
+| 11 | [Resumo Executivo de Qualidade](planos de texte/11-resumo-executivo.md) | Síntese para a banca |
+| 12 | [CI/CD](planos de texte/12-cicd.md) | Pipeline do monólito, chat e front; deploy, guardian e rollback |
+| 13 | [Custos e Riscos](planos de texte/13-custos-e-riscos.md) | Estimativa AWS e análise de riscos do projeto |
+| 14 | [Matriz RACI por Etapa](planos de texte/14-matriz-raci-por-etapa.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits |
+| 15 | [Resultados Parciais, Lições e Demonstração](planos de texte/15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
+| 16 | [Avaliação Técnica do Projeto](planos de texte/16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
+| 17 | [Visão, Requisitos e Arquitetura](planos de texte/17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
+| 18 | [Técnicas de Teste por Nível](planos de texte/18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
+| 19 | [Comparativo 1×N](planos de texte/19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
+| 20 | [Análise de Gargalos (Grafana)](planos de texte/20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
+| 21 | [Governança, Git Flow e Kanban](planos de texte/21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
 
-> As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](../evidencias/README.md).
+> As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](planos de texte/../evidencias/README.md).
 
 ---
 
@@ -1701,7 +1710,7 @@ O teste é considerado concluído quando:
 2. a cobertura atender aos limites da seção 6.1;
 3. o escore de mutação estiver acima do mínimo;
 4. o pipeline de CI/CD estiver verde;
-5. o [Resumo de Teste](10-resumo-de-teste.md) estiver assinado pela equipe.
+5. o [Resumo de Teste](planos de texte/10-resumo-de-teste.md) estiver assinado pela equipe.
 
 ---
 
@@ -2061,7 +2070,7 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 \* medição JaCoCo via CLI registrada no relatório da entrega anterior (`Documentos/RELATORIO-TESTES.md`); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
 \** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do `raiji-app` (gate de 80%).
 
-**Evidências:** [`evidencias/cobertura/front-vitest.log`](../evidencias/cobertura/front-vitest.log), [`evidencias/cobertura/chat-vitest.log`](../evidencias/cobertura/chat-vitest.log), `FRONT-PWA/coverage/`, `MESSAGE-SERVICE/coverage/`.
+**Evidências:** [`evidencias/cobertura/front-vitest.log`](planos de texte/../evidencias/cobertura/front-vitest.log), [`evidencias/cobertura/chat-vitest.log`](planos de texte/../evidencias/cobertura/chat-vitest.log), `FRONT-PWA/coverage/`, `MESSAGE-SERVICE/coverage/`.
 
 ---
 
@@ -2208,7 +2217,7 @@ O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes re
 
 **Diagnóstico:** nenhuma falha é de código de produção; são **stubs de teste desatualizados** em relação às regras atuais (validade obrigatória da CNH e auditoria de estorno). Estão registradas como INC-02 e INC-09.
 
-Evidência: [`evidencias/java-it/it-full.log`](../evidencias/java-it/it-full.log).
+Evidência: [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log).
 
 ---
 
@@ -2255,7 +2264,7 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 ---
 
 **Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
-**Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](../evidencias/e2e/)
+**Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
 
 ---
 
@@ -2364,9 +2373,9 @@ A escolha foi por **velocidade, evidências automáticas e suporte a viewports**
 
 | Arquivo | Conteúdo |
 |---|---|
-| [`evidencias/e2e/index.html`](../evidencias/e2e/index.html) | Relatório HTML navegável (passos, tempo, anexos) |
-| [`evidencias/e2e/results.json`](../evidencias/e2e/results.json) | Resultado estruturado do Playwright |
-| [`evidencias/e2e/results.xml`](../evidencias/e2e/results.xml) | JUnit XML (integração com CI) |
+| [`evidencias/e2e/index.html`](planos de texte/../evidencias/e2e/index.html) | Relatório HTML navegável (passos, tempo, anexos) |
+| [`evidencias/e2e/results.json`](planos de texte/../evidencias/e2e/results.json) | Resultado estruturado do Playwright |
+| [`evidencias/e2e/results.xml`](planos de texte/../evidencias/e2e/results.xml) | JUnit XML (integração com CI) |
 | `FRONT-PWA/e2e/test-results/` | Traces/vídeos das execuções com falha (vazio na última rodada) |
 
 Para abrir o relatório:
@@ -2707,7 +2716,7 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 ---
 
 **Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
-**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
 
 ---
 
@@ -2903,7 +2912,7 @@ Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total
 | Concorrência | 2 | 2 |
 | Relatórios | HTML + JSON | HTML + JSON |
 
-Arquivos: [`FRONT-PWA/stryker.conf.json`](../../FRONT-PWA/stryker.conf.json), [`MESSAGE-SERVICE/stryker.conf.json`](../../MESSAGE-SERVICE/stryker.conf.json).
+Arquivos: [`FRONT-PWA/stryker.conf.json`](planos de texte/../../FRONT-PWA/stryker.conf.json), [`MESSAGE-SERVICE/stryker.conf.json`](planos de texte/../../MESSAGE-SERVICE/stryker.conf.json).
 
 ---
 
@@ -3033,7 +3042,7 @@ npx stryker run
 ---
 
 **Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
-**Evidências:** [`evidencias/regressao/regressao-chat.log`](../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](../evidencias/regressao/regressao-chat-revert.log)
+**Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
 
 ---
 
@@ -3236,7 +3245,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 **Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` em `DeliveryService.java:102`, porque o mock de `deliveries.save(...)` não está configurado para devolver a entidade salva (`save` retorna `null`).
 
-**Evidência:** `Tests run: 142, Failures: 1` em [`evidencias/java-it/unitarias-deliveries.log`](../evidencias/java-it/unitarias-deliveries.log).
+**Evidência:** `Tests run: 142, Failures: 1` em [`evidencias/java-it/unitarias-deliveries.log`](planos de texte/../evidencias/java-it/unitarias-deliveries.log).
 
 **Impacto:** nenhum no código de produção; 1 de 142 testes do módulo fica vermelho e impede o gate.
 
@@ -3268,7 +3277,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
 | **Total** | **12** | — |
 
-**Evidência:** [`evidencias/java-it/it-full.log`](../evidencias/java-it/it-full.log) (155 executados, 14 falhas).
+**Evidência:** [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log) (155 executados, 14 falhas).
 
 **Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
 
@@ -3579,7 +3588,7 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 | Observabilidade encurta diagnóstico | Gargalo identificado como gerador, não como serviço |
 | Transparência é defensável | Falhas e metas não atingidas registradas com causa e ação |
 
-> O detalhamento e o roteiro de demonstração estão no [documento 15](15-resultados-parciais-licoes-demo.md).
+> O detalhamento e o roteiro de demonstração estão no [documento 15](planos de texte/15-resultados-parciais-licoes-demo.md).
 
 ---
 
@@ -3888,10 +3897,10 @@ Adicionado nesta entrega:
 
 | Item | Situação | Evidência |
 |---|---|---|
-| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](../evidencias/ci/monolito-ci.yml) |
-| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../evidencias/ci/) |
-| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../evidencias/ci/chat-ci.yml) |
-| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../evidencias/ci/front-ci.yml) |
+| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](planos de texte/../evidencias/ci/monolito-ci.yml) |
+| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](planos de texte/../evidencias/ci) |
+| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](planos de texte/../evidencias/ci/chat-ci.yml) |
+| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../evidencias/ci/front-ci.yml) |
 | Execução no GitHub | Pendente: a branch `test/entrega-final` ainda não foi enviada ao remoto nesta sessão; ao fazer push, os workflows disparam automaticamente | — |
 
 > Os comandos que os workflows executam foram rodados localmente nesta entrega: `bun run coverage` (134 testes), `npm run coverage` (238), `npx playwright test` (26), `npx stryker run` (2 alvos) e `mvn test` (340).
@@ -4984,7 +4993,7 @@ A visão, os requisitos e a arquitetura estão **implementados e testados**, mas
 
 **Documento:** 19 · **Data:** 30/11/2026
 **Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
-**Evidência:** [`evidencias/carga/SCALE-chat.md`](../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+**Evidência:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
 
 ---
 
@@ -5093,7 +5102,7 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 **Documento:** 20 · **Data:** 30/11/2026
 **Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
 
 ---
 
@@ -5480,7 +5489,7 @@ O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
 
 **Data da execução:** 30/11/2026
 **Ambiente:** local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
-**Evidências:** [`../_evidencias/monolith-test.log`](../_evidencias/monolith-test.log)
+**Evidências:** [`../_evidencias/monolith-test.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-test.log)
 
 ---
 
@@ -5590,9 +5599,9 @@ mvn -B -ntp org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd -DskipTests
 **Resultado do build:** `BUILD SUCCESS` (o PMD não está configurado como gate
 de falha; ele apenas gera o relatório).
 
-**Evidências:** [`../_evidencias/monolith-pmd.log`](../_evidencias/monolith-pmd.log),
-[`pmd-rides.xml`](../_evidencias/pmd-rides.xml) e
-[`pmd-deliveries.xml`](../_evidencias/pmd-deliveries.xml).
+**Evidências:** [`../_evidencias/monolith-pmd.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-pmd.log),
+[`pmd-rides.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-rides.xml) e
+[`pmd-deliveries.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-deliveries.xml).
 
 ---
 
@@ -5665,7 +5674,7 @@ de falha; ele apenas gera o relatório).
 **Data:** 30/11/2026
 **Workflows versionados:** `.github/workflows/ci.yml`, `deploy-dev.yml`,
 `deploy-homolog.yml`, `deploy.yml`, `guardian.yml`, `rollback.yml`
-**Evidências:** [`../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json`](../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json)
+**Evidências:** [`../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-runs-AVXAE-CORE-MONOLITH.json)
 
 ---
 
@@ -5750,9 +5759,9 @@ Consulta feita com `gh run list` em 30/11/2026:
 
 **Data:** 30/11/2026
 **Ambiente:** local/homologação (Docker Compose na máquina da equipe)
-**Evidências:** [`../_evidencias/docker-ps.txt`](../_evidencias/docker-ps.txt),
-[`../_evidencias/docker-compose-ps.txt`](../_evidencias/docker-compose-ps.txt),
-[`../_evidencias/smoke-test.log`](../_evidencias/smoke-test.log)
+**Evidências:** [`../_evidencias/docker-ps.txt`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/docker-ps.txt),
+[`../_evidencias/docker-compose-ps.txt`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/docker-compose-ps.txt),
+[`../_evidencias/smoke-test.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/smoke-test.log)
 
 ---
 
@@ -5860,9 +5869,9 @@ E2E_BASE_URL=https://<host> npx playwright test
 **Base:** histórico Git dos três repositórios, Pull Requests no GitHub e
 documentos `planos de texte/14-matriz-raci-por-etapa.md` e
 `21-governanca-gitflow-kanban.md`.
-**Evidências:** [`../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json`](../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json),
-[`gh-prs-MESSAGE-SERVICE.json`](../_evidencias/gh-prs-MESSAGE-SERVICE.json),
-[`gh-prs-FRONT-PWA.json`](../_evidencias/gh-prs-FRONT-PWA.json).
+**Evidências:** [`../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json),
+[`gh-prs-MESSAGE-SERVICE.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-MESSAGE-SERVICE.json),
+[`gh-prs-FRONT-PWA.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-FRONT-PWA.json).
 
 ---
 
@@ -5977,9 +5986,9 @@ Nenhum PR retornado pela API (`gh pr list` vazio).
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
-**Evidências:** [`../_evidencias/front-coverage.log`](../_evidencias/front-coverage.log),
-[`front-lint.log`](../_evidencias/front-lint.log),
-[`front-build.log`](../_evidencias/front-build.log)
+**Evidências:** [`../_evidencias/front-coverage.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-coverage.log),
+[`front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log),
+[`front-build.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-build.log)
 
 ---
 
@@ -6060,9 +6069,9 @@ nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
 **Data da execução:** 30/11/2026
 **Ferramenta:** Playwright 1.65.1 (Chromium)
 **Suíte:** `FRONT-PWA/e2e`
-**Evidências:** [`../_evidencias/e2e.log`](../_evidencias/e2e.log),
-[`e2e-results.json`](../_evidencias/e2e-results.json),
-[`e2e-results.xml`](../_evidencias/e2e-results.xml)
+**Evidências:** [`../_evidencias/e2e.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e.log),
+[`e2e-results.json`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.json),
+[`e2e-results.xml`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.xml)
 
 ---
 
@@ -6156,7 +6165,7 @@ E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
 npm run lint
 ```
 
-**Evidência:** [`../_evidencias/front-lint.log`](../_evidencias/front-lint.log)
+**Evidência:** [`../_evidencias/front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log)
 
 ---
 
@@ -6213,7 +6222,7 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
-**Evidências:** [`../_evidencias/gh-runs-FRONT-PWA.json`](../_evidencias/gh-runs-FRONT-PWA.json)
+**Evidências:** [`../_evidencias/gh-runs-FRONT-PWA.json`](Documentos-Servicos/FRONT-PWA/../_evidencias/gh-runs-FRONT-PWA.json)
 
 ---
 
@@ -6281,8 +6290,8 @@ não foi enviada ao remoto nesta rodada.
 
 **Data da execução:** 30/11/2026
 **Ambiente:** Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
-**Evidências:** [`../_evidencias/chat-coverage.log`](../_evidencias/chat-coverage.log),
-[`chat-tsc.log`](../_evidencias/chat-tsc.log)
+**Evidências:** [`../_evidencias/chat-coverage.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-coverage.log),
+[`chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
 
 ---
 
@@ -6383,7 +6392,7 @@ Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
 
 **Data:** 30/11/2026
 **Runtime verificado:** `raiji-chat` + `raiji-chat-mongo` + `raiji-rabbitmq`
-**Evidências:** [`../_evidencias/docker-ps.txt`](../_evidencias/docker-ps.txt),
+**Evidências:** [`../_evidencias/docker-ps.txt`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/docker-ps.txt),
 `testes/mensageria/dlq-e-retencao.md`, `planos de texte/05-relatorio-mensageria-resiliencia.md`
 
 ---
@@ -6464,7 +6473,7 @@ ponto arquitetural em aberto é o **outbox**.
 bunx tsc --noEmit
 ```
 
-**Evidência:** [`../_evidencias/chat-tsc.log`](../_evidencias/chat-tsc.log)
+**Evidência:** [`../_evidencias/chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
 
 ---
 
@@ -6515,7 +6524,7 @@ O projeto **não possui ESLint configurado**; a análise estática disponível �
 
 **Data:** 30/11/2026
 **Workflow:** `.github/workflows/ci.yml`
-**Evidências:** [`../_evidencias/gh-runs-MESSAGE-SERVICE.json`](../_evidencias/gh-runs-MESSAGE-SERVICE.json)
+**Evidências:** [`../_evidencias/gh-runs-MESSAGE-SERVICE.json`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/gh-runs-MESSAGE-SERVICE.json)
 
 ---
 
@@ -6916,7 +6925,7 @@ Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesm
 3. **PostgreSQL — Empresas, entregas, mural e frete** — empresas, membros, CNH, encomendas, fretes, mural e ofertas;
 4. **MongoDB + Keycloak + S3** — conversas, mensagens, anexos, identidade e objetos de mídia.
 
-📄 **Arquivo principal:** [`Modelo-ER-Completo.html`](Modelo-ER-Completo.html)
+📄 **Arquivo principal:** [`Modelo-ER-Completo.html`](Entidade relacionamento/Modelo-ER-Completo.html)
 
 #### Estado analisado
 
@@ -6952,14 +6961,14 @@ Data da revisão: **30/11/2026**.
 
 #### Fontes Mermaid
 
-- [`modelo-er-completo.mmd`](modelo-er-completo.mmd) — visão integrada;
-- [`er-postgres-caronas-dinheiro.mmd`](er-postgres-caronas-dinheiro.mmd);
-- [`er-postgres-empresas-entregas.mmd`](er-postgres-empresas-entregas.mmd);
-- [`er-mongodb-keycloak-s3.mmd`](er-mongodb-keycloak-s3.mmd).
+- [`modelo-er-completo.mmd`](Entidade relacionamento/modelo-er-completo.mmd) — visão integrada;
+- [`er-postgres-caronas-dinheiro.mmd`](Entidade relacionamento/er-postgres-caronas-dinheiro.mmd);
+- [`er-postgres-empresas-entregas.mmd`](Entidade relacionamento/er-postgres-empresas-entregas.mmd);
+- [`er-mongodb-keycloak-s3.mmd`](Entidade relacionamento/er-mongodb-keycloak-s3.mmd).
 
 #### Como abrir
 
-Abra [`Modelo-ER-Completo.html`](Modelo-ER-Completo.html) no navegador. O Mermaid JS vai embutido no arquivo.
+Abra [`Modelo-ER-Completo.html`](Entidade relacionamento/Modelo-ER-Completo.html) no navegador. O Mermaid JS vai embutido no arquivo.
 
 Use **Ajustar** para a visão geral e **100%** para ler as colunas com rolagem.
 
@@ -6983,7 +6992,7 @@ Pasta com **apenas os diagramas C4 agregados**, ou seja, os que reúnem todos os
 
 #### Arquivo único com tudo
 
-Abra [`index.html`](index.html) no navegador. Ele reúne, em uma só página:
+Abra [`index.html`](Diagramas-C4-Completos/index.html) no navegador. Ele reúne, em uma só página:
 
 - Nível 1 — Contexto
 - Nível 2 — Containers
@@ -6998,12 +7007,12 @@ O arquivo é autossuficiente (Mermaid embutido): não precisa de servidor nem de
 
 | Nível/visão | Fonte `.mmd` |
 |---|---|
-| Nível 1 — Contexto | [`C4-Nivel-1-Contexto-Completo.mmd`](C4-Nivel-1-Contexto-Completo.mmd) |
-| Nível 2 — Containers | [`C4-Nivel-2-Containers-Completo.mmd`](C4-Nivel-2-Containers-Completo.mmd) |
-| Nível 3 — Componentes | [`C4-Nivel-3-Componentes-Completo.mmd`](C4-Nivel-3-Componentes-Completo.mmd) |
-| Nível 4 — Código | [`C4-Nivel-4-Codigo-Completo.mmd`](C4-Nivel-4-Codigo-Completo.mmd) |
-| Dinâmicas | [`C4-Dinamicas-Completo.mmd`](C4-Dinamicas-Completo.mmd) |
-| Implantação | [`C4-Implantacao-Completo.mmd`](C4-Implantacao-Completo.mmd) |
+| Nível 1 — Contexto | [`C4-Nivel-1-Contexto-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd) |
+| Nível 2 — Containers | [`C4-Nivel-2-Containers-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd) |
+| Nível 3 — Componentes | [`C4-Nivel-3-Componentes-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd) |
+| Nível 4 — Código | [`C4-Nivel-4-Codigo-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd) |
+| Dinâmicas | [`C4-Dinamicas-Completo.mmd`](Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd) |
+| Implantação | [`C4-Implantacao-Completo.mmd`](Diagramas-C4-Completos/C4-Implantacao-Completo.mmd) |
 
 Esses `.mmd` são exatamente os diagramas consolidados embutidos em
 `index.html` (um por nível/visão), extraídos para edição no Mermaid Live ou
@@ -7013,12 +7022,12 @@ em qualquer ferramenta compatível.
 
 | Nível/visão | Arquivo |
 |---|---|
-| Nível 1 — Contexto | [`C4-Nivel-1-Contexto-Completo.html`](C4-Nivel-1-Contexto-Completo.html) |
-| Nível 2 — Containers | [`C4-Nivel-2-Containers-Completo.html`](C4-Nivel-2-Containers-Completo.html) |
-| Nível 3 — Componentes | [`C4-Nivel-3-Componentes-Completo.html`](C4-Nivel-3-Componentes-Completo.html) |
-| Nível 4 — Código | [`C4-Nivel-4-Codigo-Completo.html`](C4-Nivel-4-Codigo-Completo.html) |
-| Dinâmicas | [`C4-Dinamicas-Completo.html`](C4-Dinamicas-Completo.html) |
-| Implantação | [`C4-Implantacao-Completo.html`](C4-Implantacao-Completo.html) |
+| Nível 1 — Contexto | [`C4-Nivel-1-Contexto-Completo.html`](Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.html) |
+| Nível 2 — Containers | [`C4-Nivel-2-Containers-Completo.html`](Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.html) |
+| Nível 3 — Componentes | [`C4-Nivel-3-Componentes-Completo.html`](Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.html) |
+| Nível 4 — Código | [`C4-Nivel-4-Codigo-Completo.html`](Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.html) |
+| Dinâmicas | [`C4-Dinamicas-Completo.html`](Diagramas-C4-Completos/C4-Dinamicas-Completo.html) |
+| Implantação | [`C4-Implantacao-Completo.html`](Diagramas-C4-Completos/C4-Implantacao-Completo.html) |
 
 As páginas individuais carregam o `mermaid.min.js` que está nesta mesma pasta, então funcionam offline.
 
@@ -7050,44 +7059,44 @@ Pasta única, na raiz do projeto, com os **31 diagramas de sequência** em Merma
 
 #### Como visualizar
 
-- **Todos de uma vez:** abra [`index.html`](index.html) no navegador. É um arquivo autossuficiente (Mermaid embutido), não precisa de servidor nem de internet.
+- **Todos de uma vez:** abra [`index.html`](Diagramas-Sequencia-Mermaid/index.html) no navegador. É um arquivo autossuficiente (Mermaid embutido), não precisa de servidor nem de internet.
 - **Individualmente:** abra um `.mmd` no [Mermaid Live Editor](https://mermaid.live), no VS Code (extensão Markdown Preview Mermaid Support) ou em qualquer ferramenta compatível com Mermaid.
 
 #### Índice
 
 | # | Arquivo | Fluxo |
 |---:|---|---|
-| 01 | [`01-Login-OIDC-PKCE.mmd`](01-Login-OIDC-PKCE.mmd) | Login OIDC + PKCE (web, Android, BFF, Kong, Keycloak, JWT) |
-| 02 | [`02-Publicacao-Busca-Carona.mmd`](02-Publicacao-Busca-Carona.mmd) | Publicação e busca de carona (Mapbox, PostGIS) |
-| 03 | [`03-Reserva-Aceite-Pagamento.mmd`](03-Reserva-Aceite-Pagamento.mmd) | Reserva, aceite, bagagem, capacidade, Stripe e push |
-| 04 | [`04-Ciclo-Carona-Grupo-Chat-Push.mmd`](04-Ciclo-Carona-Grupo-Chat-Push.mmd) | Ciclo da carona, `ride.synced`, grupo do chat e push |
-| 05 | [`05-Encomenda-em-Carona.mmd`](05-Encomenda-em-Carona.mmd) | Encomenda em carona: pedido, aceite, pagamento, coleta e entrega |
-| 06 | [`06-Mural-da-Regiao.mmd`](06-Mural-da-Regiao.mmd) | Mural da região: pedido, ofertas e confirmação |
-| 07 | [`07-Frete-Empresa.mmd`](07-Frete-Empresa.mmd) | Frete de empresa: direto/público, ofertas e viagem CARGO |
-| 08 | [`08-Chat-Anexos-S3-Push.mmd`](08-Chat-Anexos-S3-Push.mmd) | Chat, upload em 3 passos no S3 e `message.created` |
-| 09 | [`09-CNH-Role-Driver.mmd`](09-CNH-Role-Driver.mmd) | CNH, OCR/SENATRAN, role `DRIVER`, e-mail e Keycloak Admin |
-| 10 | [`10-Empresa-CNPJ-Convite.mmd`](10-Empresa-CNPJ-Convite.mmd) | Empresa PJ, CNPJ, membros e convite |
-| 11 | [`11-Estorno.mmd`](11-Estorno.mmd) | Estorno após pagamento, auditoria e cupom |
-| 12 | [`12-Repasse-Motorista.mmd`](12-Repasse-Motorista.mmd) | Repasse ao motorista: saldo, Pix e notificação |
-| 13 | [`13-Exclusao-Usuario.mmd`](13-Exclusao-Usuario.mmd) | Exclusão de usuário: Keycloak, RabbitMQ e cascata no chat |
-| 14 | [`14-CI-CD-Deploy.mmd`](14-CI-CD-Deploy.mmd) | CI/CD, ECR, EC2, Kong, smoke e Guardian |
-| 15 | [`15-Observabilidade.mmd`](15-Observabilidade.mmd) | Observabilidade: sondas, Prometheus, Grafana e alertas |
-| 16 | [`16-Cadastro-User-Created.mmd`](16-Cadastro-User-Created.mmd) | Cadastro e `user.created` até o `ensureUser` no chat |
-| 17 | [`17-Perfil-Tipo-Conta-Driver.mmd`](17-Perfil-Tipo-Conta-Driver.mmd) | Perfil, PF/PJ, contato e entrada/saída de motorista |
-| 18 | [`18-Veiculos-Codigo-Motorista.mmd`](18-Veiculos-Codigo-Motorista.mmd) | Veículos e código do motorista |
-| 19 | [`19-Intencoes-Viagem.mmd`](19-Intencoes-Viagem.mmd) | Intenções de viagem (passageiro/motorista, PostGIS) |
-| 20 | [`20-Gestao-Carona.mmd`](20-Gestao-Carona.mmd) | Gestão da carona: preço, close-bookings, start, finish e accept-all |
-| 21 | [`21-Bagagem-Alteracao.mmd`](21-Bagagem-Alteracao.mmd) | Alteração, aprovação e recusa de bagagem |
-| 22 | [`22-Encomendas-Leitura.mmd`](22-Encomendas-Leitura.mmd) | Encomendas: histórico, detalhe, `driving` e por carona |
-| 23 | [`23-Mural-Frete-Cancelamentos.mmd`](23-Mural-Frete-Cancelamentos.mmd) | Mural e frete: cancelamentos, recusa e retirada de oferta |
-| 24 | [`24-Notificacoes-Push.mmd`](24-Notificacoes-Push.mmd) | Notificações e push: caixa, não lidas, devices e FCM |
-| 25 | [`25-Recompensas-Cupons.mmd`](25-Recompensas-Cupons.mmd) | Recompensas e cupons: boas-vindas, anúncio, SSV e restauração |
-| 26 | [`26-Chat-Gestao.mmd`](26-Chat-Gestao.mmd) | Chat: lista, leitura, grupos, membros e `chat-admin` |
-| 27 | [`27-Empresa-Membros.mmd`](27-Empresa-Membros.mmd) | Empresa: membros, convite, remoção, saída e OWNER |
-| 28 | [`28-Scheduler-Startup.mmd`](28-Scheduler-Startup.mmd) | Startup, Flyway e scheduler `PLANNED → IN_PROGRESS` |
-| 29 | [`29-RabbitMQ-DLQ-Reconexao.mmd`](29-RabbitMQ-DLQ-Reconexao.mmd) | RabbitMQ: falha temporária, DLQ e reconexão |
-| 30 | [`30-Sessao-Refresh-Logout.mmd`](30-Sessao-Refresh-Logout.mmd) | Sessão: refresh, logout e preferências do BFF |
-| 31 | [`31-Consultas-Caronas.mmd`](31-Consultas-Caronas.mmd) | Consultas e históricos de caronas |
+| 01 | [`01-Login-OIDC-PKCE.mmd`](Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd) | Login OIDC + PKCE (web, Android, BFF, Kong, Keycloak, JWT) |
+| 02 | [`02-Publicacao-Busca-Carona.mmd`](Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd) | Publicação e busca de carona (Mapbox, PostGIS) |
+| 03 | [`03-Reserva-Aceite-Pagamento.mmd`](Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd) | Reserva, aceite, bagagem, capacidade, Stripe e push |
+| 04 | [`04-Ciclo-Carona-Grupo-Chat-Push.mmd`](Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd) | Ciclo da carona, `ride.synced`, grupo do chat e push |
+| 05 | [`05-Encomenda-em-Carona.mmd`](Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd) | Encomenda em carona: pedido, aceite, pagamento, coleta e entrega |
+| 06 | [`06-Mural-da-Regiao.mmd`](Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd) | Mural da região: pedido, ofertas e confirmação |
+| 07 | [`07-Frete-Empresa.mmd`](Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd) | Frete de empresa: direto/público, ofertas e viagem CARGO |
+| 08 | [`08-Chat-Anexos-S3-Push.mmd`](Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd) | Chat, upload em 3 passos no S3 e `message.created` |
+| 09 | [`09-CNH-Role-Driver.mmd`](Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd) | CNH, OCR/SENATRAN, role `DRIVER`, e-mail e Keycloak Admin |
+| 10 | [`10-Empresa-CNPJ-Convite.mmd`](Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd) | Empresa PJ, CNPJ, membros e convite |
+| 11 | [`11-Estorno.mmd`](Diagramas-Sequencia-Mermaid/11-Estorno.mmd) | Estorno após pagamento, auditoria e cupom |
+| 12 | [`12-Repasse-Motorista.mmd`](Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd) | Repasse ao motorista: saldo, Pix e notificação |
+| 13 | [`13-Exclusao-Usuario.mmd`](Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd) | Exclusão de usuário: Keycloak, RabbitMQ e cascata no chat |
+| 14 | [`14-CI-CD-Deploy.mmd`](Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd) | CI/CD, ECR, EC2, Kong, smoke e Guardian |
+| 15 | [`15-Observabilidade.mmd`](Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd) | Observabilidade: sondas, Prometheus, Grafana e alertas |
+| 16 | [`16-Cadastro-User-Created.mmd`](Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd) | Cadastro e `user.created` até o `ensureUser` no chat |
+| 17 | [`17-Perfil-Tipo-Conta-Driver.mmd`](Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd) | Perfil, PF/PJ, contato e entrada/saída de motorista |
+| 18 | [`18-Veiculos-Codigo-Motorista.mmd`](Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd) | Veículos e código do motorista |
+| 19 | [`19-Intencoes-Viagem.mmd`](Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd) | Intenções de viagem (passageiro/motorista, PostGIS) |
+| 20 | [`20-Gestao-Carona.mmd`](Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd) | Gestão da carona: preço, close-bookings, start, finish e accept-all |
+| 21 | [`21-Bagagem-Alteracao.mmd`](Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd) | Alteração, aprovação e recusa de bagagem |
+| 22 | [`22-Encomendas-Leitura.mmd`](Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd) | Encomendas: histórico, detalhe, `driving` e por carona |
+| 23 | [`23-Mural-Frete-Cancelamentos.mmd`](Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd) | Mural e frete: cancelamentos, recusa e retirada de oferta |
+| 24 | [`24-Notificacoes-Push.mmd`](Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd) | Notificações e push: caixa, não lidas, devices e FCM |
+| 25 | [`25-Recompensas-Cupons.mmd`](Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd) | Recompensas e cupons: boas-vindas, anúncio, SSV e restauração |
+| 26 | [`26-Chat-Gestao.mmd`](Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd) | Chat: lista, leitura, grupos, membros e `chat-admin` |
+| 27 | [`27-Empresa-Membros.mmd`](Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd) | Empresa: membros, convite, remoção, saída e OWNER |
+| 28 | [`28-Scheduler-Startup.mmd`](Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd) | Startup, Flyway e scheduler `PLANNED → IN_PROGRESS` |
+| 29 | [`29-RabbitMQ-DLQ-Reconexao.mmd`](Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd) | RabbitMQ: falha temporária, DLQ e reconexão |
+| 30 | [`30-Sessao-Refresh-Logout.mmd`](Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd) | Sessão: refresh, logout e preferências do BFF |
+| 31 | [`31-Consultas-Caronas.mmd`](Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd) | Consultas e históricos de caronas |
 
 #### Origem
 
@@ -7099,7 +7108,545 @@ Os arquivos originais não foram alterados.
 
 <a id="parte-5"></a>
 
-# Parte V — Diagramas (fontes Mermaid)
+# Parte V — Resultados dos testes (01/12/2026)
+
+<a id="doc-51"></a>
+
+## 51. Resumo Geral dos Testes — 01/12/2026
+
+**Arquivo:** `Testes-2026-12-01/RESUMO-GERAL-TESTES.md`
+
+---
+
+**Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
+**Data da execução:** 01/12/2026
+**Ambiente:** local/homologação com Docker Compose
+**Pasta de evidências:** `Testes-2026-12-01/`
+
+---
+
+#### 1. Stack utilizado
+
+| Componente | Versão/estado |
+|---|---|
+| Java | OpenJDK 21.0.13 |
+| Maven | 3.8.7 |
+| Node.js | 22.23.4 |
+| Bun | 1.4.5 |
+| Playwright | 1.65.1 |
+| Vitest | 4.1.12 (front) / 5.1 (chat) |
+| StrykerJS | 10.1.1 |
+| Containers | monólito, PostgreSQL, Keycloak, Kong, RabbitMQ, RustFS, chat, MongoDB e front **up** |
+
+Smoke de infraestrutura:
+
+- `GET /actuator/health` via Kong → `200 {"status":"UP"}`
+- `GET /realms/raiji` → `200`
+- front `http://localhost:3000` → `200`
+- chat `/health` → `{"status":"ok"}`
+
+---
+
+#### 2. Resultados consolidados
+
+| Suíte | Execuções | Passaram | Falharam | Ignoradas | Taxa |
+|---|---:|---:|---:|---:|---:|
+| Front — Vitest (unit/UI) | 238 | 238 | 0 | 0 | 100% |
+| Front — Playwright E2E | 26 | 26 | 0 | 0 | 100% |
+| Chat — Vitest | 134 | 134 | 0 | 0 | 100% |
+| Monólito — unitários | 340 | 339 | 1 | 0 | 99,7% |
+| Monólito — integração (IT) | 155 | 140 | 14 | 1 | 90,3% |
+| **Total** | **893** | **877** | **15** | **1** | **98,32%** |
+
+> A taxa de 98,32% considera 877 sucessos em 892 execuções válidas (1 ignorada).
+
+##### Mutação
+
+| Serviço | Escore | Mutantes mortos | Sobreviventes | Sem cobertura |
+|---|---:|---:|---:|---:|
+| FRONT-PWA | **79,44%** | 282 | 72 | 1 |
+| MESSAGE-SERVICE | **86,84%** | 66 | 10 | 0 |
+
+##### Verificações complementares
+
+| Verificação | Resultado |
+|---|---|
+| Front — ESLint | 0 erros, 25 avisos |
+| Front — build de produção | sucesso |
+| Chat — `tsc --noEmit` | 0 erros |
+
+---
+
+#### 3. Falhas encontradas
+
+| Origem | Qtd. | Causa | Incidente |
+|---|---:|---|---|
+| `DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos` | 1 | mock de `save` retorna `null` | INC-01 |
+| `DriverVerificationApiIT` | 6 | fake de OCR sem `validade` da CNH | INC-02 |
+| `ReservaE2EIT` | 5 | motorista nunca fica `APPROVED` (mesma causa) | INC-02 |
+| `ApiCatalogIT` | 1 | endpoint de CNH responde 409 em vez de 2xx | INC-02 |
+| `StripeRefundApiIT` | 2 | fake de Stripe não registra o estorno | INC-09 |
+| **Total** | **15** | falhas de teste/ambiente, não de produção | — |
+
+---
+
+#### 4. Relatórios detalhados
+
+- [`FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md`](Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md)
+- [`AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md`](Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md)
+- [`MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md`](Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md)
+
+Os logs brutos estão em `FRONT-PWA/logs/`, `AVXAE-CORE-MONOLITH/logs/` e `MESSAGE-SERVICE/logs/`.
+
+---
+
+#### 5. O que não foi reexecutado
+
+- **Carga 1×N** — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em `testes/carga/` e `planos de texte/06`, `19` e `20`.
+- **Regressão proposital** — exercício que altera o código de propósito; evidência anterior em `planos de texte/08` e `testes/regressao/`.
+- **Smoke de mensageria AMQP** — foi iniciado, gerou 614 ações e 2 falhas no encerramento (`ride.synced` e `user.deleted`), mas o processo não finalizou normalmente; por isso **não é contabilizado** como suíte aprovada. Estatísticas em `MESSAGE-SERVICE/logs/messaging-smoke-stats.csv`.
+
+---
+
+#### 6. Conclusão
+
+- As suítes funcionais dos três serviços executaram **893 vezes**, com **877 sucessos (98,32%)**.
+- As 15 falhas são **conhecidas e de teste/ambiente** (stubs de CNH/Stripe e mock de `save`), não defeitos de produção.
+- A cobertura é alta no front (98,50%) e no chat (89,88%); a mutação é forte no chat (86,84%) e fica ligeiramente abaixo da meta no front (79,44%).
+- E2E, lint, build e typecheck passaram.
+
+---
+
+<a id="doc-52"></a>
+
+## 52. Relatório de Testes — FRONT-PWA
+
+**Arquivo:** `Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md`
+
+---
+
+**Data:** 01/12/2026
+**Serviço:** `FRONT-PWA` (Next.js 16 + React 19 + MUI 9 + Capacitor 8)
+**Logs:** [`logs/`](Testes-2026-12-01/FRONT-PWA/logs)
+
+---
+
+#### 1. Ambiente
+
+- Node.js 22.23.4
+- Vitest 4.1.12 + `@vitest/coverage-v8`
+- Playwright 1.65.1 (Chromium, desktop + Pixel 7)
+- StrykerJS 10.1.1
+- Front em `http://localhost:3000`; API via Kong `http://localhost:8000`
+- Stack Docker com Keycloak, PostgreSQL, RabbitMQ, monólito, chat e MongoDB no ar
+
+---
+
+#### 2. Testes unitários e de UI (Vitest)
+
+**Comando:**
+
+```bash
+npm run coverage
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Arquivos de teste | **17** |
+| Testes executados | **238** |
+| Aprovados | **238** |
+| Falhas | **0** |
+| Duração | **4,52 s** |
+
+##### Cobertura
+
+| Métrica | Resultado |
+|---|---:|
+| Linhas | **98,50%** (985/1000) |
+| Statements | **96,93%** (1201/1239) |
+| Funções | **94,68%** (356/376) |
+| Branches | **92,01%** (876/952) |
+
+**Escopo:** `src/utils`, `src/hooks`, `src/services`, `src/server` e `src/components`.
+`src/app` e `src/features` ficam fora da cobertura unitária e são exercitados pelo E2E.
+
+**Evidência:** [`logs/vitest-coverage.log`](Testes-2026-12-01/FRONT-PWA/logs/vitest-coverage.log),
+[`logs/coverage-summary.json`](Testes-2026-12-01/FRONT-PWA/logs/coverage-summary.json)
+
+---
+
+#### 3. Testes de sistema / E2E (Playwright)
+
+**Comando:**
+
+```bash
+cd e2e
+E2E_BASE_URL=http://localhost:3000 npx playwright test
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Cenários | **13** |
+| Execuções (desktop + mobile) | **26** |
+| Aprovadas | **26** |
+| Falhas | **0** |
+| Flaky | **0** |
+| Duração | **30,6 s** |
+
+##### Cenários
+
+| # | Arquivo | Cenário |
+|---:|---|---|
+| 1 | `01-auth` | Rota protegida redireciona para login |
+| 2 | `01-auth` | Login válido retorna à homepage |
+| 3 | `01-auth` | Credenciais inválidas não criam sessão |
+| 4 | `01-auth` | Logout encerra a sessão |
+| 5 | `02-navegacao` | 9 rotas principais sem erro de console |
+| 6 | `02-navegacao` | Busca exibe as três abas |
+| 7 | `03-perfil` | Perfil exibe nome, e-mail e seções |
+| 8 | `03-perfil` | Notificações abrem com estado vazio/lista |
+| 9 | `04-chat` | Envia mensagem em grupo e vê no log |
+| 10 | `04-chat` | Composer vazio não permite enviar |
+| 11 | `05-validacao` | Nova viagem exige rota confirmada |
+| 12 | `05-validacao` | Nova encomenda exige rota confirmada |
+| 13 | `05-validacao` | Telefone inválido é rejeitado |
+
+**Evidência:** [`logs/playwright-e2e.log`](Testes-2026-12-01/FRONT-PWA/logs/playwright-e2e.log),
+[`logs/e2e-results.json`](Testes-2026-12-01/FRONT-PWA/logs/e2e-results.json),
+[`logs/e2e-results.xml`](Testes-2026-12-01/FRONT-PWA/logs/e2e-results.xml)
+
+> A execução foi contra `localhost:3000`, não contra a URL de produção da AWS.
+
+---
+
+#### 4. Teste de mutação (StrykerJS)
+
+**Comando:**
+
+```bash
+npx stryker run
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Escore total | **79,44%** |
+| Escore coberto | 79,66% |
+| Mutantes mortos | 282 |
+| Mutantes sobreviventes | 72 |
+| Sem cobertura | 1 |
+| Duração | 2 min 8 s |
+
+##### Por arquivo
+
+| Arquivo | Escore | Mortos | Sobreviventes |
+|---|---:|---:|---:|
+| `services/board.ts` | 93,75% | 45 | 3 |
+| `utils/formatDate.ts` | 96,15% | 50 | 2 |
+| `utils/phone.ts` | 91,11% | 41 | 4 |
+| `utils/driverValidation.ts` | 73,28% | 96 | 34 (+1 sem cobertura) |
+| `utils/attachments.ts` | 63,29% | 50 | 29 |
+| **Total** | **79,44%** | **282** | **72 (+1)** |
+
+**Evidência:** [`logs/stryker-mutation.log`](Testes-2026-12-01/FRONT-PWA/logs/stryker-mutation.log),
+[`logs/mutation.json`](Testes-2026-12-01/FRONT-PWA/logs/mutation.json)
+
+---
+
+#### 5. Verificações complementares
+
+| Verificação | Comando | Resultado |
+|---|---|---|
+| Lint | `npm run lint` | **0 erros**, 25 avisos (`no-unused-vars` em mocks de teste) |
+| Build de produção | `npm run build` | **Sucesso** |
+| Typecheck | embutido no `next build` | **Sucesso** |
+
+**Evidências:** [`logs/eslint.log`](Testes-2026-12-01/FRONT-PWA/logs/eslint.log),
+[`logs/build.log`](Testes-2026-12-01/FRONT-PWA/logs/build.log)
+
+---
+
+#### 6. Conclusão
+
+- **238/238** testes unitários/UI e **26/26** E2E.
+- Cobertura de linhas **98,50%** na camada de lógica/serviços.
+- Mutação **79,44%**, 0,56 p.p. abaixo da meta de 80%.
+- Lint sem erros e build de produção OK.
+- **Ressalvas:** cobertura não inclui `src/app`/`src/features`; E2E foi local, não em produção.
+
+---
+
+<a id="doc-53"></a>
+
+## 53. Relatório de Testes — AVXAE-CORE-MONOLITH
+
+**Arquivo:** `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md`
+
+---
+
+**Data:** 01/12/2026
+**Serviço:** `AVXAE-CORE-MONOLITH` (Java 21 + Spring Boot 3.5 + Maven)
+**Logs:** [`logs/`](Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs)
+
+---
+
+#### 1. Ambiente
+
+- OpenJDK 21.0.13
+- Maven 3.8.7
+- Spring Boot 3.5.0
+- Testcontainers (PostgreSQL/PostGIS + Keycloak) para os ITs
+- Docker API configurada (`DOCKER_API_VERSION=1.45`)
+
+---
+
+#### 2. Testes unitários (Surefire)
+
+**Comando:**
+
+```bash
+mvn -B -ntp test
+```
+
+| Módulo | Executados | Falhas | Situação |
+|---|---:|---:|---|
+| `raiji-users` | 67 | 0 | ✅ |
+| `raiji-rides` | 131 | 0 | ✅ |
+| `raiji-deliveries` | 142 | 1 | ⚠️ |
+| `raiji-app` | — | — | não executou (reactor parou em deliveries) |
+| **Total** | **340** | **1** | **339/340 = 99,7%** |
+
+**Duração:** 21,1 s.
+
+##### Falha
+
+`DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos`
+(`DeliveryServiceTest.java:155`):
+
+```
+NullPointerException: Cannot invoke "com.raiji.deliveries.domain.Delivery.getId()"
+because "d" is null
+  at DeliveryService.request(DeliveryService.java:102)
+```
+
+**Causa:** o mock de `deliveries.save(...)` não devolve a entidade salva.
+**Incidente:** INC-01. Não é falha de código de produção.
+
+**Evidência:** [`logs/unit-test.log`](Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs/unit-test.log)
+
+---
+
+#### 3. Testes de integração (Failsafe/Testcontainers)
+
+Os ITs foram executados separadamente, porque o `mvn test` para no módulo
+`raiji-deliveries` por causa da falha acima:
+
+```bash
+mvn -B -ntp -DskipTests -Djacoco.skip=true install
+mvn -B -ntp -pl raiji-app -DskipTests=false \
+  failsafe:integration-test failsafe:verify -Dit.test='*IT'
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Testes executados | **155** |
+| Aprovados | **140** |
+| Falhas | **14** |
+| Ignorados | **1** |
+| Taxa | **90,3%** |
+| Duração | ~1 min 58 s |
+
+##### Falhas por classe
+
+| Classe | Falhas | Causa |
+|---|---:|---|
+| `DriverVerificationApiIT` | 6 | fake de OCR sem o campo `validade` da CNH |
+| `ReservaE2EIT` | 5 | motorista nunca fica `APPROVED` (mesma causa) |
+| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
+| `StripeRefundApiIT` | 2 | fake de Stripe não registra a chamada de estorno |
+| **Total** | **14** | — |
+
+**Incidentes:** INC-02 (CNH, 12 falhas) e INC-09 (Stripe, 2 falhas).
+
+**Evidência:** [`logs/it-test.log`](Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs/it-test.log),
+[`logs/failsafe-summary.xml`](Testes-2026-12-01/AVXAE-CORE-MONOLITH/logs/failsafe-summary.xml)
+
+---
+
+#### 4. Consolidado do monólito
+
+| Camada | Execuções | Passaram | Falharam | Ignoradas |
+|---|---:|---:|---:|---:|
+| Unitários | 340 | 339 | 1 | 0 |
+| Integração | 155 | 140 | 14 | 1 |
+| **Total** | **495** | **479** | **15** | **1** |
+
+**Taxa de sucesso:** **479/494 = 96,96%** (excluindo 1 ignorado).
+
+---
+
+#### 5. Conclusão
+
+- **Ponto forte:** 339/340 unitários e 140/155 ITs aprovados; regras de carona,
+  reserva, pagamento, entrega, mural, frete e autorização cobertas.
+- **Ponto de atenção:** 1 unitário vermelho (INC-01) e 14 ITs vermelhos por
+  stubs desatualizados (INC-02/INC-09).
+- **Ação:** corrigir o mock de `save` e os fakes de OCR/Stripe para deixar a
+  suíte 100% verde.
+
+---
+
+<a id="doc-54"></a>
+
+## 54. Relatório de Testes — MESSAGE-SERVICE
+
+**Arquivo:** `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md`
+
+---
+
+**Data:** 01/12/2026
+**Serviço:** `MESSAGE-SERVICE` (Bun + Fastify 5 + MongoDB)
+**Logs:** [`logs/`](Testes-2026-12-01/MESSAGE-SERVICE/logs)
+
+---
+
+#### 1. Ambiente
+
+- Bun 1.4.5
+- Fastify 5.12
+- Vitest 5.1 + `@vitest/coverage-v8`
+- MongoDB 8 em memória nos testes (`mongodb-memory-server`)
+- StrykerJS 10.1.1
+- Runtime Docker com `raiji-chat`, `raiji-chat-mongo` e `raiji-rabbitmq` **healthy**
+
+---
+
+#### 2. Testes unitários e de integração (Vitest)
+
+**Comando:**
+
+```bash
+bun run coverage
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Arquivos de teste | **13** |
+| Testes executados | **134** |
+| Aprovados | **134** |
+| Falhas | **0** |
+| Duração | **14,02 s** |
+
+##### Cobertura
+
+| Métrica | Resultado |
+|---|---:|
+| Linhas | **89,88%** (453/504) |
+| Statements | **89,48%** (519/580) |
+| Funções | **90,55%** (115/127) |
+| Branches | **88,16%** (231/262) |
+
+##### Cobertura por área
+
+| Arquivo/área | Linhas | Branches |
+|---|---:|---:|
+| `conversation.service.ts` | 100% | 98,1% |
+| `expiration.job.ts` | 100% | 100% |
+| `attachment-rules.ts` | 100% | 100% |
+| `message-events.ts` | 100% | 100% |
+| `ride-events.ts` | 100% | 100% |
+| `user-events.ts` | 100% | 100% |
+| `auth.ts` | 100% | 100% |
+| `app.ts` | 72,7% | 20% |
+| `rabbitmq.ts` | **22,2%** | 33,3% |
+
+`rabbitmq.ts` tem baixa cobertura unitária porque o teste de `app` sobe o
+serviço **sem broker** de propósito; o caminho real é coberto pela evidência de
+mensageria e pelo E2E de chat.
+
+**Evidência:** [`logs/vitest-coverage.log`](Testes-2026-12-01/MESSAGE-SERVICE/logs/vitest-coverage.log),
+[`logs/coverage-summary.json`](Testes-2026-12-01/MESSAGE-SERVICE/logs/coverage-summary.json)
+
+---
+
+#### 3. Teste de mutação (StrykerJS)
+
+**Comando:**
+
+```bash
+npx stryker run
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Escore total | **86,84%** |
+| Mutantes mortos | 66 |
+| Mutantes sobreviventes | 10 |
+| Sem cobertura | 0 |
+| Duração | 1 min 58 s |
+
+##### Por arquivo
+
+| Arquivo | Escore | Mortos | Sobreviventes |
+|---|---:|---:|---:|
+| `attachment-rules.ts` | **100%** | 42 | 0 |
+| `schemas.ts` | 80,00% | 8 | 2 |
+| `storage.ts` | 66,67% | 16 | 8 |
+| **Total** | **86,84%** | **66** | **10** |
+
+**Evidência:** [`logs/stryker-mutation.log`](Testes-2026-12-01/MESSAGE-SERVICE/logs/stryker-mutation.log),
+[`logs/mutation.json`](Testes-2026-12-01/MESSAGE-SERVICE/logs/mutation.json)
+
+---
+
+#### 4. Typecheck
+
+```bash
+bunx tsc --noEmit
+```
+
+Resultado: **0 erros**.
+**Evidência:** [`logs/tsc.log`](Testes-2026-12-01/MESSAGE-SERVICE/logs/tsc.log)
+
+---
+
+#### 5. Smoke de mensageria AMQP (complementar)
+
+Foi executado `./run-messaging.sh smoke` com 5 usuários por 20 s, contra o
+RabbitMQ no IP do container.
+
+| Métrica | Resultado |
+|---|---:|
+| Ações AMQP | **638** |
+| Falhas | **2** |
+| `publish ride.synced` | 134 (1 falha) |
+| `publish user.deleted` | 130 (1 falha) |
+| `publish user.created` | 131 (0) |
+| `publish ride.created` | 42 (0) |
+| `publish ride.participant_joined` | 38 (0) |
+| Probe `raiji.chat` | 59 (0) |
+
+As 2 falhas ocorreram no encerramento forçado do processo
+(`GreenletExit`), não durante a execução normal. Por isso o smoke é
+**inconclusivo** e não foi contabilizado como suíte aprovada.
+
+**Evidência:** [`logs/messaging-smoke.log`](Testes-2026-12-01/MESSAGE-SERVICE/logs/messaging-smoke.log),
+[`logs/messaging-smoke-stats.csv`](Testes-2026-12-01/MESSAGE-SERVICE/logs/messaging-smoke-stats.csv)
+
+---
+
+#### 6. Conclusão
+
+- **134/134** testes do chat aprovados, com **89,88%** de cobertura de linhas.
+- Mutação **86,84%**, acima da meta de 80%; `attachment-rules.ts` com **100%**.
+- Typecheck limpo.
+- **Ponto de atenção:** `rabbitmq.ts` com 22,2% de cobertura unitária e smoke de
+  mensageria inconclusivo.
+
+---
+
+<a id="parte-6"></a>
+
+# Parte VI — Diagramas (fontes Mermaid)
 
 As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores HTML individuais foram removidos; os diagramas renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.
 

@@ -71,6 +71,12 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "Diagramas-C4-Completos/README.md",
             "Diagramas-Sequencia-Mermaid/README.md",
         ]),
+        ("Parte V — Resultados dos testes (01/12/2026)", [
+            "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
+            "Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md",
+            "Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md",
+            "Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md",
+        ]),
     ]
 
     expanded: list[tuple[str, list[str]]] = []
@@ -125,6 +131,37 @@ def strip_duplicate_h1(text: str, title: str) -> str:
                 while i < len(lines) and not lines[i].strip():
                     del lines[i]
             break
+    return "\n".join(lines)
+
+
+def rewrite_local_links(text: str, path: str) -> str:
+    """Converte links relativos para caminhos relativos à raiz do consolidado."""
+    base = Path(path).parent
+    lines: list[str] = []
+    in_fence = False
+    fence = ""
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            if not in_fence:
+                in_fence = True
+                fence = stripped[:3]
+            elif stripped.startswith(fence):
+                in_fence = False
+                fence = ""
+            lines.append(line)
+            continue
+        if not in_fence:
+            def repl(match: re.Match[str]) -> str:
+                target = match.group(2).strip()
+                if not target or target.startswith(("#", "http://", "https://", "mailto:", "data:", "/")):
+                    return match.group(0)
+                file_part, sep, anchor = target.partition("#")
+                resolved = (base / file_part).as_posix()
+                resolved = str(Path(resolved))
+                return f"{match.group(1)}{resolved}{sep}{anchor}{match.group(3)}"
+            line = re.sub(r"(\[[^\]]*\]\()([^)]+)(\))", repl, line)
+        lines.append(line)
     return "\n".join(lines)
 
 
@@ -207,7 +244,7 @@ def build_markdown() -> tuple[str, int, int]:
             title = title_of(text, path)
             anchor = f"doc-{doc_no}"
             index.append(f"| {doc_no} | {cell(title)} | `{path}` | [abrir](#{anchor}) |")
-            body = demote_headings(strip_duplicate_h1(text, title)).strip()
+            body = demote_headings(rewrite_local_links(strip_duplicate_h1(text, title), path)).strip()
             sections.append(
                 f'<a id="{anchor}"></a>\n\n## {doc_no}. {title}\n\n'
                 f"**Arquivo:** `{path}`\n\n---\n\n{body}\n\n---\n"
@@ -218,14 +255,14 @@ def build_markdown() -> tuple[str, int, int]:
     part_no = len(parts) + 1
     part_anchor = f"parte-{part_no}"
     sections.append(
-        f'<a id="{part_anchor}"></a>\n\n# Parte V — Diagramas (fontes Mermaid)\n'
+        f'<a id="{part_anchor}"></a>\n\n# Parte VI — Diagramas (fontes Mermaid)\n'
     )
     sections.append(
         "As seções seguintes trazem as fontes Mermaid incorporadas. "
         "Os visualizadores HTML individuais foram removidos; os diagramas "
         "renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.\n"
     )
-    index.append(f"\n### [Parte V — Diagramas (fontes Mermaid)](#{part_anchor})\n")
+    index.append(f"\n### [Parte VI — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
         "Os diagramas estão separados por tipo: **C4**, **sequências** e "
         "**modelo de dados/ER**.\n"
