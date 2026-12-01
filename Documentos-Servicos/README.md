@@ -12,8 +12,11 @@ Integrador, gerados a partir da execução real do sistema na máquina local
 
 ```
 Documentos-Servicos/
+├── ANALISE-DOCUMENTOS-ANEXADOS.md
 ├── CHECKLIST-ENTREGA-FINAL.md
 ├── DEPLOY-TRES-SERVICOS.md
+├── DIARIO-DE-BORDO.md
+├── PLANO-DE-GERENCIAMENTO-DE-PROJETO.md
 ├── AVXAE-CORE-MONOLITH/
 │   ├── VISAO-E-REQUISITOS.md
 │   ├── QUALIDADE-E-COBERTURA.md

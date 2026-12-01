@@ -46,8 +46,10 @@ Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/compr
 | Commits por integrante | doc 14, doc 21 | ✅ |
 | Kanban exportado | — | ❌ (board não versionado) |
 | Code review | `KANBAN-E-CODE-REVIEW.md` | ⚠️ há PRs, sem reviews registradas |
-| Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ (gerado agora) |
-| Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ (gerado agora) |
+| Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ |
+| Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ |
+| Plano de gerenciamento do projeto | `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | ✅ |
+| Diário de bordo / decisões | `DIARIO-DE-BORDO.md` | ✅ |
 
 ---
 
