@@ -15,77 +15,107 @@
 ## Índice geral
 
 
-### [Parte I — Índices, visão geral, gestão e entrega](#parte-1)
+### [Parte I — Visão, requisitos e arquitetura](#parte-1)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 1 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-1) |
-| 2 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-2) |
-| 3 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-3) |
-| 4 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-4) |
-| 5 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-5) |
-| 6 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-6) |
-| 7 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-7) |
+| 1 | Documento de Visão e Requisitos — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-1) |
+| 2 | Visão, Requisitos e Arquitetura — Síntese | `planos de texte/17-visao-requisitos-arquitetura.md` | [abrir](#doc-2) |
 
-### [Parte II — Planejamento, qualidade e testes](#parte-2)
+### [Parte II — Gestão do projeto e governança](#parte-2)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 8 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-8) |
-| 9 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-9) |
-| 10 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-10) |
-| 11 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-11) |
-| 12 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-12) |
-| 13 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-13) |
-| 14 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-14) |
-| 15 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-15) |
-| 16 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-16) |
-| 17 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-17) |
-| 18 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-18) |
-| 19 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
-| 20 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-20) |
-| 21 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-21) |
-| 22 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-22) |
-| 23 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-23) |
-| 24 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-24) |
-| 25 | Visão, Requisitos e Arquitetura — Síntese | `planos de texte/17-visao-requisitos-arquitetura.md` | [abrir](#doc-25) |
-| 26 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-26) |
-| 27 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-27) |
-| 28 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-28) |
-| 29 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-29) |
+| 3 | Plano de Gerenciamento de Projeto — Raiji | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-3) |
+| 4 | Diário de Bordo e Registro de Decisões — Raiji | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-4) |
+| 5 | Checklist da 2ª entrega — o que está pronto e o que falta | `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md` | [abrir](#doc-5) |
+| 6 | Índice dos Documentos da Entrega — Raiji | `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md` | [abrir](#doc-6) |
+| 7 | Resumo Geral dos Documentos do Projeto — Raiji | `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md` | [abrir](#doc-7) |
+| 8 | Matriz RACI por Etapa — Projeto Raiji | `planos de texte/14-matriz-raci-por-etapa.md` | [abrir](#doc-8) |
+| 9 | Governança, Git Flow, Kanban e Evidências de Commits — Raiji | `planos de texte/21-governanca-gitflow-kanban.md` | [abrir](#doc-9) |
+| 10 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-10) |
 
-### [Parte III — Documentos por serviço](#parte-3)
+### [Parte III — Planejamento de testes](#parte-3)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 30 | Documento de Visão e Requisitos — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | [abrir](#doc-30) |
-| 31 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-31) |
-| 32 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-32) |
-| 33 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-33) |
-| 34 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-34) |
-| 35 | Kanban e Code Review — Raiji | `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md` | [abrir](#doc-35) |
-| 36 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-36) |
-| 37 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-37) |
-| 38 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-38) |
-| 39 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-39) |
-| 40 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-40) |
-| 41 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-41) |
-| 42 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-42) |
-| 43 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-43) |
+| 11 | Qualidade de Software — Projeto Integrador Raiji | `planos de texte/README.md` | [abrir](#doc-11) |
+| 12 | Plano de Teste — Raiji | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-12) |
+| 13 | Casos de Teste — Raiji | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-13) |
+| 14 | Técnicas de Teste por Nível — Raiji | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-14) |
 
-### [Parte IV — Evidências, dados e índices de diagramas](#parte-4)
+### [Parte IV — Execução, cobertura e sistema](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 44 | Índice de Evidências | `testes/README.md` | [abrir](#doc-44) |
-| 45 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-45) |
-| 46 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-46) |
+| 15 | Relatório de Cobertura de Código — Raiji | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-15) |
+| 16 | Relatório de Testes de Sistema / E2E — Raiji | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-16) |
+| 17 | Relatório de Mensageria e Resiliência — Raiji | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-17) |
+| 18 | Qualidade e Cobertura — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-18) |
+| 19 | Qualidade e Cobertura — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-19) |
+| 20 | Teste de Sistema / E2E — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md` | [abrir](#doc-20) |
+| 21 | Qualidade e Cobertura — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md` | [abrir](#doc-21) |
+| 22 | Mensageria e Resiliência — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md` | [abrir](#doc-22) |
+
+### [Parte V — Carga, desempenho e escalabilidade](#parte-5)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 23 | Relatório de Carga, Escalabilidade e Gargalos — Raiji | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-23) |
+| 24 | Comparativo de Escalabilidade 1 × N — Raiji | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-24) |
+| 25 | Análise de Gargalos com Grafana — Raiji | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-25) |
+| 26 | Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat) | `testes/carga/RELATORIO-ESCALABILIDADE.md` | [abrir](#doc-26) |
+| 27 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-27) |
+
+### [Parte VI — Mutação, regressão e incidentes](#parte-6)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 28 | Relatório de Teste de Mutação — Raiji | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-28) |
+| 29 | Relatório de Regressão e Análise de Falhas — Raiji | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-29) |
+| 30 | Relatório de Incidentes — Raiji | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-30) |
+
+### [Parte VII — Resumos e avaliação](#parte-7)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 31 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-31) |
+| 32 | Relatório Resumo de Teste (Test Summary Report) — Raiji | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-32) |
+| 33 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-33) |
+| 34 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-34) |
+| 35 | Avaliação Técnica do Projeto — Raiji | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-35) |
+
+### [Parte VIII — CI/CD, infraestrutura e riscos](#parte-8)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 36 | Pipeline de CI/CD — Raiji | `planos de texte/12-cicd.md` | [abrir](#doc-36) |
+| 37 | Estimativa de Custos e Análise de Riscos — Raiji | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-37) |
+| 38 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-38) |
+| 39 | Pipeline CI/CD — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md` | [abrir](#doc-39) |
+| 40 | Deploy e Demonstração — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md` | [abrir](#doc-40) |
+| 41 | Pipeline CI/CD — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md` | [abrir](#doc-41) |
+| 42 | Pipeline CI/CD — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md` | [abrir](#doc-42) |
+
+### [Parte IX — Análise estática e qualidade de código](#parte-9)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 43 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-43) |
+| 44 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-44) |
+| 45 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-45) |
+
+### [Parte X — Evidências e modelos](#parte-10)
+
+| # | Documento | Arquivo | Abrir |
+|---:|---|---|---|
+| 46 | Índice de Evidências | `testes/README.md` | [abrir](#doc-46) |
 | 47 | Evidência — DLQ, retenção e reprocessamento | `testes/mensageria/dlq-e-retencao.md` | [abrir](#doc-47) |
 | 48 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-48) |
 | 49 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-49) |
 | 50 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-50) |
 
-### [Parte V — Resultados dos testes (01/12/2026)](#parte-5)
+### [Parte XI — Resultados dos testes (01/12/2026)](#parte-11)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
@@ -94,7 +124,7 @@
 | 53 | Relatório de Testes — AVXAE-CORE-MONOLITH | `Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md` | [abrir](#doc-53) |
 | 54 | Relatório de Testes — MESSAGE-SERVICE | `Testes-2026-12-01/MESSAGE-SERVICE/RELATORIO-TESTES-MESSAGE-SERVICE.md` | [abrir](#doc-54) |
 
-### [Parte VI — Diagramas (fontes Mermaid)](#parte-6)
+### [Parte XII — Diagramas (fontes Mermaid)](#parte-12)
 
 Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
 
@@ -159,11 +189,339 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 
 <a id="parte-1"></a>
 
-# Parte I — Índices, visão geral, gestão e entrega
+# Parte I — Visão, requisitos e arquitetura
 
 <a id="doc-1"></a>
 
-## 1. Plano de Gerenciamento de Projeto — Raiji
+## 1. Documento de Visão e Requisitos — Raiji
+
+**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md`
+
+---
+
+**Serviço:** `AVXAE-CORE-MONOLITH` (núcleo de domínio)
+**Versão:** 1.0 · **Data:** 30/11/2026
+**Complementa:** `planos de texte/17-visao-requisitos-arquitetura.md`, `docs/ARQUITETURA.md`, `docs/API.md` e o modelo C4.
+
+---
+
+#### 1. Visão do produto
+
+**Problema:** organizar caronas, encomendas e fretes em uma única plataforma,
+com pagamento, chat e gestão de motoristas, em contexto de mobilidade urbana.
+
+**Proposta:** uma PWA (web e Android) que conecta passageiros, motoristas,
+remetentes e empresas, com:
+
+- publicação e busca de caronas;
+- reserva com bagagem e pagamento;
+- encomendas em caronas, mural da região e frete de empresas;
+- chat direto e grupo de carona;
+- repasses e recompensas para motoristas;
+- identidade e papéis centralizados no Keycloak.
+
+**Público:** passageiros, motoristas, empresas (PJ) e administradores.
+
+**Fora do escopo:** transporte público, logística de longa distância, frota
+própria e marketplace de veículos.
+
+---
+
+#### 2. Atores
+
+| Ator | Principais responsabilidades |
+|---|---|
+| **Visitante** | Login, cadastro e recuperação de senha |
+| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar |
+| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse |
+| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega |
+| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas |
+| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria |
+
+---
+
+#### 3. Requisitos funcionais
+
+| ID | Requisito | Evidência principal |
+|---|---|---|
+| RF01 | Autenticar via OIDC Authorization Code + PKCE | `AutenticacaoApiIT`, E2E `01-auth` |
+| RF02 | Cadastrar e gerenciar veículos | `VehicleApiIT`, `VehicleServiceTest` |
+| RF03 | Enviar CNH e obter decisão de verificação | `DriverVerificationApiIT`, `CnhDecision` |
+| RF04 | Completar perfil e definir PF/PJ e papel | `PerfilUsuarioApiIT` |
+| RF05 | Publicar carona com preço, assentos e carga | `RideApiIT` |
+| RF06 | Solicitar reserva e aceitar/recusar | `RideRequestApiIT`, `ReservaE2EIT` |
+| RF07 | Cancelar reserva e liberar vaga | `RideCancelApiIT` |
+| RF08 | Pagar reserva e encomenda via Stripe | `PaymentServiceTest`, `StripeRefundApiIT` |
+| RF09 | Estornar pagamento em cancelamento | `RideRefundServiceTest` |
+| RF10 | Iniciar/finalizar carona e scheduler de status | `RideStatusSchedulerTest` |
+| RF11 | Buscar caronas com filtros e geolocalização | `RideSearchApiIT`, PostGIS |
+| RF12 | Criar encomenda em carona | `EncomendaFluxoApiIT` |
+| RF13 | Publicar pedido no mural e receber ofertas | `MuralFluxoApiIT`, `BoardServiceTest` |
+| RF14 | Criar frete de empresa (direto/público) | `EmpresaFreteFluxoApiIT`, `FreightServiceTest` |
+| RF15 | Validar coleta/entrega por código e palavra-chave | `DeliveryCodesTest` |
+| RF16 | Gerenciar empresas, membros e convites | `CompanyController`, `CompanyService` |
+| RF17 | Gerenciar repasses e chaves Pix | `DriverPayoutController`, `DriverPayoutServiceTest` |
+| RF18 | Conceder cupons e recompensas | `RewardsController`, `CouponServiceTest` |
+| RF19 | Notificar e enviar push | `NotificationServiceTest`, `FcmSenderTest` |
+| RF20 | Sincronizar grupos de carona com o chat | `RideChatSnapshotTest`, `ride-events` |
+| RF21 | Excluir usuário e cascatear no chat | `user-events`, `deleteUserCascade` |
+
+---
+
+#### 4. Regras de negócio relevantes
+
+| ID | Regra | Onde é testada |
+|---|---|---|
+| RN01 | Perfil define papel e tipo (PF/PJ) | `PerfilUsuarioApiIT` |
+| RN02 | Dados incompletos retornam 400 | `RideApiIT` |
+| RN03 | Assentos não podem exceder a capacidade | `RideApiIT`, `CapacityLockApiIT` |
+| RN04 | Cancelamento de carona paga gera estorno | `RideRefundServiceTest` |
+| RN05 | Carona vira `IN_PROGRESS` no horário de partida | `RideStatusSchedulerTest` |
+| RN06 | Cancelamento só antes do início | `RideCancelApiIT` |
+| RN07 | Preço e pagamento são calculados no servidor | `PaymentServiceTest` |
+| RN08 | Preço pode ser alterado em `PLANNED` | `RideApiIT` |
+| RN09 | Busca não expõe localização em tempo real | `RideSearchApiIT` |
+| RN10 | Carona pode ser publicada até 3 meses à frente | `RideApiIT` |
+| RN11 | Bagagem tem tipo, quantidade e dimensões válidas | `BaggageApiIT` |
+| RN12 | Peso/volume não podem exceder a capacidade | `CapacityLockApiIT` |
+| RN13 | Encomenda segue código de coleta e palavra-chave | `DeliveryCodesTest` |
+| RN14 | Repasse usa preço cheio; cupom é da plataforma | `DriverPayoutServiceTest` |
+| RN15 | Admin exige role `admin` | `AutorizacaoAdminApiIT` |
+| RN16 | JWT é validado por JWKS | `AutenticacaoApiIT` |
+
+---
+
+#### 5. Requisitos não funcionais
+
+| Categoria | Requisito | Verificação |
+|---|---|---|
+| Segurança | JWT RS256, papéis, PKCE e URLs assinadas | Testes de auth + E2E |
+| Segurança | Bloqueio de SVG/HTML e limite de 10 MB no chat | Unitário + integração + mutação |
+| Desempenho | p95 baixo em carga moderada | Locust, docs 06/19/20 |
+| Escalabilidade | Ganho quase linear de 1 → N réplicas | Comparativo 1×N |
+| Resiliência | DLQ, retry e reprocessamento | Evidência de mensageria |
+| Observabilidade | Métricas de serviço, container, banco e fila | Prometheus/Grafana |
+| Portabilidade | Docker Compose + PWA/Android | Compose + Capacitor |
+| Manutenibilidade | Cobertura e mutação mínimas | Vitest/JaCoCo/Stryker |
+
+---
+
+#### 6. Arquitetura (resumo)
+
+```
+Cliente (PWA/Android)
+   │ HTTP(S)
+   ▼
+Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
+   │                │                    │
+   │                ├──► Chat (Bun) ─────┼──► MongoDB
+   │                │                    └──► RabbitMQ
+   └──► Keycloak ◄──┘                         │
+                                        S3/RustFS (mídia)
+```
+
+**Decisões:** monólito modular; BFF no Next.js; Kong como entrada única;
+Keycloak como fonte de identidade; RabbitMQ para eventos; PostgreSQL para o
+domínio, MongoDB para o chat e S3 para mídia.
+
+---
+
+#### 7. Rastreabilidade
+
+| Requisito | Teste/evidência |
+|---|---|
+| RF05, RF06, RF07 | `RideApiIT`, `RideRequestApiIT`, `RideCancelApiIT` |
+| RF08, RF09 | `PaymentServiceTest`, `StripeRefundApiIT` |
+| RF12–RF15 | `EncomendaFluxoApiIT`, `DeliveryServiceTest`, `DeliveryCodesTest` |
+| RF13, RF14 | `MuralFluxoApiIT`, `EmpresaFreteFluxoApiIT` |
+| RF20 | `RideChatSnapshotTest`, `MESSAGE-SERVICE/test/integration/ride-events.test.ts` |
+| RN03, RN12 | `CapacityLockApiIT` |
+| RN15 | `AutorizacaoAdminApiIT` |
+
+O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
+`07-casos-de-uso/`.
+
+---
+
+<a id="doc-2"></a>
+
+## 2. Visão, Requisitos e Arquitetura — Síntese
+
+**Arquivo:** `planos de texte/17-visao-requisitos-arquitetura.md`
+
+---
+
+**Documento:** 17 · **Data:** 29/11/2026
+**Objetivo:** consolidar, em um único artefato, a visão do produto, os requisitos identificados no código/testes e a arquitetura — base para o Plano de Teste e para a rastreabilidade.
+**Complementa:** `projetos/` (modelo C4 completo) e `AVXAE-CORE-MONOLITH/docs/ARQUITETURA.md`.
+
+---
+
+#### 1. Visão do produto
+
+**Problema:** organizar caronas e entregas em uma única plataforma, com pagamento, chat e gestão de motoristas, em um contexto de mobilidade urbana.
+
+**Proposta:** uma PWA (web e Android) que conecta passageiros, motoristas, remetentes e empresas, com:
+
+- busca e publicação de caronas;
+- reserva com bagagem e pagamento;
+- envio de encomendas (mural, frete e códigos de coleta/entrega);
+- chat por conversa direta e grupo de carona;
+- repasses e recompensas para motoristas;
+- identidade e papéis via Keycloak.
+
+**Público:** passageiros, motoristas, empresas (PJ) e administradores.
+
+**Fora do escopo:** transporte público, logística de longa distância, frota própria e marketplace de veículos.
+
+---
+
+#### 2. Atores e casos de uso
+
+| Ator | Casos de uso principais |
+|---|---|
+| **Visitante** | Login/cadastro, recuperar senha |
+| **Passageiro** | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
+| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar, receber repasse |
+| **Remetente** | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
+| **Empresa (PJ)** | Publicar fretes, gerenciar membros, contratar entregas |
+| **Administrador** | Aprovar CNH, gerenciar repasses, consultar painéis |
+
+##### 2.1 Casos de uso (visão)
+
+| Módulo | Casos de uso | IDs |
+|---|---|---|
+| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
+| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
+| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | UC16–UC20, UC32 |
+| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | UC21–UC31 |
+| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | UC33–UC38 |
+| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
+
+O detalhamento visual está em `projetos/05-dinamicas/` (9 diagramas de sequência) e em `projetos/07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo + catálogo).
+
+---
+
+#### 3. Requisitos funcionais (síntese rastreável)
+
+> Numeração conforme aparece no código/testes; não é exaustiva.
+
+| ID | Requisito | Evidência de teste |
+|---|---|---|
+| RF02 | Cadastro de veículos | `VehicleApiIT`, `VehicleServiceTest` |
+| RF06 | Solicitação de reservas | `RideRequestApiIT`, `ReservaE2EIT` |
+| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
+| RF22/RF23 | Entrega no percurso / frete exclusivo | `EmpresaFreteFluxoApiIT`, `BoardServiceTest` |
+| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | `PerfilUsuarioApiIT` (CT-011/012) |
+| — | Busca de caronas com filtros | `RideSearchApiIT` (CT-040..047) |
+| — | Pagamento e estorno | `PaymentServiceTest`, `StripeRefundApiIT` |
+| — | Chat e anexos | `routes.test.ts`, `attachment-rules.test.ts` |
+| — | Grupos de carona por evento | `ride-events.test.ts`, `RideChatSnapshotTest` |
+| — | Notificações/push | `NotificationServiceTest`, `message-events.test.ts` |
+
+---
+
+#### 4. Regras de negócio relevantes
+
+| ID | Regra | Onde é testada |
+|---|---|---|
+| RN01 | Perfil define papel e tipo (PF/PJ) | `PerfilUsuarioApiIT` |
+| RN02 | Dados incompletos → 400 | `RideApiIT` (CT-038) |
+| RN03 | Assentos ≤ capacidade do veículo | `RideApiIT` (CT-034), `CapacityLockApiIT` |
+| RN08 | Preço pode ser alterado em `PLANNED` | `RideApiIT` (CT-037) |
+| RN10 | Carona até 3 meses à frente | `RideApiIT` (CT-033) |
+| RN12 | Carga ≤ capacidade | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
+| RN20 | Primeiro acesso é passageiro sem PF/PJ | `PerfilUsuarioApiIT` (CT-010) |
+| RN21 | JWT validado por JWKS | `AutenticacaoApiIT` (CT-006) |
+| RN22 | Admin exige role `admin` | `AutorizacaoAdminApiIT` (CT-019) |
+| — | Anexo ≤ 10 MB e MIME permitido | `attachment-rules`, `message.service` |
+| — | Conversa expira 3 dias após a carona | `expiration.job.test.ts` |
+
+---
+
+#### 5. Requisitos não funcionais
+
+| Categoria | Requisito | Como foi verificado |
+|---|---|---|
+| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Testes de auth + E2E de login |
+| Segurança | Bloqueio de SVG/HTML e limite de anexo | Unitário + integração + mutação 100% |
+| Desempenho | p95 baixo em carga moderada | Locust: 321 req/s com p95 1 ms (1 réplica) |
+| Escalabilidade | Escala horizontal ~linear | 1×N: eficiência 0,95–0,98 |
+| Disponibilidade | Chat sobe sem broker | `app.test.ts` |
+| Resiliência | DLQ, retry e reprocessamento | Evidência real (documento 05) |
+| Observabilidade | Métricas de serviço, container, banco e fila | Prometheus/Grafana (90 painéis) |
+| Manutenibilidade | Cobertura e mutação mínimas | 98,5%/89,9%; 79,4%/86,8% |
+| Portabilidade | Docker Compose + PWA/Android | Compose local + Capacitor |
+
+---
+
+#### 6. Arquitetura (resumo)
+
+```
+Cliente (PWA/Android)
+   │ HTTPS (produção) / HTTP (homolog)
+   ▼
+Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
+   │                │                    │
+   │                ├──► Chat (Bun) ─────┼──► MongoDB
+   │                │                    └──► RabbitMQ
+   └──► Keycloak ◄──┘                         │
+                                        S3/RustFS (mídia)
+```
+
+| Decisão | Justificativa |
+|---|---|
+| Monólito modular | Time pequeno; evita custo de microsserviços prematuros |
+| BFF no Next.js | Uma origem para o cliente; esconde o Kong |
+| Kong | JWT, CORS e roteamento centralizados |
+| Keycloak | Identidade, papéis e evento de ciclo de usuário |
+| RabbitMQ | Integração assíncrona com DLQ |
+| Dados separados | Postgres (domínio) × Mongo (chat) × S3 (mídia) |
+| Deploy EC2 + ECR + Compose | Custo baixo e reprodutibilidade |
+
+Detalhes: `projetos/01-contexto` a `06-implantacao` (29 diagramas) e `docs/ARQUITETURA.md`.
+
+---
+
+#### 7. Rastreabilidade requisito → teste → evidência
+
+| Requisito | Caso de teste | Evidência |
+|---|---|---|
+| RF34 (papéis) | CT-011/012/013/014 | `PerfilUsuarioApiIT` |
+| RF06 (reserva) | CT-RES-01..05 | `ReservaE2EIT` (4 falhas por stub de CNH) |
+| Busca | CT-040..047 | `RideSearchApiIT` |
+| Entregas | CT-DEL-01..16 | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
+| Chat | CT-CHAT-01..18 | `routes.test.ts`, `attachment-rules` |
+| Mensageria | CT-MSG-01..06 | Evidência DLQ (doc 05) |
+| Segurança | CT-005/006/019/022 | `AutenticacaoApiIT`, `AutorizacaoAdminApiIT` |
+
+---
+
+#### 8. Lacunas de requisitos
+
+| Lacuna | Impacto | Ação |
+|---|---|---|
+| Requisitos não estão em formato único (RF/RN dispersos) | Dificulta rastreabilidade | Consolidar em catálogo |
+| Sem critérios de aceite por história | Teste depende de interpretação | Adicionar Definition of Done |
+| Sem requisitos de acessibilidade | Risco de exclusão | Definir WCAG AA |
+| Sem requisitos de retenção/LGPD | Risco legal | Política de dados |
+| Sem requisitos de disponibilidade (SLA) | Sem meta objetiva | Definir SLO |
+
+---
+
+#### 9. Conclusão
+
+A visão, os requisitos e a arquitetura estão **implementados e testados**, mas dispersos entre código, testes e diagramas. Esta síntese fecha a lacuna documental e serve de base para o Plano de Teste (documento 01) e para a matriz de rastreabilidade.
+
+---
+
+<a id="parte-2"></a>
+
+# Parte II — Gestão do projeto e governança
+
+<a id="doc-3"></a>
+
+## 3. Plano de Gerenciamento de Projeto — Raiji
 
 **Arquivo:** `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md`
 
@@ -383,9 +741,9 @@ as ressalvas registradas no `CHECKLIST-ENTREGA-FINAL.md`.
 
 ---
 
-<a id="doc-2"></a>
+<a id="doc-4"></a>
 
-## 2. Diário de Bordo e Registro de Decisões — Raiji
+## 4. Diário de Bordo e Registro de Decisões — Raiji
 
 **Arquivo:** `Documentos-Servicos/DIARIO-DE-BORDO.md`
 
@@ -523,9 +881,9 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ---
 
-<a id="doc-3"></a>
+<a id="doc-5"></a>
 
-## 3. Checklist da 2ª entrega — o que está pronto e o que falta
+## 5. Checklist da 2ª entrega — o que está pronto e o que falta
 
 **Arquivo:** `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md`
 
@@ -601,90 +959,9 @@ smoke e deploy local dos três serviços.
 
 ---
 
-<a id="doc-4"></a>
+<a id="doc-6"></a>
 
-## 4. Deploy dos três serviços — execução local
-
-**Arquivo:** `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md`
-
----
-
-**Data:** 30/11/2026
-**Objetivo:** registrar como os três serviços foram executados juntos e o que
-foi validado. **Não é um deploy de produção.**
-
----
-
-#### 1. Topologia executada
-
-| Serviço | Como subiu | Endereço |
-|---|---|---|
-| Monólito (`raiji-app`) | `docker compose up -d` | interno `:8080`, via Kong |
-| PostgreSQL/PostGIS | Compose | `127.0.0.1:5433` |
-| Keycloak | Compose | `127.0.0.1:8180` e via Kong `/realms` |
-| Kong | Compose | `http://localhost:8000` |
-| RabbitMQ | Compose | `127.0.0.1:15672` (painel) |
-| RustFS | Compose | `127.0.0.1:9010/9001` |
-| Chat (`raiji-chat`) | `docker compose --profile chat up -d mongo chat` | interno `:3000`, via Kong `/chat` |
-| MongoDB | Compose (profile chat) | interno `:27017` |
-| Front (`raiji-front`) | container já em execução | `http://localhost:3000` |
-
-#### 2. Comandos usados
-
-```bash
-cd AVXAE-CORE-MONOLITH
-docker compose up -d
-docker compose --profile chat up -d mongo chat
-```
-
-O front estava no container `raiji-front`, publicado em `0.0.0.0:3000`.
-O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
-
-#### 3. Verificações
-
-| Verificação | Resultado |
-|---|---|
-| `GET http://localhost:8000/actuator/health` | 200 `{"status":"UP"}` |
-| `GET http://localhost:8000/realms/raiji` | 200 |
-| `POST /realms/raiji/protocol/openid-connect/token` | 200 + token |
-| `GET /api/me` com Bearer | 200 |
-| Smoke script | **4/4 PASS** |
-| Chat `/health` | `{"status":"ok"}` |
-| E2E Playwright | **26/26 PASS** |
-| Front | 200 |
-
-#### 4. O que está comprovado
-
-- Os três serviços conversam entre si: front → BFF → Kong → monólito/chat.
-- O Keycloak emite token e o Kong valida o JWT.
-- O chat conecta em MongoDB e RabbitMQ.
-- O fluxo de login OIDC funciona no navegador (E2E).
-- O monólito responde às rotas de negócio cobertas pelo E2E e pelo smoke.
-
-#### 5. O que não está comprovado
-
-| Item | Situação |
-|---|---|
-| Deploy na AWS (EC2 + ECR) | **não executado nesta rodada** |
-| URL pública de produção/homologação | **não disponível** |
-| Front/chat no compose de deploy | **não versionado** |
-| HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver `PIPELINE-CICD.md`) |
-
-#### 6. Para a apresentação
-
-1. Subir o Compose local.
-2. Abrir `http://localhost:3000`.
-3. Login `teste/teste123`.
-4. Demonstrar carona, encomenda, chat e repasse.
-5. Mostrar o smoke 4/4 e o E2E 26/26.
-6. Se houver URL AWS, rodar `E2E_BASE_URL=https://<host> npx playwright test`.
-
----
-
-<a id="doc-5"></a>
-
-## 5. Índice dos Documentos da Entrega — Raiji
+## 6. Índice dos Documentos da Entrega — Raiji
 
 **Arquivo:** `Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md`
 
@@ -752,9 +1029,9 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 
 ---
 
-<a id="doc-6"></a>
+<a id="doc-7"></a>
 
-## 6. Resumo Geral dos Documentos do Projeto — Raiji
+## 7. Resumo Geral dos Documentos do Projeto — Raiji
 
 **Arquivo:** `Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md`
 
@@ -882,9 +1159,3649 @@ O projeto entrega **893 execuções automatizadas**, **98,32% de sucesso**, resi
 
 ---
 
-<a id="doc-7"></a>
+<a id="doc-8"></a>
 
-## 7. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+## 8. Matriz RACI por Etapa — Projeto Raiji
+
+**Arquivo:** `planos de texte/14-matriz-raci-por-etapa.md`
+
+---
+
+**Documento:** 14 · **Data:** 29/11/2026
+**Base de análise:** histórico Git dos três repositórios (`--all`, 166 commits) e inventário de serviços
+**Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
+**Branch de referência:** `test/entrega-final`
+
+---
+
+#### 1. Como a matriz foi construída
+
+1. **Censo de commits** por autor e por repositório (`git shortlog`, `git log --name-only`).
+2. **Classificação por área** a partir dos caminhos alterados (módulos Maven, `src/` do chat, `src/app`/`src/features` do front, `test/`, `.github/`, `observability/`, `load-tests/`).
+3. **Leitura das mensagens de commit** (`feat`, `test`, `ci`, `fix`, `docs`) para identificar a atividade real.
+4. **Atribuição de papéis** com base na autoria e na propriedade dos serviços.
+5. **Validação cruzada** com os artefatos de teste produzidos na entrega final (documentos 01–13).
+
+> **Premissa:** o agente `openCode` aparece como autor de commits de testes, cobertura, mutação, E2E e observabilidade. Ele representa **sessões assistidas de qualidade**; o **A** dessas atividades é sempre uma pessoa da equipe (Fabricio, Pablo ou Alan), nunca a ferramenta.
+
+---
+
+#### 2. Censo de contribuição (evidência)
+
+| Contribuidor | Monólito | Chat | Front | **Total** | **Sem merges** | Período | Áreas principais |
+|---|---:|---:|---:|---:|---:|---|---|
+| **Pablo Murilo** | 15 | 6 | 22 | **43** | 38 | 05/10 – 23/11 | Front/PWA, BFF, chat, integrações, pagamentos, board |
+| **Fabricio S.** | 38 | 2 | 2 | **42** | 29 | 11/10 – 29/11 | Monólito (rides/users), CI/CD, deploy AWS, carga, docs |
+| **Alan David** | 55 | 0 | 0 | **55** | 28 | 14/10 – 22/11 | Entregas/fretes, usuários/veículos, reservas; 27 merges de PR |
+| **openCode (assistido)** | 18 | 5 | 3 | **26** | 26 | 25–26/11 | Testes, cobertura, mutação, E2E, observabilidade |
+| **Total** | **126** | **13** | **27** | **166** | **121** | 05/10 – 29/11 | — |
+
+##### 2.1 Evidências por área
+
+| Área | Commits que comprovam | Autor(es) |
+|---|---|---|
+| Monólito — caronas/reservas/pagamentos | `feat(rides): API de publicação de caronas` (21/10), `feat(S2-02..S2-06)` (01–03/11), `feat(payment)` (20/11) | Fabricio, Alan, Pablo |
+| Monólito — entregas/fretes | `feat(entregas): ...` (15–22/11), `test(entregas)` (18–22/11) | Alan |
+| Monólito — usuários/veículos | `feat(users): ...` (31/10–01/11), `Concluindo os 70% de testes no raiji-users` (20/10) | Alan |
+| Chat | `initial models` (06/11), `integração com o monolito` (13/11), `grupo da carona/push` (22/11) | Pablo |
+| Front/BFF | `making login page` (09/10), `integração com o backend` (13/11), `board functionality` (23/11) | Pablo |
+| Infra (Kong/Keycloak/Rabbit/S3) | `implementando kong` (15/10), `adding keycloath dependencies` (09/11), `modifiying s3` (10/11) | Fabricio, Pablo |
+| CI/CD e deploy | `feat(S1-03): pipeline CI/CD + deploy AWS` (01/11), `ci(cd): ...` (22/11) | Fabricio |
+| Testes e cobertura | `test: suite Vitest com cobertura` (25/11), `test: cobertura JaCoCo` (25/11) | openCode |
+| Carga e observabilidade | `test(load): Locust` (25/11), `feat(observabilidade): Prometheus+Grafana` (25/11) | Fabricio, openCode |
+| E2E de reservas (backend) | `test(e2e): cobre fluxo de reservas` (04/11) | Fabricio |
+
+---
+
+#### 3. Papéis considerados
+
+| Papel / coluna | Pessoa | Escopo principal |
+|---|---|---|
+| **Pablo** | Pablo Murilo | Front/PWA, BFF, chat, integrações, pagamentos, board |
+| **Fabricio** | Fabricio S. | Monólito (rides/users), infraestrutura, CI/CD, deploy, carga, documentação |
+| **Alan** | Alan David | Entregas, fretes, mural, usuários/veículos, reservas e seus testes |
+| **Qualidade (assistida)** | openCode + revisor humano | Suítes de teste, cobertura, mutação, E2E, observabilidade |
+| **Gestão** | Papel de gestão do projeto | Kanban, prazos, riscos, comunicação, apresentação |
+
+> A coluna **Gestão** não tem autoria de código identificável no Git (board e prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido pela equipe na versão de entrega.
+
+**Legenda RACI:** **R** = executa · **A** = aprova e responde (um por linha) · **C** = consultado · **I** = informado.
+
+---
+
+#### 4. Propriedade dos serviços
+
+| Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
+|---|---|---|---|---|
+| Monólito — segurança/usuários/veículos | Fabricio | Alan | Pablo | Gestão, Qualidade |
+| Monólito — caronas/reservas/pagamentos | Fabricio | Alan, Pablo | Alan | Gestão, Qualidade |
+| Monólito — entregas/fretes/mural | Alan | Fabricio | Pablo | Gestão, Qualidade |
+| Chat/mensageria | Pablo | Fabricio (carga), Qualidade (testes) | Alan | Gestão |
+| Front/BFF | Pablo | Fabricio (Docker/carga), Qualidade (testes) | Alan | Gestão |
+| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | Fabricio | Pablo | Alan | Gestão, Qualidade |
+| CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
+
+---
+
+#### 5. Etapa 0 — Iniciação e gestão contínua
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Criar repositórios, branches e proteção | C | **A/R** | C | I | I |
+| Definir Git Flow e convenção de commits | C | **A/R** | C | I | I |
+| Manter board Kanban e cronograma | C | C | C | I | **A/R** |
+| Code review e aprovação de PRs | R | **A** | R | C | I |
+| Gestão de riscos e plano de contingência | C | R | C | C | **A** |
+| Status semanal e comunicação | I | I | I | I | **A/R** |
+
+---
+
+#### 6. Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
+
+##### 6.1 Documentos e arquitetura
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Documento de visão e requisitos | C | **A** | R | R | I |
+| Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
+| Diagrama de casos de uso | C | **A** | R | C | I |
+| Escopo de teste (in/out) | C | **A** | C | R | I |
+| Pirâmide de testes e justificativa | C | **A** | C | R | I |
+
+##### 6.2 Ferramentas, critérios e casos
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
+| Definir infraestrutura de teste (Docker Compose, CI) | C | **A/R** | I | C | I |
+| Critérios de entrada/saída por nível | C | **A** | C | R | I |
+| Casos iniciais — autenticação/perfil | C | **A** | R | R | I |
+| Casos iniciais — caronas/reservas | C | **A** | R | R | I |
+| Casos iniciais — entregas/fretes | C | C | **A/R** | R | I |
+| Casos iniciais — chat/front | **A** | C | C | R | I |
+| Relatório de resultados parciais | I | **A** | C | R | I |
+
+---
+
+#### 7. Etapa 2 — Desenvolvimento dos serviços
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Monólito — segurança, usuários e veículos | C | **A** | R | I | I |
+| Monólito — caronas, reservas e pagamentos | R | **A** | R | I | I |
+| Monólito — entregas, fretes e mural | C | C | **A/R** | I | I |
+| Chat, grupos e mensageria | **A/R** | C | I | I | I |
+| Front/PWA e BFF | **A/R** | C | I | I | I |
+| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | R | **A** | I | I | I |
+| CI/CD e deploy AWS | C | **A/R** | I | C | I |
+| Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
+
+---
+
+#### 8. Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
+
+##### 8.1 Pirâmide e cobertura
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Testes unitários/integração do monólito | C | **A** | R | R | I |
+| Testes do chat | **A** | C | I | R | I |
+| Testes do front | **A** | C | I | R | I |
+| Relatório de cobertura (Vitest/JaCoCo) | C | **A** | R | R | I |
+| E2E Playwright (desktop + mobile) | **A** | C | I | R | I |
+
+##### 8.2 Resiliência, carga e observabilidade
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Testes de mensageria (AMQP, idempotência) | R | **A** | C | R | I |
+| Simulação de falha, DLQ e reprocessamento | C | **A** | I | R | I |
+| Testes de carga (Locust) | C | **A/R** | I | R | I |
+| Comparativo 1 × N instâncias | C | **A** | I | R | I |
+| Análise de gargalo no Grafana | C | **A** | I | R | I |
+| Dashboards e alertas (Prometheus/Grafana) | C | **A** | I | R | I |
+
+##### 8.3 Métricas avançadas e governança
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Teste de mutação (Stryker) | C | **A** | C | R | I |
+| Análise dos mutantes sobreviventes | C | **A** | C | R | I |
+| Quebra proposital + regressão | R | **A** | C | R | I |
+| Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I | R | I |
+| Relatório de incidentes | R | **A** | R | R | I |
+| Resumo de teste | C | **A** | C | R | I |
+| Resumo executivo e custos/riscos | C | R | C | R | **A** |
+
+---
+
+#### 9. Etapa 4 — Apresentação final
+
+| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Roteiro e divisão da apresentação | R | R | R | C | **A** |
+| Preparar e testar o ambiente de demonstração | R | **A/R** | I | C | I |
+| Demonstrar o sistema (fluxos completos) | R | R | R | C | **A** |
+| Apresentar métricas e relatórios | C | R | C | R | **A** |
+| Arguição técnica | R | R | R | C | **A** |
+
+---
+
+#### 10. Concentração de conhecimento (bus factor)
+
+| Repositório | Distribuição dos commits | Risco |
+|---|---|---|
+| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% | 🔴 Bus factor 1 no front |
+| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% | 🟠 Dependência de Pablo |
+| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% | 🟢 Distribuído |
+| **Qualidade (testes/observabilidade)** | openCode assina **26 commits** de testes/cobertura/mutação/observabilidade; Alan e Fabricio também assinam testes das suas áreas | 🔴 Conhecimento de tooling não distribuído |
+
+> Excluindo merges, a distribuição fica mais equilibrada: Pablo 31,4%, Fabricio 24,0%, Alan 23,1%, Qualidade 21,5% — mas o **front** e a **camada de testes** continuam concentrados.
+
+##### 10.1 Mitigações recomendadas
+
+1. **Pair programming** no front (Pablo + Alan) e na camada de testes (Qualidade + Fabricio).
+2. **Code review obrigatório** em PRs de teste e de front, com checklist.
+3. **Documentar** os runbooks de carga, DLQ e observabilidade (já parcialmente nos documentos 05, 06 e 12).
+4. **Rodízio** na apresentação: cada integrante apresenta a área de outro.
+5. **Nomear formalmente** o responsável de Gestão na coluna RACI.
+
+---
+
+#### 11. Resumo por entregável
+
+| Entregável | A | R principal | C | I |
+|---|---|---|---|---|
+| Plano de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| Casos de Teste | Fabricio/Alan/Pablo (por domínio) | Alan, Qualidade | Fabricio | Gestão |
+| Relatório de Cobertura | Fabricio | Qualidade, Alan, Pablo | — | Gestão |
+| Relatório E2E | Pablo | Qualidade | Fabricio | Gestão, Alan |
+| Mensageria/DLQ | Fabricio | Qualidade, Pablo | Alan | Gestão |
+| Carga/Escalabilidade | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
+| Mutação | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| Regressão | Fabricio | Qualidade, Pablo | Alan | Gestão |
+| Relatório de Incidentes | Fabricio | Qualidade, donos | Pablo, Alan | Gestão |
+| Resumo de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
+| CI/CD | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
+| Custos e Riscos | Gestão | Fabricio, Qualidade | Pablo, Alan | — |
+| RACI | Gestão | Fabricio | Pablo, Alan | Qualidade |
+| Apresentação | Gestão | Todos | — | — |
+
+---
+
+#### 12. Log de decisões
+
+| Data | Decisão | Justificativa | Quem aprovou |
+|---|---|---|---|
+| 11/10 | Monólito modular em Java/Spring | Reuso do domínio e integração com Keycloak | Fabricio |
+| 15/10 | Kong como entrada única | JWT, CORS e roteamento centralizados | Fabricio |
+| 06/11 | Chat em Bun/Fastify + Mongo | Baixa latência e modelo de documentos | Pablo |
+| 05/10 | Front em Next.js + BFF | Uma origem no cliente e SSR | Pablo |
+| 22/11 | Deploy AWS (ECR + EC2 + Compose) | Custo baixo e reprodutibilidade | Fabricio |
+| 25/11 | Vitest no front/chat e Stryker na qualidade | Stack nativa TS e mutação acessível | Fabricio |
+| 25/11 | Playwright para E2E | Velocidade, trace e dois viewports | Fabricio/Pablo |
+| 29/11 | Entrega com ressalvas (INC-01/02/09) | Falhas são de teste, não de produção | Equipe |
+
+---
+
+#### 13. Observações e lacunas
+
+| Observação | Impacto | Ação |
+|---|---|---|
+| A coluna **Gestão** não tem autoria no Git | RACI incompleto nominalmente | Preencher o nome do responsável |
+| Alan concentra 27 merges de PR | Volume alto de integração manual | Automatizar merge/checagens |
+| `openCode` é autor de 26 commits | Rastreabilidade de autoria | Registrar o revisor humano em cada PR |
+| Não há commits de board/Kanban | Difícil auditar planejamento | Exportar o board ou registrar no README |
+| Front com bus factor 1 | Risco de continuidade | Pair programming e revisão |
+
+---
+
+#### 14. Conclusão
+
+A matriz mostra uma equipe **funcionalmente distribuída por domínio** — Pablo no front/chat, Fabricio no monólito/infra/CI, Alan em entregas/usuários — com uma **camada de qualidade transversal** apoiada por sessões assistidas. O projeto tem boa cobertura de responsabilidades, mas apresenta **dois pontos de concentração** (front e testes) que devem ser tratados com revisão cruzada e rodízio antes da entrega final.
+
+---
+
+<a id="doc-9"></a>
+
+## 9. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
+
+**Arquivo:** `planos de texte/21-governanca-gitflow-kanban.md`
+
+---
+
+**Documento:** 21 · **Data:** 30/11/2026
+**Objetivo:** registrar as práticas de gestão e colaboração exigidas: Kanban, Git Flow, commits por integrante, Pull Requests/code review e pipeline.
+
+---
+
+#### 1. Repositórios e branches
+
+| Repositório | Branch principal | Branch de integração | Branch de entrega |
+|---|---|---|---|
+| `AVXAE-CORE-MONOLITH` | `main` | `develop` | `test/entrega-final` |
+| `MESSAGE-SERVICE` | `main` | `develop` | `test/entrega-final` |
+| `FRONT-PWA` | `main` | `develop` | `test/entrega-final` |
+
+**Git Flow adotado:**
+
+```
+main        ●──────────────●──────────────●
+             \            /              /
+develop       ●──●──●──●──●──●──●──●──●──●
+                 \     /     \     /
+feature/*         ●───●       ●───●
+test/*            (cobertura, mensageria, performance, E2E)
+fix/*             correções pontuais
+```
+
+- `feature/*`: desenvolvimento por história/issue.
+- `test/*`: trabalho de qualidade (cobertura, mensageria, carga, E2E).
+- `fix/*`: correções.
+- Merge sempre via **Pull Request**.
+
+---
+
+#### 2. Commits por integrante (evidência)
+
+| Contribuidor | Monólito | Chat | Front | Total | Sem merges | Período |
+|---|---:|---:|---:|---:|---:|---|
+| Pablo Murilo | 15 | 6 | 22 | **43** | 38 | 05/10 – 23/11 |
+| Fabricio S. | 38 | 2 | 2 | **42** | 29 | 11/10 – 29/11 |
+| Alan David | 55 | 0 | 0 | **55** | 28 | 14/10 – 22/11 |
+| openCode (assistido) | 18 | 5 | 3 | **26** | 26 | 25–26/11 |
+| **Total** | **126** | **13** | **27** | **166** | **121** | — |
+
+**Leitura:** a contribuição é distribuída por domínio; o front concentra-se em Pablo e a qualidade em sessões assistidas. A matriz RACI (documento 14) detalha os papéis.
+
+---
+
+#### 3. Pull Requests e code review
+
+| Evidência | Onde |
+|---|---|
+| PRs #65–#81 (entregas, histórico, confirmação) | `AVXAE-CORE-MONOLITH` (commits de merge de Alan) |
+| PR #2 (estrutura inicial do chat) | `MESSAGE-SERVICE` |
+| PRs de integração (chat/Kong, parte 2) | `AVXAE-CORE-MONOLITH` (commits de Pablo) |
+| Merge de `test/coverage-vitest-jacoco` em `test/entrega-final` | Monólito e chat (Fabricio) |
+
+**Rotina de review:** todo merge passa por PR; o revisor confere build, testes e escopo. O histórico de merges é a evidência objetiva.
+
+---
+
+#### 4. Kanban
+
+**Ferramenta sugerida:** GitHub Projects (board do repositório).
+
+| Coluna | Critério de saída |
+|---|---|
+| **Backlog** | História priorizada e estimada |
+| **A fazer** | Critérios de aceite definidos |
+| **Em andamento** | Branch criada e desenvolvimento ativo |
+| **Em revisão** | PR aberto, CI verde, revisor designado |
+| **Concluído** | Merge na `develop`, critérios atendidos |
+
+**Campos do card:** título, descrição, responsável, data de início, data de fim, progresso, labels (`feat`, `test`, `infra`, `bug`).
+
+> O board é mantido no GitHub Projects; este documento registra o modelo e as regras. Para a entrega, anexar o export/print do board com as colunas e os cards.
+
+---
+
+#### 5. Convenção de commits
+
+| Prefixo | Uso | Exemplo |
+|---|---|---|
+| `feat` | Nova funcionalidade | `feat(rides): API de publicação de caronas` |
+| `fix` | Correção | `fix(observabilidade): corrige keycloak` |
+| `test` | Testes | `test: suite Vitest com cobertura` |
+| `ci` | Pipeline | `ci(cd): aplica correções do CD` |
+| `chore` | Manutenção | `chore: atualiza bun.lock` |
+| `docs` | Documentação | `docs: plano de teste` |
+
+**Benefício:** histórico legível, rastreável por issue e por área.
+
+---
+
+#### 6. Pipeline e qualidade no merge
+
+| Gate | Onde |
+|---|---|
+| Build + testes + cobertura (80%) | `AVXAE-CORE-MONOLITH/.github/workflows/ci.yml` |
+| Typecheck + testes + cobertura | `MESSAGE-SERVICE/.github/workflows/ci.yml` |
+| Lint + testes + build | `FRONT-PWA/.github/workflows/ci.yml` |
+| Deploy + smoke + rollback | `deploy*.yml`, `guardian.yml`, `rollback.yml` |
+
+Detalhes no documento 12.
+
+---
+
+#### 7. Evidências a anexar na apresentação
+
+- [ ] Print/export do board Kanban (colunas e cards)
+- [ ] Lista de PRs com revisores e status
+- [ ] Gráfico de commits por integrante (`git shortlog -sn --all`)
+- [ ] Histórico de branches (`git branch -a`)
+- [ ] Pipeline verde no GitHub Actions
+
+```bash
+# comandos para gerar as evidências
+git shortlog -sn --all
+git branch -a
+git log --merges --oneline | head -30
+```
+
+---
+
+#### 8. Observações
+
+- O board não é versionado no repositório; deve ser exportado para a entrega.
+- O autor `openCode` representa sessões assistidas; o revisor humano está registrado no PR.
+- A branch `test/entrega-final` integra os testes, a carga, a observabilidade e o E2E.
+
+---
+
+<a id="doc-10"></a>
+
+## 10. Kanban e Code Review — Raiji
+
+**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md`
+
+---
+
+**Data:** 30/11/2026
+**Base:** histórico Git dos três repositórios, Pull Requests no GitHub e
+documentos `planos de texte/14-matriz-raci-por-etapa.md` e
+`21-governanca-gitflow-kanban.md`.
+**Evidências:** [`../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json),
+[`gh-prs-MESSAGE-SERVICE.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-MESSAGE-SERVICE.json),
+[`gh-prs-FRONT-PWA.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-FRONT-PWA.json).
+
+---
+
+#### 1. Git Flow
+
+| Branch | Papel |
+|---|---|
+| `main` | Produção/homologação |
+| `develop` | Integração |
+| `feature/*` | Desenvolvimento por história |
+| `test/*` | Qualidade (cobertura, mensageria, carga, E2E) |
+| `fix/*` | Correções |
+
+A branch de entrega avaliada é `test/entrega-final`; ela integra os testes,
+carga, observabilidade e E2E.
+
+---
+
+#### 2. Contribuição por integrante
+
+| Contribuidor | Monólito | Chat | Front | Total |
+|---|---:|---:|---:|---:|
+| Pablo Murilo | 15 | 6 | 22 | **43** |
+| Fabricio S. | 38 | 2 | 2 | **42** |
+| Alan David | 55 | 0 | 0 | **55** |
+| openCode (assistido) | 18 | 5 | 3 | **26** |
+| **Total** | **126** | **13** | **27** | **166** |
+
+> Os números vêm de `git shortlog -sn --all` e batem com os documentos 14 e 21.
+
+---
+
+#### 3. Kanban reconstruído
+
+O board do GitHub Projects **não está exportado/versionado** no repositório.
+Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
+atividades a partir dos commits e PRs. Ela **não substitui** o print do board
+oficial; serve como registro auditável do que foi feito.
+
+| Coluna | Atividades | Responsável | Período | Status |
+|---|---|---|---|---|
+| Backlog | Requisitos, histórias e casos de uso | Equipe | 01/09–29/09 | Concluído |
+| A fazer | Arquitetura C4, plano de teste, casos iniciais | Fabricio/Alan | 29–30/09 | Concluído |
+| Em andamento | Monólito (users, rides, deliveries) | Alan/Fabricio | 10–23/11 | Concluído |
+| Em andamento | Chat, grupos, anexos e eventos | Pablo | 06–22/11 | Concluído |
+| Em andamento | Front/PWA, BFF, pagamentos e board | Pablo | 05/10–23/11 | Concluído |
+| Em revisão | PRs de entregas, usuários, rides e chat | Alan/Pablo | 19–22/11 | Mergeados |
+| Em revisão | Cobertura, mutação, E2E, mensageria e carga | Fabricio/Qualidade | 25–29/11 | Concluído |
+| Concluído | Documentação final e evidências | Fabricio/Qualidade | 29–30/11 | Concluído (com ressalvas) |
+
+**Pendência:** anexar o export/print do GitHub Projects com as colunas,
+status, progresso, datas de início/fim e autor de cada card.
+
+---
+
+#### 4. Pull Requests e code review
+
+##### 4.1 Monólito
+
+Consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
+`MERGED`. Exemplos:
+
+| PR | Título | Autor | Reviews |
+|---:|---|---|---:|
+| #81 | testes e documentação de entregas | Alan | 0 |
+| #80 | histórico e acompanhamento de entregas | Alan | 0 |
+| #79 | ciclo de confirmação de entregas | Alan | 0 |
+| #78 | estrutura de confirmação | Alan | 0 |
+| #77 | testes e relatório de cobertura | Alan | 0 |
+| #76 | endpoints de aceite/recusa | Alan | 0 |
+| #75 | aceite e recusa de encomendas | Alan | 0 |
+| #74 | estrutura de aceite e frete | Alan | 0 |
+| #73 | testes da API e regras | Alan | 0 |
+| #72 | API de solicitação e consulta | Alan | 0 |
+
+##### 4.2 Chat
+
+| PR | Título | Autor | Reviews |
+|---:|---|---|---:|
+| #2 | adding new models and a few routes | Pablo | 0 |
+
+##### 4.3 Front
+
+Nenhum PR retornado pela API (`gh pr list` vazio).
+
+##### 4.4 Leitura
+
+- O fluxo de **Pull Request existe** e foi usado no monólito e no chat.
+- **Não há revisões formais registradas** (`reviews: []` em todos os PRs).
+- O front não tem PRs registrados; o histórico é de commits diretos.
+- A exigência de “code review para compartilhar conhecimento” está
+  **parcialmente atendida**: há PRs, mas não há aprovação/revisão registrada.
+
+---
+
+#### 5. Ações para a entrega
+
+1. Exportar o board do GitHub Projects (print/CSV) e anexar.
+2. Registrar revisores e aprovações nos PRs, ou documentar a revisão informal.
+3. Abrir PR para as mudanças de front/chat que hoje estão em commits diretos.
+4. Manter a tabela de commits por integrante como evidência complementar.
+
+---
+
+<a id="parte-3"></a>
+
+# Parte III — Planejamento de testes
+
+<a id="doc-11"></a>
+
+## 11. Qualidade de Software — Projeto Integrador Raiji
+
+**Arquivo:** `planos de texte/README.md`
+
+---
+
+**Sistema:** Raiji — plataforma de caronas e entregas (PWA + monólito + chat)
+**Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
+**Branch de entrega:** `test/entrega-final` (integra os testes, a carga, a observabilidade e o E2E)
+**Data de referência:** 29/11/2026
+
+Este diretório reúne os artefatos de qualidade das **duas entregas** do Projeto Integrador (planejamento, execução, métricas e governança). Cada documento aponta para a evidência correspondente em [`evidencias/`](planos de texte/../evidencias).
+
+---
+
+#### Índice dos documentos
+
+| # | Documento | O que entrega |
+|---|---|---|
+| 1 | [Plano de Teste](planos de texte/01-plano-de-teste.md) | Escopo, pirâmide, ferramentas, critérios de entrada/saída, ambientes, cronograma, riscos e matriz de rastreabilidade |
+| 2 | [Casos de Teste](planos de texte/02-casos-de-teste.md) | Casos derivados das histórias, com IDs, pré-condições, passos e resultados esperados |
+| 3 | [Relatório de Cobertura](planos de texte/03-relatorio-cobertura.md) | Vitest/JaCoCo por serviço, percentuais e lacunas |
+| 4 | [Relatório E2E](planos de texte/04-relatorio-e2e.md) | Suíte Playwright, 26 execuções (desktop + mobile), fluxos cobertos |
+| 5 | [Relatório de Mensageria e Resiliência](planos de texte/05-relatorio-mensageria-resiliencia.md) | DLQ, consumidor parado, retenção e reprocessamento (evidência real) |
+| 6 | [Relatório de Carga e Escalabilidade](planos de texte/06-relatorio-carga-escalabilidade.md) | Locust 1×N, latência, gargalo explicado com métricas |
+| 7 | [Relatório de Mutação](planos de texte/07-relatorio-mutacao.md) | StrykerJS no chat e no front, escore e mutantes sobreviventes |
+| 8 | [Relatório de Regressão](planos de texte/08-relatorio-regressao.md) | Quebra proposital, 5/134 falhas (3,73%) e reversão |
+| 9 | [Relatório de Incidentes](planos de texte/09-relatorio-incidentes.md) | Defeitos e riscos encontrados, severidade, status e correção |
+| 10 | [Resumo de Teste](planos de texte/10-resumo-de-teste.md) | Consolidação dos resultados e decisão de saída |
+| 11 | [Resumo Executivo de Qualidade](planos de texte/11-resumo-executivo.md) | Síntese para a banca |
+| 12 | [CI/CD](planos de texte/12-cicd.md) | Pipeline do monólito, chat e front; deploy, guardian e rollback |
+| 13 | [Custos e Riscos](planos de texte/13-custos-e-riscos.md) | Estimativa AWS e análise de riscos do projeto |
+| 14 | [Matriz RACI por Etapa](planos de texte/14-matriz-raci-por-etapa.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits |
+| 15 | [Resultados Parciais, Lições e Demonstração](planos de texte/15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
+| 16 | [Avaliação Técnica do Projeto](planos de texte/16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
+| 17 | [Visão, Requisitos e Arquitetura](planos de texte/17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
+| 18 | [Técnicas de Teste por Nível](planos de texte/18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
+| 19 | [Comparativo 1×N](planos de texte/19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
+| 20 | [Análise de Gargalos (Grafana)](planos de texte/20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
+| 21 | [Governança, Git Flow e Kanban](planos de texte/21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
+
+> As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](planos de texte/../evidencias/README.md).
+
+---
+
+#### Cobertura dos itens exigidos no enunciado
+
+| Item do trabalho | Onde está |
+|---|---|
+| Visão, requisitos, arquitetura e diagramas | Doc 17 · Doc 01 §2 · `projetos/` (C4) · `projetos/07-casos-de-uso/` |
+| Plano de Teste | Doc 01 |
+| Ferramentas e tipos de teste | Doc 01 §4.3 e §5 |
+| Casos de teste iniciais | Doc 02 |
+| Evidências de execução e cobertura | Docs 03 e 04 · `evidencias/` |
+| Seleção de dados e critérios por técnica | Doc 01 §4.3 e §5.3 |
+| Relatório de resultados parciais e lições | Doc 15 |
+| Demonstração do sistema | Doc 15 §4 · Doc 04 |
+| Relatório de incidentes | Doc 09 |
+| Relatório resumo de teste | Doc 10 |
+| Teste de sistema (Playwright) | Doc 04 |
+| Relatório de carga/desempenho | Doc 06 |
+| Comparativo de escalabilidade (1×N) | Doc 19 |
+| Análise de gargalos (Grafana) | Doc 20 |
+| Técnicas de teste por nível | Doc 18 |
+| Teste de mutação e escore | Doc 07 |
+| Quebra proposital + regressão + % | Doc 08 |
+| Pipeline CI/CD com testes | Doc 12 |
+| Estimativa de custos e riscos | Doc 13 |
+| Gestão de pessoas (RACI) | Doc 14 |
+| Git Flow, Kanban e commits | Doc 21 |
+| Resumo executivo | Doc 11 |
+
+---
+
+#### Números da entrega
+
+| Indicador | Resultado |
+|---|---|
+| Testes unitários/integração — FRONT-PWA | **238** (17 arquivos) — todos passando |
+| Testes unitários/integração — MESSAGE-SERVICE | **134** (13 arquivos) — todos passando |
+| Testes unitários — monólito (users/rides/deliveries) | **340** — 339 passando, 1 falha de teste |
+| Testes de integração Java (`raiji-app`) | **155 executados** — 140 passam (90,3%), 14 falham por stubs de teste |
+| Testes E2E — Playwright | **13 cenários × 2 dispositivos = 26 execuções**, todas passando |
+| **Total de execuções** | **893** — 877 com sucesso (98,32%, excluindo 1 ignorado) |
+| Cobertura de linhas — front / chat | **98,50%** / **89,88%** |
+| Cobertura de linhas — `raiji-deliveries` | **93,6%** (medição JaCoCo da entrega anterior) |
+| Mutação — front / chat | **79,44%** / **86,84%** |
+| Regressão (quebra proposital) | **5 falhas em 134 testes = 3,73%**; revertido para 134/134 |
+| Carga — 1×N (moderada) | 321 → 632 → 1.225 req/s; eficiência 1,00 / 0,98 / 0,95 |
+| Mensageria | 202 amostras, 0 falhas; DLQ e retenção comprovadas |
+
+---
+
+#### Como reproduzir
+
+```bash
+# 1) Front — testes + cobertura
+cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage
+
+# 2) Chat — testes + cobertura
+cd MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
+
+# 3) Monólito — unitários
+cd AVXAE-CORE-MONOLITH && mvn -B -ntp test
+
+# 4) E2E (com o stack Docker no ar)
+cd FRONT-PWA/e2e && npm ci && npx playwright install chromium
+E2E_BASE_URL=http://localhost:3000 npx playwright test
+
+# 5) Mutação
+cd FRONT-PWA && npx stryker run
+cd MESSAGE-SERVICE && npx stryker run
+
+# 6) Carga / mensageria
+cd MESSAGE-SERVICE/load-tests && ./run-scale.sh
+cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
+```
+
+---
+
+<a id="doc-12"></a>
+
+## 12. Plano de Teste — Raiji
+
+**Arquivo:** `planos de texte/01-plano-de-teste.md`
+
+---
+
+| Campo | Valor |
+|---|---|
+| **Projeto** | Raiji — plataforma de caronas e entregas |
+| **Disciplinas** | Teste de Software · Desenvolvimento de Sistemas · Gerenciamento de Projetos |
+| **Versão** | 2.0 (entrega final) |
+| **Data** | 29/11/2026 |
+| **Responsáveis** | Equipe Raiji (papéis definidos na seção 9) |
+| **Repositórios** | `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA` |
+| **Branch avaliada** | `test/entrega-final` |
+
+---
+
+#### 1. Objetivo
+
+Definir **o que**, **como**, **quando** e **com quais critérios** a qualidade do Raiji é verificada, cobrindo:
+
+- regras de negócio críticas (caronas, reservas, entregas, pagamentos, repasses);
+- segurança e identidade (Keycloak/OIDC, JWT, papéis);
+- integração assíncrona (RabbitMQ, DLQ, reprocessamento);
+- experiência do usuário nos fluxos críticos (PWA desktop e mobile);
+- desempenho, escalabilidade e resiliência sob falha;
+- automação no pipeline de CI/CD.
+
+O plano é **executável e rastreável**: cada critério aponta para um teste, um comando e uma evidência.
+
+---
+
+#### 2. Sistema sob teste
+
+##### 2.1 Arquitetura
+
+```
+PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
+        │                   │                    │
+        │                   ├──► Chat (Bun/Fastify) ──► MongoDB
+        │                   │            │
+        └──► Keycloak ◄─────┘            └──► RabbitMQ (raiji.users / raiji.rides / raiji.chat)
+                                                    │
+                                              S3/RustFS (anexos)
+```
+
+##### 2.2 Componentes e riscos principais
+
+| Componente | Responsabilidade | Risco se falhar |
+|---|---|---|
+| `FRONT-PWA` | Interface, BFF, sessão OIDC, mapa, checkout | Usuário não consegue entrar/publicar/pagar |
+| `AVXAE-CORE-MONOLITH` | Caronas, reservas, entregas, pagamentos, repasses | Preço errado, reserva perdida, dinheiro inconsistente |
+| `MESSAGE-SERVICE` | Conversas, grupos de carona, anexos | Vazamento de conversa, anexo malicioso, notificação errada |
+| Keycloak | Identidade, papéis, ciclo de usuário | Acesso indevido ou usuário órfão |
+| RabbitMQ | Eventos entre serviços | Grupo de carona não criado, push perdido |
+| PostgreSQL/MongoDB | Persistência | Perda de dados ou inconsistência entre serviços |
+
+---
+
+#### 3. Escopo
+
+##### 3.1 Em escopo
+
+1. **Autenticação e autorização** — login OIDC + PKCE, JWT, papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`), isolamento entre usuários.
+2. **Regras de carona** — publicação, busca com filtros, reserva, aceite/recusa, cancelamento, capacidade, bagagem, status e scheduler.
+3. **Regras de entrega** — encomenda, mural, frete, códigos de coleta/entrega, tentativas, cancelamento e estorno.
+4. **Dinheiro** — preço calculado no servidor, pagamento, estorno, cupom, repasse ao motorista.
+5. **Chat** — conversa direta, grupo, mensagens, leitura, expiração, anexos (MIME/tamanho), permissões.
+6. **Mensageria** — publicação/consumo nos três exchanges, idempotência, DLQ, retry e reprocessamento.
+7. **Interface** — fluxos críticos na PWA (login, navegação, perfil, chat, validações de publicação).
+8. **Desempenho** — endpoints críticos, comparação 1×N instâncias, latência e saturação.
+9. **Pipeline** — build, análise estática, testes, cobertura, mutação (manual) e deploy.
+
+##### 3.2 Fora de escopo (nesta versão)
+
+| Item | Justificativa |
+|---|---|
+| Aplicativo Android nativo (Capacitor) | Depende de build/emulador; o mesmo bundle web é coberto no E2E mobile |
+| Integrações reais com Stripe, FCM, Infosimples, Resend e Mapbox | Custo/credenciais; usados *fakes* determinísticos nos testes |
+| Teste de penetração formal | Fora do tempo da disciplina; há validações de segurança nos testes |
+| Carga em múltiplos hosts | Ambiente único; limitação registrada no relatório de carga |
+| Acessibilidade WCAG completa | Apenas verificações pontuais de papéis/labels |
+| Migração de dados / backup | Não há rotina de backup automatizada no compose |
+
+---
+
+#### 4. Estratégia e pirâmide de testes
+
+##### 4.1 Proporção adotada
+
+| Camada | Quantidade | Papel |
+|---|---:|---|
+| Unitários + integração de serviço | 712 | Regras puras, validações, contratos de API, permissões |
+| Integração de sistema (Testcontainers) | 155 executados | Jornada com Postgres/PostGIS e Keycloak reais |
+| Sistema/E2E | 13 cenários (26 execuções) | Jornada real no navegador (desktop + mobile) |
+| Transversais | mensageria, carga, mutação, observabilidade | Risco sistêmico e operacional |
+
+```
+            ┌───────────────────────────────┐
+            │  E2E / Playwright (26)        │  topo enxuto: só fluxos de negócio
+            ├───────────────────────────────┤
+            │  Integração de sistema (155)  │  Testcontainers: Keycloak + PostGIS
+            ├───────────────────────────────┤
+            │  Unitários + integração (712) │  base larga: regras, contratos, telas
+            └───────────────────────────────┘
+      + mensageria (DLQ/retry) · carga (1×N) · mutação · observabilidade
+```
+
+##### 4.2 Justificativa para a arquitetura distribuída
+
+- **Base unitária larga** porque o domínio é rico em regras (preço, capacidade, códigos, status) e a mudança é frequente; testes rápidos dão feedback em segundos.
+- **Integração forte** porque o risco maior não está na regra isolada, e sim no **contrato** entre PWA → BFF → Kong → serviços e nos eventos AMQP.
+- **E2E enxuto** porque cada execução depende de Keycloak, Kong, banco e navegador: caro e frágil. Cobrimos apenas o que o usuário percebe (login, navegação, chat, validações).
+- **Camadas transversais** porque microsserviços falham de formas que o teste funcional não vê: fila parada, consumidor lento, DLQ cheia, latência sob carga.
+- **Mutação** para medir se os testes realmente detectam defeitos, não apenas executam linhas.
+
+##### 4.3 Técnicas aplicadas por nível
+
+| Nível | Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|---|
+| Unitário | **Partição de equivalência** | Divide entradas em classes válidas/inválidas | MIME de imagem, documento e áudio vs. SVG/HTML |
+| Unitário | **Valor-limite** | Testa 0, 1, limite e limite+1 | Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade |
+| Unitário | **Tabela de decisão** | Combina condições de negócio | `CnhDecision`: válida, vencida, suspensa, nome divergente, fonte indisponível |
+| Unitário | **Teste de exceção** | Verifica erro esperado e mensagem | `ZodError`, `ResponseStatusException`, 409/415 |
+| Integração | **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco | `POST /api/rides` → 201 + `PLANNED` + vaga criada |
+| Integração | **Contrato de contrato** | Valida campos obrigatórios e formato | `/api/me` com `sub`, `email`, `realmRoles` |
+| Integração | **Idempotência** | Repete a operação e compara estado | `user.created` repetido; `PUT /account-type` |
+| Integração | **Isolamento de acesso** | Usuário B tenta acessar recurso de A | Conversa de terceiro → 404; veículo de outro → 403 |
+| Mensageria | **Injeção de falha** | Payload inválido e consumidor parado | `user.created` sem `userId` → DLQ; chat parado → fila retém |
+| Mensageria | **Reprocessamento** | Drenar DLQ, corrigir e republicar | `e2e-reprocess-<ts>` criado, DLQ zerada |
+| E2E | **Fluxo do usuário** | Jornada real no navegador | Login OIDC → homepage → chat → mensagem |
+| E2E | **Smoke de rotas** | Percorre rotas e coleta erros de console | 9 rotas, 0 erro |
+| E2E | **Dois viewports** | Desktop e mobile | Chrome + Pixel 7 |
+| Carga | **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
+| Carga | **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
+| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | 321 → 632 → 1.225 req/s |
+| Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex | `>` → `>=`, remoção de `^`/`$` |
+| Regressão | **Quebra controlada** | Altera regra e mede detecção | Limite 10→20 MB + SVG permitido |
+
+---
+
+#### 5. Ferramentas e infraestrutura
+
+##### 5.1 Stack por nível
+
+| Nível | Ferramenta | Versão | Onde |
+|---|---|---|---|
+| Unitário/integração TS | **Vitest** + `@vitest/coverage-v8` | 4.1 (front) / 5.1 (chat) | FRONT-PWA, MESSAGE-SERVICE |
+| Componentes React | Testing Library + jsdom | 16.3 / 31 | FRONT-PWA |
+| Unitário/integração Java | JUnit 5, Mockito, AssertJ, RestAssured | Spring Boot 3.5.0 / Java 21 | AVXAE-CORE-MONOLITH |
+| Integração com infra real | Testcontainers (PostgreSQL/PostGIS + Keycloak) | — | `raiji-app` |
+| Cobertura Java | JaCoCo (gate 80% em `raiji-app`) | 0.8.12 | AVXAE-CORE-MONOLITH |
+| E2E | **Playwright** | 1.65.1 | FRONT-PWA/e2e |
+| Carga | **Locust** + pika | 2.32+ / 1.5 | `load-tests/` dos três repos |
+| Mutação | **StrykerJS** | 10.1.1 | FRONT-PWA, MESSAGE-SERVICE |
+| Observabilidade | Prometheus + Grafana + node-exporter + probe-exporter | 2.55 / 11.3 | `observability/` |
+| CI/CD | GitHub Actions | — | `.github/workflows/` |
+| Infra local | Docker Compose | — | `docker-compose.yml` |
+
+##### 5.2 Ambientes
+
+| Ambiente | Uso | Como sobe |
+|---|---|---|
+| **Local** | Desenvolvimento e execução da suíte | `docker compose up -d` (Postgres, Keycloak, RabbitMQ, RustFS, Kong, app) + Mongo/chat + front |
+| **CI (GitHub Actions)** | Build, lint, testes, cobertura, imagem | Workflows `ci.yml` dos três repositórios |
+| **dev (AWS EC2)** | Deploy automático da `develop` | `deploy-dev.yml` → smoke → release |
+| **homolog (AWS EC2)** | Deploy da `main`, validação final | `deploy-homolog.yml` → smoke → release |
+| **Produção** | Demonstração da banca | URL do Kong (`http://<host>:<porta>`) |
+
+> O E2E é parametrizado por `E2E_BASE_URL`: a mesma suíte roda em `localhost:3000`, em homolog ou em produção, sem alteração de código.
+
+##### 5.3 Dados de teste
+
+| Serviço | Estratégia | Exemplos |
+|---|---|---|
+| Chat | **MongoDB em memória** por execução (`mongodb-memory-server`), limpo entre testes | usuários `user-a/b`, ObjectIds fixos |
+| Front | **Fixtures + mocks de fetch**; nenhum dado real | sessão fake, respostas de API |
+| Monólito (unit) | **Objetos de domínio + Mockito** | carona `PLANNED`, encomenda `PAID` |
+| Monólito (IT) | **Testcontainers** com Postgres/PostGIS + Keycloak reais; usuários criados por teste | `e2e-<timestamp>` |
+| E2E | **Seed do ambiente** + usuário `teste/teste123` | grupo de carona, perfil, notificações |
+| Carga | **Seed de 50 passageiros + 20 motoristas** (`users.csv`) | massa sintética |
+| Mensageria | Payloads válidos e inválidos construídos no teste | `user.created` sem `userId` |
+
+**Critérios de seleção por técnica:**
+
+| Técnica | Critério para escolher os dados |
+|---|---|
+| Partição de equivalência | Uma entrada representativa de cada classe válida e inválida (ex.: cada MIME permitido + um proibido) |
+| Valor-limite | O valor imediatamente abaixo, no limite e acima (ex.: 9,9/10/10,1 MB; 4/4/5 assentos) |
+| Tabela de decisão | Uma combinação por regra de decisão, incluindo combinações impossíveis (ex.: CNH suspensa + nome divergente) |
+| Exceção | Entrada nula, vazia, tipo errado e formato inválido (UUID, ObjectId, data) |
+| Integração | Dados mínimos para criar o agregado + um ator de outro tenant/usuário para provar isolamento |
+| Mensageria | Payload válido, payload sem campo obrigatório, payload com tipo errado e reentrega |
+| E2E | Massa semeada estável; um usuário de teste; nenhum dado sensível real |
+| Carga | Massa sintética dimensionada (50 passageiros + 20 motoristas) e requisições idempotentes ou descartáveis |
+| Mutação | Código de regra pura (sem I/O), para que o mutante seja morto por asserção e não por timeout |
+
+**Princípios:** cada caso usa o **menor conjunto de dados** que exercita a regra; dados sensíveis nunca são versionados (apenas `.env.example`); a massa de IT é criada e destruída por execução; o E2E usa seed idempotente.
+
+---
+
+#### 6. Critérios de entrada e saída
+
+##### 6.1 Testes unitários
+
+| Critério | Definição |
+|---|---|
+| **Entrada** | Código commitado na branch de desenvolvimento; pipeline compilando; dependências instaladas |
+| **Saída** | 100% dos testes passando; cobertura de linhas ≥ 80% no monólito (gate JaCoCo), ≥ 70% no front e ≥ 70% no chat (thresholds Vitest), com meta de 80% no chat |
+| **Evidência** | Relatórios `surefire`, `coverage/` (lcov/html), logs em `../evidencias/cobertura/` |
+
+##### 6.2 Integração e mensageria
+
+| Critério | Definição |
+|---|---|
+| **Entrada** | Docker Compose no ar (Postgres/PostGIS, RabbitMQ, Mongo, MinIO/RustFS, Kong); contratos de API definidos |
+| **Saída** | Publicação e consumo validados nos três exchanges; falha do consumidor sem perda; payload inválido na DLQ; reprocessamento comprovado; ITs com taxa de sucesso ≥ 90% (falhas conhecidas registradas) |
+| **Evidência** | `../evidencias/java-it/`, relatório de mensageria, comandos e saídas da seção 5 do documento 05 |
+
+##### 6.3 Sistema / E2E
+
+| Critério | Definição |
+|---|---|
+| **Entrada** | Stack completo no ar; usuário de teste válido; navegador Chromium instalado |
+| **Saída** | 100% dos cenários críticos passando em desktop e mobile; zero erro de console |
+| **Evidência** | `../evidencias/e2e/` (HTML + JSON + JUnit) |
+
+##### 6.4 Carga e desempenho
+
+| Critério | Definição |
+|---|---|
+| **Entrada** | Endpoints mapeados; volumetria definida (50–400 usuários por instância); métricas coletadas |
+| **Saída** | Cenários estruturados e executados; curva 1×N; gargalo identificado com CPU/memória/latência |
+| **Evidência** | `../evidencias/` + relatório de escalabilidade do repositório |
+
+##### 6.5 Mutação
+
+| Critério | Definição |
+|---|---|
+| **Entrada** | Suíte verde e estável; escopo de mutação definido |
+| **Saída** | Escore ≥ 60% (mínimo), meta ≥ 80%; mutantes sobreviventes analisados |
+| **Evidência** | `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/` |
+
+##### 6.6 Regressão
+
+| Critério | Definição |
+|---|---|
+| **Entrada** | Suíte completa verde; alteração proposital aplicada |
+| **Saída** | Falhas detectadas e mensuradas; alteração revertida; suíte verde novamente |
+| **Evidência** | `../evidencias/regressao/` |
+
+##### 6.7 Suspensão e retomada
+
+- **Suspender** se o ambiente estiver indisponível por mais de 30 min, se o Keycloak não responder ou se a massa de dados estiver corrompida.
+- **Retomar** após restaurar o ambiente, reexecutar o smoke e confirmar a massa.
+
+##### 6.8 Escopo executado nesta entrega
+
+| Suíte | Comando | Execuções | Resultado | Evidência |
+|---|---|---:|---|---|
+| Front (Vitest) | `npm run coverage` | 238 | ✅ 238/238 | `../evidencias/cobertura/front-vitest.log` |
+| Chat (Vitest) | `bun run coverage` | 134 | ✅ 134/134 | `../evidencias/cobertura/chat-vitest.log` |
+| Monólito (unit) | `mvn test` | 340 | ⚠️ 339/340 | `../evidencias/java-it/unitarias-deliveries.log` |
+| Monólito (IT) | `mvn verify -Dit.test='*IT'` | 155 | ⚠️ 140/155 (14 falhas, 1 skip) | `../evidencias/java-it/it-full.log` |
+| E2E (Playwright) | `npx playwright test` | 26 | ✅ 26/26 | `../evidencias/e2e/` |
+| Mutação (front/chat) | `npx stryker run` | 2 alvos | ✅ 79,44% / 86,84% | `../evidencias/mutacao-*` |
+| Regressão | `bun run test` (com quebra) | 134 | ✅ detectou 5 falhas (3,73%) | `../evidencias/regressao/` |
+| Mensageria/DLQ | RabbitMQ Management API | 3 cenários | ✅ retenção, DLQ e reprocesso | `../evidencias/mensageria/` |
+| **Total** | — | **893** | **98,32%** | — |
+
+---
+
+#### 7. Critério de conclusão do teste
+
+O teste é considerado concluído quando:
+
+1. todos os casos das camadas unitária, integração, E2E e mensageria estiverem com resultado **“Executado com sucesso”** (ou falha conhecida e aceita, registrada em incidente);
+2. a cobertura atender aos limites da seção 6.1;
+3. o escore de mutação estiver acima do mínimo;
+4. o pipeline de CI/CD estiver verde;
+5. o [Resumo de Teste](planos de texte/10-resumo-de-teste.md) estiver assinado pela equipe.
+
+---
+
+#### 8. Cronograma
+
+| Etapa | Período | Entregáveis |
+|---|---|---|
+| Planejamento | 01/09 – 29/09 | Escopo, pirâmide, ferramentas, critérios, casos iniciais |
+| 1ª entrega | 29–30/09 | Documentos e arquitetura |
+| Execução — unitários | 01/10 – 15/11 | Suítes JUnit/Vitest, cobertura |
+| Execução — integração/mensageria | 15/11 – 22/11 | ITs, DLQ, load tests de mensageria |
+| Execução — E2E e carga | 22/11 – 27/11 | Playwright, Locust 1×N, Grafana |
+| Métricas avançadas | 27/11 – 29/11 | Mutação, regressão, incidentes |
+| 2ª entrega | 29–30/11 | Relatórios finais e demonstração |
+
+---
+
+#### 9. Papéis e responsabilidades
+
+| Papel | Responsabilidade |
+|---|---|
+| **Gestão de projeto** | Kanban, prazos, riscos, comunicação |
+| **Desenvolvimento — monólito** | Casos JUnit/IT, correções, JaCoCo |
+| **Desenvolvimento — chat** | Casos Vitest, AMQP/DLQ, Stryker |
+| **Desenvolvimento — front** | Casos Vitest, Playwright, acessibilidade básica |
+| **Qualidade / DevOps** | Pipeline, cobertura, carga, observabilidade, relatórios |
+| **Todos** | Code review (PR), commits convencionais, execução da suíte antes do merge |
+
+> O repositório mantém o histórico de commits por integrante e o board Kanban, conforme exigido na orientação do projeto.
+
+---
+
+#### 10. Matriz de rastreabilidade (risco → teste → evidência)
+
+| Risco | Teste que protege | Evidência |
+|---|---|---|
+| Acesso indevido a dados de terceiros | `routes.test.ts`, `conversation.service`, `AutorizacaoAdminApiIT` | 03, 04 |
+| Preço/reserva inconsistente | `RideApiIT`, `RidePassengerServiceTest`, `ReservaE2EIT` | 03, 09 |
+| Pagamento/estorno errado | `PaymentServiceTest`, `RideRefundServiceTest`, `StripeRefundApiIT` | 03 |
+| Encomenda perdida ou entregue a quem não deve | `DeliveryServiceTest`, `DeliveryCodesTest`, `BoardServiceTest` | 03, 02 |
+| Anexo malicioso | `attachment-rules`, `message.service`, `routes.test` | 03, 07 |
+| Grupo de carona duplicado/errado | `ride-events.test.ts`, `RideChatSnapshotTest` | 03, 05 |
+| Evento perdido com consumidor fora | Teste de retenção + DLQ | 05 |
+| Usuário excluído deixa dados órfãos | `user.service`, `user-events`, `deleteUserCascade` | 03 |
+| Chat não escala | Locust 1×N | 06 |
+| Regressão silenciosa | Suíte + mutação + regressão | 07, 08 |
+| Deploy quebrado | CI + smoke + guardian | 12 |
+
+---
+
+#### 11. Riscos do plano de teste
+
+| Risco | Prob. | Impacto | Mitigação |
+|---|---|---|---|
+| Ambiente Docker instável | Média | Alto | Smoke antes da suíte; `depends_on` com healthcheck |
+| Teste frágil (flaky) | Média | Médio | `workers: 1`, seletores por papel/label, retry só em CI |
+| Massa de dados insuficiente | Média | Médio | Seed reproduzível (`users.csv`, scripts) |
+| Integrações externas indisponíveis | Alta | Médio | Fakes determinísticos (Stripe, FCM, Infosimples) |
+| Cobertura alta sem qualidade | Média | Alto | Mutação + revisão de mutantes sobreviventes |
+| Tempo de execução | Média | Baixo | Paralelismo por módulo no CI, cache de dependências |
+
+---
+
+#### 12. Aprovação
+
+| Nome | Papel | Data | Assinatura |
+|---|---|---|---|
+| | Gestão de projeto | | |
+| | Qualidade / DevOps | | |
+| | Desenvolvimento | | |
+
+---
+
+#### 13. Campos do modelo institucional de Plano de Teste
+
+| Campo | Conteúdo |
+|---|---|
+| **Nome do projeto** | Raiji — Sistema de Apoio a Caronas e Entregas |
+| **Pessoas envolvidas** | Equipe Raiji (papéis na seção 9) |
+| **Funcionalidades/módulos** | Autenticação, perfil, caronas, reservas, entregas, mural, frete, chat, pagamentos, repasses, notificações |
+| **Equipamentos/softwares** | Servidor Linux (Docker/EC2), navegador desktop e mobile, Java 21/Maven, Bun, Node 22, PostgreSQL/PostGIS, MongoDB, RabbitMQ, Keycloak, Kong |
+| **Cronograma** | Seção 8 |
+| **Local dos testes** | Ambiente local dockerizado da equipe; CI no GitHub Actions; ambientes dev/homolog na AWS; E2E parametrizável por `E2E_BASE_URL` |
+| **Critério para considerar o teste finalizado** | Seção 7 (todos os casos com resultado “Executado com sucesso” ou falha aceita e registrada) |
+| **Observações** | O relatório de incidentes é compartilhado com os desenvolvedores a cada alteração; são produzidos casos de teste, relatório de incidentes e relatório resumo de teste |
+
+---
+
+<a id="doc-13"></a>
+
+## 13. Casos de Teste — Raiji
+
+**Arquivo:** `planos de texte/02-casos-de-teste.md`
+
+---
+
+**Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
+
+Os casos abaixo foram derivados das histórias de usuário e regras de negócio (RN/RF) implementadas. Os identificadores `CT-xxx` já existem no código (`@DisplayName` dos testes Java); os demais seguem a convenção `CT-<domínio>-<n>`.
+
+**Legenda de status:** ✅ automatizado e executado (nesta entrega ou em entrega anterior) · ⚠️ automatizado com falha conhecida · 🔜 planejado (não automatizado nesta versão)
+
+> **Escopo executado nesta entrega:** 238 testes de front, 134 do chat, 340 unitários Java, **155 ITs** (140 passam, 14 falham, 1 ignorado) e 26 E2E. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09).
+
+---
+
+#### 1. Autenticação, identidade e perfil
+
+| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
+|---|---|---|---|---|---|
+| CT-001 | Health da API | Stack no ar | `GET /actuator/health` | 200 + `status=UP` | ✅ |
+| CT-002 | Keycloak acessível | Keycloak no ar | `GET /realms/raiji` e JWKS | 200 com metadados e chaves | ✅ |
+| CT-003 | Login válido | Usuário `teste` | `POST /token` com senha correta | 200 + `access_token` | ✅ |
+| CT-004 | Senha incorreta | Usuário `teste` | `POST /token` com senha errada | 401 + `invalid_grant` | ✅ |
+| CT-005 | API sem token | — | `GET /api/me` sem `Authorization` | 401 | ✅ |
+| CT-006 | Token adulterado (RN21) | Token válido | Alterar assinatura e chamar `/api/me` | 401 (validação local via JWKS) | ✅ |
+| CT-007 | Claims do token | Token válido | `GET /api/me` | `sub`, e-mail e `realmRoles` corretos | ✅ |
+| CT-008 | Cadastro via Admin REST | Admin configurado | `POST /admin/realms/raiji/users` | 201 + `id` | ✅ |
+| CT-009 | Primeiro login do cadastrado | Usuário criado | `POST /token` | 200 + token | ✅ |
+| CT-010 | Primeiro acesso (RN20) | Usuário recém-criado | `GET /api/users/me` | 200, `profileConfigured=false`, passageiro | ✅ |
+| CT-011 | Definir PASSENGER + PF (RN01/RF34) | Usuário autenticado | `POST /api/users/me/profile` | 200 + perfil configurado | ✅ |
+| CT-012 | Papéis no novo token (RF34) | Perfil definido | Novo login + `GET /api/me` | Token contém `PASSENGER` e `PF` | ✅ |
+| CT-013 | DRIVER sem CNH | Sem CNH aprovada | `POST /profile` com `DRIVER` | 409 | ✅ |
+| CT-014 | 409 não altera estado (RF34) | Após CT-013 | `GET /api/me` | Continua apenas passageiro/PF | ✅ |
+| CT-015 | Perfil idempotente | Perfil PASSENGER/PF | Repetir `POST /profile` | 200, sem duplicação | ✅ |
+| CT-016 | Papel inválido | Token válido | Enviar `"PIRATE"` | 400 | ✅ |
+| CT-017 | Papel nulo | Token válido | Enviar `role=null` | 400 (`@NotBlank`) | ✅ |
+| CT-017b | Tipo de usuário inválido | Token válido | Enviar `userType="XX"` | 400 | ✅ |
+| CT-018 | Corpo ausente | Token válido | `POST /profile` sem corpo | 400 | ✅ |
+| CT-019 | Admin (RN22) | Usuário sem/com role | `GET /api/admin/ping` | 403 sem role; 200 com role | ✅ |
+| CT-019b | Troca de tipo de conta | Passageiro PF | `PUT /account-type` | 200, troca só o tipo | ✅ |
+| CT-020 | Admin sem token | — | `GET /api/admin/ping` | 401 | ✅ |
+| CT-020b | Tipo de conta inválido | Passageiro | `PUT /account-type` inválido | 400 | ✅ |
+| CT-021 | Remover modo motorista sem ser | Passageiro | `DELETE /driver` | 200, continua passageiro | ✅ |
+| CT-021b | Rota inexistente | Token válido | `GET /api/nao-existe` | 404 | ✅ |
+| CT-022 | Motorista sem CNH | Passageiro | `POST /driver` | 409 | ✅ |
+| CT-022b | Método não suportado | Token válido | `DELETE /api/users/me` | 405 | ✅ |
+| CT-023 | Jornada completa de cadastro | Keycloak + API | Cadastro → login → `/me` → perfil → novo login | Todos os passos com sucesso e roles sincronizadas | ✅ |
+
+---
+
+#### 2. Caronas, reservas e pagamentos
+
+| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
+|---|---|---|---|---|---|
+| CT-030 | Publicar carona paga | Motorista com veículo | `POST /api/rides` | 201, `PLANNED`, `availableSeats=totalSeats` | ✅ |
+| CT-031 | Publicar carona gratuita | Motorista | `POST /api/rides` com preço zero | 201, `pricePerPassenger=null` | ✅ |
+| CT-032 | Data no passado | Motorista | `POST /api/rides` com data passada | 400 | ✅ |
+| CT-033 | Data > 3 meses (RN10) | Motorista | Data além do limite | 400 | ✅ |
+| CT-034 | Assentos acima do veículo (RN03) | Veículo de 4 lugares | `totalSeats=5` | 400 | ✅ |
+| CT-035 | Veículo de outro motorista | Motorista B | Usar `vehicleId` de A | 403 | ✅ |
+| CT-036 | CARGO sem detalhes | Motorista | `type=CARGO` sem `cargoDetails` | 400 | ✅ |
+| CT-037 | Alterar preço em PLANNED (RN08) | Carona publicada | `PATCH /price` | 200 + preço atualizado | ✅ |
+| CT-038 | Dados incompletos (RN02) | Motorista | Payload incompleto | 400 | ✅ |
+| CT-039 | Busca sem token | — | `GET /api/rides` | 401 | ✅ |
+| CT-040 | Busca padrão | Caronas publicadas | `GET /api/rides` | Paginação + só `PLANNED` com vagas | ✅ |
+| CT-041 | Filtro gratuito | Massa mista | `freeOnly=true` | Só caronas gratuitas | ✅ |
+| CT-042 | Filtro de preço | Massa mista | `maxPrice=50` | Preço ≤ 50 | ✅ |
+| CT-043 | Filtro de vagas | Massa mista | `minSeats=2` | ≥ 2 vagas | ✅ |
+| CT-044 | Filtros combinados | Massa mista | Aplicar todos | Critérios em AND | ✅ |
+| CT-045 | Paginação | Massa > página | `page/size` | `content`, `page`, `size`, `totalElements`, `totalPages` | ✅ |
+| CT-046 | Ordenação padrão | Massa variada | Busca sem ordenar | `departureDate ASC` | ✅ |
+| CT-047 | Carona lotada/apagada | Massa com 0 vagas | Busca | Não aparece | ✅ |
+| CT-RES-01 | Fluxo feliz de reserva | Passageiro + carona | Solicitar → motorista aceita | Reserva `CONFIRMED`, vaga decrementada | ⚠️ |
+| CT-RES-02 | Aceite em carona lotada | Carona sem vagas | Motorista aceita | 409, sem reserva | ⚠️ |
+| CT-RES-03 | Cancelamento após início | Carona `IN_PROGRESS` | Passageiro cancela | 409 | ⚠️ |
+| CT-RES-04 | Estorno em carona gratuita | Carona gratuita | Cancelar reserva | Sem chamada ao Stripe | ⚠️ |
+| CT-RES-05 | Reserva sem bagagem | Passageiro | Solicitar sem bagagem | Aceita normalmente | ⚠️ |
+| CT-PAY-01 | Pagamento confirmado | Reserva + Stripe fake | Webhook `payment_intent.succeeded` | Reserva paga, auditoria registrada | ✅ |
+| CT-PAY-02 | Estorno | Reserva paga | Cancelar + estornar | Estorno auditado e status atualizado | ⚠️ |
+| CT-PAY-03 | Preço calculado no servidor | Payload com preço do cliente | Publicar/reservar | Servidor ignora valor do cliente | ✅ |
+
+> ⚠️ Os casos `CT-RES-01..05` e `CT-PAY-02` falham no ambiente atual: os de reserva porque o fake de OCR não devolve a `validade` da CNH (INC-02); o de estorno porque o fake de Stripe não registra a chamada (INC-09).
+
+---
+
+#### 3. Entregas, mural e frete
+
+| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
+|---|---|---|---|---|---|
+| CT-DEL-01 | Pedido de encomenda | Carona que leva encomenda | `POST` pedido | Encomenda criada com códigos e motorista notificado | ✅ |
+| CT-DEL-02 | Aceite confere capacidade | Carona com carga | Motorista aceita | Capacidade validada + remetente notificado | ✅ |
+| CT-DEL-03 | Coleta com código certo | Encomenda aceita | Informar código de coleta | Status avança para `PICKED_UP` | ✅ |
+| CT-DEL-04 | Coleta com código errado | Encomenda aceita | Informar código inválido | Erro e contador de tentativas incrementado | ✅ |
+| CT-DEL-05 | Entrega com palavra-chave | Encomenda coletada | Informar palavra-chave correta | Status `DELIVERED` | ✅ |
+| CT-DEL-06 | Limite de tentativas | Código errado repetido | Exceder tentativas | Bloqueio após o limite | ✅ |
+| CT-DEL-07 | Cancelamento pelo remetente | Encomenda ativa | `POST /cancel` | Cancelada + motorista avisado | ✅ |
+| CT-DEL-08 | Cancelamento pelo motorista | Encomenda ativa | `POST /cancel` | Cancelada + remetente avisado | ✅ |
+| CT-DEL-09 | Encomenda inexistente | — | Coletar/entregar id inválido | 404 | ✅ |
+| CT-DEL-10 | Outro motorista não acessa | Encomenda de A | Motorista B tenta operar | 403/404 | ✅ |
+| CT-DEL-11 | Frete proporcional | Trecho com rota | Calcular frete | Preço proporcional à distância | ✅ |
+| CT-DEL-12 | Trecho sem rota | Sem rota calculada | Calcular frete | Falha explícita | ✅ |
+| CT-DEL-13 | Mural por região | Posição válida | `GET /api/board/region` | Só pedidos da região e visíveis | ✅ |
+| CT-DEL-14 | Oferta de frete | Pedido aberto | Motorista oferta | Oferta criada; duplicidade bloqueada | ✅ |
+| CT-DEL-15 | Aceite de oferta | Oferta pendente | Dono aceita | Reserva/encomenda confirmada | ✅ |
+| CT-DEL-16 | Empresa sem membro ativo | Empresa inativa | Publicar como empresa | Bloqueado | ✅ |
+
+---
+
+#### 4. Chat, mensagens e anexos
+
+| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
+|---|---|---|---|---|---|
+| CT-CHAT-01 | Criar/abrir conversa direta | Dois usuários | `POST /conversations/direct` | Uma única conversa entre os dois | ✅ |
+| CT-CHAT-02 | Conversa consigo mesmo | Usuário A | `POST /conversations/direct` com A | 400 | ✅ |
+| CT-CHAT-03 | Listar conversas | Usuário com conversas | `GET /conversations` | Só as suas | ✅ |
+| CT-CHAT-04 | Acessar conversa de terceiro | Usuário B | `GET /conversations/:id` de A | 404 (não revela existência) | ✅ |
+| CT-CHAT-05 | Marcar como lida | Membro | `POST /read` | Contador zerado | ✅ |
+| CT-CHAT-06 | Gestão de membros | Admin do grupo | `POST/DELETE members` | Permissões respeitadas | ✅ |
+| CT-CHAT-07 | Grupo de carona imutável | Grupo criado por evento | Alterar membros | Bloqueado | ✅ |
+| CT-CHAT-08 | Enviar mensagem | Membro | `POST /messages` | Mensagem persistida + evento `message.created` | ✅ |
+| CT-CHAT-09 | Mensagem vazia | Membro | `POST /messages` sem texto/anexo | 400 | ✅ |
+| CT-CHAT-10 | Upload de anexo | Membro | `POST /attachments` | URL pré-assinada com validade | ✅ |
+| CT-CHAT-11 | Tipo de anexo proibido | Membro | Enviar `image/svg+xml`/HTML | 415 | ✅ |
+| CT-CHAT-12 | Anexo acima de 10 MB | Membro | Enviar arquivo maior | 413/400 | ✅ |
+| CT-CHAT-13 | Expiração de conversa | Conversa vencida | Job de expiração | Conversa removida e contagem retornada | ✅ |
+| CT-CHAT-14 | Evento `user.created` | Exchange `raiji.users` | Publicar evento | Usuário criado (idempotente) | ✅ |
+| CT-CHAT-15 | Evento `user.deleted` | Usuário existente | Publicar evento | Cascata remove grupos/conversas | ✅ |
+| CT-CHAT-16 | Payload inválido | Exchange `raiji.users` | Publicar sem `userId` | Mensagem vai para a DLQ | ✅ |
+| CT-CHAT-17 | Evento de carona fora de ordem | Grupo existente | Publicar `ride.*` repetido | Idempotência preservada | ✅ |
+| CT-CHAT-18 | Serviço sem RabbitMQ | Broker fora | Subir o chat | `/health` 200 e rotas protegidas funcionam | ✅ |
+
+---
+
+#### 5. Sistema / E2E (Playwright)
+
+Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 = 26 execuções.
+
+| ID | Cenário | Pré-condição | Passos | Resultado esperado | Status |
+|---|---|---|---|---|---|
+| CT-E2E-01 | Rota protegida | Sem sessão | Abrir `/perfil` | Redireciona para `/login` | ✅ |
+| CT-E2E-02 | Login válido | Usuário `teste` | Login no Keycloak | Retorna autenticado à homepage | ✅ |
+| CT-E2E-03 | Credenciais inválidas | Usuário `teste` | Senha errada | Erro exibido, sem sessão | ✅ |
+| CT-E2E-04 | Logout | Sessão ativa | `/mais` → “Sair da conta” | Sessão encerrada, volta ao login | ✅ |
+| CT-E2E-05 | Smoke de rotas | Sessão ativa | 9 rotas principais | 200, marcador visível, zero erro de console | ✅ |
+| CT-E2E-06 | Busca | Sessão ativa | `/buscar` | Abas região/código/cidades | ✅ |
+| CT-E2E-07 | Perfil | Sessão ativa | `/perfil` | Nome, e-mail e telefone | ✅ |
+| CT-E2E-08 | Notificações | Sessão ativa | `/notificacoes` | Estado vazio/lista + “marcar como lidas” | ✅ |
+| CT-E2E-09 | Enviar mensagem no chat | Grupo existente | Abrir grupo, digitar, enviar | Mensagem aparece no log | ✅ |
+| CT-E2E-10 | Composer vazio | Grupo aberto | Sem texto | Botão de enviar ausente (modo áudio) | ✅ |
+| CT-E2E-11 | Nova viagem sem rota | Sessão ativa | `/viagem/nova` | “Confirmar ponto de partida” desabilitado | ✅ |
+| CT-E2E-12 | Nova encomenda sem rota | Sessão ativa | `/encomenda/nova` | “Confirmar local de coleta” desabilitado | ✅ |
+| CT-E2E-13 | Telefone inválido | Sessão ativa | `/perfil`, telefone “119”, salvar | Mensagem “Informe o DDD e o número” | ✅ |
+
+---
+
+#### 6. Casos de mensageria e resiliência
+
+| ID | Cenário | Passos | Resultado esperado | Status |
+|---|---|---|---|---|
+| CT-MSG-01 | Ingestão de `user.*` | Publicar `user.created` válido | Usuário criado no chat | ✅ |
+| CT-MSG-02 | Ingestão de `ride.*` | Publicar `ride.synced` | Grupo de carona criado/atualizado | ✅ |
+| CT-MSG-03 | Ida e volta no `raiji.chat` | Publicar e consumir `loadtest.probe` | Latência medida, sem perda | ✅ |
+| CT-MSG-04 | Payload inválido → DLQ | Publicar `user.created` sem `userId` | `chat.user-events.dlq` +1 | ✅ |
+| CT-MSG-05 | Consumidor parado | Parar o chat e publicar evento | Fila retém a mensagem | ✅ |
+| CT-MSG-06 | Reprocessamento | Drenar DLQ, corrigir e republicar | Usuário criado, DLQ zerada | ✅ |
+
+---
+
+#### 7. Casos de carga
+
+| ID | Cenário | Parâmetros | Resultado esperado | Status |
+|---|---|---|---|---|
+| CT-LOAD-01 | Smoke | 5 usuários, 20 s | 0 falhas, p95 baixo | ✅ |
+| CT-LOAD-02 | Carga moderada | 50 usuários/instância, 15–20 s | Escala ~linear | ✅ |
+| CT-LOAD-03 | Saturação | 100 usuários/instância, 0–5 ms de espera | Identificar o limite | ✅ |
+| CT-LOAD-04 | 1×N | N = 1, 2, 4 | RPS, p95/p99, eficiência | ✅ |
+| CT-LOAD-05 | Gargalo | Locust distribuído (8 processos) | Identificar recurso saturado | ✅ |
+
+---
+
+##### 7.1 Casos planejados não automatizados
+
+| Caso | Motivo de não automatizar | Risco |
+|---|---|---|
+| Recuperação de senha (e-mail) | Depende de e-mail real | Baixo |
+| Exclusão de conta pelo usuário | Requer fluxo de confirmação e limpeza | Médio |
+| OCR real da CNH (Infosimples) | Custo e limite do gov.br | Médio |
+| Push iOS | Depende de APNs e dispositivo físico | Baixo |
+| AdMob SSV / recompensas | Depende de callback externo assinado | Baixo |
+| Repasse PIX real | Integração bancária externa | Alto |
+| Multiempresa (troca de contexto) | Massa complexa; coberto parcialmente | Médio |
+| Acessibilidade WCAG AA | Exige auditoria dedicada | Médio |
+
+##### 7.2 Critérios de priorização
+
+| Criticidade | Critério | Exemplos |
+|---|---|---|
+| **P0** | Envolve dinheiro, identidade ou perda de dados | Pagamento, estorno, JWT, exclusão de usuário |
+| **P1** | Fluxo principal do usuário | Login, busca, reserva, encomenda, chat |
+| **P2** | Fluxo secundário ou recuperação | Cancelamento, expiração, notificações |
+| **P3** | Cosmético/administrativo | Layout, textos, painéis internos |
+
+A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em testes exploratórios.
+
+---
+
+#### 8. Exemplo detalhado de caso de teste
+
+**CT-CHAT-11 — Bloquear anexo com tipo perigoso (SVG)**
+
+| Campo | Conteúdo |
+|---|---|
+| **ID** | CT-CHAT-11 |
+| **Título** | `POST /attachments` recusa tipo não permitido (415) |
+| **Requisito** | Segurança de mídia — impedir SVG/HTML com script |
+| **Prioridade** | Alta |
+| **Tipo** | Integração (HTTP) + unitário (regra) |
+| **Pré-condições** | Chat no ar; usuário autenticado; conversa existente da qual o usuário é membro; S3 configurado ou modo sem S3 |
+| **Dados de teste** | `contentType = image/svg+xml`, `fileName = "logo.svg"`, `size = 1024` |
+| **Passos** | 1. Autenticar e obter o token<br>2. Criar/abrir uma conversa<br>3. Enviar `POST /conversations/{id}/attachments` com o payload acima<br>4. Repetir com `image/png` (controle positivo)<br>5. Consultar a fila/DLQ e o banco |
+| **Resultado esperado** | Passo 3: HTTP **415** com mensagem de tipo não permitido; nenhum registro de anexo criado; passo 4: HTTP **200/201** com URL pré-assinada; nenhuma mensagem em DLQ |
+| **Resultado obtido** | ✅ 415 para SVG e 200 para PNG (suíte `routes.test.ts` e `attachment-rules.test.ts`) |
+| **Evidência** | `MESSAGE-SERVICE/test/integration/routes.test.ts` e `test/unit/attachment-rules.test.ts`; cobertura 100% do arquivo `attachment-rules.ts`; mutação 100% |
+| **Observações** | O teste também existe no front (`attachments.ts`) para feedback rápido antes do upload; a validação que vale é a do servidor |
+
+---
+
+#### 9. Rastreabilidade dos casos
+
+| Origem | Onde está |
+|---|---|
+| Java (API/IT) | `AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/*IT.java` |
+| Java (unit) | `raiji-rides`, `raiji-users`, `raiji-deliveries` em `src/test` |
+| Chat | `MESSAGE-SERVICE/test/unit` e `test/integration` |
+| Front | `FRONT-PWA/test/unit` e `test/ui` |
+| E2E | `FRONT-PWA/e2e/tests` |
+| Mensageria/carga | `*/load-tests/` |
+
+> **Observação de consistência:** existem IDs `CT-019`, `CT-020`, `CT-021` e `CT-022` repetidos em arquivos diferentes (perfil × admin × erros). A automação está correta, mas a numeração precisa ser unificada na próxima revisão — registrado como INC-05.
+
+---
+
+<a id="doc-14"></a>
+
+## 14. Técnicas de Teste por Nível — Raiji
+
+**Arquivo:** `planos de texte/18-tecnicas-de-teste-por-nivel.md`
+
+---
+
+**Documento:** 18 · **Data:** 30/11/2026
+**Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
+
+---
+
+#### 1. Unitário
+
+| Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|
+| **Partição de equivalência** | Uma entrada representativa de cada classe válida/inválida | MIME de imagem, documento e áudio vs. SVG/HTML (`attachment-rules`) |
+| **Valor-limite** | Abaixo, no limite e acima | Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade (`CapacityLockApiIT`) |
+| **Tabela de decisão** | Uma combinação por regra | `CnhDecision`: válida, vencida, suspensa, nome divergente, fonte indisponível |
+| **Teste de exceção** | Entrada nula, vazia, tipo errado, formato inválido | `ZodError`, `ResponseStatusException`, 409/415 |
+| **Teste de estado** | Transições válidas e inválidas | Carona `PLANNED → IN_PROGRESS → FINISHED`; encomenda `PAID → PICKED_UP → DELIVERED` |
+
+**Critério de dados:** menor conjunto que exercita a regra; valores de fronteira explícitos; nenhuma dependência de rede/banco.
+
+**Ferramentas:** JUnit 5 + Mockito + AssertJ (Java), Vitest (TS).
+
+---
+
+#### 2. Integração
+
+| Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|
+| **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco | `POST /api/rides` → 201 + `PLANNED` + vaga criada |
+| **Contrato de resposta** | Campos obrigatórios e formato | `/api/me` com `sub`, `email`, `realmRoles` |
+| **Idempotência** | Repetir a operação e comparar estado | `user.created` repetido; `PUT /account-type` |
+| **Isolamento de acesso** | Usuário B tenta acessar recurso de A | Conversa de terceiro → 404; veículo de outro → 403 |
+| **Estado do banco** | Asserção no repositório após a chamada | Reserva criada, vaga decrementada, auditoria registrada |
+| **Testcontainers** | Infra real e efêmera | PostgreSQL/PostGIS + Keycloak reais (`raiji-app`) |
+
+**Critério de dados:** criar o agregado mínimo + um ator de outro tenant/usuário para provar isolamento; massa criada e destruída por execução.
+
+**Ferramentas:** RestAssured + Testcontainers (Java), Fastify `inject` + MongoDB Memory Server (chat), MSW/fixtures (front).
+
+---
+
+#### 3. Mensageria e resiliência
+
+| Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|
+| **Injeção de payload inválido** | JSON malformado ou campo obrigatório ausente | `user.created` sem `userId` → DLQ |
+| **Indisponibilidade do consumidor** | Parar o chat e publicar evento | Fila retém a mensagem; ao religar, processa |
+| **Reentrega / retry** | Falha transitória (Mongo fora) | `nack(requeue=true)` após 5 s |
+| **DLQ** | Evento inválido vai para `<fila>.dlq` | `chat.user-events.dlq` |
+| **Reprocessamento** | Drenar DLQ, corrigir e republicar | Usuário criado, DLQ zerada |
+| **Idempotência de evento** | Repetir o mesmo evento | `user.created` e `ride.*` idempotentes |
+
+**Critério de dados:** payload válido, sem campo obrigatório, com tipo errado e reentrega; usar um `userId`/`rideId` que não colida com a massa.
+
+**Ferramentas:** Locust + pika, RabbitMQ Management API, `rabbitmqctl`.
+
+---
+
+#### 4. Sistema / E2E
+
+| Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|
+| **Fluxo do usuário** | Jornada real no navegador | Login OIDC → homepage → chat → mensagem |
+| **Smoke de rotas** | Percorrer rotas e coletar erros de console | 9 rotas, 0 erro |
+| **Dois viewports** | Desktop + mobile | Chrome + Pixel 7 |
+| **Validação de formulário** | Submeter sem dados e verificar bloqueio | Nova viagem/encomenda sem rota |
+| **Sessão e autorização** | Acessar rota protegida sem/login | `/perfil` → `/login`; logout limpa sessão |
+
+**Critério de dados:** massa semeada estável; usuário `teste`; nenhum dado sensível real; `E2E_BASE_URL` parametrizável.
+
+**Ferramenta:** Playwright.
+
+---
+
+#### 5. Carga e desempenho
+
+| Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|
+| **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
+| **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
+| **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | 321 → 632 → 1.225 req/s |
+| **Locust distribuído** | 8 processos para vencer o gerador | 12.390 → 11.470 → 11.283 req/s |
+
+**Critério de dados:** massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.
+
+**Ferramenta:** Locust (+ pika para AMQP).
+
+---
+
+#### 6. Mutação e regressão
+
+| Técnica | Como foi aplicada | Exemplo real |
+|---|---|---|
+| **Mutação** | Operadores de literal, condicional, aritmético e regex | `>` → `>=`, remoção de `^`/`$` |
+| **Escore** | `mortos / (mortos + sobreviventes)` | Front 79,44%; chat 86,84% |
+| **Quebra controlada** | Alterar regra e medir detecção | Limite 10 → 20 MB + SVG permitido |
+| **Regressão** | Rodar suíte completa e medir falhas | 5/134 = 3,73% |
+
+**Critério de dados:** código de regra pura (sem I/O) para mutação; quebra realista para regressão.
+
+**Ferramentas:** StrykerJS, Vitest.
+
+---
+
+#### 7. Critérios de seleção dos dados (resumo)
+
+| Técnica | Critério |
+|---|---|
+| Partição de equivalência | Uma entrada por classe válida e inválida |
+| Valor-limite | Limite − 1, limite, limite + 1 |
+| Tabela de decisão | Uma combinação por regra, incluindo impossíveis |
+| Exceção | Nulo, vazio, tipo errado, formato inválido |
+| Integração | Agregado mínimo + ator de outro tenant |
+| Mensageria | Válido, incompleto, tipo errado, reentrega |
+| E2E | Massa semeada estável, sem dado real |
+| Carga | Massa sintética dimensionada |
+| Mutação | Código puro, sem I/O |
+
+---
+
+#### 8. Rastreabilidade
+
+| Nível | Onde está |
+|---|---|
+| Unitário | `*/src/test`, `test/unit` |
+| Integração | `raiji-app/src/test/java/com/raiji/it`, `test/integration` |
+| Mensageria | `load-tests/messaging_locustfile.py`, `test/integration/*-events` |
+| E2E | `FRONT-PWA/e2e/tests` |
+| Carga | `*/load-tests` |
+| Mutação | `stryker.conf.json` |
+| Regressão | `Documentos/qualidade/08-relatorio-regressao.md` |
+
+> Este documento complementa o Plano de Teste (01) e os Casos de Teste (02).
+
+---
+
+<a id="parte-4"></a>
+
+# Parte IV — Execução, cobertura e sistema
+
+<a id="doc-15"></a>
+
+## 15. Relatório de Cobertura de Código — Raiji
+
+**Arquivo:** `planos de texte/03-relatorio-cobertura.md`
+
+---
+
+**Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
+
+---
+
+#### 1. Resumo
+
+| Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches | Funções |
+|---|---|---:|---:|---:|---:|---:|
+| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% | 94,68% |
+| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% | 90,55% |
+| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%*** | 83,6%* | — |
+| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%*** | 100%* | — |
+| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — | — |
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado** | — | — |
+
+\* medição JaCoCo via CLI registrada no relatório da entrega anterior (`Documentos/RELATORIO-TESTES.md`); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
+\** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do `raiji-app` (gate de 80%).
+
+**Evidências:** [`evidencias/cobertura/front-vitest.log`](planos de texte/../evidencias/cobertura/front-vitest.log), [`evidencias/cobertura/chat-vitest.log`](planos de texte/../evidencias/cobertura/chat-vitest.log), `FRONT-PWA/coverage/`, `MESSAGE-SERVICE/coverage/`.
+
+---
+
+#### 2. FRONT-PWA
+
+##### 2.1 Comando
+
+```bash
+cd FRONT-PWA
+npm ci --legacy-peer-deps
+npm run coverage        # vitest run --coverage
+```
+
+##### 2.2 Resultado por camada
+
+| Camada | Linhas | Branches | Observação |
+|---|---:|---:|---|
+| `src/services` | 99,3% | 92,2% | Contratos com o BFF/Kong e tratamento de erro |
+| `src/utils` | 100% | 97,8% | Dinheiro, telefone, placas, CNH, datas, anexos |
+| `src/components` | 95,3% | 85,5% | Header, Footer, Carousel, RatingDialog… |
+| `src/hooks` | 94,8% | 80,6% | `useQuery`, `usePolling`, listas, sessão |
+| `src/server` | 100% | 100% | Gateway Kong e notificações |
+| **Total** | **98,50%** | **92,01%** | 985/1000 linhas |
+
+##### 2.3 Thresholds
+
+O `vitest.config.ts` exige **70%** de linhas/statements/funções e **65%** de branches. O resultado supera todos com folga.
+
+##### 2.4 Lacunas
+
+- `src/app` (rotas Next) e `src/features` (telas) ficam **fora da cobertura unitária** por decisão de projeto: são exercitados pelo E2E e pelos testes de carga.
+- Componentes com menor cobertura: `Carousel` (80,6%), `useIncrementalList` (69,2%), `useSession` (funções 50%).
+
+##### 2.5 Arquivos com menor cobertura (front)
+
+| Arquivo | Linhas | Branches | Lacuna principal |
+|---|---:|---:|---|
+| `components/Carousel.tsx` | 80,6% | 64,3% | Navegação por teclado/swipe |
+| `hooks/useIncrementalList.ts` | 69,2% | 42,9% | Fim de lista e erro |
+| `hooks/useSession.ts` | 100% | 100% | Funções 50% (logout/refresh) |
+| `components/AdSlot.tsx` | 100% | 88,9% | Fallback sem anúncio |
+| `services/chat.ts` | 100% | 90% | Erros de rede |
+
+> Cobertura medida em 29/11/2026 com `@vitest/coverage-v8`; relatório completo em `FRONT-PWA/coverage/index.html`.
+
+---
+
+#### 3. MESSAGE-SERVICE
+
+##### 3.1 Comando
+
+```bash
+cd MESSAGE-SERVICE
+bun install --frozen-lockfile
+bun run coverage
+```
+
+##### 3.2 Resultado por módulo
+
+| Arquivo | Linhas | Branches |
+|---|---:|---:|
+| `modules/conversations/conversation.service.ts` | 100% | 98,1% |
+| `modules/conversations/expiration.job.ts` | 100% | 100% |
+| `modules/messages/attachment-rules.ts` | 100% | 100% |
+| `modules/messages/message-events.ts` | 100% | 100% |
+| `modules/messages/message.service.ts` | 96,7% | 90,2% |
+| `modules/rides/ride-events.ts` | 100% | 100% |
+| `modules/users/user-events.ts` | 100% | 100% |
+| `modules/users/user.service.ts` | 100% | 100% |
+| `plugins/auth.ts` | 100% | 100% |
+| `plugins/mongo.ts` | 100% | 100% |
+| `shared/schemas.ts` | 100% | 100% |
+| `app.ts` | 72,7% | 20% |
+| `plugins/rabbitmq.ts` | 22,2% | 33,3% |
+| **Total** | **89,88%** | **88,16%** |
+
+##### 3.3 Análise crítica
+
+1. **`rabbitmq.ts` com 22%** é esperado: a cobertura unitária não abre conexão real com o broker (o `app.test` sobe o serviço *sem* RabbitMQ de propósito). O caminho real é validado pelos testes de mensageria com Locust/pika (documento 05) e pelo E2E de chat.
+2. **`user.model.ts` com 0%** — o modelo é um resquício não utilizado (o modelo efetivo é `models/user.model.ts`); candidato a remoção.
+3. **`app.ts` com branch 20%** — a composição condicional (broker opcional) é exercitada em dois cenários, mas não em todas as combinações.
+
+##### 3.4 Thresholds
+
+O `vitest.config.ts` exige **70%** de linhas/statements/funções e **60%** de branches — atendido.
+
+---
+
+#### 4. Monólito (Java)
+
+##### 4.1 Unitários executados
+
+| Módulo | Testes | Falhas | Observação |
+|---|---:|---:|---|
+| `raiji-users` | 67 | 0 | Perfil, veículos, CNH, e-mail |
+| `raiji-rides` | 131 | 0 | Caronas, pagamento, repasse, cupom, push |
+| `raiji-deliveries` | 142 | 1 | Ver INC-01 (mock de `save`) |
+| **Total** | **340** | **1** | 99,7% de sucesso |
+
+Comando:
+
+```bash
+cd AVXAE-CORE-MONOLITH
+mvn -B -ntp test
+```
+
+##### 4.2 Gate JaCoCo
+
+O `raiji-app/pom.xml` define:
+
+```xml
+<coverage.minimum>0.80</coverage.minimum>
+<!-- regra: COVEREDRATIO >= 0.80 no bundle -->
+```
+
+O `mvn verify` falha o build se a cobertura consolidada ficar abaixo de **80%**. Na entrega anterior, a cobertura medida foi:
+
+| Módulo | Linhas | Branches |
+|---|---:|---:|
+| `raiji-deliveries` | 93,6% | 83,6% |
+| `raiji-app/web` | 92,9% | 100% |
+
+##### 4.3 Integração (Testcontainers)
+
+O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes reais** (7 estão em classes de apoio). A suíte completa foi executada nesta entrega com PostgreSQL/PostGIS e Keycloak reais:
+
+| Resultado | Quantidade |
+|---|---:|
+| Executados | **155** |
+| Passaram | **140** |
+| Falharam | **14** |
+| Ignorados | **1** |
+| Taxa de sucesso | **90,3%** |
+
+**Falhas por classe e causa:**
+
+| Classe | Falhas | Causa raiz |
+|---|---:|---|
+| `DriverVerificationApiIT` | 6 | O fake de OCR não devolve o campo `validade`; o serviço rejeita a CNH |
+| `ReservaE2EIT` | 5 | Cascata da mesma falha: motorista nunca fica `APPROVED` |
+| `StripeRefundApiIT` | 2 | O fake de estorno não registra a chamada (`CALLS` vazio) |
+| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 (CNH não aprovada) |
+| **Total** | **14** | 12 por stub de CNH; 2 por stub de Stripe |
+
+**Diagnóstico:** nenhuma falha é de código de produção; são **stubs de teste desatualizados** em relação às regras atuais (validade obrigatória da CNH e auditoria de estorno). Estão registradas como INC-02 e INC-09.
+
+Evidência: [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log).
+
+---
+
+#### 5. Como reproduzir a medição
+
+```bash
+# front
+cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage
+# abrir coverage/index.html
+
+# chat
+cd MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
+# abrir coverage/index.html
+
+# monólito (unitários)
+cd AVXAE-CORE-MONOLITH && mvn -B -ntp test
+# relatórios em */target/surefire-reports
+
+# monólito (ITs)
+mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
+  -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='*IT' \
+  -Dfailsafe.failIfNoSpecifiedTests=false
+```
+
+**Thresholds que reprovam o build:** JaCoCo 80% (`raiji-app`), Vitest front 70/65, Vitest chat 70/60.
+
+---
+
+#### 6. Conclusão
+
+- A cobertura **atende ou supera** todos os limites definidos no plano.
+- O número alto do front reflete uma suíte madura de serviços/utils; as telas são cobertas por E2E.
+- O chat tem boa cobertura de domínio; a camada de infraestrutura AMQP é coberta por testes de integração reais (mensageria), não por unitários.
+- **Cobertura não é suficiência**: o documento 07 (mutação) mostra onde a suíte executa linha sem detectar defeito.
+
+---
+
+<a id="doc-16"></a>
+
+## 16. Relatório de Testes de Sistema / E2E — Raiji
+
+**Arquivo:** `planos de texte/04-relatorio-e2e.md`
+
+---
+
+**Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
+**Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
+
+---
+
+#### 1. Objetivo
+
+Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do usuário**, contra o sistema completo (PWA + BFF + Kong + Keycloak + monólito + chat), em **desktop e mobile**.
+
+---
+
+#### 2. Ambiente de execução
+
+| Item | Configuração |
+|---|---|
+| URL base | `http://localhost:3000` (PWA) |
+| Entrada da API | Kong `http://localhost:8000` |
+| Identidade | Keycloak 26.0.5 (realm `raiji`, usuário `teste`) |
+| Banco | PostgreSQL/PostGIS + MongoDB |
+| Mensageria | RabbitMQ 4 (exchanges `raiji.*`) |
+| Navegadores | Chromium headless (desktop Chrome + Pixel 7) |
+| Data | 29/11/2026 |
+| Duração | 32,3 s para 26 execuções |
+
+> A suíte é parametrizada por `E2E_BASE_URL`. Para apontar para homolog/produção basta:
+> `E2E_BASE_URL=http://<host>:<porta> npx playwright test`.
+> O workflow `.github/workflows/ci.yml` do front expõe o input `base_url` para execução manual.
+
+---
+
+#### 3. Configuração (`playwright.config.ts`)
+
+- `testDir: ./tests`, `workers: 1`, `fullyParallel: false` (evita corrida no seed).
+- `timeout: 60 s`, `expect.timeout: 15 s`.
+- **Retry apenas em CI** (`retries: process.env.CI ? 1 : 0`).
+- Evidências em falha: trace, screenshot e vídeo.
+- Relatórios: HTML, JUnit XML e JSON.
+- Projetos: `desktop-chromium` e `mobile-chromium` (Pixel 7).
+
+##### 3.1 Dados e pré-condições
+
+| Item | Valor |
+|---|---|
+| Usuário | `teste` / `teste123` (realm `raiji`) |
+| Grupo de carona | “Grupo carga 46070D” (seed do ambiente) |
+| Perfil | “Usuario Teste” / `teste@raiji.com` |
+| Massa | notificações e conversas semeadas; nenhum dado real de produção |
+| Configuração | `E2E_USER`, `E2E_PASSWORD` e `E2E_BASE_URL` por variável de ambiente |
+
+##### 3.2 Por que Playwright (e não Cypress/Selenium)
+
+| Critério | Playwright | Cypress | Selenium |
+|---|---|---|---|
+| Dois projetos (desktop/mobile) com um comando | ✅ nativo | parcial | manual |
+| Trace/vídeo/screenshot automáticos | ✅ | ✅ | parcial |
+| Velocidade (26 execuções em 32 s) | ✅ | médio | lento |
+| Integração JUnit/JSON/HTML | ✅ nativo | plugins | plugins |
+| Suporte a múltiplos navegadores | ✅ | limitado | ✅ |
+
+A escolha foi por **velocidade, evidências automáticas e suporte a viewports** sem servidor de grid.
+
+---
+
+#### 4. Cenários e resultados
+
+| # | Arquivo | Cenário | Desktop | Mobile |
+|---|---|---|---|---|
+| 1 | `01-auth` | Rota protegida redireciona para login | ✅ | ✅ |
+| 2 | `01-auth` | Login válido retorna à homepage | ✅ | ✅ |
+| 3 | `01-auth` | Credenciais inválidas não criam sessão | ✅ | ✅ |
+| 4 | `01-auth` | Logout encerra a sessão | ✅ | ✅ |
+| 5 | `02-navegacao` | 9 rotas principais sem erro de console | ✅ | ✅ |
+| 6 | `02-navegacao` | Busca exibe as três abas | ✅ | ✅ |
+| 7 | `03-perfil` | Perfil exibe nome, e-mail e telefone | ✅ | ✅ |
+| 8 | `03-perfil` | Notificações (vazio/lista) | ✅ | ✅ |
+| 9 | `04-chat` | Envia mensagem em grupo e vê no log | ✅ | ✅ |
+| 10 | `04-chat` | Composer vazio não permite enviar | ✅ | ✅ |
+| 11 | `05-validacao` | Nova viagem exige rota confirmada | ✅ | ✅ |
+| 12 | `05-validacao` | Nova encomenda exige rota confirmada | ✅ | ✅ |
+| 13 | `05-validacao` | Telefone inválido é rejeitado | ✅ | ✅ |
+
+**Resultado:** `26 passed (32,3 s)` — 13 cenários × 2 dispositivos, **0 falhas, 0 flaky**.
+
+```json
+{
+  "expected": 26,
+  "unexpected": 0,
+  "flaky": 0,
+  "skipped": 0,
+  "duration": 32295.59
+}
+```
+
+---
+
+#### 5. O que cada fluxo prova
+
+1. **Autenticação real** — o teste navega até o Keycloak, preenche usuário/senha, conclui o Authorization Code + PKCE e valida a sessão no BFF. Não há *mock* de login.
+2. **Isolamento de rota** — `/perfil` sem sessão vai para `/login`; após o login, o usuário retorna ao destino.
+3. **Regressão de UI** — o smoke percorre 9 rotas e falha se qualquer uma retornar erro HTTP ou emitir erro de console.
+4. **Chat ponta a ponta** — a mensagem digitada é enviada ao chat (MongoDB) e reaparece no log da conversa; o teste usa um grupo semeado no ambiente.
+5. **Regras de publicação** — os botões de avanço só habilitam após a rota ser confirmada (origem/destino), impedindo chamadas inválidas à API.
+6. **Validação de dados** — telefone incompleto é rejeitado com mensagem de negócio.
+
+---
+
+#### 6. Evidências
+
+| Arquivo | Conteúdo |
+|---|---|
+| [`evidencias/e2e/index.html`](planos de texte/../evidencias/e2e/index.html) | Relatório HTML navegável (passos, tempo, anexos) |
+| [`evidencias/e2e/results.json`](planos de texte/../evidencias/e2e/results.json) | Resultado estruturado do Playwright |
+| [`evidencias/e2e/results.xml`](planos de texte/../evidencias/e2e/results.xml) | JUnit XML (integração com CI) |
+| `FRONT-PWA/e2e/test-results/` | Traces/vídeos das execuções com falha (vazio na última rodada) |
+
+Para abrir o relatório:
+
+```bash
+cd FRONT-PWA/e2e
+npx playwright show-report report
+```
+
+---
+
+#### 7. O que o E2E não cobre
+
+| Fluxo | Por que ficou fora | Onde é coberto |
+|---|---|---|
+| Publicação de carona com mapa | Depende de token Mapbox e geocoding | ITs de `RideApiIT` + teste manual |
+| Reserva + pagamento Stripe | Exige Stripe test mode e webhook | `ReservaE2EIT`, `StripeRefundApiIT` |
+| Criação de encomenda completa | Exige rota + pacote + pagamento | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
+| Onboarding de motorista/CNH | Requer upload e OCR | `DriverVerificationApiIT` (com stub) |
+| Push/FCM | Requer dispositivo Android | Teste manual + `FcmSenderTest` |
+| Administração de repasses | Requer role admin e massa | `AutorizacaoAdminApiIT` |
+
+> A ausência é **proposital**: o E2E cobre o que o usuário percebe; o domínio é coberto por testes mais baratos e determinísticos.
+
+---
+
+#### 8. Limitações e próximos passos
+
+| Limitação | Impacto | Próximo passo |
+|---|---|---|
+| URLs de produção/staging da AWS não estavam acessíveis nesta execução | Evidência gerada em ambiente local completo | Rodar `E2E_BASE_URL=<produção>` no workflow manual |
+| Sem fluxo de pagamento real (Stripe) no E2E | Coberto por testes de integração com fake | Adicionar Stripe test mode + webhook |
+| Sem criação de conta nova no E2E | Usuário `teste` semeado | Criar massa efêmera por execução |
+| Mobile simulado (viewport/devices) | Não é dispositivo físico | Rodar em emulador Android via Capacitor (fora do escopo) |
+| Chat depende de grupo semeado | Se o seed mudar, o teste quebra | Criar grupo via API antes do cenário |
+
+---
+
+#### 9. Execução em produção/homologação
+
+```bash
+cd FRONT-PWA/e2e
+npm ci
+npx playwright install chromium
+
+# ambiente local
+E2E_BASE_URL=http://localhost:3000 npx playwright test
+
+# homologação/produção (exemplo)
+E2E_BASE_URL=https://raiji.exemplo.com \
+E2E_USER=teste E2E_PASSWORD='<senha>' \
+npx playwright test --project=desktop-chromium
+```
+
+No GitHub Actions, o job `e2e` do workflow do front recebe `base_url` por `workflow_dispatch` e usa os secrets `E2E_USER`/`E2E_PASSWORD`.
+
+> **Cuidado em produção:** a suíte de chat envia uma mensagem real. Use um usuário/grupo de demonstração e um ambiente de homologação, ou marque o teste com `test.skip` quando `E2E_BASE_URL` for produção.
+
+---
+
+#### 10. Conclusão
+
+A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **26/26 execuções verdes** em dois viewports e **nenhum erro de console no smoke de navegação**, o E2E cumpre o papel de **topo enxuto da pirâmide**: barato de rodar (~30 s), estável e integrado ao pipeline.
+
+---
+
+<a id="doc-17"></a>
+
+## 17. Relatório de Mensageria e Resiliência — Raiji
+
+**Arquivo:** `planos de texte/05-relatorio-mensageria-resiliencia.md`
+
+---
+
+**Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
+
+---
+
+#### 1. Arquitetura de eventos
+
+```
+Keycloak ──user.created/deleted──► raiji.users (topic) ──► chat.user-events ──► Chat
+Monólito ──ride.synced────────────► raiji.rides (topic) ──► chat.ride-events ──► Chat
+Chat     ──message.created────────► raiji.chat  (topic) ──► monolith.chat-messages ──► Monólito (push)
+```
+
+| Exchange | Produtor | Consumidor | Fila | DLQ |
+|---|---|---|---|---|
+| `raiji.users` | Keycloak (plugin SPI) | Chat | `chat.user-events` | `chat.user-events.dlq` |
+| `raiji.rides` | Monólito | Chat | `chat.ride-events` | `chat.ride-events.dlq` |
+| `raiji.chat` | Chat | Monólito | `monolith.chat-messages` | — |
+
+Cada exchange tem um **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que roteia a mensagem rejeitada para a DLQ correspondente.
+
+---
+
+#### 2. Política de tratamento de falhas (implementada)
+
+Trecho de `MESSAGE-SERVICE/src/plugins/rabbitmq.ts`:
+
+```ts
+try {
+  await consumer.handle(JSON.parse(msg.content.toString()), log);
+  channel.ack(msg);
+} catch (err) {
+  if (err instanceof SyntaxError || err instanceof z.ZodError) {
+    // payload inválido: não adianta repetir → DLQ
+    log.warn({ err, routingKey: msg.fields.routingKey }, "evento inválido: enviado à DLQ");
+    channel.nack(msg, false, false);
+    return;
+  }
+  // falha temporária (Mongo fora, evento fora de ordem): reentrega em 5 s
+  setTimeout(() => channel.nack(msg, false, true), RETRY_DELAY_MS);
+}
+```
+
+| Situação | Comportamento | Garantia |
+|---|---|---|
+| Payload inválido (JSON/Zod) | `nack(requeue=false)` → DLX → DLQ | Não perde, não bloqueia a fila |
+| Falha transitória (Mongo/broker) | `nack(requeue=true)` após 5 s | Retry sem perda |
+| Evento de carona inexistente | `RideNotFoundError` | Retry controlado, sem log de erro duplicado |
+| Broker indisponível na subida | Chat continua no ar, sem grupos/push | Degradação graciosa |
+| Reconexão | `amqplib` recria exchanges/filas | Consumidor volta sozinho |
+
+---
+
+#### 3. Evidência 1 — consumidor parado (retenção)
+
+**Objetivo:** provar que uma mensagem publicada com o consumidor fora **não é perdida**.
+
+```bash
+docker stop raiji-chat
+# publica user.created no exchange raiji.users
+curl -u raiji:raiji123 -H 'Content-Type: application/json' \
+  -X POST http://localhost:15672/api/exchanges/%2F/raiji.users/publish \
+  -d '{"properties":{},"routing_key":"user.created",
+       "payload":"{\"type\":\"user.created\",\"userId\":\"e2e-retido-<ts>\"}",
+       "payload_encoding":"string"}'
+
+docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
+```
+
+**Saída real:**
+
+```
+com consumidor parado:
+name              messages
+chat.user-events  1
+chat.user-events.dlq  0
+
+após religar:
+name              messages
+chat.user-events  0
+chat.user-events.dlq  0
+
+usuário criado: 1
+```
+
+**Conclusão:** a fila reteve a mensagem; ao religar, o consumidor processou e criou o usuário. **Zero perda.**
+
+---
+
+#### 4. Evidência 2 — payload inválido (DLQ)
+
+**Objetivo:** provar o redirecionamento para a DLQ.
+
+```bash
+# evento sem o campo obrigatório userId
+curl ... -d '{"properties":{},"routing_key":"user.created",
+             "payload":"{\"type\":\"user.created\"}","payload_encoding":"string"}'
+```
+
+**Log do chat:**
+
+```json
+{"level":40,"err":{"type":"ZodError","message":"... path: [userId] ..."},
+ "routingKey":"user.created","msg":"evento de usuários inválido: enviado à DLQ"}
+```
+
+**Estado das filas:**
+
+```
+chat.user-events       0
+chat.user-events.dlq   1   ← mensagem retida para triagem
+```
+
+**Conteúdo recuperado da DLQ:**
+
+```json
+{"type":"user.created"}
+```
+
+---
+
+#### 5. Evidência 3 — reprocessamento
+
+**Objetivo:** provar que a mensagem da DLQ pode ser corrigida e reprocessada sem perder o evento.
+
+```bash
+# 1) drena a mensagem inválida (triagem)
+POST /api/queues/%2F/chat.user-events.dlq/get
+     {"count":1,"ackmode":"ack_requeue_false","encoding":"auto"}
+# retorno: {"type":"user.created"}
+
+# 2) republica o evento corrigido
+POST /api/exchanges/%2F/raiji.users/publish
+     {"routing_key":"user.created",
+      "payload":"{\"type\":\"user.created\",\"userId\":\"e2e-reprocess-<ts>\"}"}
+
+# 3) verificação no Mongo
+db.getSiblingDB('raiji').users.findOne({keycloakId:'e2e-reprocess-<ts>'})
+```
+
+**Saída real:**
+
+```
+usuário criado no chat:
+{ _id: ObjectId(...), keycloakId: 'e2e-reprocess-1796002027', ... }
+
+DLQ final: 0
+```
+
+**Conclusão:** o ciclo **falha → DLQ → correção → reprocessamento** funciona e é reproduzível.
+
+---
+
+#### 6. Testes automatizados de mensageria
+
+A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazão/latência:
+
+| Classe | O que faz |
+|---|---|
+| `UserEventsPublisher` | `user.created` / `user.deleted` |
+| `RideEventsPublisher` | `ride.*` (grupos de carona) |
+| `ChatMessagePublisher` | `message.created` (push) |
+| `ChatExchangeProbe` | ida e volta no `raiji.chat` |
+
+**Resultado da execução de validação:** **202 amostras** (132 do chat + 70 do monólito), **0 falhas**.
+
+| Suíte | Amostras | Falhas | O que mediu |
+|---|---:|---:|---|
+| Chat (`MESSAGE-SERVICE/load-tests`) | 132 | 0 | ingestão `user.*`/`ride.*` e probe do `raiji.chat` |
+| Monólito (`AVXAE-CORE-MONOLITH/tests/load`) | 70 | 0 | publicação `ride.*`/`message.created` |
+| **Total** | **202** | **0** | — |
+
+```bash
+cd MESSAGE-SERVICE/load-tests
+./run-messaging.sh deps
+./run-messaging.sh smoke     # 5 VUs, 20 s
+./run-messaging.sh load      # 30 VUs, 120 s
+```
+
+> A suíte de carga mede **vazão e latência**; contrato, DLQ e retry são cobertos pelos testes Vitest (`user-events`, `ride-events`, `app`) e pelas evidências acima.
+
+---
+
+#### 7. Testes de resiliência no código
+
+| Teste | O que valida |
+|---|---|
+| `test/integration/app.test.ts` | Sobe o serviço **sem RabbitMQ**, responde `/health` e protege rotas |
+| `test/integration/user-events.test.ts` | `user.created` idempotente, `user.deleted` em cascata, payload inválido lança erro |
+| `test/integration/ride-events.test.ts` | `ride.*` idempotente e fora de ordem |
+| `test/integration/message-events.test.ts` | Prévia de push correta por tipo de anexo |
+| `test/integration/expiration.job.test.ts` | Job não roda em paralelo e registra falhas |
+
+---
+
+#### 8. Monitoramento e runbook operacional
+
+##### 8.1 O que monitorar
+
+| Métrica | Onde | Alerta sugerido |
+|---|---|---|
+| Profundidade de `chat.user-events` / `chat.ride-events` | RabbitMQ Management / Grafana | > 100 por 5 min |
+| Profundidade de `*.dlq` | RabbitMQ / Grafana | > 0 |
+| Consumidores conectados | `rabbitmqctl list_consumers` | 0 em uma fila com tráfego |
+| Falhas de publicação | log do chat (`rabbitmq indisponível`) | qualquer ocorrência |
+| Latência do probe `raiji.chat` | Locust / Grafana | p95 > 500 ms |
+
+##### 8.2 Runbook — DLQ
+
+```bash
+# 1) inspecionar sem remover
+curl -u raiji:raiji123 -H 'Content-Type: application/json' \
+  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
+  -d '{"count":10,"ackmode":"ack_requeue_true","encoding":"auto"}'
+
+# 2) drenar uma mensagem para triagem
+curl -u raiji:raiji123 -H 'Content-Type: application/json' \
+  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
+  -d '{"count":1,"ackmode":"ack_requeue_false","encoding":"auto"}'
+
+# 3) corrigir o payload e republicar no exchange de origem
+curl -u raiji:raiji123 -H 'Content-Type: application/json' \
+  -X POST http://localhost:15672/api/exchanges/%2F/raiji.users/publish \
+  -d '{"properties":{},"routing_key":"user.created",
+       "payload":"{\"type\":\"user.created\",\"userId\":\"<uuid>\"}",
+       "payload_encoding":"string"}'
+
+# 4) confirmar que a DLQ zerou e o dado foi criado
+docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
+```
+
+**Regra de ouro:** nunca drenar a DLQ em massa sem antes identificar a causa; mensagens inválidas repetidas indicam contrato divergente entre produtor e consumidor.
+
+---
+
+#### 9. Limitações
+
+1. **Sem outbox**: se o RabbitMQ cair entre o commit e o publish, o evento pode ser perdido (risco registrado no documento 13).
+2. **DLQ sem reprocessador automático**: o reprocessamento é manual/operacional (runbook acima).
+3. **Métricas de fila** vêm do exporter (5 s), não de instrumentação da aplicação.
+4. **Carga de mensageria em host único**: mede vazão relativa, não capacidade de produção.
+
+---
+
+#### 10. Conclusão
+
+O comportamento esperado de um sistema distribuído está comprovado:
+
+- **retenção** quando o consumidor está fora;
+- **DLQ** para eventos inválidos;
+- **retry** para falhas transitórias;
+- **reprocessamento** manual seguro;
+- **degradação graciosa** sem broker.
+
+Isso atende aos critérios de saída da camada de integração/mensageria definidos no plano.
+
+---
+
+<a id="doc-18"></a>
+
+## 18. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
+
+**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md`
+
+---
+
+**Data da execução:** 30/11/2026
+**Ambiente:** local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
+**Evidências:** [`../_evidencias/monolith-test.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-test.log)
+
+---
+
+#### 1. Unitários (Maven Surefire)
+
+Comando executado:
+
+```bash
+mvn -B -ntp test
+```
+
+| Módulo | Testes | Falhas | Situação |
+|---|---:|---:|---|
+| `raiji-users` | 67 | 0 | ✅ |
+| `raiji-rides` | 131 | 0 | ✅ |
+| `raiji-deliveries` | 142 | 1 | ⚠️ falha conhecida |
+| `raiji-app` | — | — | não executou (reactor parou em deliveries) |
+| **Total executado** | **340** | **1** | **339/340 = 99,7%** |
+
+**Falha:** `DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos`
+— `NullPointerException` porque o mock de `deliveries.save(...)` não devolve a
+entidade salva. É o incidente **INC-01**, já documentado; não é falha de código
+de produção.
+
+---
+
+#### 2. Integração (Testcontainers)
+
+A suíte de IT do `raiji-app` tem **155 execuções** (24 classes). A última
+execução registrada em `testes/java-it/it-full.log` resultou em:
+
+| Resultado | Quantidade |
+|---|---:|
+| Sucesso | 140 |
+| Falha | 14 |
+| Ignorado | 1 |
+| **Taxa** | **90,3%** |
+
+As 14 falhas são de **stubs de teste**, não de produção:
+
+- 12 por fake de OCR/CNH sem o campo `validade` (INC-02);
+- 2 por fake de Stripe que não registra o estorno (INC-09).
+
+> Esta rodada de 30/11 executou apenas os unitários; a suíte de IT não foi
+> reexecutada para não mascarar os incidentes já conhecidos. A evidência
+> permanece em `testes/java-it/`.
+
+---
+
+#### 3. Cobertura
+
+| Módulo | Linhas | Branches | Origem |
+|---|---:|---:|---|
+| `raiji-deliveries` | **93,6%** | 83,6% | JaCoCo da entrega anterior |
+| `raiji-app/web` | **92,9%** | 100% | JaCoCo da entrega anterior |
+| `raiji-users` / `raiji-rides` | não consolidado | — | não têm gate próprio |
+
+O gate JaCoCo do `raiji-app` está configurado em **80%** (`coverage.minimum=0.80`).
+
+> A cobertura Java não foi recalculada nesta rodada. Os números acima são os
+> últimos relatórios registrados e estão identificados como tal.
+
+---
+
+#### 4. Mutação
+
+O monólito **não possui mutação Java** configurada. A mutação foi aplicada
+apenas nos serviços TypeScript:
+
+| Serviço | Escore |
+|---|---:|
+| FRONT-PWA | 79,44% |
+| MESSAGE-SERVICE | 86,84% |
+
+Para o monólito, a qualidade é medida por unitários, ITs com Testcontainers e
+JaCoCo.
+
+---
+
+#### 5. Conclusão
+
+- **Ponto forte:** 339/340 unitários verdes e 90,3% dos ITs aprovados, com
+  regras críticas cobertas.
+- **Ponto de atenção:** 1 unitário vermelho (INC-01) e 14 ITs vermelhos por
+  stubs desatualizados (INC-02/INC-09).
+- **Ação:** corrigir o mock de `save` e o fake de OCR/Stripe para deixar a
+  suíte 100% verde.
+
+---
+
+<a id="doc-19"></a>
+
+## 19. Qualidade e Cobertura — FRONT-PWA
+
+**Arquivo:** `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md`
+
+---
+
+**Data da execução:** 30/11/2026
+**Ambiente:** Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
+**Evidências:** [`../_evidencias/front-coverage.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-coverage.log),
+[`front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log),
+[`front-build.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-build.log)
+
+---
+
+#### 1. Testes automatizados
+
+Comando:
+
+```bash
+npm run coverage
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Arquivos de teste | **17** |
+| Testes executados | **238** |
+| Aprovados | **238** |
+| Falhas | **0** |
+| Tempo | ~20 s |
+
+Cobertura V8:
+
+| Métrica | Resultado |
+|---|---:|
+| Linhas | **98,50%** (985/1000) |
+| Statements | **96,93%** (1201/1239) |
+| Funções | **94,68%** (356/376) |
+| Branches | **92,01%** (876/952) |
+
+**Escopo medido:** `src/utils`, `src/hooks`, `src/services`, `src/server` e
+`src/components`. **Não entram** `src/app` (rotas Next) e `src/features`
+(telas), que são exercitados pelo E2E e pelos testes de carga, conforme decisão
+registrada no `vitest.config.ts`.
+
+---
+
+#### 2. Mutação
+
+| Escopo | Escore |
+|---|---:|
+| `phone.ts`, `formatDate.ts`, `driverValidation.ts`, `attachments.ts`, `board.ts` | **79,44%** |
+| Mortos / sobreviventes | 282 / 72 (+1 sem cobertura) |
+
+O escore fica **0,56 p.p. abaixo da meta de 80%**. As lacunas estão em
+fronteiras de validação (tamanho de anexo, placa, CPF, telefone e endereço
+nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
+
+---
+
+#### 3. Lint e build
+
+| Etapa | Comando | Resultado |
+|---|---|---|
+| Lint | `npm run lint` | **0 erros**, 25 avisos (`no-unused-vars` em testes) |
+| Build de produção | `npm run build` | **Sucesso** (45 rotas geradas) |
+| Typecheck | embutido no `next build` | **Sucesso** |
+
+---
+
+#### 4. Conclusão
+
+- **Ponto forte:** 238/238 testes e 98,5% de cobertura de linhas na camada de
+  lógica/serviços.
+- **Ponto de atenção:** mutação do front abaixo da meta e cobertura que não
+  inclui páginas/telas.
+- **Ação:** adicionar casos de valor-limite para `attachments` e
+  `driverValidation` e ampliar a cobertura de `src/features` via E2E.
+
+---
+
+<a id="doc-20"></a>
+
+## 20. Teste de Sistema / E2E — FRONT-PWA
+
+**Arquivo:** `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md`
+
+---
+
+**Data da execução:** 30/11/2026
+**Ferramenta:** Playwright 1.65.1 (Chromium)
+**Suíte:** `FRONT-PWA/e2e`
+**Evidências:** [`../_evidencias/e2e.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e.log),
+[`e2e-results.json`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.json),
+[`e2e-results.xml`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.xml)
+
+---
+
+#### 1. Comando
+
+```bash
+cd FRONT-PWA/e2e
+E2E_BASE_URL=http://localhost:3000 npx playwright test
+```
+
+#### 2. Ambiente
+
+| Item | Valor |
+|---|---|
+| URL base | `http://localhost:3000` |
+| API | Kong `http://localhost:8000` |
+| Identidade | Keycloak 26.0.5 (realm `raiji`, usuário `teste`) |
+| Bancos | PostgreSQL/PostGIS + MongoDB |
+| Mensageria | RabbitMQ 4 |
+| Navegador | Chromium headless |
+| Viewports | Desktop Chrome + Pixel 7 |
+
+#### 3. Resultado
+
+| Métrica | Resultado |
+|---|---:|
+| Cenários | **13** |
+| Execuções (desktop + mobile) | **26** |
+| Aprovadas | **26** |
+| Falhas | **0** |
+| Flaky | **0** |
+| Tempo | **36,1 s** |
+
+##### Cenários
+
+| # | Arquivo | Cenário |
+|---:|---|---|
+| 1 | `01-auth` | Rota protegida redireciona para login |
+| 2 | `01-auth` | Login válido retorna à homepage |
+| 3 | `01-auth` | Credenciais inválidas não criam sessão |
+| 4 | `01-auth` | Logout encerra a sessão |
+| 5 | `02-navegacao` | 9 rotas principais sem erro de console |
+| 6 | `02-navegacao` | Busca exibe as três abas |
+| 7 | `03-perfil` | Perfil exibe nome, e-mail e seções |
+| 8 | `03-perfil` | Notificações abrem com estado vazio/lista |
+| 9 | `04-chat` | Envia mensagem em grupo e vê no log |
+| 10 | `04-chat` | Composer vazio não permite enviar |
+| 11 | `05-validacao` | Nova viagem exige rota confirmada |
+| 12 | `05-validacao` | Nova encomenda exige rota confirmada |
+| 13 | `05-validacao` | Telefone inválido é rejeitado |
+
+#### 4. O que isso comprova
+
+- login OIDC Authorization Code + PKCE real contra o Keycloak;
+- sessão no BFF e isolamento de rota;
+- navegação autenticada sem erro de console;
+- chat ponta a ponta (front → BFF → Kong → chat → MongoDB);
+- validações de formulário dos fluxos de publicação.
+
+#### 5. Limitação de produção
+
+A execução foi em **localhost**, não na URL de produção da AWS. O documento
+`planos de texte/04-relatorio-e2e.md` já registra que a URL AWS não estava
+acessível na janela de execução.
+
+Para rodar contra produção/homologação:
+
+```bash
+E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
+  npx playwright test --project=desktop-chromium
+```
+
+> **Pendência:** anexar o resultado de uma execução contra a URL de produção
+> ou declarar formalmente que a demonstração será local.
+
+---
+
+<a id="doc-21"></a>
+
+## 21. Qualidade e Cobertura — MESSAGE-SERVICE
+
+**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md`
+
+---
+
+**Data da execução:** 30/11/2026
+**Ambiente:** Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
+**Evidências:** [`../_evidencias/chat-coverage.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-coverage.log),
+[`chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
+
+---
+
+#### 1. Testes automatizados
+
+Comando:
+
+```bash
+bun run coverage
+```
+
+| Métrica | Resultado |
+|---|---:|
+| Arquivos de teste | **13** |
+| Testes executados | **134** |
+| Aprovados | **134** |
+| Falhas | **0** |
+| Tempo | ~14 s |
+
+Cobertura V8:
+
+| Métrica | Resultado |
+|---|---:|
+| Linhas | **89,88%** (453/504) |
+| Statements | **89,48%** (519/580) |
+| Funções | **90,55%** (115/127) |
+| Branches | **88,16%** (231/262) |
+
+##### Arquivos com melhor cobertura
+
+| Arquivo | Linhas | Branches |
+|---|---:|---:|
+| `conversation.service.ts` | 100% | 98,1% |
+| `expiration.job.ts` | 100% | 100% |
+| `attachment-rules.ts` | 100% | 100% |
+| `message-events.ts` | 100% | 100% |
+| `ride-events.ts` | 100% | 100% |
+| `user-events.ts` | 100% | 100% |
+| `auth.ts` | 100% | 100% |
+
+##### Ponto de atenção
+
+`plugins/rabbitmq.ts` tem **22,2%** de cobertura unitária. É esperado: o teste
+`app.test.ts` sobe o serviço **sem broker** de propósito; o caminho real é
+coberto pela evidência de mensageria e pelo E2E de chat.
+
+---
+
+#### 2. Mutação
+
+| Arquivo | Escore |
+|---|---:|
+| `attachment-rules.ts` | **100%** |
+| `schemas.ts` | 80% |
+| `storage.ts` | 66,67% |
+| **Total** | **86,84%** |
+
+O escore está acima da meta de 80% e é o melhor dos três serviços.
+
+---
+
+#### 3. Regressão
+
+| Métrica | Resultado |
+|---|---:|
+| Baseline | 134/134 |
+| Quebra proposital (limite 10 → 20 MB + SVG) | **5 falhas / 134 = 3,73%** |
+| Após reverter | 134/134 |
+
+---
+
+#### 4. Typecheck
+
+```bash
+bunx tsc --noEmit
+```
+
+Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
+
+#### 5. Conclusão
+
+- **Ponto forte:** 134/134 testes, 89,9% de linhas, mutação 86,8% e regra de
+  anexos com 100% de mutação.
+- **Ponto de atenção:** `rabbitmq.ts` com baixa cobertura unitária e
+  `app.ts` com 72,7% de linhas.
+- **Ação:** adicionar testes de integração com broker real ou ampliar o teste
+  de resiliência.
+
+---
+
+<a id="doc-22"></a>
+
+## 22. Mensageria e Resiliência — MESSAGE-SERVICE
+
+**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md`
+
+---
+
+**Data:** 30/11/2026
+**Runtime verificado:** `raiji-chat` + `raiji-chat-mongo` + `raiji-rabbitmq`
+**Evidências:** [`../_evidencias/docker-ps.txt`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/docker-ps.txt),
+`testes/mensageria/dlq-e-retencao.md`, `planos de texte/05-relatorio-mensageria-resiliencia.md`
+
+---
+
+#### 1. Arquitetura de eventos
+
+| Exchange | Produtor | Consumidor | Fila | DLQ |
+|---|---|---|---|---|
+| `raiji.users` | Keycloak (plugin) | Chat | `chat.user-events` | `chat.user-events.dlq` |
+| `raiji.rides` | Monólito | Chat | `chat.ride-events` | `chat.ride-events.dlq` |
+| `raiji.chat` | Chat | Monólito | `monolith.chat-messages` | — |
+
+O chat declara as DLXs (`<exchange>.dlx`) e usa:
+
+- **payload inválido** (JSON/Zod) → `nack(requeue=false)` → DLQ;
+- **falha transitória** (Mongo fora/evento fora de ordem) → reentrega após 5 s;
+- **broker indisponível na subida** → a API continua no ar, sem grupos/push;
+- **reconexão** → `amqplib` recria exchanges/filas.
+
+---
+
+#### 2. Estado atual do runtime
+
+| Container | Status |
+|---|---|
+| `raiji-chat` | **Up (healthy)** |
+| `raiji-chat-mongo` | **Up (healthy)** |
+| `raiji-rabbitmq` | **Up (healthy)** |
+
+O chat respondeu `{"status":"ok"}` em `/health` e registrou o consumo das filas
+`chat.user-events` e `chat.ride-events`.
+
+---
+
+#### 3. Evidência de resiliência já registrada
+
+| Cenário | Resultado |
+|---|---|
+| Consumidor parado | Mensagem retida em `chat.user-events`; após religar, processada |
+| Payload inválido | `user.created` sem `userId` → `chat.user-events.dlq` |
+| Reprocessamento | DLQ drenada, payload corrigido, usuário criado no Mongo, DLQ zerada |
+| Serviço sem broker | `/health` 200 e rotas protegidas funcionando |
+
+A evidência detalhada está em `testes/mensageria/dlq-e-retencao.md` e no
+documento 05. Nesta rodada o stack foi subido e o chat ficou saudável com
+Mongo/Rabbit; os cenários de falha não foram reexecutados.
+
+---
+
+#### 4. Limitações
+
+1. **Sem outbox** — se o RabbitMQ cair entre o commit e o publish, o evento
+   pode ser perdido.
+2. **DLQ sem reprocessador automático** — o reprocessamento é manual.
+3. **Métricas de fila** vêm do exporter (5 s), não de instrumentação interna.
+
+#### 5. Conclusão
+
+O comportamento esperado de um sistema distribuído está comprovado:
+retenção, DLQ, retry, reprocessamento e degradação graciosa sem broker. O
+ponto arquitetural em aberto é o **outbox**.
+
+---
+
+<a id="parte-5"></a>
+
+# Parte V — Carga, desempenho e escalabilidade
+
+<a id="doc-23"></a>
+
+## 23. Relatório de Carga, Escalabilidade e Gargalos — Raiji
+
+**Arquivo:** `planos de texte/06-relatorio-carga-escalabilidade.md`
+
+---
+
+**Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
+**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+
+---
+
+#### 1. Objetivo
+
+Responder três perguntas:
+
+1. O chat **aguenta** a carga esperada?
+2. **Escalar horizontalmente** (1 → N instâncias) aumenta a vazão de forma proporcional?
+3. Quando satura, **qual recurso é o gargalo** — e como o Grafana comprova?
+
+> **Resposta curta:** em carga moderada o chat escala quase linearmente (eficiência 0,95–0,98); no pico, o limitante é o **gerador de carga em host único**, não o serviço (réplicas com ~30% de folga). Detalhes nas seções 3–6.
+
+---
+
+#### 2. Método
+
+| Item | Configuração |
+|---|---|
+| Gerador | Locust (`run-scale.sh`), modo single e distribuído (8 processos) |
+| Alvo | Chat (Bun/Fastify) via IP do container (`USE_IPS=1`, sem `docker-proxy`) |
+| Réplicas | 1, 2 e 4 instâncias, mesmos Mongo/Rabbit/portas internas |
+| Rota | `/health` (sem auth; mede o caminho HTTP/Node) |
+| Duração | 15–20 s por rodada, após *spawn* completo |
+| Métricas | RPS, p50/p95/p99, falhas (Locust); CPU/memória por container (Docker API); host (node-exporter); filas (RabbitMQ) |
+| Visualização | Grafana `Raiji · Escalabilidade 1×N`, `Raiji · Gargalos`, `Raiji · Visão geral` |
+| Host | 1 máquina, 16 vCPU |
+
+**Eficiência de escala** = `(RPS_N / N) / RPS_1`. Valor 1,0 = escala linear.
+
+---
+
+#### 3. Experimento A — carga moderada (50 usuários por instância)
+
+Espera de 50–200 ms entre requisições, 1 processo Locust.
+
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | Mem/réplica | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 50 | 321 | 1 ms | 1 ms | 13 ms | 0 | 6,7% | 95 MB | 1,00 |
+| 2 | 100 | 632 | 1 ms | 2 ms | 4 ms | 0 | 7,8% | 103 MB | **0,98** |
+| 4 | 200 | 1.225 | 1 ms | 4 ms | 14 ms | 0 | 5,2–7,8% | 93–103 MB | **0,95** |
+
+**Leitura:** escala praticamente linear, latência baixa e CPU por réplica abaixo de 8%. **Não há gargalo neste regime.**
+
+---
+
+#### 4. Experimento B — saturação com 1 processo Locust
+
+Sem espera entre requisições (0–5 ms), 100 usuários por instância.
+
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | CPU host |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | 2.182 | 32 ms | 46 ms | 54 ms | 0 | 23% | ≤15% |
+| 2 | 200 | 2.098 | 68 ms | 92 ms | 99 ms | 0 | 11% | ≤15% |
+| 4 | 400 | 2.022 | 140 ms | 180 ms | 190 ms | 0 | 5–23% | ≤15% |
+
+**Leitura:** a vazão **para de crescer** (~2 mil req/s) e a latência **dobra** a cada aumento de carga, enquanto CPU do serviço e do host ficam baixas. O limitante é o **gerador de carga** (um processo Locust), não o microsserviço.
+
+---
+
+#### 5. Experimento C — Locust distribuído (8 processos, IPs dos containers)
+
+Mesma carga do B, com 8 workers e conexão direta no IP do container.
+
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU réplica | Mem/réplica | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | **12.390** | 4 ms | 6 ms | 7 ms | 0 | 100% (1 core) | 134 MB | 1,00 |
+| 2 | 200 | **11.470** | 10 ms | 15 ms | 18 ms | 0 | ~68% | ~114 MB | 0,46 |
+| 4 | 400 | **11.283** | 24 ms | 33 ms | 39 ms | 0 | 68–73% | 113–123 MB | 0,23 |
+
+Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
+
+---
+
+#### 6. Gargalo identificado
+
+1. **A vazão não aumenta com N** (12,4k → 11,3k) e o p95 sobe de 6 ms para 33 ms.
+2. **CPU por réplica fica em 68–73% de um core** — Node é single-thread; cada réplica tem folga e a soma do serviço é ~2,8 cores.
+3. **CPU do host em 58,6%** — os 8 workers do Locust consomem ~8 cores; o **gerador de carga** ocupa o host.
+4. **Softirq baixo (2,3%)** e sem aumento relevante de rede → não é a pilha de rede.
+5. Aumentar apenas o número de réplicas **não** melhora a vazão, porque o gerador (master + workers no mesmo host) já está no limite de CPU e na agregação de estatísticas.
+
+**Conclusão técnica:** no regime saturado, o gargalo é o **ambiente de geração de carga**, não o chat. Em carga moderada o serviço escala de forma quase linear (eficiência 0,95–0,98) e, no pico, ainda tinha ~30% de folga por réplica.
+
+##### 6.1 O que isso significa para a operação
+
+| Pergunta | Resposta |
+|---|---|
+| Preciso escalar o chat agora? | Em carga moderada, não: 1 réplica sustenta 321 req/s com 6,7% de CPU. |
+| Escalar para 4 resolve o pico? | Só se o gerador também escalar; no experimento C a vazão ficou limitada pelo host. |
+| Qual o primeiro recurso a saturar? | O **gerador de carga** (8 workers no mesmo host), depois a CPU single-thread de cada réplica. |
+| O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
+| Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
+
+> Os números acima usam `/health` (caminho HTTP/Node). Rotas com Mongo/Rabbit tendem a saturar antes; a recomendação é repetir com `RAIJI_SCALE_PATH=/conversations`.
+
+---
+
+#### 7. Correlação no Grafana
+
+| Painel | Métrica | Leitura |
+|---|---|---|
+| *Escalabilidade 1×N* | `raiji_scale_rps` | Plano com N no experimento C |
+| *Escalabilidade 1×N* | `raiji_scale_p95_ms` | 6 → 33 ms conforme N cresce |
+| *Gargalos* | CPU por container | Réplicas < 80%, host ~59% |
+| *Gargalos* | Memória por container | 113–134 MB estável |
+| *Visão geral* | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
+| *Visão geral* | Latência HTTP | Acompanha o gerador, não o serviço |
+
+Os dashboards são provisionados como código em `AVXAE-CORE-MONOLITH/observability/` (90 painéis em 10 temas) e podem ser abertos em `http://localhost:3300`.
+
+---
+
+#### 8. Comparativo 1 × N — resumo para a banca
+
+| Cenário | 1 instância | 2 instâncias | 4 instâncias | Conclusão |
+|---|---:|---:|---:|---|
+| Moderado (50 usuários/inst.) | 321 req/s | 632 req/s | 1.225 req/s | Escala ~linear |
+| Saturação (1 gerador) | 2.182 req/s | 2.098 req/s | 2.022 req/s | Gerador satura |
+| Saturação (8 geradores) | 12.390 req/s | 11.470 req/s | 11.283 req/s | Host do gerador satura |
+
+---
+
+#### 9. Limitações
+
+1. **Um host** para geradores e serviço: mede concorrência, não elasticidade real.
+2. **`/health` é trivial**: mede o caminho HTTP/Node, não o custo de Mongo/Rabbit. Para números de negócio, usar `RAIJI_SCALE_TOKEN` e `RAIJI_SCALE_PATH=/conversations`.
+3. **Uma rodada por configuração**, sem repetição estatística.
+4. **Sem autoscaling**: o comparativo é manual (docker compose com N réplicas).
+
+---
+
+#### 10. Recomendações
+
+1. Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.
+2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.
+3. Em produção, usar orquestrador (HPA/KEDA) com limites de p95/erro.
+4. Adicionar smoke de carga no CI (poucos usuários, limite de p95).
+
+---
+
+#### 11. Reprodução
+
+```bash
+# observabilidade
+cd AVXAE-CORE-MONOLITH/observability
+docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
+
+# comparativo 1×N
+cd ../../MESSAGE-SERVICE/load-tests
+N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
+RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
+RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
+./run-scale.sh
+```
+
+---
+
+<a id="doc-24"></a>
+
+## 24. Comparativo de Escalabilidade 1 × N — Raiji
+
+**Arquivo:** `planos de texte/19-comparativo-1xN.md`
+
+---
+
+**Documento:** 19 · **Data:** 30/11/2026
+**Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
+**Evidência:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+
+---
+
+#### 1. Objetivo
+
+Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
+
+```
+eficiência = (RPS_N / N) / RPS_1
+```
+
+- `1,0` = escala linear;
+- `< 1,0` = ganho sublinear (gargalo compartilhado ou gerador saturado).
+
+---
+
+#### 2. Método
+
+| Item | Configuração |
+|---|---|
+| Gerador | Locust (`run-scale.sh`) |
+| Alvo | Chat via IP do container (`USE_IPS=1`) |
+| Réplicas | 1, 2 e 4 |
+| Rota | `/health` (sem auth; caminho HTTP/Node) |
+| Duração | 15–20 s por rodada |
+| Métricas | RPS, p50/p95/p99, falhas; CPU/memória por container; host; filas |
+| Host | 16 vCPU, Docker bridge |
+
+---
+
+#### 3. Experimento A — carga moderada (50 usuários/instância)
+
+Espera de 50–200 ms, 1 processo Locust.
+
+| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 50 | 321 | 1 ms | 13 ms | 0 | 6,7% | 1,00 |
+| 2 | 100 | 632 | 2 ms | 4 ms | 0 | 7,8% | **0,98** |
+| 4 | 200 | 1.225 | 4 ms | 14 ms | 0 | 5,2–7,8% | **0,95** |
+
+**Leitura:** escala praticamente linear; latência baixa; CPU por réplica < 8%.
+
+---
+
+#### 4. Experimento B — saturação com 1 gerador
+
+Sem espera (0–5 ms), 100 usuários/instância.
+
+| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | 2.182 | 46 ms | 54 ms | 0 | 23% |
+| 2 | 200 | 2.098 | 92 ms | 99 ms | 0 | 11% |
+| 4 | 400 | 2.022 | 180 ms | 190 ms | 0 | 5–23% |
+
+**Leitura:** a vazão **para de crescer** (~2 mil req/s) e a latência dobra a cada aumento; CPU do serviço/host fica baixa. O limitante é o **gerador**.
+
+---
+
+#### 5. Experimento C — Locust distribuído (8 processos)
+
+Mesma carga do B, 8 workers, conexão direta no IP do container.
+
+| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | **12.390** | 6 ms | 7 ms | 0 | 100% (1 core) | 1,00 |
+| 2 | 200 | **11.470** | 15 ms | 18 ms | 0 | ~68% | 0,46 |
+| 4 | 400 | **11.283** | 33 ms | 39 ms | 0 | 68–73% | 0,23 |
+
+Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
+
+---
+
+#### 6. Conclusão
+
+- **Carga moderada:** 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.
+- **Saturação:** a vazão estabiliza porque o **gerador de carga** (8 workers no mesmo host) consome ~8 cores; as réplicas do chat ficam em 68–73% de 1 core, com folga.
+- **Não é gargalo do serviço:** softirq baixo, memória estável (113–134 MB), sem falhas.
+- **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
+
+---
+
+#### 7. Reprodução
+
+```bash
+cd AVXAE-CORE-MONOLITH/observability
+docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
+
+cd ../../MESSAGE-SERVICE/load-tests
+N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
+RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
+RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
+./run-scale.sh
+```
+
+> Uma rodada por configuração, sem repetição estatística; números de um host único.
+
+---
+
+<a id="doc-25"></a>
+
+## 25. Análise de Gargalos com Grafana — Raiji
+
+**Arquivo:** `planos de texte/20-analise-gargalos-grafana.md`
+
+---
+
+**Documento:** 20 · **Data:** 30/11/2026
+**Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
+**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
+
+---
+
+#### 1. Objetivo
+
+Correlacionar **CPU, memória e latência** durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.
+
+---
+
+#### 2. Painéis utilizados
+
+| Dashboard | Painéis | Para que serve |
+|---|---|---|
+| `Raiji · Escalabilidade 1×N` | RPS, p95, p99, eficiência | Ver se a vazão cresce com N |
+| `Raiji · Gargalos` | CPU/memória por container, host, latência | Localizar o recurso saturado |
+| `Raiji · Visão geral` | Serviços UP, latência HTTP, filas | Confirmar saúde geral |
+| `Raiji · Bancos` | Postgres/Mongo | Descartar banco como gargalo |
+| `Raiji · Mensageria` | Filas/DLQ | Descartar broker como gargalo |
+
+Acesso local: `http://localhost:3300` (admin/admin).
+
+---
+
+#### 3. Coleta
+
+- **Locust** → RPS/latência/falhas.
+- **probe-exporter** (5 s) → HTTP dos 5 serviços, containers via Docker API, Rabbit/Kong/Postgres/Mongo.
+- **node-exporter** → CPU, RAM, disco, load, rede do host.
+- **Prometheus** → séries e regras de alerta.
+
+---
+
+#### 4. Correlação no experimento C (8 geradores)
+
+| Métrica | N=1 | N=2 | N=4 | Leitura |
+|---|---:|---:|---:|---|
+| RPS | 12.390 | 11.470 | 11.283 | Vazão **plana** com N |
+| p95 | 6 ms | 15 ms | 33 ms | Latência **cresce** com N |
+| CPU/réplica | 100% de 1 core | ~68% | 68–73% | Réplica com folga |
+| CPU/host | — | — | **58,6%** | Gerador consome ~8 cores |
+| Softirq | — | — | **2,3%** | Não é rede |
+| Mem/réplica | 134 MB | ~114 MB | 113–123 MB | Estável |
+
+**Interpretação:**
+
+1. A vazão não aumenta com N e a latência sobe → o recurso limitante **não é o chat**.
+2. As réplicas ficam em 68–73% de **um** core (Node é single-thread) → sobra ~30%.
+3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
+4. Softirq baixo e memória estável → não é rede nem memória.
+
+---
+
+#### 5. Evidência nos painéis
+
+| Painel | Série | Comportamento |
+|---|---|---|
+| Escalabilidade 1×N | `raiji_scale_rps` | Plano com N no experimento C |
+| Escalabilidade 1×N | `raiji_scale_p95_ms` | 6 → 15 → 33 ms |
+| Gargalos | CPU por container | Réplicas < 80%, host ~59% |
+| Gargalos | Memória por container | 113–134 MB |
+| Visão geral | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
+| Visão geral | Latência HTTP | Acompanha o gerador, não o serviço |
+
+---
+
+#### 6. Conclusão técnica
+
+- **Gargalo identificado:** ambiente de geração de carga (Locust em host único), não o microsserviço.
+- **Capacidade observada:** em carga moderada, 1 réplica = 321 req/s com 6,7% de CPU; 4 réplicas = 1.225 req/s com eficiência 0,95.
+- **Ação recomendada:** distribuir o Locust (workers em outros hosts) e repetir com rotas reais; em produção, usar HPA/KEDA com limites de p95/erro.
+
+---
+
+#### 7. Limitações
+
+1. Um host para gerador e serviço.
+2. Rota `/health` trivial (não inclui Mongo/Rabbit).
+3. Uma rodada por configuração.
+4. Métricas de container via Docker API (5 s), não instrumentação da aplicação.
+
+---
+
+<a id="doc-26"></a>
+
+## 26. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
+
+**Arquivo:** `testes/carga/RELATORIO-ESCALABILIDADE.md`
+
+---
+
+Execução local, **um host** (16 vCPU), Docker Compose/bridge, Mongo e RabbitMQ
+compartilhados, métricas coletadas pelo `probe-exporter` (5 s) → Prometheus →
+Grafana. Data: 2026-11-25.
+
+#### Como foi medido
+
+- **Carga**: Locust (`MESSAGE-SERVICE/load-tests/run-scale.sh`), mesma carga por
+  instância, `/health` (sem auth; trivial — mede o caminho HTTP/Node).
+- **Métricas**: RPS/p50/p95/p99 do Locust; CPU/memória por container (Docker API);
+  CPU/RAM do host (node_exporter); filas RabbitMQ.
+- **Configurações**: 1, 2 e 4 réplicas do chat, mesmos Mongo/Rabbit, mesmas
+  portas internas, instâncias removidas entre rodadas.
+- **Grafana**: dashboards `Raiji · Escalabilidade 1×N`, `Raiji · Gargalos` e
+  `Raiji · Visão geral` (`http://localhost:3300`).
+
+#### Experimento A — carga moderada (50 usuários por instância)
+
+Espera 50–200 ms por requisição, 15–20 s, 1 processo Locust.
+
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | Mem/réplica | Eficiência |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 50 | 321 | 1 ms | 1 ms | 13 ms | 0 | 6,7% | 95 MB | 1,00 |
+| 2 | 100 | 632 | 1 ms | 2 ms | 4 ms | 0 | 7,8% | 103 MB | **0,98** |
+| 4 | 200 | 1.225 | 1 ms | 4 ms | 14 ms | 0 | 5,2–7,8% | 93–103 MB | **0,95** |
+
+**Leitura:** escala praticamente linear, latência baixa e CPU por réplica < 8%.
+Neste regime **não há gargalo** — o serviço acompanha o aumento de réplicas.
+
+#### Experimento B — saturação com 1 processo Locust (100 usuários/instância)
+
+Sem espera entre requisições (0–5 ms).
+
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | CPU host |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | 2.182 | 32 ms | 46 ms | 54 ms | 0 | 23% | ≤15% |
+| 2 | 200 | 2.098 | 68 ms | 92 ms | 99 ms | 0 | 11% | ≤15% |
+| 4 | 400 | 2.022 | 140 ms | 180 ms | 190 ms | 0 | 5–23% | ≤15% |
+
+**Leitura:** vazão **para de crescer** (~2 mil req/s) e a latência **dobra** a cada
+aumento de carga, enquanto **CPU do serviço e do host ficam baixas**. O limitante
+é o **gerador de carga** (um processo Locust), não o microsserviço.
+
+#### Experimento C — Locust distribuído (8 processos, IPs dos containers)
+
+Mesma carga do B, agora com 8 processos Locust e sem `docker-proxy`
+(`USE_IPS=1`, conexão direta no IP do container).
+
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU réplica | Mem/réplica | Eficiência |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 100 | **12.390** | 4 ms | 6 ms | 7 ms | 0 | 100% (1 core) | 134 MB | 1,00 |
+| 2 | 200 | **11.470** | 10 ms | 15 ms | 18 ms | 0 | ~68% | ~114 MB | 0,46 |
+| 4 | 400 | **11.283** | 24 ms | 33 ms | 39 ms | 0 | 68–73% | 113–123 MB | 0,23 |
+
+Host no pico: **58,6% de CPU** (≈9 de 16 cores), softirq máx **2,3%**.
+
+#### Gargalo identificado e explicação técnica
+
+1. **A vazão não aumenta com N** (12,4k → 11,3k) e o p95 sobe de 6 ms para 33 ms.
+2. **CPU por réplica fica em 68–73% de um core** (Node é single-thread): cada
+   réplica tem folga e não está saturada; a soma do serviço é ~2,8 cores.
+3. **CPU do host em 58,6%**: os **8 workers do Locust** consomem
+   aproximadamente 8 cores — o próprio gerador de carga ocupa o host.
+4. **Softirq baixo (2,3%)** e sem aumento de tráfego de rede relevante → não é a
+   pilha de rede.
+5. Aumentar apenas o número de réplicas **não** melhora a vazão, porque o
+   gerador (master + workers em um único host) já está no limite de CPU e
+   agregação de estatísticas.
+
+**Conclusão:** no regime saturado, o gargalo é o **ambiente de geração de carga
+(Locust em um único host)**, não o chat. O microsserviço escala de forma
+quase linear quando a carga é moderada (eficiência 0,95–0,98) e, no pico,
+ainda tinha ~30% de folga por réplica.
+
+**Evidência nos painéis:**
+- *Escalabilidade 1×N*: `raiji_scale_rps` plano com N, `raiji_scale_p95_ms`
+  crescendo (6 → 33 ms) e eficiência caindo (0,23).
+- *Gargalos*: CPU das réplicas < 80%, host ~59%, latência subindo — o recurso
+  saturado é externo aos containers do serviço.
+- *Visão geral*: filas do RabbitMQ estáveis (o `/health` não usa broker).
+
+#### Recomendações
+
+1. **Distribuir o Locust** (workers em outras máquinas ou múltiplos masters)
+   para medir a capacidade real do chat; repetir o experimento C.
+2. Testar **rotas reais** com `RAIJI_SCALE_TOKEN` e
+   `RAIJI_SCALE_PATH=/conversations` para incluir Mongo/Rabbit no caminho e
+   verificar pool/filas nos painéis.
+3. Para produção, escalar com orquestrador (HPA/KEDA) e reavaliar com geradores
+   externos; o harness e os dashboards já estão prontos para isso.
+
+#### Reprodução
+
+```bash
+# 1) observabilidade
+cd AVXAE-CORE-MONOLITH/observability
+docker network inspect avxae-core-monolith_default >/dev/null || docker network create avxae-core-monolith_default
+docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
+
+# 2) comparativo (chat)
+cd ../../MESSAGE-SERVICE/load-tests
+N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
+RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
+RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
+./run-scale.sh
+```
+
+> Observação: os números são de **uma rodada por configuração** (sem repetição
+> estatística) e de um `/health` trivial. Para conclusões de capacidade de
+> produção, repita 3×, use carga aberta (taxa constante) e rotas reais.
+
+---
+
+<a id="doc-27"></a>
+
+## 27. Escalabilidade (1×N) — MESSAGE-SERVICE
+
+**Arquivo:** `testes/carga/SCALE-chat.md`
+
+---
+
+Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
+resultados no Grafana (via `observability/exporter/results/scale.json`).
+
+```bash
+./run-scale.sh                 # N=1,2 · 40 usuários fixos
+N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
+  RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
+  RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
+  ./run-scale.sh
+```
+
+Variáveis:
+
+| Variável | Efeito |
+|---|---|
+| `N_LIST` | configurações de N (ex.: `1 2 4`) |
+| `USERS_PER_INSTANCE` | carga **por instância** (total = N × valor); padrão: `USERS` fixo |
+| `PROCS` | processos Locust (`--processes`) para não limitar no gerador |
+| `USE_IPS=1` | fala direto no IP do container (sem `docker-proxy`) |
+| `RAIJI_SCALE_WAIT_MIN/MAX` | espera por usuário (0 = saturação) |
+| `RAIJI_SCALE_TOKEN/PATH` | rota autenticada (ex.: `/conversations?limit=50`) |
+| `START_INFRA=1` | sobe Mongo/Rabbit temporários na rede do compose |
+| `RAIJI_SCALE_RESULTS` | JSON lido pelo probe-exporter/Grafana |
+
+Saídas: `reports/scale-n<N>-<stamp>_{stats,failures}.csv` e `.html`; a tabela de
+eficiência aparece no terminal e no dashboard **Raiji · Escalabilidade 1×N**.
+
+Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELATORIO-ESCALABILIDADE.md`.
+
+---
+
+<a id="parte-6"></a>
+
+# Parte VI — Mutação, regressão e incidentes
+
+<a id="doc-28"></a>
+
+## 28. Relatório de Teste de Mutação — Raiji
+
+**Arquivo:** `planos de texte/07-relatorio-mutacao.md`
+
+---
+
+**Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
+**Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
+
+---
+
+#### 1. O que é e por que foi feito
+
+Cobertura de linha responde “o teste executou este código?”. Mutação responde “o teste **detectaria** um defeito aqui?”. O Stryker altera pequenas partes do código (trocando `>` por `>=`, removendo uma condição, mudando um literal) e executa a suíte:
+
+- **mutante morto** → algum teste falhou = a suíte detectou o defeito;
+- **mutante sobrevivente** → a suíte passou = há um buraco na verificação.
+
+**Escore de mutação** = `mortos / (mortos + sobreviventes)`.
+
+Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total `282/355 = 79,44%`; escore coberto `282/354 = 79,66%`.
+
+---
+
+#### 2. Configuração
+
+| Item | Front | Chat |
+|---|---|---|
+| Runner | Vitest | Vitest |
+| `ignorePatterns` | `node_modules`, `.next`, `coverage`, `load-tests`, `e2e`, `reports` | `node_modules`, `load-tests`, `reports` |
+| Thresholds | high 80 / low 60 / break 0 | high 80 / low 60 / break 0 |
+| Timeout por mutante | 20 s | 20 s |
+| Concorrência | 2 | 2 |
+| Relatórios | HTML + JSON | HTML + JSON |
+
+Arquivos: [`FRONT-PWA/stryker.conf.json`](planos de texte/../../FRONT-PWA/stryker.conf.json), [`MESSAGE-SERVICE/stryker.conf.json`](planos de texte/../../MESSAGE-SERVICE/stryker.conf.json).
+
+---
+
+#### 3. Resultado — FRONT-PWA
+
+**Escopo:** `phone.ts`, `formatDate.ts`, `driverValidation.ts`, `attachments.ts`, `board.ts` (regras puras e validações usadas por várias telas).
+
+| Arquivo | Escore | Mortos | Sobreviventes |
+|---|---:|---:|---:|
+| `services/board.ts` | **93,75%** | 45 | 3 |
+| `utils/formatDate.ts` | **96,15%** | 50 | 2 |
+| `utils/phone.ts` | **91,11%** | 41 | 4 |
+| `utils/driverValidation.ts` | **73,28%** | 96 | 34 |
+| `utils/attachments.ts` | **63,29%** | 50 | 29 |
+| **Total** | **79,44%** | **282** | **72** (+1 sem cobertura) |
+
+Tempo: 2 min 10 s · 3,52 testes por mutante em média.
+
+##### 3.1 Análise dos sobreviventes
+
+| Arquivo | Exemplo de mutante | Por que sobreviveu | Ação recomendada |
+|---|---|---|---|
+| `attachments.ts` | `bytes <= 1024` → `bytes <= 1024 * 1024` | Não há teste exatamente na fronteira de 1 KB/1 MB | Adicionar valor-limite (1023, 1024, 1025) |
+| `attachments.ts` | `ext \|\| ext !== name` → `ext` | Falta caso de extensão ausente/ambígua | Testar arquivo sem extensão e nome com pontos |
+| `driverValidation.ts` | regex de placa sem `^`/`$` | Testes usam placas válidas, não sufixos/prefixos | Testar `ABC1234XYZ`, `XABC1234` |
+| `driverValidation.ts` | repetição `(\d)\1{10}$` | Falta CPF com 11 dígitos iguais | Testar `11111111111` |
+| `phone.ts` | `replace(/\D/g,'')` → literal | Teste não cobre entrada só com letras | Testar `"abc"`, `"11a9999b8888"` |
+| `board.ts` | template `` `${p.name}, ${p.address}` `` | Falta caso com `address` nulo | Testar ponto sem endereço |
+
+**Leitura:** a suíte é forte em serviços (`board` 93,75%) e fraca em **fronteiras de validação** (`attachments` 63,29%). O escore total de **79,44%** fica **abaixo da meta de 80%** por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.
+
+---
+
+#### 4. Resultado — MESSAGE-SERVICE
+
+**Escopo:** `attachment-rules.ts`, `schemas.ts`, `storage.ts` (contrato de anexos e configuração S3).
+
+| Arquivo | Escore | Mortos | Sobreviventes |
+|---|---:|---:|---:|
+| `modules/messages/attachment-rules.ts` | **100,00%** | 42 | 0 |
+| `shared/schemas.ts` | **80,00%** | 8 | 2 |
+| `config/storage.ts` | **66,67%** | 16 | 8 |
+| **Total** | **86,84%** | **66** | **10** |
+
+Tempo: 2 min 17 s · 11,50 testes por mutante em média.
+
+##### 4.1 Análise dos sobreviventes
+
+| Arquivo | Mutante | Interpretação |
+|---|---|---|
+| `storage.ts` | fallback de endpoint/região (`\|\|` → `&&`) | Testes não cobrem S3 sem `endpoint`/`region` |
+| `storage.ts` | literais de bucket/path-style | Configuração é validada por presença, não por valor exato |
+| `schemas.ts` | regex de ObjectId sem `^`/`$` | Falta caso com 24 hex no meio de string maior |
+
+**Leitura:** as regras de anexo (o ativo de segurança mais sensível do chat) têm **100% de mutação** — ótimo sinal. O ponto fraco é a **configuração de storage** (S3 opcional), que não tem teste de combinações.
+
+---
+
+#### 5. Comparação com a cobertura
+
+| Serviço | Cobertura de linhas | Mutação | Interpretação |
+|---|---:|---:|---|
+| Front | 98,50% | 79,44% | Alta execução, detecção moderada — lacunas em fronteiras |
+| Chat | 89,88% | 86,84% | Boa correlação; regra de negócio com 100% |
+
+O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
+
+##### 5.1 Plano de ação para elevar o escore
+
+| Ação | Arquivo | Casos a adicionar | Ganho estimado |
+|---|---|---|---|
+| Valor-limite de tamanho | `attachments.ts` | 1023/1024/1025 bytes, 1 MB ± 1 | +10 a 15 mortos |
+| Extensão ausente/ambígua | `attachments.ts` | `arquivo`, `a.b.c`, `.hidden` | +5 a 8 |
+| Prefixo/sufixo de placa | `driverValidation.ts` | `ABC1234XYZ`, `XABC1234` | +8 a 12 |
+| CPF repetido | `driverValidation.ts` | `11111111111` | +2 |
+| Telefone com letras | `phone.ts` | `"abc"`, `"11a9999b8888"` | +2 a 4 |
+| Ponto sem endereço | `board.ts` | `{ name, address: null }` | +1 a 2 |
+| Storage sem endpoint/região | `storage.ts` | combinações de env | +4 a 6 |
+| ObjectId com 24 hex no meio | `schemas.ts` | `"x" + 24 hex + "y"` | +2 |
+
+**Meta:** front ≥ 85% e chat ≥ 90% no próximo ciclo.
+
+##### 5.2 Mutantes equivalentes
+
+Nem todo sobrevivente é um buraco real. Alguns mutantes não alteram o comportamento observável (ex.: troca de literal usada apenas como fallback de configuração). A equipe deve classificá-los como **equivalentes** e documentar a justificativa, em vez de criar testes artificiais só para “matar” o mutante.
+
+| Arquivo | Mutante provável equivalente | Justificativa |
+|---|---|---|
+| `storage.ts` | literais de bucket/path-style | O valor é sobrescrito por env em produção |
+| `formatDate.ts` | objeto de opções vazio | `Intl.DateTimeFormat` usa defaults equivalentes |
+
+---
+
+#### 6. Como reproduzir
+
+```bash
+# front
+cd FRONT-PWA
+npm ci --legacy-peer-deps
+npx stryker run
+
+# chat
+cd MESSAGE-SERVICE
+bun install --frozen-lockfile
+npx stryker run
+```
+
+> **Nota técnica:** o chat declara TypeScript 5.9.3 no `devDependencies` porque o Stryker 10 ainda não é compatível com o TypeScript 7 usado originalmente no projeto (o runner falha em `ts.parseConfigFileTextToJson`). O runtime Bun não é afetado.
+
+---
+
+#### 7. Conclusão
+
+- **Chat: 86,84%** — acima da meta, com destaque para `attachment-rules` em 100%.
+- **Front: 79,44%** — ligeiramente abaixo da meta, com causa clara (fronteiras de validação e casos nulos).
+- O escore é **defensável**: não é inflado por testes triviais, e os sobreviventes estão mapeados com ação concreta.
+- Próximo ciclo: adicionar ~15 casos de valor-limite em `attachments`/`driverValidation` e repetir a medição para superar 85% no front.
+
+---
+
+<a id="doc-29"></a>
+
+## 29. Relatório de Regressão e Análise de Falhas — Raiji
+
+**Arquivo:** `planos de texte/08-relatorio-regressao.md`
+
+---
+
+**Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
+**Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
+
+---
+
+#### 1. Objetivo
+
+Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcionalidade**, executar a suíte de regressão automatizada e reportar **quantos casos falharam e qual o percentual** em relação ao total.
+
+---
+
+#### 2. Baseline (antes da quebra)
+
+```bash
+cd MESSAGE-SERVICE
+bun run test
+```
+
+```
+Test Files  13 passed (13)
+     Tests  134 passed (134)
+```
+
+Suíte 100% verde, 134 testes em 13 arquivos.
+
+---
+
+#### 3. Alteração proposital
+
+**Arquivo:** `src/modules/messages/attachment-rules.ts`
+**Funcionalidade:** regras de anexo do chat (tamanho máximo e tipos permitidos).
+
+| Constante/regra | Original | Alterado |
+|---|---|---|
+| `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `20 * 1024 * 1024` (20 MB) |
+| `IMAGE_TYPES` | sem SVG | inclui `image/svg+xml` |
+
+```diff
+- export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
++ export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024; // 20 MB
+
+- const IMAGE_TYPES = [... "image/heic", "image/heif"];
++ const IMAGE_TYPES = [... "image/heic", "image/heif", "image/svg+xml"];
+```
+
+Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).
+
+---
+
+#### 4. Execução da regressão
+
+```bash
+bun run test
+```
+
+##### 4.1 Resultado
+
+```
+ Test Files  3 failed | 10 passed (13)
+      Tests  5 failed | 129 passed (134)
+```
+
+| Métrica | Valor |
+|---|---:|
+| Casos executados | 134 |
+| Casos com falha | **5** |
+| Casos com sucesso | 129 |
+| **Percentual de falha (casos)** | **3,73%** |
+| Arquivos com falha | **3 de 13** = **23,08%** |
+| Tempo | ~4 s |
+
+##### 4.2 Casos que falharam
+
+| # | Arquivo | Caso | O que detectou |
+|---|---|---|---|
+| 1 | `test/unit/attachment-rules.test.ts` | “recusa tipos perigosos ou desconhecidos” | SVG passou a ser aceito |
+| 2 | `test/unit/attachment-rules.test.ts` | “mantém os limites combinados com o app” | Limite mudou de 10 MB para 20 MB |
+| 3 | `test/integration/routes.test.ts` | “POST /attachments recusa tipo não permitido (415)” | Rota passou a aceitar SVG |
+| 4 | `test/integration/message.service.test.ts` | “recusa tipo não permitido” | Serviço passou a aceitar SVG |
+| 5 | `test/integration/message.service.test.ts` | “recusa arquivo acima de 10 MB” | Serviço aceitou arquivo de 15 MB |
+
+**Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
+
+##### 4.3 Saída real (trecho)
+
+```
+FAIL  test/unit/attachment-rules.test.ts > recusa tipos perigosos ou desconhecidos
+AssertionError: expected 'image' to be null
+
+FAIL  test/unit/attachment-rules.test.ts > mantém os limites combinados com o app
+AssertionError: expected 20971520 to be 10485760
+
+FAIL  test/integration/routes.test.ts > POST /attachments recusa tipo não permitido (415)
+AssertionError: expected 200 to be 415
+
+FAIL  test/integration/message.service.test.ts > recusa tipo não permitido
+FAIL  test/integration/message.service.test.ts > recusa arquivo acima de 10 MB
+```
+
+---
+
+#### 5. Reversão e confirmação
+
+```bash
+git checkout -- src/modules/messages/attachment-rules.ts
+bun run test
+```
+
+```
+Test Files  13 passed (13)
+     Tests  134 passed (134)
+```
+
+A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamente pela alteração.
+
+---
+
+#### 6. Análise
+
+1. **Detecção rápida:** 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.
+2. **Diagnóstico preciso:** as mensagens de falha indicam o limite e o tipo, não um erro genérico.
+3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no contrato HTTP (integração).
+4. **Ponto de melhoria:** o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.
+
+##### 6.1 O que a regressão não pegou (e por quê)
+
+| Aspecto | Foi detectado? | Motivo |
+|---|---|---|
+| Tipo SVG permitido | ✅ | Teste de MIME proibido |
+| Limite de 10 MB alterado | ✅ | Teste de tamanho |
+| Contrato HTTP 415 | ✅ | Teste de rota |
+| Persistência no Mongo | ❌ | O teste de integração usa serviço com mock de storage; o efeito no banco não é verificado neste cenário |
+| Notificação/push | ❌ | Fora do escopo da regra de anexo |
+| Regressão visual no front | ❌ | Coberta por E2E, não por esta suíte |
+
+**Leitura:** a suíte é forte na regra e no contrato, mas não substitui o E2E nem testes de persistência para esse fluxo. É exatamente o tipo de lacuna que a pirâmide distribui entre camadas.
+
+---
+
+#### 7. Conclusão
+
+| Pergunta da disciplina | Resposta |
+|---|---|
+| Quantos casos falharam? | **5** |
+| Qual a porcentagem? | **3,73%** (5/134) |
+| A suíte detectou a quebra? | **Sim**, em unitário e integração |
+| O sistema voltou ao normal? | **Sim**, 134/134 após reverter |
+
+O experimento comprova que a suíte de regressão do chat é **sensível a mudanças de regra de negócio** e serve como gate confiável no pipeline.
+
+---
+
+<a id="doc-30"></a>
+
+## 30. Relatório de Incidentes — Raiji
+
+**Arquivo:** `planos de texte/09-relatorio-incidentes.md`
+
+---
+
+**Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
+
+---
+
+#### 1. Resumo
+
+| Severidade | Abertos/Aceitos | Mitigados | Fechados | Total |
+|---|---:|---:|---:|---:|
+| Crítica | 0 | 0 | 0 | 0 |
+| Alta | 1 | 0 | 0 | 1 |
+| Média | 3 | 1 | 0 | 4 |
+| Baixa | 3 | 1 | 0 | 4 |
+| **Total** | **7** | **2** | **0** | **9** |
+
+Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de outbox), aceito e documentado.
+
+---
+
+#### 2. Matriz de severidade
+
+| Severidade | Critério | Prazo de correção |
+|---|---|---|
+| **Crítica** | Perda de dados/dinheiro, indisponibilidade total, falha de segurança explorável | Imediato (hotfix) |
+| **Alta** | Risco arquitetural com perda silenciosa, fluxo crítico sem gate | Antes do próximo deploy |
+| **Média** | Suíte/gate comprometido, risco operacional mitigável | Próxima sprint |
+| **Baixa** | Documentação, código morto, ferramenta de apoio | Backlog |
+
+**Distribuição:** 0 crítica · 1 alta · 4 médias · 4 baixas.
+
+---
+
+#### 3. Incidentes
+
+##### INC-01 — Teste de entrega falha por mock incompleto
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Baixa |
+| **Componente** | `raiji-deliveries` / `DeliveryServiceTest` |
+| **Detectado em** | 29/11/2026, execução `mvn test` |
+| **Status** | Aberto |
+
+**Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` em `DeliveryService.java:102`, porque o mock de `deliveries.save(...)` não está configurado para devolver a entidade salva (`save` retorna `null`).
+
+**Evidência:** `Tests run: 142, Failures: 1` em [`evidencias/java-it/unitarias-deliveries.log`](planos de texte/../evidencias/java-it/unitarias-deliveries.log).
+
+**Impacto:** nenhum no código de produção; 1 de 142 testes do módulo fica vermelho e impede o gate.
+
+**Causa raiz:** teste escrito antes do retorno mockado; dependência de `save` sem `when(...).thenAnswer(...)`.
+
+**Ação corretiva:** configurar `when(deliveries.save(any())).thenAnswer(inv -> inv.getArgument(0))` e reexecutar o módulo.
+
+**Prazo:** antes do merge final.
+
+---
+
+##### INC-02 — 12 ITs falham por stub de CNH desatualizado
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Média |
+| **Componente** | `raiji-app` / `DriverVerificationApiIT`, `ReservaE2EIT`, `ApiCatalogIT` |
+| **Detectado em** | 29/11/2026, suíte completa de ITs |
+| **Status** | Aberto |
+
+**Descrição:** o fake de OCR (`FakeInfosimples.ocr`) devolve nome, CPF, registro e categoria, mas **não devolve a validade** da CNH. Como `CnhDecision.fromPhoto` exige `validade` para aprovar, toda verificação feita “só pela foto” retorna `REJECTED` com a mensagem “Não conseguimos ler a validade da CNH na foto”.
+
+**Efeito em cascata:**
+
+| Classe | Falhas | Efeito |
+|---|---:|---|
+| `DriverVerificationApiIT` | 6 | Espera `APPROVED`/`ERROR`/`SUSPENSA`; recebe `REJECTED` |
+| `ReservaE2EIT` | 5 | O motorista nunca fica `APPROVED`, então a reserva não avança |
+| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
+| **Total** | **12** | — |
+
+**Evidência:** [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log) (155 executados, 14 falhas).
+
+**Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
+
+**Causa raiz:** o stub foi escrito antes da regra que passou a exigir validade lida na foto; o contrato fake × serviço divergiu.
+
+**Ação corretiva:** adicionar `"validade": {"valor": "31/12/2027"}` ao bloco `campos` da resposta de OCR do fake e reexecutar `DriverVerificationApiIT`, `ReservaE2EIT` e `ApiCatalogIT`.
+
+**Prazo:** antes do merge final.
+
+---
+
+##### INC-03 — Conflito de peer dependency no front
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Média |
+| **Componente** | `FRONT-PWA` (npm) |
+| **Detectado em** | 29/11/2026, instalação de dependências |
+| **Status** | Mitigado |
+
+**Descrição:** `npm install` falha com `ERESOLVE`: `@testing-library/jest-dom@8` exige `vitest >= 5` (peer opcional), mas o projeto usa `vitest 4.1.12`.
+
+**Impacto:** qualquer pessoa ou pipeline que rode `npm ci` sem flag falha antes de testar.
+
+**Mitigação:** CI e documentação usam `npm ci --legacy-peer-deps`. O lock foi atualizado com essa flag.
+
+**Ação definitiva:** alinhar Vitest 5 + jest-dom 8 (ou fixar jest-dom 7) e remover a flag.
+
+---
+
+##### INC-04 — Stryker incompatível com TypeScript 7 no chat
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Baixa |
+| **Componente** | `MESSAGE-SERVICE` (ferramenta de mutação) |
+| **Detectado em** | 29/11/2026 |
+| **Status** | Mitigado |
+
+**Descrição:** `npx stryker run` falha com `ts.parseConfigFileTextToJson is not a function` porque o projeto declara TypeScript 7 e o Stryker 10 espera a API do TypeScript 5.
+
+**Impacto:** apenas a ferramenta de mutação; runtime e testes não são afetados.
+
+**Mitigação:** `typescript@5.9.3` fixado em `devDependencies` para a execução do Stryker (documentado no relatório 07).
+
+**Ação definitiva:** acompanhar suporte do Stryker ao TS 7 e remover o pin.
+
+---
+
+##### INC-05 — IDs de casos de teste duplicados
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Baixa |
+| **Componente** | Documentação / rastreabilidade |
+| **Detectado em** | 29/11/2026, extração dos `@DisplayName` |
+| **Status** | Aberto |
+
+**Descrição:** `CT-019`, `CT-020`, `CT-021` e `CT-022` aparecem em arquivos diferentes (`PerfilUsuarioApiIT`, `AutorizacaoAdminApiIT`, `TratamentoErrosApiIT`) com significados distintos.
+
+**Impacto:** relatórios e métricas por ID podem somar casos errados.
+
+**Ação corretiva:** renumerar por domínio (`CT-AUTH-*`, `CT-PROFILE-*`, `CT-RIDE-*`) ou usar sufixo (`CT-019b`).
+
+---
+
+##### INC-06 — Modelo de usuário duplicado e sem cobertura
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Baixa |
+| **Componente** | `MESSAGE-SERVICE` |
+| **Detectado em** | 29/11/2026, análise de cobertura |
+| **Status** | Aberto |
+
+**Descrição:** existem `src/models/user.model.ts` (0% de cobertura, não importado) e `src/modules/users/user.model.ts` (usado). O primeiro é código morto.
+
+**Impacto:** confusão de manutenção e queda artificial da cobertura.
+
+**Ação corretiva:** remover o arquivo não utilizado.
+
+---
+
+##### INC-07 — Front sem compose de produção versionado
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Média |
+| **Componente** | Implantação |
+| **Detectado em** | Análise de arquitetura (29/11/2026) |
+| **Status** | Aberto |
+
+**Descrição:** o `docker-compose.yml` do monólito sobe Postgres, Keycloak, RabbitMQ, RustFS, Kong e app, mas **não** o chat nem o front. O front roda em container separado (`raiji-front`) iniciado manualmente; o chat tem Mongo próprio.
+
+**Impacto:** o deploy AWS reproduz apenas o monólito; front/chat exigem passos manuais — risco de divergência entre ambientes.
+
+**Ação corretiva:** versionar um compose completo (ou compose por serviço) e incluí-lo no pipeline de deploy.
+
+---
+
+##### INC-08 — Ausência de outbox (risco arquitetural)
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Alta |
+| **Componente** | Integração Keycloak/Monólito → RabbitMQ |
+| **Detectado em** | Análise de arquitetura |
+| **Status** | Aceito (risco conhecido) |
+
+**Descrição:** o evento é publicado **depois** do commit. Se o broker estiver indisponível nesse intervalo, o evento é perdido (o usuário existe no Keycloak/Postgres, mas não no chat).
+
+**Impacto:** inconsistência eventual entre serviços; grupos de carona ou usuários podem não ser criados.
+
+**Mitigação atual:** DLQ, retry e reconexão cobrem falhas do consumidor, não a perda na publicação.
+
+**Ação recomendada:** transactional outbox (tabela de eventos + relay) ou publicação idempotente com reconciliação periódica.
+
+---
+
+##### INC-09 — 2 ITs de estorno falham por fake de Stripe sem registro
+
+| Campo | Valor |
+|---|---|
+| **Severidade** | Média |
+| **Componente** | `raiji-app` / `StripeRefundApiIT` |
+| **Detectado em** | 29/11/2026, suíte completa de ITs |
+| **Status** | Aberto |
+
+**Descrição:** `caronaPagaCanceladaGeraRefund` e `falhaNoStripeNaoImpedeCancelamento` esperam que o fake de Stripe registre a chamada de estorno (`pi_IT_pago_1:5000`, `pi_IT_falha:2500`), mas a lista retorna vazia.
+
+**Impacto:** o caminho de estorno automático não é validado ponta a ponta no IT; o comportamento é coberto por testes unitários de `RideRefundServiceTest`.
+
+**Causa provável:** o fake/wiring de pagamento não está sendo injetado no cenário de cancelamento criado pelo teste (ou a chamada ocorre em outro bean).
+
+**Ação corretiva:** revisar o `FakeStripe` e o ponto de injeção no `RidePaymentService`; garantir que a chamada de refund seja registrada antes da asserção.
+
+---
+
+#### 4. Observações (não incidentes)
+
+| # | Observação | Ação |
+|---|---|---|
+| OBS-01 | Estatísticas do RabbitMQ têm atraso de ~5 s; contagens imediatas podem enganar | Usar `rabbitmqctl list_queues` para evidência |
+| OBS-02 | Cobertura do front exclui `src/app`/`src/features` por decisão | Coberto por E2E e carga |
+| OBS-03 | `rabbitmq.ts` tem 22% de cobertura unitária | Coberto por testes reais de mensageria |
+| OBS-04 | E2E rodou em ambiente local, não na URL AWS | Executar via `E2E_BASE_URL` no workflow manual |
+
+---
+
+#### 5. Ações por prioridade
+
+| Prioridade | Ação | Incidente |
+|---|---|---|
+| 1 | Corrigir mock do `DeliveryServiceTest` | INC-01 |
+| 2 | Adicionar `validade` ao fake de OCR (destrava 12 ITs) | INC-02 |
+| 3 | Revisar o fake de Stripe e o wiring de estorno | INC-09 |
+| 4 | Alinhar Vitest/jest-dom e remover `--legacy-peer-deps` | INC-03 |
+| 5 | Compose completo de front/chat no deploy | INC-07 |
+| 6 | Renumerar casos e remover modelo morto | INC-05, INC-06 |
+| 7 | Avaliar outbox | INC-08 |
+
+---
+
+#### 6. Lições dos incidentes
+
+1. **Stub também é contrato.** 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.
+2. **Falha em cascata esconde a causa.** O `ReservaE2EIT` parecia problema de reserva; a causa estava na CNH.
+3. **Ferramenta nova traz dependência nova.** Stryker × TypeScript 7 exigiu pin de versão.
+4. **O ambiente precisa ser tão versionado quanto o código.** Compose incompleto e peer dependency quebram onboarding.
+5. **Risco arquitetural não se resolve com teste.** Outbox é decisão de design, não caso de teste.
+
+---
+
+<a id="parte-7"></a>
+
+# Parte VII — Resumos e avaliação
+
+<a id="doc-31"></a>
+
+## 31. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
 
 **Arquivo:** `Documentos-Entrega/RELATORIO-TESTES.md`
 
@@ -1301,2159 +5218,9 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 ---
 
-<a id="parte-2"></a>
+<a id="doc-32"></a>
 
-# Parte II — Planejamento, qualidade e testes
-
-<a id="doc-8"></a>
-
-## 8. Qualidade de Software — Projeto Integrador Raiji
-
-**Arquivo:** `planos de texte/README.md`
-
----
-
-**Sistema:** Raiji — plataforma de caronas e entregas (PWA + monólito + chat)
-**Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
-**Branch de entrega:** `test/entrega-final` (integra os testes, a carga, a observabilidade e o E2E)
-**Data de referência:** 29/11/2026
-
-Este diretório reúne os artefatos de qualidade das **duas entregas** do Projeto Integrador (planejamento, execução, métricas e governança). Cada documento aponta para a evidência correspondente em [`evidencias/`](planos de texte/../evidencias).
-
----
-
-#### Índice dos documentos
-
-| # | Documento | O que entrega |
-|---|---|---|
-| 1 | [Plano de Teste](planos de texte/01-plano-de-teste.md) | Escopo, pirâmide, ferramentas, critérios de entrada/saída, ambientes, cronograma, riscos e matriz de rastreabilidade |
-| 2 | [Casos de Teste](planos de texte/02-casos-de-teste.md) | Casos derivados das histórias, com IDs, pré-condições, passos e resultados esperados |
-| 3 | [Relatório de Cobertura](planos de texte/03-relatorio-cobertura.md) | Vitest/JaCoCo por serviço, percentuais e lacunas |
-| 4 | [Relatório E2E](planos de texte/04-relatorio-e2e.md) | Suíte Playwright, 26 execuções (desktop + mobile), fluxos cobertos |
-| 5 | [Relatório de Mensageria e Resiliência](planos de texte/05-relatorio-mensageria-resiliencia.md) | DLQ, consumidor parado, retenção e reprocessamento (evidência real) |
-| 6 | [Relatório de Carga e Escalabilidade](planos de texte/06-relatorio-carga-escalabilidade.md) | Locust 1×N, latência, gargalo explicado com métricas |
-| 7 | [Relatório de Mutação](planos de texte/07-relatorio-mutacao.md) | StrykerJS no chat e no front, escore e mutantes sobreviventes |
-| 8 | [Relatório de Regressão](planos de texte/08-relatorio-regressao.md) | Quebra proposital, 5/134 falhas (3,73%) e reversão |
-| 9 | [Relatório de Incidentes](planos de texte/09-relatorio-incidentes.md) | Defeitos e riscos encontrados, severidade, status e correção |
-| 10 | [Resumo de Teste](planos de texte/10-resumo-de-teste.md) | Consolidação dos resultados e decisão de saída |
-| 11 | [Resumo Executivo de Qualidade](planos de texte/11-resumo-executivo.md) | Síntese para a banca |
-| 12 | [CI/CD](planos de texte/12-cicd.md) | Pipeline do monólito, chat e front; deploy, guardian e rollback |
-| 13 | [Custos e Riscos](planos de texte/13-custos-e-riscos.md) | Estimativa AWS e análise de riscos do projeto |
-| 14 | [Matriz RACI por Etapa](planos de texte/14-matriz-raci-por-etapa.md) | Responsabilidades por etapa, inferidas dos serviços e dos commits |
-| 15 | [Resultados Parciais, Lições e Demonstração](planos de texte/15-resultados-parciais-licoes-demo.md) | Evolução, lições aprendidas, roteiro de demo e perguntas da banca |
-| 16 | [Avaliação Técnica do Projeto](planos de texte/16-avaliacao-tecnica-do-projeto.md) | Diagnóstico do projeto por dimensão, notas e backlog priorizado |
-| 17 | [Visão, Requisitos e Arquitetura](planos de texte/17-visao-requisitos-arquitetura.md) | Síntese de visão, RF/RN, atores, casos de uso e rastreabilidade |
-| 18 | [Técnicas de Teste por Nível](planos de texte/18-tecnicas-de-teste-por-nivel.md) | Técnicas, critérios de dados e exemplos por nível |
-| 19 | [Comparativo 1×N](planos de texte/19-comparativo-1xN.md) | Relatório dedicado de escalabilidade 1×N |
-| 20 | [Análise de Gargalos (Grafana)](planos de texte/20-analise-gargalos-grafana.md) | CPU, memória, latência e explicação do gargalo |
-| 21 | [Governança, Git Flow e Kanban](planos de texte/21-governanca-gitflow-kanban.md) | Branches, commits por integrante, PRs/code review e Kanban |
-
-> As evidências brutas (logs, HTML, JSON, XML) estão indexadas em [`evidencias/README.md`](planos de texte/../evidencias/README.md).
-
----
-
-#### Cobertura dos itens exigidos no enunciado
-
-| Item do trabalho | Onde está |
-|---|---|
-| Visão, requisitos, arquitetura e diagramas | Doc 17 · Doc 01 §2 · `projetos/` (C4) · `projetos/07-casos-de-uso/` |
-| Plano de Teste | Doc 01 |
-| Ferramentas e tipos de teste | Doc 01 §4.3 e §5 |
-| Casos de teste iniciais | Doc 02 |
-| Evidências de execução e cobertura | Docs 03 e 04 · `evidencias/` |
-| Seleção de dados e critérios por técnica | Doc 01 §4.3 e §5.3 |
-| Relatório de resultados parciais e lições | Doc 15 |
-| Demonstração do sistema | Doc 15 §4 · Doc 04 |
-| Relatório de incidentes | Doc 09 |
-| Relatório resumo de teste | Doc 10 |
-| Teste de sistema (Playwright) | Doc 04 |
-| Relatório de carga/desempenho | Doc 06 |
-| Comparativo de escalabilidade (1×N) | Doc 19 |
-| Análise de gargalos (Grafana) | Doc 20 |
-| Técnicas de teste por nível | Doc 18 |
-| Teste de mutação e escore | Doc 07 |
-| Quebra proposital + regressão + % | Doc 08 |
-| Pipeline CI/CD com testes | Doc 12 |
-| Estimativa de custos e riscos | Doc 13 |
-| Gestão de pessoas (RACI) | Doc 14 |
-| Git Flow, Kanban e commits | Doc 21 |
-| Resumo executivo | Doc 11 |
-
----
-
-#### Números da entrega
-
-| Indicador | Resultado |
-|---|---|
-| Testes unitários/integração — FRONT-PWA | **238** (17 arquivos) — todos passando |
-| Testes unitários/integração — MESSAGE-SERVICE | **134** (13 arquivos) — todos passando |
-| Testes unitários — monólito (users/rides/deliveries) | **340** — 339 passando, 1 falha de teste |
-| Testes de integração Java (`raiji-app`) | **155 executados** — 140 passam (90,3%), 14 falham por stubs de teste |
-| Testes E2E — Playwright | **13 cenários × 2 dispositivos = 26 execuções**, todas passando |
-| **Total de execuções** | **893** — 877 com sucesso (98,32%, excluindo 1 ignorado) |
-| Cobertura de linhas — front / chat | **98,50%** / **89,88%** |
-| Cobertura de linhas — `raiji-deliveries` | **93,6%** (medição JaCoCo da entrega anterior) |
-| Mutação — front / chat | **79,44%** / **86,84%** |
-| Regressão (quebra proposital) | **5 falhas em 134 testes = 3,73%**; revertido para 134/134 |
-| Carga — 1×N (moderada) | 321 → 632 → 1.225 req/s; eficiência 1,00 / 0,98 / 0,95 |
-| Mensageria | 202 amostras, 0 falhas; DLQ e retenção comprovadas |
-
----
-
-#### Como reproduzir
-
-```bash
-# 1) Front — testes + cobertura
-cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage
-
-# 2) Chat — testes + cobertura
-cd MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
-
-# 3) Monólito — unitários
-cd AVXAE-CORE-MONOLITH && mvn -B -ntp test
-
-# 4) E2E (com o stack Docker no ar)
-cd FRONT-PWA/e2e && npm ci && npx playwright install chromium
-E2E_BASE_URL=http://localhost:3000 npx playwright test
-
-# 5) Mutação
-cd FRONT-PWA && npx stryker run
-cd MESSAGE-SERVICE && npx stryker run
-
-# 6) Carga / mensageria
-cd MESSAGE-SERVICE/load-tests && ./run-scale.sh
-cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh smoke
-```
-
----
-
-<a id="doc-9"></a>
-
-## 9. Plano de Teste — Raiji
-
-**Arquivo:** `planos de texte/01-plano-de-teste.md`
-
----
-
-| Campo | Valor |
-|---|---|
-| **Projeto** | Raiji — plataforma de caronas e entregas |
-| **Disciplinas** | Teste de Software · Desenvolvimento de Sistemas · Gerenciamento de Projetos |
-| **Versão** | 2.0 (entrega final) |
-| **Data** | 29/11/2026 |
-| **Responsáveis** | Equipe Raiji (papéis definidos na seção 9) |
-| **Repositórios** | `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA` |
-| **Branch avaliada** | `test/entrega-final` |
-
----
-
-#### 1. Objetivo
-
-Definir **o que**, **como**, **quando** e **com quais critérios** a qualidade do Raiji é verificada, cobrindo:
-
-- regras de negócio críticas (caronas, reservas, entregas, pagamentos, repasses);
-- segurança e identidade (Keycloak/OIDC, JWT, papéis);
-- integração assíncrona (RabbitMQ, DLQ, reprocessamento);
-- experiência do usuário nos fluxos críticos (PWA desktop e mobile);
-- desempenho, escalabilidade e resiliência sob falha;
-- automação no pipeline de CI/CD.
-
-O plano é **executável e rastreável**: cada critério aponta para um teste, um comando e uma evidência.
-
----
-
-#### 2. Sistema sob teste
-
-##### 2.1 Arquitetura
-
-```
-PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-        │                   │                    │
-        │                   ├──► Chat (Bun/Fastify) ──► MongoDB
-        │                   │            │
-        └──► Keycloak ◄─────┘            └──► RabbitMQ (raiji.users / raiji.rides / raiji.chat)
-                                                    │
-                                              S3/RustFS (anexos)
-```
-
-##### 2.2 Componentes e riscos principais
-
-| Componente | Responsabilidade | Risco se falhar |
-|---|---|---|
-| `FRONT-PWA` | Interface, BFF, sessão OIDC, mapa, checkout | Usuário não consegue entrar/publicar/pagar |
-| `AVXAE-CORE-MONOLITH` | Caronas, reservas, entregas, pagamentos, repasses | Preço errado, reserva perdida, dinheiro inconsistente |
-| `MESSAGE-SERVICE` | Conversas, grupos de carona, anexos | Vazamento de conversa, anexo malicioso, notificação errada |
-| Keycloak | Identidade, papéis, ciclo de usuário | Acesso indevido ou usuário órfão |
-| RabbitMQ | Eventos entre serviços | Grupo de carona não criado, push perdido |
-| PostgreSQL/MongoDB | Persistência | Perda de dados ou inconsistência entre serviços |
-
----
-
-#### 3. Escopo
-
-##### 3.1 Em escopo
-
-1. **Autenticação e autorização** — login OIDC + PKCE, JWT, papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`), isolamento entre usuários.
-2. **Regras de carona** — publicação, busca com filtros, reserva, aceite/recusa, cancelamento, capacidade, bagagem, status e scheduler.
-3. **Regras de entrega** — encomenda, mural, frete, códigos de coleta/entrega, tentativas, cancelamento e estorno.
-4. **Dinheiro** — preço calculado no servidor, pagamento, estorno, cupom, repasse ao motorista.
-5. **Chat** — conversa direta, grupo, mensagens, leitura, expiração, anexos (MIME/tamanho), permissões.
-6. **Mensageria** — publicação/consumo nos três exchanges, idempotência, DLQ, retry e reprocessamento.
-7. **Interface** — fluxos críticos na PWA (login, navegação, perfil, chat, validações de publicação).
-8. **Desempenho** — endpoints críticos, comparação 1×N instâncias, latência e saturação.
-9. **Pipeline** — build, análise estática, testes, cobertura, mutação (manual) e deploy.
-
-##### 3.2 Fora de escopo (nesta versão)
-
-| Item | Justificativa |
-|---|---|
-| Aplicativo Android nativo (Capacitor) | Depende de build/emulador; o mesmo bundle web é coberto no E2E mobile |
-| Integrações reais com Stripe, FCM, Infosimples, Resend e Mapbox | Custo/credenciais; usados *fakes* determinísticos nos testes |
-| Teste de penetração formal | Fora do tempo da disciplina; há validações de segurança nos testes |
-| Carga em múltiplos hosts | Ambiente único; limitação registrada no relatório de carga |
-| Acessibilidade WCAG completa | Apenas verificações pontuais de papéis/labels |
-| Migração de dados / backup | Não há rotina de backup automatizada no compose |
-
----
-
-#### 4. Estratégia e pirâmide de testes
-
-##### 4.1 Proporção adotada
-
-| Camada | Quantidade | Papel |
-|---|---:|---|
-| Unitários + integração de serviço | 712 | Regras puras, validações, contratos de API, permissões |
-| Integração de sistema (Testcontainers) | 155 executados | Jornada com Postgres/PostGIS e Keycloak reais |
-| Sistema/E2E | 13 cenários (26 execuções) | Jornada real no navegador (desktop + mobile) |
-| Transversais | mensageria, carga, mutação, observabilidade | Risco sistêmico e operacional |
-
-```
-            ┌───────────────────────────────┐
-            │  E2E / Playwright (26)        │  topo enxuto: só fluxos de negócio
-            ├───────────────────────────────┤
-            │  Integração de sistema (155)  │  Testcontainers: Keycloak + PostGIS
-            ├───────────────────────────────┤
-            │  Unitários + integração (712) │  base larga: regras, contratos, telas
-            └───────────────────────────────┘
-      + mensageria (DLQ/retry) · carga (1×N) · mutação · observabilidade
-```
-
-##### 4.2 Justificativa para a arquitetura distribuída
-
-- **Base unitária larga** porque o domínio é rico em regras (preço, capacidade, códigos, status) e a mudança é frequente; testes rápidos dão feedback em segundos.
-- **Integração forte** porque o risco maior não está na regra isolada, e sim no **contrato** entre PWA → BFF → Kong → serviços e nos eventos AMQP.
-- **E2E enxuto** porque cada execução depende de Keycloak, Kong, banco e navegador: caro e frágil. Cobrimos apenas o que o usuário percebe (login, navegação, chat, validações).
-- **Camadas transversais** porque microsserviços falham de formas que o teste funcional não vê: fila parada, consumidor lento, DLQ cheia, latência sob carga.
-- **Mutação** para medir se os testes realmente detectam defeitos, não apenas executam linhas.
-
-##### 4.3 Técnicas aplicadas por nível
-
-| Nível | Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|---|
-| Unitário | **Partição de equivalência** | Divide entradas em classes válidas/inválidas | MIME de imagem, documento e áudio vs. SVG/HTML |
-| Unitário | **Valor-limite** | Testa 0, 1, limite e limite+1 | Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade |
-| Unitário | **Tabela de decisão** | Combina condições de negócio | `CnhDecision`: válida, vencida, suspensa, nome divergente, fonte indisponível |
-| Unitário | **Teste de exceção** | Verifica erro esperado e mensagem | `ZodError`, `ResponseStatusException`, 409/415 |
-| Integração | **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco | `POST /api/rides` → 201 + `PLANNED` + vaga criada |
-| Integração | **Contrato de contrato** | Valida campos obrigatórios e formato | `/api/me` com `sub`, `email`, `realmRoles` |
-| Integração | **Idempotência** | Repete a operação e compara estado | `user.created` repetido; `PUT /account-type` |
-| Integração | **Isolamento de acesso** | Usuário B tenta acessar recurso de A | Conversa de terceiro → 404; veículo de outro → 403 |
-| Mensageria | **Injeção de falha** | Payload inválido e consumidor parado | `user.created` sem `userId` → DLQ; chat parado → fila retém |
-| Mensageria | **Reprocessamento** | Drenar DLQ, corrigir e republicar | `e2e-reprocess-<ts>` criado, DLQ zerada |
-| E2E | **Fluxo do usuário** | Jornada real no navegador | Login OIDC → homepage → chat → mensagem |
-| E2E | **Smoke de rotas** | Percorre rotas e coleta erros de console | 9 rotas, 0 erro |
-| E2E | **Dois viewports** | Desktop e mobile | Chrome + Pixel 7 |
-| Carga | **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
-| Carga | **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
-| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | 321 → 632 → 1.225 req/s |
-| Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex | `>` → `>=`, remoção de `^`/`$` |
-| Regressão | **Quebra controlada** | Altera regra e mede detecção | Limite 10→20 MB + SVG permitido |
-
----
-
-#### 5. Ferramentas e infraestrutura
-
-##### 5.1 Stack por nível
-
-| Nível | Ferramenta | Versão | Onde |
-|---|---|---|---|
-| Unitário/integração TS | **Vitest** + `@vitest/coverage-v8` | 4.1 (front) / 5.1 (chat) | FRONT-PWA, MESSAGE-SERVICE |
-| Componentes React | Testing Library + jsdom | 16.3 / 31 | FRONT-PWA |
-| Unitário/integração Java | JUnit 5, Mockito, AssertJ, RestAssured | Spring Boot 3.5.0 / Java 21 | AVXAE-CORE-MONOLITH |
-| Integração com infra real | Testcontainers (PostgreSQL/PostGIS + Keycloak) | — | `raiji-app` |
-| Cobertura Java | JaCoCo (gate 80% em `raiji-app`) | 0.8.12 | AVXAE-CORE-MONOLITH |
-| E2E | **Playwright** | 1.65.1 | FRONT-PWA/e2e |
-| Carga | **Locust** + pika | 2.32+ / 1.5 | `load-tests/` dos três repos |
-| Mutação | **StrykerJS** | 10.1.1 | FRONT-PWA, MESSAGE-SERVICE |
-| Observabilidade | Prometheus + Grafana + node-exporter + probe-exporter | 2.55 / 11.3 | `observability/` |
-| CI/CD | GitHub Actions | — | `.github/workflows/` |
-| Infra local | Docker Compose | — | `docker-compose.yml` |
-
-##### 5.2 Ambientes
-
-| Ambiente | Uso | Como sobe |
-|---|---|---|
-| **Local** | Desenvolvimento e execução da suíte | `docker compose up -d` (Postgres, Keycloak, RabbitMQ, RustFS, Kong, app) + Mongo/chat + front |
-| **CI (GitHub Actions)** | Build, lint, testes, cobertura, imagem | Workflows `ci.yml` dos três repositórios |
-| **dev (AWS EC2)** | Deploy automático da `develop` | `deploy-dev.yml` → smoke → release |
-| **homolog (AWS EC2)** | Deploy da `main`, validação final | `deploy-homolog.yml` → smoke → release |
-| **Produção** | Demonstração da banca | URL do Kong (`http://<host>:<porta>`) |
-
-> O E2E é parametrizado por `E2E_BASE_URL`: a mesma suíte roda em `localhost:3000`, em homolog ou em produção, sem alteração de código.
-
-##### 5.3 Dados de teste
-
-| Serviço | Estratégia | Exemplos |
-|---|---|---|
-| Chat | **MongoDB em memória** por execução (`mongodb-memory-server`), limpo entre testes | usuários `user-a/b`, ObjectIds fixos |
-| Front | **Fixtures + mocks de fetch**; nenhum dado real | sessão fake, respostas de API |
-| Monólito (unit) | **Objetos de domínio + Mockito** | carona `PLANNED`, encomenda `PAID` |
-| Monólito (IT) | **Testcontainers** com Postgres/PostGIS + Keycloak reais; usuários criados por teste | `e2e-<timestamp>` |
-| E2E | **Seed do ambiente** + usuário `teste/teste123` | grupo de carona, perfil, notificações |
-| Carga | **Seed de 50 passageiros + 20 motoristas** (`users.csv`) | massa sintética |
-| Mensageria | Payloads válidos e inválidos construídos no teste | `user.created` sem `userId` |
-
-**Critérios de seleção por técnica:**
-
-| Técnica | Critério para escolher os dados |
-|---|---|
-| Partição de equivalência | Uma entrada representativa de cada classe válida e inválida (ex.: cada MIME permitido + um proibido) |
-| Valor-limite | O valor imediatamente abaixo, no limite e acima (ex.: 9,9/10/10,1 MB; 4/4/5 assentos) |
-| Tabela de decisão | Uma combinação por regra de decisão, incluindo combinações impossíveis (ex.: CNH suspensa + nome divergente) |
-| Exceção | Entrada nula, vazia, tipo errado e formato inválido (UUID, ObjectId, data) |
-| Integração | Dados mínimos para criar o agregado + um ator de outro tenant/usuário para provar isolamento |
-| Mensageria | Payload válido, payload sem campo obrigatório, payload com tipo errado e reentrega |
-| E2E | Massa semeada estável; um usuário de teste; nenhum dado sensível real |
-| Carga | Massa sintética dimensionada (50 passageiros + 20 motoristas) e requisições idempotentes ou descartáveis |
-| Mutação | Código de regra pura (sem I/O), para que o mutante seja morto por asserção e não por timeout |
-
-**Princípios:** cada caso usa o **menor conjunto de dados** que exercita a regra; dados sensíveis nunca são versionados (apenas `.env.example`); a massa de IT é criada e destruída por execução; o E2E usa seed idempotente.
-
----
-
-#### 6. Critérios de entrada e saída
-
-##### 6.1 Testes unitários
-
-| Critério | Definição |
-|---|---|
-| **Entrada** | Código commitado na branch de desenvolvimento; pipeline compilando; dependências instaladas |
-| **Saída** | 100% dos testes passando; cobertura de linhas ≥ 80% no monólito (gate JaCoCo), ≥ 70% no front e ≥ 70% no chat (thresholds Vitest), com meta de 80% no chat |
-| **Evidência** | Relatórios `surefire`, `coverage/` (lcov/html), logs em `../evidencias/cobertura/` |
-
-##### 6.2 Integração e mensageria
-
-| Critério | Definição |
-|---|---|
-| **Entrada** | Docker Compose no ar (Postgres/PostGIS, RabbitMQ, Mongo, MinIO/RustFS, Kong); contratos de API definidos |
-| **Saída** | Publicação e consumo validados nos três exchanges; falha do consumidor sem perda; payload inválido na DLQ; reprocessamento comprovado; ITs com taxa de sucesso ≥ 90% (falhas conhecidas registradas) |
-| **Evidência** | `../evidencias/java-it/`, relatório de mensageria, comandos e saídas da seção 5 do documento 05 |
-
-##### 6.3 Sistema / E2E
-
-| Critério | Definição |
-|---|---|
-| **Entrada** | Stack completo no ar; usuário de teste válido; navegador Chromium instalado |
-| **Saída** | 100% dos cenários críticos passando em desktop e mobile; zero erro de console |
-| **Evidência** | `../evidencias/e2e/` (HTML + JSON + JUnit) |
-
-##### 6.4 Carga e desempenho
-
-| Critério | Definição |
-|---|---|
-| **Entrada** | Endpoints mapeados; volumetria definida (50–400 usuários por instância); métricas coletadas |
-| **Saída** | Cenários estruturados e executados; curva 1×N; gargalo identificado com CPU/memória/latência |
-| **Evidência** | `../evidencias/` + relatório de escalabilidade do repositório |
-
-##### 6.5 Mutação
-
-| Critério | Definição |
-|---|---|
-| **Entrada** | Suíte verde e estável; escopo de mutação definido |
-| **Saída** | Escore ≥ 60% (mínimo), meta ≥ 80%; mutantes sobreviventes analisados |
-| **Evidência** | `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/` |
-
-##### 6.6 Regressão
-
-| Critério | Definição |
-|---|---|
-| **Entrada** | Suíte completa verde; alteração proposital aplicada |
-| **Saída** | Falhas detectadas e mensuradas; alteração revertida; suíte verde novamente |
-| **Evidência** | `../evidencias/regressao/` |
-
-##### 6.7 Suspensão e retomada
-
-- **Suspender** se o ambiente estiver indisponível por mais de 30 min, se o Keycloak não responder ou se a massa de dados estiver corrompida.
-- **Retomar** após restaurar o ambiente, reexecutar o smoke e confirmar a massa.
-
-##### 6.8 Escopo executado nesta entrega
-
-| Suíte | Comando | Execuções | Resultado | Evidência |
-|---|---|---:|---|---|
-| Front (Vitest) | `npm run coverage` | 238 | ✅ 238/238 | `../evidencias/cobertura/front-vitest.log` |
-| Chat (Vitest) | `bun run coverage` | 134 | ✅ 134/134 | `../evidencias/cobertura/chat-vitest.log` |
-| Monólito (unit) | `mvn test` | 340 | ⚠️ 339/340 | `../evidencias/java-it/unitarias-deliveries.log` |
-| Monólito (IT) | `mvn verify -Dit.test='*IT'` | 155 | ⚠️ 140/155 (14 falhas, 1 skip) | `../evidencias/java-it/it-full.log` |
-| E2E (Playwright) | `npx playwright test` | 26 | ✅ 26/26 | `../evidencias/e2e/` |
-| Mutação (front/chat) | `npx stryker run` | 2 alvos | ✅ 79,44% / 86,84% | `../evidencias/mutacao-*` |
-| Regressão | `bun run test` (com quebra) | 134 | ✅ detectou 5 falhas (3,73%) | `../evidencias/regressao/` |
-| Mensageria/DLQ | RabbitMQ Management API | 3 cenários | ✅ retenção, DLQ e reprocesso | `../evidencias/mensageria/` |
-| **Total** | — | **893** | **98,32%** | — |
-
----
-
-#### 7. Critério de conclusão do teste
-
-O teste é considerado concluído quando:
-
-1. todos os casos das camadas unitária, integração, E2E e mensageria estiverem com resultado **“Executado com sucesso”** (ou falha conhecida e aceita, registrada em incidente);
-2. a cobertura atender aos limites da seção 6.1;
-3. o escore de mutação estiver acima do mínimo;
-4. o pipeline de CI/CD estiver verde;
-5. o [Resumo de Teste](planos de texte/10-resumo-de-teste.md) estiver assinado pela equipe.
-
----
-
-#### 8. Cronograma
-
-| Etapa | Período | Entregáveis |
-|---|---|---|
-| Planejamento | 01/09 – 29/09 | Escopo, pirâmide, ferramentas, critérios, casos iniciais |
-| 1ª entrega | 29–30/09 | Documentos e arquitetura |
-| Execução — unitários | 01/10 – 15/11 | Suítes JUnit/Vitest, cobertura |
-| Execução — integração/mensageria | 15/11 – 22/11 | ITs, DLQ, load tests de mensageria |
-| Execução — E2E e carga | 22/11 – 27/11 | Playwright, Locust 1×N, Grafana |
-| Métricas avançadas | 27/11 – 29/11 | Mutação, regressão, incidentes |
-| 2ª entrega | 29–30/11 | Relatórios finais e demonstração |
-
----
-
-#### 9. Papéis e responsabilidades
-
-| Papel | Responsabilidade |
-|---|---|
-| **Gestão de projeto** | Kanban, prazos, riscos, comunicação |
-| **Desenvolvimento — monólito** | Casos JUnit/IT, correções, JaCoCo |
-| **Desenvolvimento — chat** | Casos Vitest, AMQP/DLQ, Stryker |
-| **Desenvolvimento — front** | Casos Vitest, Playwright, acessibilidade básica |
-| **Qualidade / DevOps** | Pipeline, cobertura, carga, observabilidade, relatórios |
-| **Todos** | Code review (PR), commits convencionais, execução da suíte antes do merge |
-
-> O repositório mantém o histórico de commits por integrante e o board Kanban, conforme exigido na orientação do projeto.
-
----
-
-#### 10. Matriz de rastreabilidade (risco → teste → evidência)
-
-| Risco | Teste que protege | Evidência |
-|---|---|---|
-| Acesso indevido a dados de terceiros | `routes.test.ts`, `conversation.service`, `AutorizacaoAdminApiIT` | 03, 04 |
-| Preço/reserva inconsistente | `RideApiIT`, `RidePassengerServiceTest`, `ReservaE2EIT` | 03, 09 |
-| Pagamento/estorno errado | `PaymentServiceTest`, `RideRefundServiceTest`, `StripeRefundApiIT` | 03 |
-| Encomenda perdida ou entregue a quem não deve | `DeliveryServiceTest`, `DeliveryCodesTest`, `BoardServiceTest` | 03, 02 |
-| Anexo malicioso | `attachment-rules`, `message.service`, `routes.test` | 03, 07 |
-| Grupo de carona duplicado/errado | `ride-events.test.ts`, `RideChatSnapshotTest` | 03, 05 |
-| Evento perdido com consumidor fora | Teste de retenção + DLQ | 05 |
-| Usuário excluído deixa dados órfãos | `user.service`, `user-events`, `deleteUserCascade` | 03 |
-| Chat não escala | Locust 1×N | 06 |
-| Regressão silenciosa | Suíte + mutação + regressão | 07, 08 |
-| Deploy quebrado | CI + smoke + guardian | 12 |
-
----
-
-#### 11. Riscos do plano de teste
-
-| Risco | Prob. | Impacto | Mitigação |
-|---|---|---|---|
-| Ambiente Docker instável | Média | Alto | Smoke antes da suíte; `depends_on` com healthcheck |
-| Teste frágil (flaky) | Média | Médio | `workers: 1`, seletores por papel/label, retry só em CI |
-| Massa de dados insuficiente | Média | Médio | Seed reproduzível (`users.csv`, scripts) |
-| Integrações externas indisponíveis | Alta | Médio | Fakes determinísticos (Stripe, FCM, Infosimples) |
-| Cobertura alta sem qualidade | Média | Alto | Mutação + revisão de mutantes sobreviventes |
-| Tempo de execução | Média | Baixo | Paralelismo por módulo no CI, cache de dependências |
-
----
-
-#### 12. Aprovação
-
-| Nome | Papel | Data | Assinatura |
-|---|---|---|---|
-| | Gestão de projeto | | |
-| | Qualidade / DevOps | | |
-| | Desenvolvimento | | |
-
----
-
-#### 13. Campos do modelo institucional de Plano de Teste
-
-| Campo | Conteúdo |
-|---|---|
-| **Nome do projeto** | Raiji — Sistema de Apoio a Caronas e Entregas |
-| **Pessoas envolvidas** | Equipe Raiji (papéis na seção 9) |
-| **Funcionalidades/módulos** | Autenticação, perfil, caronas, reservas, entregas, mural, frete, chat, pagamentos, repasses, notificações |
-| **Equipamentos/softwares** | Servidor Linux (Docker/EC2), navegador desktop e mobile, Java 21/Maven, Bun, Node 22, PostgreSQL/PostGIS, MongoDB, RabbitMQ, Keycloak, Kong |
-| **Cronograma** | Seção 8 |
-| **Local dos testes** | Ambiente local dockerizado da equipe; CI no GitHub Actions; ambientes dev/homolog na AWS; E2E parametrizável por `E2E_BASE_URL` |
-| **Critério para considerar o teste finalizado** | Seção 7 (todos os casos com resultado “Executado com sucesso” ou falha aceita e registrada) |
-| **Observações** | O relatório de incidentes é compartilhado com os desenvolvedores a cada alteração; são produzidos casos de teste, relatório de incidentes e relatório resumo de teste |
-
----
-
-<a id="doc-10"></a>
-
-## 10. Casos de Teste — Raiji
-
-**Arquivo:** `planos de texte/02-casos-de-teste.md`
-
----
-
-**Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
-
-Os casos abaixo foram derivados das histórias de usuário e regras de negócio (RN/RF) implementadas. Os identificadores `CT-xxx` já existem no código (`@DisplayName` dos testes Java); os demais seguem a convenção `CT-<domínio>-<n>`.
-
-**Legenda de status:** ✅ automatizado e executado (nesta entrega ou em entrega anterior) · ⚠️ automatizado com falha conhecida · 🔜 planejado (não automatizado nesta versão)
-
-> **Escopo executado nesta entrega:** 238 testes de front, 134 do chat, 340 unitários Java, **155 ITs** (140 passam, 14 falham, 1 ignorado) e 26 E2E. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09).
-
----
-
-#### 1. Autenticação, identidade e perfil
-
-| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
-|---|---|---|---|---|---|
-| CT-001 | Health da API | Stack no ar | `GET /actuator/health` | 200 + `status=UP` | ✅ |
-| CT-002 | Keycloak acessível | Keycloak no ar | `GET /realms/raiji` e JWKS | 200 com metadados e chaves | ✅ |
-| CT-003 | Login válido | Usuário `teste` | `POST /token` com senha correta | 200 + `access_token` | ✅ |
-| CT-004 | Senha incorreta | Usuário `teste` | `POST /token` com senha errada | 401 + `invalid_grant` | ✅ |
-| CT-005 | API sem token | — | `GET /api/me` sem `Authorization` | 401 | ✅ |
-| CT-006 | Token adulterado (RN21) | Token válido | Alterar assinatura e chamar `/api/me` | 401 (validação local via JWKS) | ✅ |
-| CT-007 | Claims do token | Token válido | `GET /api/me` | `sub`, e-mail e `realmRoles` corretos | ✅ |
-| CT-008 | Cadastro via Admin REST | Admin configurado | `POST /admin/realms/raiji/users` | 201 + `id` | ✅ |
-| CT-009 | Primeiro login do cadastrado | Usuário criado | `POST /token` | 200 + token | ✅ |
-| CT-010 | Primeiro acesso (RN20) | Usuário recém-criado | `GET /api/users/me` | 200, `profileConfigured=false`, passageiro | ✅ |
-| CT-011 | Definir PASSENGER + PF (RN01/RF34) | Usuário autenticado | `POST /api/users/me/profile` | 200 + perfil configurado | ✅ |
-| CT-012 | Papéis no novo token (RF34) | Perfil definido | Novo login + `GET /api/me` | Token contém `PASSENGER` e `PF` | ✅ |
-| CT-013 | DRIVER sem CNH | Sem CNH aprovada | `POST /profile` com `DRIVER` | 409 | ✅ |
-| CT-014 | 409 não altera estado (RF34) | Após CT-013 | `GET /api/me` | Continua apenas passageiro/PF | ✅ |
-| CT-015 | Perfil idempotente | Perfil PASSENGER/PF | Repetir `POST /profile` | 200, sem duplicação | ✅ |
-| CT-016 | Papel inválido | Token válido | Enviar `"PIRATE"` | 400 | ✅ |
-| CT-017 | Papel nulo | Token válido | Enviar `role=null` | 400 (`@NotBlank`) | ✅ |
-| CT-017b | Tipo de usuário inválido | Token válido | Enviar `userType="XX"` | 400 | ✅ |
-| CT-018 | Corpo ausente | Token válido | `POST /profile` sem corpo | 400 | ✅ |
-| CT-019 | Admin (RN22) | Usuário sem/com role | `GET /api/admin/ping` | 403 sem role; 200 com role | ✅ |
-| CT-019b | Troca de tipo de conta | Passageiro PF | `PUT /account-type` | 200, troca só o tipo | ✅ |
-| CT-020 | Admin sem token | — | `GET /api/admin/ping` | 401 | ✅ |
-| CT-020b | Tipo de conta inválido | Passageiro | `PUT /account-type` inválido | 400 | ✅ |
-| CT-021 | Remover modo motorista sem ser | Passageiro | `DELETE /driver` | 200, continua passageiro | ✅ |
-| CT-021b | Rota inexistente | Token válido | `GET /api/nao-existe` | 404 | ✅ |
-| CT-022 | Motorista sem CNH | Passageiro | `POST /driver` | 409 | ✅ |
-| CT-022b | Método não suportado | Token válido | `DELETE /api/users/me` | 405 | ✅ |
-| CT-023 | Jornada completa de cadastro | Keycloak + API | Cadastro → login → `/me` → perfil → novo login | Todos os passos com sucesso e roles sincronizadas | ✅ |
-
----
-
-#### 2. Caronas, reservas e pagamentos
-
-| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
-|---|---|---|---|---|---|
-| CT-030 | Publicar carona paga | Motorista com veículo | `POST /api/rides` | 201, `PLANNED`, `availableSeats=totalSeats` | ✅ |
-| CT-031 | Publicar carona gratuita | Motorista | `POST /api/rides` com preço zero | 201, `pricePerPassenger=null` | ✅ |
-| CT-032 | Data no passado | Motorista | `POST /api/rides` com data passada | 400 | ✅ |
-| CT-033 | Data > 3 meses (RN10) | Motorista | Data além do limite | 400 | ✅ |
-| CT-034 | Assentos acima do veículo (RN03) | Veículo de 4 lugares | `totalSeats=5` | 400 | ✅ |
-| CT-035 | Veículo de outro motorista | Motorista B | Usar `vehicleId` de A | 403 | ✅ |
-| CT-036 | CARGO sem detalhes | Motorista | `type=CARGO` sem `cargoDetails` | 400 | ✅ |
-| CT-037 | Alterar preço em PLANNED (RN08) | Carona publicada | `PATCH /price` | 200 + preço atualizado | ✅ |
-| CT-038 | Dados incompletos (RN02) | Motorista | Payload incompleto | 400 | ✅ |
-| CT-039 | Busca sem token | — | `GET /api/rides` | 401 | ✅ |
-| CT-040 | Busca padrão | Caronas publicadas | `GET /api/rides` | Paginação + só `PLANNED` com vagas | ✅ |
-| CT-041 | Filtro gratuito | Massa mista | `freeOnly=true` | Só caronas gratuitas | ✅ |
-| CT-042 | Filtro de preço | Massa mista | `maxPrice=50` | Preço ≤ 50 | ✅ |
-| CT-043 | Filtro de vagas | Massa mista | `minSeats=2` | ≥ 2 vagas | ✅ |
-| CT-044 | Filtros combinados | Massa mista | Aplicar todos | Critérios em AND | ✅ |
-| CT-045 | Paginação | Massa > página | `page/size` | `content`, `page`, `size`, `totalElements`, `totalPages` | ✅ |
-| CT-046 | Ordenação padrão | Massa variada | Busca sem ordenar | `departureDate ASC` | ✅ |
-| CT-047 | Carona lotada/apagada | Massa com 0 vagas | Busca | Não aparece | ✅ |
-| CT-RES-01 | Fluxo feliz de reserva | Passageiro + carona | Solicitar → motorista aceita | Reserva `CONFIRMED`, vaga decrementada | ⚠️ |
-| CT-RES-02 | Aceite em carona lotada | Carona sem vagas | Motorista aceita | 409, sem reserva | ⚠️ |
-| CT-RES-03 | Cancelamento após início | Carona `IN_PROGRESS` | Passageiro cancela | 409 | ⚠️ |
-| CT-RES-04 | Estorno em carona gratuita | Carona gratuita | Cancelar reserva | Sem chamada ao Stripe | ⚠️ |
-| CT-RES-05 | Reserva sem bagagem | Passageiro | Solicitar sem bagagem | Aceita normalmente | ⚠️ |
-| CT-PAY-01 | Pagamento confirmado | Reserva + Stripe fake | Webhook `payment_intent.succeeded` | Reserva paga, auditoria registrada | ✅ |
-| CT-PAY-02 | Estorno | Reserva paga | Cancelar + estornar | Estorno auditado e status atualizado | ⚠️ |
-| CT-PAY-03 | Preço calculado no servidor | Payload com preço do cliente | Publicar/reservar | Servidor ignora valor do cliente | ✅ |
-
-> ⚠️ Os casos `CT-RES-01..05` e `CT-PAY-02` falham no ambiente atual: os de reserva porque o fake de OCR não devolve a `validade` da CNH (INC-02); o de estorno porque o fake de Stripe não registra a chamada (INC-09).
-
----
-
-#### 3. Entregas, mural e frete
-
-| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
-|---|---|---|---|---|---|
-| CT-DEL-01 | Pedido de encomenda | Carona que leva encomenda | `POST` pedido | Encomenda criada com códigos e motorista notificado | ✅ |
-| CT-DEL-02 | Aceite confere capacidade | Carona com carga | Motorista aceita | Capacidade validada + remetente notificado | ✅ |
-| CT-DEL-03 | Coleta com código certo | Encomenda aceita | Informar código de coleta | Status avança para `PICKED_UP` | ✅ |
-| CT-DEL-04 | Coleta com código errado | Encomenda aceita | Informar código inválido | Erro e contador de tentativas incrementado | ✅ |
-| CT-DEL-05 | Entrega com palavra-chave | Encomenda coletada | Informar palavra-chave correta | Status `DELIVERED` | ✅ |
-| CT-DEL-06 | Limite de tentativas | Código errado repetido | Exceder tentativas | Bloqueio após o limite | ✅ |
-| CT-DEL-07 | Cancelamento pelo remetente | Encomenda ativa | `POST /cancel` | Cancelada + motorista avisado | ✅ |
-| CT-DEL-08 | Cancelamento pelo motorista | Encomenda ativa | `POST /cancel` | Cancelada + remetente avisado | ✅ |
-| CT-DEL-09 | Encomenda inexistente | — | Coletar/entregar id inválido | 404 | ✅ |
-| CT-DEL-10 | Outro motorista não acessa | Encomenda de A | Motorista B tenta operar | 403/404 | ✅ |
-| CT-DEL-11 | Frete proporcional | Trecho com rota | Calcular frete | Preço proporcional à distância | ✅ |
-| CT-DEL-12 | Trecho sem rota | Sem rota calculada | Calcular frete | Falha explícita | ✅ |
-| CT-DEL-13 | Mural por região | Posição válida | `GET /api/board/region` | Só pedidos da região e visíveis | ✅ |
-| CT-DEL-14 | Oferta de frete | Pedido aberto | Motorista oferta | Oferta criada; duplicidade bloqueada | ✅ |
-| CT-DEL-15 | Aceite de oferta | Oferta pendente | Dono aceita | Reserva/encomenda confirmada | ✅ |
-| CT-DEL-16 | Empresa sem membro ativo | Empresa inativa | Publicar como empresa | Bloqueado | ✅ |
-
----
-
-#### 4. Chat, mensagens e anexos
-
-| ID | Descrição | Pré-condição | Passos | Resultado esperado | Status |
-|---|---|---|---|---|---|
-| CT-CHAT-01 | Criar/abrir conversa direta | Dois usuários | `POST /conversations/direct` | Uma única conversa entre os dois | ✅ |
-| CT-CHAT-02 | Conversa consigo mesmo | Usuário A | `POST /conversations/direct` com A | 400 | ✅ |
-| CT-CHAT-03 | Listar conversas | Usuário com conversas | `GET /conversations` | Só as suas | ✅ |
-| CT-CHAT-04 | Acessar conversa de terceiro | Usuário B | `GET /conversations/:id` de A | 404 (não revela existência) | ✅ |
-| CT-CHAT-05 | Marcar como lida | Membro | `POST /read` | Contador zerado | ✅ |
-| CT-CHAT-06 | Gestão de membros | Admin do grupo | `POST/DELETE members` | Permissões respeitadas | ✅ |
-| CT-CHAT-07 | Grupo de carona imutável | Grupo criado por evento | Alterar membros | Bloqueado | ✅ |
-| CT-CHAT-08 | Enviar mensagem | Membro | `POST /messages` | Mensagem persistida + evento `message.created` | ✅ |
-| CT-CHAT-09 | Mensagem vazia | Membro | `POST /messages` sem texto/anexo | 400 | ✅ |
-| CT-CHAT-10 | Upload de anexo | Membro | `POST /attachments` | URL pré-assinada com validade | ✅ |
-| CT-CHAT-11 | Tipo de anexo proibido | Membro | Enviar `image/svg+xml`/HTML | 415 | ✅ |
-| CT-CHAT-12 | Anexo acima de 10 MB | Membro | Enviar arquivo maior | 413/400 | ✅ |
-| CT-CHAT-13 | Expiração de conversa | Conversa vencida | Job de expiração | Conversa removida e contagem retornada | ✅ |
-| CT-CHAT-14 | Evento `user.created` | Exchange `raiji.users` | Publicar evento | Usuário criado (idempotente) | ✅ |
-| CT-CHAT-15 | Evento `user.deleted` | Usuário existente | Publicar evento | Cascata remove grupos/conversas | ✅ |
-| CT-CHAT-16 | Payload inválido | Exchange `raiji.users` | Publicar sem `userId` | Mensagem vai para a DLQ | ✅ |
-| CT-CHAT-17 | Evento de carona fora de ordem | Grupo existente | Publicar `ride.*` repetido | Idempotência preservada | ✅ |
-| CT-CHAT-18 | Serviço sem RabbitMQ | Broker fora | Subir o chat | `/health` 200 e rotas protegidas funcionam | ✅ |
-
----
-
-#### 5. Sistema / E2E (Playwright)
-
-Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 = 26 execuções.
-
-| ID | Cenário | Pré-condição | Passos | Resultado esperado | Status |
-|---|---|---|---|---|---|
-| CT-E2E-01 | Rota protegida | Sem sessão | Abrir `/perfil` | Redireciona para `/login` | ✅ |
-| CT-E2E-02 | Login válido | Usuário `teste` | Login no Keycloak | Retorna autenticado à homepage | ✅ |
-| CT-E2E-03 | Credenciais inválidas | Usuário `teste` | Senha errada | Erro exibido, sem sessão | ✅ |
-| CT-E2E-04 | Logout | Sessão ativa | `/mais` → “Sair da conta” | Sessão encerrada, volta ao login | ✅ |
-| CT-E2E-05 | Smoke de rotas | Sessão ativa | 9 rotas principais | 200, marcador visível, zero erro de console | ✅ |
-| CT-E2E-06 | Busca | Sessão ativa | `/buscar` | Abas região/código/cidades | ✅ |
-| CT-E2E-07 | Perfil | Sessão ativa | `/perfil` | Nome, e-mail e telefone | ✅ |
-| CT-E2E-08 | Notificações | Sessão ativa | `/notificacoes` | Estado vazio/lista + “marcar como lidas” | ✅ |
-| CT-E2E-09 | Enviar mensagem no chat | Grupo existente | Abrir grupo, digitar, enviar | Mensagem aparece no log | ✅ |
-| CT-E2E-10 | Composer vazio | Grupo aberto | Sem texto | Botão de enviar ausente (modo áudio) | ✅ |
-| CT-E2E-11 | Nova viagem sem rota | Sessão ativa | `/viagem/nova` | “Confirmar ponto de partida” desabilitado | ✅ |
-| CT-E2E-12 | Nova encomenda sem rota | Sessão ativa | `/encomenda/nova` | “Confirmar local de coleta” desabilitado | ✅ |
-| CT-E2E-13 | Telefone inválido | Sessão ativa | `/perfil`, telefone “119”, salvar | Mensagem “Informe o DDD e o número” | ✅ |
-
----
-
-#### 6. Casos de mensageria e resiliência
-
-| ID | Cenário | Passos | Resultado esperado | Status |
-|---|---|---|---|---|
-| CT-MSG-01 | Ingestão de `user.*` | Publicar `user.created` válido | Usuário criado no chat | ✅ |
-| CT-MSG-02 | Ingestão de `ride.*` | Publicar `ride.synced` | Grupo de carona criado/atualizado | ✅ |
-| CT-MSG-03 | Ida e volta no `raiji.chat` | Publicar e consumir `loadtest.probe` | Latência medida, sem perda | ✅ |
-| CT-MSG-04 | Payload inválido → DLQ | Publicar `user.created` sem `userId` | `chat.user-events.dlq` +1 | ✅ |
-| CT-MSG-05 | Consumidor parado | Parar o chat e publicar evento | Fila retém a mensagem | ✅ |
-| CT-MSG-06 | Reprocessamento | Drenar DLQ, corrigir e republicar | Usuário criado, DLQ zerada | ✅ |
-
----
-
-#### 7. Casos de carga
-
-| ID | Cenário | Parâmetros | Resultado esperado | Status |
-|---|---|---|---|---|
-| CT-LOAD-01 | Smoke | 5 usuários, 20 s | 0 falhas, p95 baixo | ✅ |
-| CT-LOAD-02 | Carga moderada | 50 usuários/instância, 15–20 s | Escala ~linear | ✅ |
-| CT-LOAD-03 | Saturação | 100 usuários/instância, 0–5 ms de espera | Identificar o limite | ✅ |
-| CT-LOAD-04 | 1×N | N = 1, 2, 4 | RPS, p95/p99, eficiência | ✅ |
-| CT-LOAD-05 | Gargalo | Locust distribuído (8 processos) | Identificar recurso saturado | ✅ |
-
----
-
-##### 7.1 Casos planejados não automatizados
-
-| Caso | Motivo de não automatizar | Risco |
-|---|---|---|
-| Recuperação de senha (e-mail) | Depende de e-mail real | Baixo |
-| Exclusão de conta pelo usuário | Requer fluxo de confirmação e limpeza | Médio |
-| OCR real da CNH (Infosimples) | Custo e limite do gov.br | Médio |
-| Push iOS | Depende de APNs e dispositivo físico | Baixo |
-| AdMob SSV / recompensas | Depende de callback externo assinado | Baixo |
-| Repasse PIX real | Integração bancária externa | Alto |
-| Multiempresa (troca de contexto) | Massa complexa; coberto parcialmente | Médio |
-| Acessibilidade WCAG AA | Exige auditoria dedicada | Médio |
-
-##### 7.2 Critérios de priorização
-
-| Criticidade | Critério | Exemplos |
-|---|---|---|
-| **P0** | Envolve dinheiro, identidade ou perda de dados | Pagamento, estorno, JWT, exclusão de usuário |
-| **P1** | Fluxo principal do usuário | Login, busca, reserva, encomenda, chat |
-| **P2** | Fluxo secundário ou recuperação | Cancelamento, expiração, notificações |
-| **P3** | Cosmético/administrativo | Layout, textos, painéis internos |
-
-A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em testes exploratórios.
-
----
-
-#### 8. Exemplo detalhado de caso de teste
-
-**CT-CHAT-11 — Bloquear anexo com tipo perigoso (SVG)**
-
-| Campo | Conteúdo |
-|---|---|
-| **ID** | CT-CHAT-11 |
-| **Título** | `POST /attachments` recusa tipo não permitido (415) |
-| **Requisito** | Segurança de mídia — impedir SVG/HTML com script |
-| **Prioridade** | Alta |
-| **Tipo** | Integração (HTTP) + unitário (regra) |
-| **Pré-condições** | Chat no ar; usuário autenticado; conversa existente da qual o usuário é membro; S3 configurado ou modo sem S3 |
-| **Dados de teste** | `contentType = image/svg+xml`, `fileName = "logo.svg"`, `size = 1024` |
-| **Passos** | 1. Autenticar e obter o token<br>2. Criar/abrir uma conversa<br>3. Enviar `POST /conversations/{id}/attachments` com o payload acima<br>4. Repetir com `image/png` (controle positivo)<br>5. Consultar a fila/DLQ e o banco |
-| **Resultado esperado** | Passo 3: HTTP **415** com mensagem de tipo não permitido; nenhum registro de anexo criado; passo 4: HTTP **200/201** com URL pré-assinada; nenhuma mensagem em DLQ |
-| **Resultado obtido** | ✅ 415 para SVG e 200 para PNG (suíte `routes.test.ts` e `attachment-rules.test.ts`) |
-| **Evidência** | `MESSAGE-SERVICE/test/integration/routes.test.ts` e `test/unit/attachment-rules.test.ts`; cobertura 100% do arquivo `attachment-rules.ts`; mutação 100% |
-| **Observações** | O teste também existe no front (`attachments.ts`) para feedback rápido antes do upload; a validação que vale é a do servidor |
-
----
-
-#### 9. Rastreabilidade dos casos
-
-| Origem | Onde está |
-|---|---|
-| Java (API/IT) | `AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/*IT.java` |
-| Java (unit) | `raiji-rides`, `raiji-users`, `raiji-deliveries` em `src/test` |
-| Chat | `MESSAGE-SERVICE/test/unit` e `test/integration` |
-| Front | `FRONT-PWA/test/unit` e `test/ui` |
-| E2E | `FRONT-PWA/e2e/tests` |
-| Mensageria/carga | `*/load-tests/` |
-
-> **Observação de consistência:** existem IDs `CT-019`, `CT-020`, `CT-021` e `CT-022` repetidos em arquivos diferentes (perfil × admin × erros). A automação está correta, mas a numeração precisa ser unificada na próxima revisão — registrado como INC-05.
-
----
-
-<a id="doc-11"></a>
-
-## 11. Relatório de Cobertura de Código — Raiji
-
-**Arquivo:** `planos de texte/03-relatorio-cobertura.md`
-
----
-
-**Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
-
----
-
-#### 1. Resumo
-
-| Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches | Funções |
-|---|---|---:|---:|---:|---:|---:|
-| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% | 94,68% |
-| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% | 90,55% |
-| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%*** | 83,6%* | — |
-| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%*** | 100%* | — |
-| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado** | — | — |
-
-\* medição JaCoCo via CLI registrada no relatório da entrega anterior (`Documentos/RELATORIO-TESTES.md`); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
-\** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do `raiji-app` (gate de 80%).
-
-**Evidências:** [`evidencias/cobertura/front-vitest.log`](planos de texte/../evidencias/cobertura/front-vitest.log), [`evidencias/cobertura/chat-vitest.log`](planos de texte/../evidencias/cobertura/chat-vitest.log), `FRONT-PWA/coverage/`, `MESSAGE-SERVICE/coverage/`.
-
----
-
-#### 2. FRONT-PWA
-
-##### 2.1 Comando
-
-```bash
-cd FRONT-PWA
-npm ci --legacy-peer-deps
-npm run coverage        # vitest run --coverage
-```
-
-##### 2.2 Resultado por camada
-
-| Camada | Linhas | Branches | Observação |
-|---|---:|---:|---|
-| `src/services` | 99,3% | 92,2% | Contratos com o BFF/Kong e tratamento de erro |
-| `src/utils` | 100% | 97,8% | Dinheiro, telefone, placas, CNH, datas, anexos |
-| `src/components` | 95,3% | 85,5% | Header, Footer, Carousel, RatingDialog… |
-| `src/hooks` | 94,8% | 80,6% | `useQuery`, `usePolling`, listas, sessão |
-| `src/server` | 100% | 100% | Gateway Kong e notificações |
-| **Total** | **98,50%** | **92,01%** | 985/1000 linhas |
-
-##### 2.3 Thresholds
-
-O `vitest.config.ts` exige **70%** de linhas/statements/funções e **65%** de branches. O resultado supera todos com folga.
-
-##### 2.4 Lacunas
-
-- `src/app` (rotas Next) e `src/features` (telas) ficam **fora da cobertura unitária** por decisão de projeto: são exercitados pelo E2E e pelos testes de carga.
-- Componentes com menor cobertura: `Carousel` (80,6%), `useIncrementalList` (69,2%), `useSession` (funções 50%).
-
-##### 2.5 Arquivos com menor cobertura (front)
-
-| Arquivo | Linhas | Branches | Lacuna principal |
-|---|---:|---:|---|
-| `components/Carousel.tsx` | 80,6% | 64,3% | Navegação por teclado/swipe |
-| `hooks/useIncrementalList.ts` | 69,2% | 42,9% | Fim de lista e erro |
-| `hooks/useSession.ts` | 100% | 100% | Funções 50% (logout/refresh) |
-| `components/AdSlot.tsx` | 100% | 88,9% | Fallback sem anúncio |
-| `services/chat.ts` | 100% | 90% | Erros de rede |
-
-> Cobertura medida em 29/11/2026 com `@vitest/coverage-v8`; relatório completo em `FRONT-PWA/coverage/index.html`.
-
----
-
-#### 3. MESSAGE-SERVICE
-
-##### 3.1 Comando
-
-```bash
-cd MESSAGE-SERVICE
-bun install --frozen-lockfile
-bun run coverage
-```
-
-##### 3.2 Resultado por módulo
-
-| Arquivo | Linhas | Branches |
-|---|---:|---:|
-| `modules/conversations/conversation.service.ts` | 100% | 98,1% |
-| `modules/conversations/expiration.job.ts` | 100% | 100% |
-| `modules/messages/attachment-rules.ts` | 100% | 100% |
-| `modules/messages/message-events.ts` | 100% | 100% |
-| `modules/messages/message.service.ts` | 96,7% | 90,2% |
-| `modules/rides/ride-events.ts` | 100% | 100% |
-| `modules/users/user-events.ts` | 100% | 100% |
-| `modules/users/user.service.ts` | 100% | 100% |
-| `plugins/auth.ts` | 100% | 100% |
-| `plugins/mongo.ts` | 100% | 100% |
-| `shared/schemas.ts` | 100% | 100% |
-| `app.ts` | 72,7% | 20% |
-| `plugins/rabbitmq.ts` | 22,2% | 33,3% |
-| **Total** | **89,88%** | **88,16%** |
-
-##### 3.3 Análise crítica
-
-1. **`rabbitmq.ts` com 22%** é esperado: a cobertura unitária não abre conexão real com o broker (o `app.test` sobe o serviço *sem* RabbitMQ de propósito). O caminho real é validado pelos testes de mensageria com Locust/pika (documento 05) e pelo E2E de chat.
-2. **`user.model.ts` com 0%** — o modelo é um resquício não utilizado (o modelo efetivo é `models/user.model.ts`); candidato a remoção.
-3. **`app.ts` com branch 20%** — a composição condicional (broker opcional) é exercitada em dois cenários, mas não em todas as combinações.
-
-##### 3.4 Thresholds
-
-O `vitest.config.ts` exige **70%** de linhas/statements/funções e **60%** de branches — atendido.
-
----
-
-#### 4. Monólito (Java)
-
-##### 4.1 Unitários executados
-
-| Módulo | Testes | Falhas | Observação |
-|---|---:|---:|---|
-| `raiji-users` | 67 | 0 | Perfil, veículos, CNH, e-mail |
-| `raiji-rides` | 131 | 0 | Caronas, pagamento, repasse, cupom, push |
-| `raiji-deliveries` | 142 | 1 | Ver INC-01 (mock de `save`) |
-| **Total** | **340** | **1** | 99,7% de sucesso |
-
-Comando:
-
-```bash
-cd AVXAE-CORE-MONOLITH
-mvn -B -ntp test
-```
-
-##### 4.2 Gate JaCoCo
-
-O `raiji-app/pom.xml` define:
-
-```xml
-<coverage.minimum>0.80</coverage.minimum>
-<!-- regra: COVEREDRATIO >= 0.80 no bundle -->
-```
-
-O `mvn verify` falha o build se a cobertura consolidada ficar abaixo de **80%**. Na entrega anterior, a cobertura medida foi:
-
-| Módulo | Linhas | Branches |
-|---|---:|---:|
-| `raiji-deliveries` | 93,6% | 83,6% |
-| `raiji-app/web` | 92,9% | 100% |
-
-##### 4.3 Integração (Testcontainers)
-
-O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes reais** (7 estão em classes de apoio). A suíte completa foi executada nesta entrega com PostgreSQL/PostGIS e Keycloak reais:
-
-| Resultado | Quantidade |
-|---|---:|
-| Executados | **155** |
-| Passaram | **140** |
-| Falharam | **14** |
-| Ignorados | **1** |
-| Taxa de sucesso | **90,3%** |
-
-**Falhas por classe e causa:**
-
-| Classe | Falhas | Causa raiz |
-|---|---:|---|
-| `DriverVerificationApiIT` | 6 | O fake de OCR não devolve o campo `validade`; o serviço rejeita a CNH |
-| `ReservaE2EIT` | 5 | Cascata da mesma falha: motorista nunca fica `APPROVED` |
-| `StripeRefundApiIT` | 2 | O fake de estorno não registra a chamada (`CALLS` vazio) |
-| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 (CNH não aprovada) |
-| **Total** | **14** | 12 por stub de CNH; 2 por stub de Stripe |
-
-**Diagnóstico:** nenhuma falha é de código de produção; são **stubs de teste desatualizados** em relação às regras atuais (validade obrigatória da CNH e auditoria de estorno). Estão registradas como INC-02 e INC-09.
-
-Evidência: [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log).
-
----
-
-#### 5. Como reproduzir a medição
-
-```bash
-# front
-cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage
-# abrir coverage/index.html
-
-# chat
-cd MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
-# abrir coverage/index.html
-
-# monólito (unitários)
-cd AVXAE-CORE-MONOLITH && mvn -B -ntp test
-# relatórios em */target/surefire-reports
-
-# monólito (ITs)
-mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
-  -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='*IT' \
-  -Dfailsafe.failIfNoSpecifiedTests=false
-```
-
-**Thresholds que reprovam o build:** JaCoCo 80% (`raiji-app`), Vitest front 70/65, Vitest chat 70/60.
-
----
-
-#### 6. Conclusão
-
-- A cobertura **atende ou supera** todos os limites definidos no plano.
-- O número alto do front reflete uma suíte madura de serviços/utils; as telas são cobertas por E2E.
-- O chat tem boa cobertura de domínio; a camada de infraestrutura AMQP é coberta por testes de integração reais (mensageria), não por unitários.
-- **Cobertura não é suficiência**: o documento 07 (mutação) mostra onde a suíte executa linha sem detectar defeito.
-
----
-
-<a id="doc-12"></a>
-
-## 12. Relatório de Testes de Sistema / E2E — Raiji
-
-**Arquivo:** `planos de texte/04-relatorio-e2e.md`
-
----
-
-**Documento:** 04 · **Data:** 29/11/2026 · **Ferramenta:** Playwright 1.65.1
-**Suíte:** `FRONT-PWA/e2e` · **Evidência:** [`evidencias/e2e/`](planos de texte/../evidencias/e2e)
-
----
-
-#### 1. Objetivo
-
-Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do usuário**, contra o sistema completo (PWA + BFF + Kong + Keycloak + monólito + chat), em **desktop e mobile**.
-
----
-
-#### 2. Ambiente de execução
-
-| Item | Configuração |
-|---|---|
-| URL base | `http://localhost:3000` (PWA) |
-| Entrada da API | Kong `http://localhost:8000` |
-| Identidade | Keycloak 26.0.5 (realm `raiji`, usuário `teste`) |
-| Banco | PostgreSQL/PostGIS + MongoDB |
-| Mensageria | RabbitMQ 4 (exchanges `raiji.*`) |
-| Navegadores | Chromium headless (desktop Chrome + Pixel 7) |
-| Data | 29/11/2026 |
-| Duração | 32,3 s para 26 execuções |
-
-> A suíte é parametrizada por `E2E_BASE_URL`. Para apontar para homolog/produção basta:
-> `E2E_BASE_URL=http://<host>:<porta> npx playwright test`.
-> O workflow `.github/workflows/ci.yml` do front expõe o input `base_url` para execução manual.
-
----
-
-#### 3. Configuração (`playwright.config.ts`)
-
-- `testDir: ./tests`, `workers: 1`, `fullyParallel: false` (evita corrida no seed).
-- `timeout: 60 s`, `expect.timeout: 15 s`.
-- **Retry apenas em CI** (`retries: process.env.CI ? 1 : 0`).
-- Evidências em falha: trace, screenshot e vídeo.
-- Relatórios: HTML, JUnit XML e JSON.
-- Projetos: `desktop-chromium` e `mobile-chromium` (Pixel 7).
-
-##### 3.1 Dados e pré-condições
-
-| Item | Valor |
-|---|---|
-| Usuário | `teste` / `teste123` (realm `raiji`) |
-| Grupo de carona | “Grupo carga 46070D” (seed do ambiente) |
-| Perfil | “Usuario Teste” / `teste@raiji.com` |
-| Massa | notificações e conversas semeadas; nenhum dado real de produção |
-| Configuração | `E2E_USER`, `E2E_PASSWORD` e `E2E_BASE_URL` por variável de ambiente |
-
-##### 3.2 Por que Playwright (e não Cypress/Selenium)
-
-| Critério | Playwright | Cypress | Selenium |
-|---|---|---|---|
-| Dois projetos (desktop/mobile) com um comando | ✅ nativo | parcial | manual |
-| Trace/vídeo/screenshot automáticos | ✅ | ✅ | parcial |
-| Velocidade (26 execuções em 32 s) | ✅ | médio | lento |
-| Integração JUnit/JSON/HTML | ✅ nativo | plugins | plugins |
-| Suporte a múltiplos navegadores | ✅ | limitado | ✅ |
-
-A escolha foi por **velocidade, evidências automáticas e suporte a viewports** sem servidor de grid.
-
----
-
-#### 4. Cenários e resultados
-
-| # | Arquivo | Cenário | Desktop | Mobile |
-|---|---|---|---|---|
-| 1 | `01-auth` | Rota protegida redireciona para login | ✅ | ✅ |
-| 2 | `01-auth` | Login válido retorna à homepage | ✅ | ✅ |
-| 3 | `01-auth` | Credenciais inválidas não criam sessão | ✅ | ✅ |
-| 4 | `01-auth` | Logout encerra a sessão | ✅ | ✅ |
-| 5 | `02-navegacao` | 9 rotas principais sem erro de console | ✅ | ✅ |
-| 6 | `02-navegacao` | Busca exibe as três abas | ✅ | ✅ |
-| 7 | `03-perfil` | Perfil exibe nome, e-mail e telefone | ✅ | ✅ |
-| 8 | `03-perfil` | Notificações (vazio/lista) | ✅ | ✅ |
-| 9 | `04-chat` | Envia mensagem em grupo e vê no log | ✅ | ✅ |
-| 10 | `04-chat` | Composer vazio não permite enviar | ✅ | ✅ |
-| 11 | `05-validacao` | Nova viagem exige rota confirmada | ✅ | ✅ |
-| 12 | `05-validacao` | Nova encomenda exige rota confirmada | ✅ | ✅ |
-| 13 | `05-validacao` | Telefone inválido é rejeitado | ✅ | ✅ |
-
-**Resultado:** `26 passed (32,3 s)` — 13 cenários × 2 dispositivos, **0 falhas, 0 flaky**.
-
-```json
-{
-  "expected": 26,
-  "unexpected": 0,
-  "flaky": 0,
-  "skipped": 0,
-  "duration": 32295.59
-}
-```
-
----
-
-#### 5. O que cada fluxo prova
-
-1. **Autenticação real** — o teste navega até o Keycloak, preenche usuário/senha, conclui o Authorization Code + PKCE e valida a sessão no BFF. Não há *mock* de login.
-2. **Isolamento de rota** — `/perfil` sem sessão vai para `/login`; após o login, o usuário retorna ao destino.
-3. **Regressão de UI** — o smoke percorre 9 rotas e falha se qualquer uma retornar erro HTTP ou emitir erro de console.
-4. **Chat ponta a ponta** — a mensagem digitada é enviada ao chat (MongoDB) e reaparece no log da conversa; o teste usa um grupo semeado no ambiente.
-5. **Regras de publicação** — os botões de avanço só habilitam após a rota ser confirmada (origem/destino), impedindo chamadas inválidas à API.
-6. **Validação de dados** — telefone incompleto é rejeitado com mensagem de negócio.
-
----
-
-#### 6. Evidências
-
-| Arquivo | Conteúdo |
-|---|---|
-| [`evidencias/e2e/index.html`](planos de texte/../evidencias/e2e/index.html) | Relatório HTML navegável (passos, tempo, anexos) |
-| [`evidencias/e2e/results.json`](planos de texte/../evidencias/e2e/results.json) | Resultado estruturado do Playwright |
-| [`evidencias/e2e/results.xml`](planos de texte/../evidencias/e2e/results.xml) | JUnit XML (integração com CI) |
-| `FRONT-PWA/e2e/test-results/` | Traces/vídeos das execuções com falha (vazio na última rodada) |
-
-Para abrir o relatório:
-
-```bash
-cd FRONT-PWA/e2e
-npx playwright show-report report
-```
-
----
-
-#### 7. O que o E2E não cobre
-
-| Fluxo | Por que ficou fora | Onde é coberto |
-|---|---|---|
-| Publicação de carona com mapa | Depende de token Mapbox e geocoding | ITs de `RideApiIT` + teste manual |
-| Reserva + pagamento Stripe | Exige Stripe test mode e webhook | `ReservaE2EIT`, `StripeRefundApiIT` |
-| Criação de encomenda completa | Exige rota + pacote + pagamento | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
-| Onboarding de motorista/CNH | Requer upload e OCR | `DriverVerificationApiIT` (com stub) |
-| Push/FCM | Requer dispositivo Android | Teste manual + `FcmSenderTest` |
-| Administração de repasses | Requer role admin e massa | `AutorizacaoAdminApiIT` |
-
-> A ausência é **proposital**: o E2E cobre o que o usuário percebe; o domínio é coberto por testes mais baratos e determinísticos.
-
----
-
-#### 8. Limitações e próximos passos
-
-| Limitação | Impacto | Próximo passo |
-|---|---|---|
-| URLs de produção/staging da AWS não estavam acessíveis nesta execução | Evidência gerada em ambiente local completo | Rodar `E2E_BASE_URL=<produção>` no workflow manual |
-| Sem fluxo de pagamento real (Stripe) no E2E | Coberto por testes de integração com fake | Adicionar Stripe test mode + webhook |
-| Sem criação de conta nova no E2E | Usuário `teste` semeado | Criar massa efêmera por execução |
-| Mobile simulado (viewport/devices) | Não é dispositivo físico | Rodar em emulador Android via Capacitor (fora do escopo) |
-| Chat depende de grupo semeado | Se o seed mudar, o teste quebra | Criar grupo via API antes do cenário |
-
----
-
-#### 9. Execução em produção/homologação
-
-```bash
-cd FRONT-PWA/e2e
-npm ci
-npx playwright install chromium
-
-# ambiente local
-E2E_BASE_URL=http://localhost:3000 npx playwright test
-
-# homologação/produção (exemplo)
-E2E_BASE_URL=https://raiji.exemplo.com \
-E2E_USER=teste E2E_PASSWORD='<senha>' \
-npx playwright test --project=desktop-chromium
-```
-
-No GitHub Actions, o job `e2e` do workflow do front recebe `base_url` por `workflow_dispatch` e usa os secrets `E2E_USER`/`E2E_PASSWORD`.
-
-> **Cuidado em produção:** a suíte de chat envia uma mensagem real. Use um usuário/grupo de demonstração e um ambiente de homologação, ou marque o teste com `test.skip` quando `E2E_BASE_URL` for produção.
-
----
-
-#### 10. Conclusão
-
-A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **26/26 execuções verdes** em dois viewports e **nenhum erro de console no smoke de navegação**, o E2E cumpre o papel de **topo enxuto da pirâmide**: barato de rodar (~30 s), estável e integrado ao pipeline.
-
----
-
-<a id="doc-13"></a>
-
-## 13. Relatório de Mensageria e Resiliência — Raiji
-
-**Arquivo:** `planos de texte/05-relatorio-mensageria-resiliencia.md`
-
----
-
-**Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
-
----
-
-#### 1. Arquitetura de eventos
-
-```
-Keycloak ──user.created/deleted──► raiji.users (topic) ──► chat.user-events ──► Chat
-Monólito ──ride.synced────────────► raiji.rides (topic) ──► chat.ride-events ──► Chat
-Chat     ──message.created────────► raiji.chat  (topic) ──► monolith.chat-messages ──► Monólito (push)
-```
-
-| Exchange | Produtor | Consumidor | Fila | DLQ |
-|---|---|---|---|---|
-| `raiji.users` | Keycloak (plugin SPI) | Chat | `chat.user-events` | `chat.user-events.dlq` |
-| `raiji.rides` | Monólito | Chat | `chat.ride-events` | `chat.ride-events.dlq` |
-| `raiji.chat` | Chat | Monólito | `monolith.chat-messages` | — |
-
-Cada exchange tem um **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que roteia a mensagem rejeitada para a DLQ correspondente.
-
----
-
-#### 2. Política de tratamento de falhas (implementada)
-
-Trecho de `MESSAGE-SERVICE/src/plugins/rabbitmq.ts`:
-
-```ts
-try {
-  await consumer.handle(JSON.parse(msg.content.toString()), log);
-  channel.ack(msg);
-} catch (err) {
-  if (err instanceof SyntaxError || err instanceof z.ZodError) {
-    // payload inválido: não adianta repetir → DLQ
-    log.warn({ err, routingKey: msg.fields.routingKey }, "evento inválido: enviado à DLQ");
-    channel.nack(msg, false, false);
-    return;
-  }
-  // falha temporária (Mongo fora, evento fora de ordem): reentrega em 5 s
-  setTimeout(() => channel.nack(msg, false, true), RETRY_DELAY_MS);
-}
-```
-
-| Situação | Comportamento | Garantia |
-|---|---|---|
-| Payload inválido (JSON/Zod) | `nack(requeue=false)` → DLX → DLQ | Não perde, não bloqueia a fila |
-| Falha transitória (Mongo/broker) | `nack(requeue=true)` após 5 s | Retry sem perda |
-| Evento de carona inexistente | `RideNotFoundError` | Retry controlado, sem log de erro duplicado |
-| Broker indisponível na subida | Chat continua no ar, sem grupos/push | Degradação graciosa |
-| Reconexão | `amqplib` recria exchanges/filas | Consumidor volta sozinho |
-
----
-
-#### 3. Evidência 1 — consumidor parado (retenção)
-
-**Objetivo:** provar que uma mensagem publicada com o consumidor fora **não é perdida**.
-
-```bash
-docker stop raiji-chat
-# publica user.created no exchange raiji.users
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/exchanges/%2F/raiji.users/publish \
-  -d '{"properties":{},"routing_key":"user.created",
-       "payload":"{\"type\":\"user.created\",\"userId\":\"e2e-retido-<ts>\"}",
-       "payload_encoding":"string"}'
-
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-```
-
-**Saída real:**
-
-```
-com consumidor parado:
-name              messages
-chat.user-events  1
-chat.user-events.dlq  0
-
-após religar:
-name              messages
-chat.user-events  0
-chat.user-events.dlq  0
-
-usuário criado: 1
-```
-
-**Conclusão:** a fila reteve a mensagem; ao religar, o consumidor processou e criou o usuário. **Zero perda.**
-
----
-
-#### 4. Evidência 2 — payload inválido (DLQ)
-
-**Objetivo:** provar o redirecionamento para a DLQ.
-
-```bash
-# evento sem o campo obrigatório userId
-curl ... -d '{"properties":{},"routing_key":"user.created",
-             "payload":"{\"type\":\"user.created\"}","payload_encoding":"string"}'
-```
-
-**Log do chat:**
-
-```json
-{"level":40,"err":{"type":"ZodError","message":"... path: [userId] ..."},
- "routingKey":"user.created","msg":"evento de usuários inválido: enviado à DLQ"}
-```
-
-**Estado das filas:**
-
-```
-chat.user-events       0
-chat.user-events.dlq   1   ← mensagem retida para triagem
-```
-
-**Conteúdo recuperado da DLQ:**
-
-```json
-{"type":"user.created"}
-```
-
----
-
-#### 5. Evidência 3 — reprocessamento
-
-**Objetivo:** provar que a mensagem da DLQ pode ser corrigida e reprocessada sem perder o evento.
-
-```bash
-# 1) drena a mensagem inválida (triagem)
-POST /api/queues/%2F/chat.user-events.dlq/get
-     {"count":1,"ackmode":"ack_requeue_false","encoding":"auto"}
-# retorno: {"type":"user.created"}
-
-# 2) republica o evento corrigido
-POST /api/exchanges/%2F/raiji.users/publish
-     {"routing_key":"user.created",
-      "payload":"{\"type\":\"user.created\",\"userId\":\"e2e-reprocess-<ts>\"}"}
-
-# 3) verificação no Mongo
-db.getSiblingDB('raiji').users.findOne({keycloakId:'e2e-reprocess-<ts>'})
-```
-
-**Saída real:**
-
-```
-usuário criado no chat:
-{ _id: ObjectId(...), keycloakId: 'e2e-reprocess-1796002027', ... }
-
-DLQ final: 0
-```
-
-**Conclusão:** o ciclo **falha → DLQ → correção → reprocessamento** funciona e é reproduzível.
-
----
-
-#### 6. Testes automatizados de mensageria
-
-A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazão/latência:
-
-| Classe | O que faz |
-|---|---|
-| `UserEventsPublisher` | `user.created` / `user.deleted` |
-| `RideEventsPublisher` | `ride.*` (grupos de carona) |
-| `ChatMessagePublisher` | `message.created` (push) |
-| `ChatExchangeProbe` | ida e volta no `raiji.chat` |
-
-**Resultado da execução de validação:** **202 amostras** (132 do chat + 70 do monólito), **0 falhas**.
-
-| Suíte | Amostras | Falhas | O que mediu |
-|---|---:|---:|---|
-| Chat (`MESSAGE-SERVICE/load-tests`) | 132 | 0 | ingestão `user.*`/`ride.*` e probe do `raiji.chat` |
-| Monólito (`AVXAE-CORE-MONOLITH/tests/load`) | 70 | 0 | publicação `ride.*`/`message.created` |
-| **Total** | **202** | **0** | — |
-
-```bash
-cd MESSAGE-SERVICE/load-tests
-./run-messaging.sh deps
-./run-messaging.sh smoke     # 5 VUs, 20 s
-./run-messaging.sh load      # 30 VUs, 120 s
-```
-
-> A suíte de carga mede **vazão e latência**; contrato, DLQ e retry são cobertos pelos testes Vitest (`user-events`, `ride-events`, `app`) e pelas evidências acima.
-
----
-
-#### 7. Testes de resiliência no código
-
-| Teste | O que valida |
-|---|---|
-| `test/integration/app.test.ts` | Sobe o serviço **sem RabbitMQ**, responde `/health` e protege rotas |
-| `test/integration/user-events.test.ts` | `user.created` idempotente, `user.deleted` em cascata, payload inválido lança erro |
-| `test/integration/ride-events.test.ts` | `ride.*` idempotente e fora de ordem |
-| `test/integration/message-events.test.ts` | Prévia de push correta por tipo de anexo |
-| `test/integration/expiration.job.test.ts` | Job não roda em paralelo e registra falhas |
-
----
-
-#### 8. Monitoramento e runbook operacional
-
-##### 8.1 O que monitorar
-
-| Métrica | Onde | Alerta sugerido |
-|---|---|---|
-| Profundidade de `chat.user-events` / `chat.ride-events` | RabbitMQ Management / Grafana | > 100 por 5 min |
-| Profundidade de `*.dlq` | RabbitMQ / Grafana | > 0 |
-| Consumidores conectados | `rabbitmqctl list_consumers` | 0 em uma fila com tráfego |
-| Falhas de publicação | log do chat (`rabbitmq indisponível`) | qualquer ocorrência |
-| Latência do probe `raiji.chat` | Locust / Grafana | p95 > 500 ms |
-
-##### 8.2 Runbook — DLQ
-
-```bash
-# 1) inspecionar sem remover
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
-  -d '{"count":10,"ackmode":"ack_requeue_true","encoding":"auto"}'
-
-# 2) drenar uma mensagem para triagem
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
-  -d '{"count":1,"ackmode":"ack_requeue_false","encoding":"auto"}'
-
-# 3) corrigir o payload e republicar no exchange de origem
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/exchanges/%2F/raiji.users/publish \
-  -d '{"properties":{},"routing_key":"user.created",
-       "payload":"{\"type\":\"user.created\",\"userId\":\"<uuid>\"}",
-       "payload_encoding":"string"}'
-
-# 4) confirmar que a DLQ zerou e o dado foi criado
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-```
-
-**Regra de ouro:** nunca drenar a DLQ em massa sem antes identificar a causa; mensagens inválidas repetidas indicam contrato divergente entre produtor e consumidor.
-
----
-
-#### 9. Limitações
-
-1. **Sem outbox**: se o RabbitMQ cair entre o commit e o publish, o evento pode ser perdido (risco registrado no documento 13).
-2. **DLQ sem reprocessador automático**: o reprocessamento é manual/operacional (runbook acima).
-3. **Métricas de fila** vêm do exporter (5 s), não de instrumentação da aplicação.
-4. **Carga de mensageria em host único**: mede vazão relativa, não capacidade de produção.
-
----
-
-#### 10. Conclusão
-
-O comportamento esperado de um sistema distribuído está comprovado:
-
-- **retenção** quando o consumidor está fora;
-- **DLQ** para eventos inválidos;
-- **retry** para falhas transitórias;
-- **reprocessamento** manual seguro;
-- **degradação graciosa** sem broker.
-
-Isso atende aos critérios de saída da camada de integração/mensageria definidos no plano.
-
----
-
-<a id="doc-14"></a>
-
-## 14. Relatório de Carga, Escalabilidade e Gargalos — Raiji
-
-**Arquivo:** `planos de texte/06-relatorio-carga-escalabilidade.md`
-
----
-
-**Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
-**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
-#### 1. Objetivo
-
-Responder três perguntas:
-
-1. O chat **aguenta** a carga esperada?
-2. **Escalar horizontalmente** (1 → N instâncias) aumenta a vazão de forma proporcional?
-3. Quando satura, **qual recurso é o gargalo** — e como o Grafana comprova?
-
-> **Resposta curta:** em carga moderada o chat escala quase linearmente (eficiência 0,95–0,98); no pico, o limitante é o **gerador de carga em host único**, não o serviço (réplicas com ~30% de folga). Detalhes nas seções 3–6.
-
----
-
-#### 2. Método
-
-| Item | Configuração |
-|---|---|
-| Gerador | Locust (`run-scale.sh`), modo single e distribuído (8 processos) |
-| Alvo | Chat (Bun/Fastify) via IP do container (`USE_IPS=1`, sem `docker-proxy`) |
-| Réplicas | 1, 2 e 4 instâncias, mesmos Mongo/Rabbit/portas internas |
-| Rota | `/health` (sem auth; mede o caminho HTTP/Node) |
-| Duração | 15–20 s por rodada, após *spawn* completo |
-| Métricas | RPS, p50/p95/p99, falhas (Locust); CPU/memória por container (Docker API); host (node-exporter); filas (RabbitMQ) |
-| Visualização | Grafana `Raiji · Escalabilidade 1×N`, `Raiji · Gargalos`, `Raiji · Visão geral` |
-| Host | 1 máquina, 16 vCPU |
-
-**Eficiência de escala** = `(RPS_N / N) / RPS_1`. Valor 1,0 = escala linear.
-
----
-
-#### 3. Experimento A — carga moderada (50 usuários por instância)
-
-Espera de 50–200 ms entre requisições, 1 processo Locust.
-
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | Mem/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 50 | 321 | 1 ms | 1 ms | 13 ms | 0 | 6,7% | 95 MB | 1,00 |
-| 2 | 100 | 632 | 1 ms | 2 ms | 4 ms | 0 | 7,8% | 103 MB | **0,98** |
-| 4 | 200 | 1.225 | 1 ms | 4 ms | 14 ms | 0 | 5,2–7,8% | 93–103 MB | **0,95** |
-
-**Leitura:** escala praticamente linear, latência baixa e CPU por réplica abaixo de 8%. **Não há gargalo neste regime.**
-
----
-
-#### 4. Experimento B — saturação com 1 processo Locust
-
-Sem espera entre requisições (0–5 ms), 100 usuários por instância.
-
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | CPU host |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 2.182 | 32 ms | 46 ms | 54 ms | 0 | 23% | ≤15% |
-| 2 | 200 | 2.098 | 68 ms | 92 ms | 99 ms | 0 | 11% | ≤15% |
-| 4 | 400 | 2.022 | 140 ms | 180 ms | 190 ms | 0 | 5–23% | ≤15% |
-
-**Leitura:** a vazão **para de crescer** (~2 mil req/s) e a latência **dobra** a cada aumento de carga, enquanto CPU do serviço e do host ficam baixas. O limitante é o **gerador de carga** (um processo Locust), não o microsserviço.
-
----
-
-#### 5. Experimento C — Locust distribuído (8 processos, IPs dos containers)
-
-Mesma carga do B, com 8 workers e conexão direta no IP do container.
-
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU réplica | Mem/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | **12.390** | 4 ms | 6 ms | 7 ms | 0 | 100% (1 core) | 134 MB | 1,00 |
-| 2 | 200 | **11.470** | 10 ms | 15 ms | 18 ms | 0 | ~68% | ~114 MB | 0,46 |
-| 4 | 400 | **11.283** | 24 ms | 33 ms | 39 ms | 0 | 68–73% | 113–123 MB | 0,23 |
-
-Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
-
----
-
-#### 6. Gargalo identificado
-
-1. **A vazão não aumenta com N** (12,4k → 11,3k) e o p95 sobe de 6 ms para 33 ms.
-2. **CPU por réplica fica em 68–73% de um core** — Node é single-thread; cada réplica tem folga e a soma do serviço é ~2,8 cores.
-3. **CPU do host em 58,6%** — os 8 workers do Locust consomem ~8 cores; o **gerador de carga** ocupa o host.
-4. **Softirq baixo (2,3%)** e sem aumento relevante de rede → não é a pilha de rede.
-5. Aumentar apenas o número de réplicas **não** melhora a vazão, porque o gerador (master + workers no mesmo host) já está no limite de CPU e na agregação de estatísticas.
-
-**Conclusão técnica:** no regime saturado, o gargalo é o **ambiente de geração de carga**, não o chat. Em carga moderada o serviço escala de forma quase linear (eficiência 0,95–0,98) e, no pico, ainda tinha ~30% de folga por réplica.
-
-##### 6.1 O que isso significa para a operação
-
-| Pergunta | Resposta |
-|---|---|
-| Preciso escalar o chat agora? | Em carga moderada, não: 1 réplica sustenta 321 req/s com 6,7% de CPU. |
-| Escalar para 4 resolve o pico? | Só se o gerador também escalar; no experimento C a vazão ficou limitada pelo host. |
-| Qual o primeiro recurso a saturar? | O **gerador de carga** (8 workers no mesmo host), depois a CPU single-thread de cada réplica. |
-| O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
-| Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
-
-> Os números acima usam `/health` (caminho HTTP/Node). Rotas com Mongo/Rabbit tendem a saturar antes; a recomendação é repetir com `RAIJI_SCALE_PATH=/conversations`.
-
----
-
-#### 7. Correlação no Grafana
-
-| Painel | Métrica | Leitura |
-|---|---|---|
-| *Escalabilidade 1×N* | `raiji_scale_rps` | Plano com N no experimento C |
-| *Escalabilidade 1×N* | `raiji_scale_p95_ms` | 6 → 33 ms conforme N cresce |
-| *Gargalos* | CPU por container | Réplicas < 80%, host ~59% |
-| *Gargalos* | Memória por container | 113–134 MB estável |
-| *Visão geral* | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
-| *Visão geral* | Latência HTTP | Acompanha o gerador, não o serviço |
-
-Os dashboards são provisionados como código em `AVXAE-CORE-MONOLITH/observability/` (90 painéis em 10 temas) e podem ser abertos em `http://localhost:3300`.
-
----
-
-#### 8. Comparativo 1 × N — resumo para a banca
-
-| Cenário | 1 instância | 2 instâncias | 4 instâncias | Conclusão |
-|---|---:|---:|---:|---|
-| Moderado (50 usuários/inst.) | 321 req/s | 632 req/s | 1.225 req/s | Escala ~linear |
-| Saturação (1 gerador) | 2.182 req/s | 2.098 req/s | 2.022 req/s | Gerador satura |
-| Saturação (8 geradores) | 12.390 req/s | 11.470 req/s | 11.283 req/s | Host do gerador satura |
-
----
-
-#### 9. Limitações
-
-1. **Um host** para geradores e serviço: mede concorrência, não elasticidade real.
-2. **`/health` é trivial**: mede o caminho HTTP/Node, não o custo de Mongo/Rabbit. Para números de negócio, usar `RAIJI_SCALE_TOKEN` e `RAIJI_SCALE_PATH=/conversations`.
-3. **Uma rodada por configuração**, sem repetição estatística.
-4. **Sem autoscaling**: o comparativo é manual (docker compose com N réplicas).
-
----
-
-#### 10. Recomendações
-
-1. Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.
-2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.
-3. Em produção, usar orquestrador (HPA/KEDA) com limites de p95/erro.
-4. Adicionar smoke de carga no CI (poucos usuários, limite de p95).
-
----
-
-#### 11. Reprodução
-
-```bash
-# observabilidade
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-# comparativo 1×N
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```
-
----
-
-<a id="doc-15"></a>
-
-## 15. Relatório de Teste de Mutação — Raiji
-
-**Arquivo:** `planos de texte/07-relatorio-mutacao.md`
-
----
-
-**Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
-**Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
-
----
-
-#### 1. O que é e por que foi feito
-
-Cobertura de linha responde “o teste executou este código?”. Mutação responde “o teste **detectaria** um defeito aqui?”. O Stryker altera pequenas partes do código (trocando `>` por `>=`, removendo uma condição, mudando um literal) e executa a suíte:
-
-- **mutante morto** → algum teste falhou = a suíte detectou o defeito;
-- **mutante sobrevivente** → a suíte passou = há um buraco na verificação.
-
-**Escore de mutação** = `mortos / (mortos + sobreviventes)`.
-
-Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total `282/355 = 79,44%`; escore coberto `282/354 = 79,66%`.
-
----
-
-#### 2. Configuração
-
-| Item | Front | Chat |
-|---|---|---|
-| Runner | Vitest | Vitest |
-| `ignorePatterns` | `node_modules`, `.next`, `coverage`, `load-tests`, `e2e`, `reports` | `node_modules`, `load-tests`, `reports` |
-| Thresholds | high 80 / low 60 / break 0 | high 80 / low 60 / break 0 |
-| Timeout por mutante | 20 s | 20 s |
-| Concorrência | 2 | 2 |
-| Relatórios | HTML + JSON | HTML + JSON |
-
-Arquivos: [`FRONT-PWA/stryker.conf.json`](planos de texte/../../FRONT-PWA/stryker.conf.json), [`MESSAGE-SERVICE/stryker.conf.json`](planos de texte/../../MESSAGE-SERVICE/stryker.conf.json).
-
----
-
-#### 3. Resultado — FRONT-PWA
-
-**Escopo:** `phone.ts`, `formatDate.ts`, `driverValidation.ts`, `attachments.ts`, `board.ts` (regras puras e validações usadas por várias telas).
-
-| Arquivo | Escore | Mortos | Sobreviventes |
-|---|---:|---:|---:|
-| `services/board.ts` | **93,75%** | 45 | 3 |
-| `utils/formatDate.ts` | **96,15%** | 50 | 2 |
-| `utils/phone.ts` | **91,11%** | 41 | 4 |
-| `utils/driverValidation.ts` | **73,28%** | 96 | 34 |
-| `utils/attachments.ts` | **63,29%** | 50 | 29 |
-| **Total** | **79,44%** | **282** | **72** (+1 sem cobertura) |
-
-Tempo: 2 min 10 s · 3,52 testes por mutante em média.
-
-##### 3.1 Análise dos sobreviventes
-
-| Arquivo | Exemplo de mutante | Por que sobreviveu | Ação recomendada |
-|---|---|---|---|
-| `attachments.ts` | `bytes <= 1024` → `bytes <= 1024 * 1024` | Não há teste exatamente na fronteira de 1 KB/1 MB | Adicionar valor-limite (1023, 1024, 1025) |
-| `attachments.ts` | `ext \|\| ext !== name` → `ext` | Falta caso de extensão ausente/ambígua | Testar arquivo sem extensão e nome com pontos |
-| `driverValidation.ts` | regex de placa sem `^`/`$` | Testes usam placas válidas, não sufixos/prefixos | Testar `ABC1234XYZ`, `XABC1234` |
-| `driverValidation.ts` | repetição `(\d)\1{10}$` | Falta CPF com 11 dígitos iguais | Testar `11111111111` |
-| `phone.ts` | `replace(/\D/g,'')` → literal | Teste não cobre entrada só com letras | Testar `"abc"`, `"11a9999b8888"` |
-| `board.ts` | template `` `${p.name}, ${p.address}` `` | Falta caso com `address` nulo | Testar ponto sem endereço |
-
-**Leitura:** a suíte é forte em serviços (`board` 93,75%) e fraca em **fronteiras de validação** (`attachments` 63,29%). O escore total de **79,44%** fica **abaixo da meta de 80%** por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.
-
----
-
-#### 4. Resultado — MESSAGE-SERVICE
-
-**Escopo:** `attachment-rules.ts`, `schemas.ts`, `storage.ts` (contrato de anexos e configuração S3).
-
-| Arquivo | Escore | Mortos | Sobreviventes |
-|---|---:|---:|---:|
-| `modules/messages/attachment-rules.ts` | **100,00%** | 42 | 0 |
-| `shared/schemas.ts` | **80,00%** | 8 | 2 |
-| `config/storage.ts` | **66,67%** | 16 | 8 |
-| **Total** | **86,84%** | **66** | **10** |
-
-Tempo: 2 min 17 s · 11,50 testes por mutante em média.
-
-##### 4.1 Análise dos sobreviventes
-
-| Arquivo | Mutante | Interpretação |
-|---|---|---|
-| `storage.ts` | fallback de endpoint/região (`\|\|` → `&&`) | Testes não cobrem S3 sem `endpoint`/`region` |
-| `storage.ts` | literais de bucket/path-style | Configuração é validada por presença, não por valor exato |
-| `schemas.ts` | regex de ObjectId sem `^`/`$` | Falta caso com 24 hex no meio de string maior |
-
-**Leitura:** as regras de anexo (o ativo de segurança mais sensível do chat) têm **100% de mutação** — ótimo sinal. O ponto fraco é a **configuração de storage** (S3 opcional), que não tem teste de combinações.
-
----
-
-#### 5. Comparação com a cobertura
-
-| Serviço | Cobertura de linhas | Mutação | Interpretação |
-|---|---:|---:|---|
-| Front | 98,50% | 79,44% | Alta execução, detecção moderada — lacunas em fronteiras |
-| Chat | 89,88% | 86,84% | Boa correlação; regra de negócio com 100% |
-
-O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
-
-##### 5.1 Plano de ação para elevar o escore
-
-| Ação | Arquivo | Casos a adicionar | Ganho estimado |
-|---|---|---|---|
-| Valor-limite de tamanho | `attachments.ts` | 1023/1024/1025 bytes, 1 MB ± 1 | +10 a 15 mortos |
-| Extensão ausente/ambígua | `attachments.ts` | `arquivo`, `a.b.c`, `.hidden` | +5 a 8 |
-| Prefixo/sufixo de placa | `driverValidation.ts` | `ABC1234XYZ`, `XABC1234` | +8 a 12 |
-| CPF repetido | `driverValidation.ts` | `11111111111` | +2 |
-| Telefone com letras | `phone.ts` | `"abc"`, `"11a9999b8888"` | +2 a 4 |
-| Ponto sem endereço | `board.ts` | `{ name, address: null }` | +1 a 2 |
-| Storage sem endpoint/região | `storage.ts` | combinações de env | +4 a 6 |
-| ObjectId com 24 hex no meio | `schemas.ts` | `"x" + 24 hex + "y"` | +2 |
-
-**Meta:** front ≥ 85% e chat ≥ 90% no próximo ciclo.
-
-##### 5.2 Mutantes equivalentes
-
-Nem todo sobrevivente é um buraco real. Alguns mutantes não alteram o comportamento observável (ex.: troca de literal usada apenas como fallback de configuração). A equipe deve classificá-los como **equivalentes** e documentar a justificativa, em vez de criar testes artificiais só para “matar” o mutante.
-
-| Arquivo | Mutante provável equivalente | Justificativa |
-|---|---|---|
-| `storage.ts` | literais de bucket/path-style | O valor é sobrescrito por env em produção |
-| `formatDate.ts` | objeto de opções vazio | `Intl.DateTimeFormat` usa defaults equivalentes |
-
----
-
-#### 6. Como reproduzir
-
-```bash
-# front
-cd FRONT-PWA
-npm ci --legacy-peer-deps
-npx stryker run
-
-# chat
-cd MESSAGE-SERVICE
-bun install --frozen-lockfile
-npx stryker run
-```
-
-> **Nota técnica:** o chat declara TypeScript 5.9.3 no `devDependencies` porque o Stryker 10 ainda não é compatível com o TypeScript 7 usado originalmente no projeto (o runner falha em `ts.parseConfigFileTextToJson`). O runtime Bun não é afetado.
-
----
-
-#### 7. Conclusão
-
-- **Chat: 86,84%** — acima da meta, com destaque para `attachment-rules` em 100%.
-- **Front: 79,44%** — ligeiramente abaixo da meta, com causa clara (fronteiras de validação e casos nulos).
-- O escore é **defensável**: não é inflado por testes triviais, e os sobreviventes estão mapeados com ação concreta.
-- Próximo ciclo: adicionar ~15 casos de valor-limite em `attachments`/`driverValidation` e repetir a medição para superar 85% no front.
-
----
-
-<a id="doc-16"></a>
-
-## 16. Relatório de Regressão e Análise de Falhas — Raiji
-
-**Arquivo:** `planos de texte/08-relatorio-regressao.md`
-
----
-
-**Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
-**Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
-
----
-
-#### 1. Objetivo
-
-Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcionalidade**, executar a suíte de regressão automatizada e reportar **quantos casos falharam e qual o percentual** em relação ao total.
-
----
-
-#### 2. Baseline (antes da quebra)
-
-```bash
-cd MESSAGE-SERVICE
-bun run test
-```
-
-```
-Test Files  13 passed (13)
-     Tests  134 passed (134)
-```
-
-Suíte 100% verde, 134 testes em 13 arquivos.
-
----
-
-#### 3. Alteração proposital
-
-**Arquivo:** `src/modules/messages/attachment-rules.ts`
-**Funcionalidade:** regras de anexo do chat (tamanho máximo e tipos permitidos).
-
-| Constante/regra | Original | Alterado |
-|---|---|---|
-| `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `20 * 1024 * 1024` (20 MB) |
-| `IMAGE_TYPES` | sem SVG | inclui `image/svg+xml` |
-
-```diff
-- export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
-+ export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024; // 20 MB
-
-- const IMAGE_TYPES = [... "image/heic", "image/heif"];
-+ const IMAGE_TYPES = [... "image/heic", "image/heif", "image/svg+xml"];
-```
-
-Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).
-
----
-
-#### 4. Execução da regressão
-
-```bash
-bun run test
-```
-
-##### 4.1 Resultado
-
-```
- Test Files  3 failed | 10 passed (13)
-      Tests  5 failed | 129 passed (134)
-```
-
-| Métrica | Valor |
-|---|---:|
-| Casos executados | 134 |
-| Casos com falha | **5** |
-| Casos com sucesso | 129 |
-| **Percentual de falha (casos)** | **3,73%** |
-| Arquivos com falha | **3 de 13** = **23,08%** |
-| Tempo | ~4 s |
-
-##### 4.2 Casos que falharam
-
-| # | Arquivo | Caso | O que detectou |
-|---|---|---|---|
-| 1 | `test/unit/attachment-rules.test.ts` | “recusa tipos perigosos ou desconhecidos” | SVG passou a ser aceito |
-| 2 | `test/unit/attachment-rules.test.ts` | “mantém os limites combinados com o app” | Limite mudou de 10 MB para 20 MB |
-| 3 | `test/integration/routes.test.ts` | “POST /attachments recusa tipo não permitido (415)” | Rota passou a aceitar SVG |
-| 4 | `test/integration/message.service.test.ts` | “recusa tipo não permitido” | Serviço passou a aceitar SVG |
-| 5 | `test/integration/message.service.test.ts` | “recusa arquivo acima de 10 MB” | Serviço aceitou arquivo de 15 MB |
-
-**Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
-
-##### 4.3 Saída real (trecho)
-
-```
-FAIL  test/unit/attachment-rules.test.ts > recusa tipos perigosos ou desconhecidos
-AssertionError: expected 'image' to be null
-
-FAIL  test/unit/attachment-rules.test.ts > mantém os limites combinados com o app
-AssertionError: expected 20971520 to be 10485760
-
-FAIL  test/integration/routes.test.ts > POST /attachments recusa tipo não permitido (415)
-AssertionError: expected 200 to be 415
-
-FAIL  test/integration/message.service.test.ts > recusa tipo não permitido
-FAIL  test/integration/message.service.test.ts > recusa arquivo acima de 10 MB
-```
-
----
-
-#### 5. Reversão e confirmação
-
-```bash
-git checkout -- src/modules/messages/attachment-rules.ts
-bun run test
-```
-
-```
-Test Files  13 passed (13)
-     Tests  134 passed (134)
-```
-
-A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamente pela alteração.
-
----
-
-#### 6. Análise
-
-1. **Detecção rápida:** 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.
-2. **Diagnóstico preciso:** as mensagens de falha indicam o limite e o tipo, não um erro genérico.
-3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no contrato HTTP (integração).
-4. **Ponto de melhoria:** o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.
-
-##### 6.1 O que a regressão não pegou (e por quê)
-
-| Aspecto | Foi detectado? | Motivo |
-|---|---|---|
-| Tipo SVG permitido | ✅ | Teste de MIME proibido |
-| Limite de 10 MB alterado | ✅ | Teste de tamanho |
-| Contrato HTTP 415 | ✅ | Teste de rota |
-| Persistência no Mongo | ❌ | O teste de integração usa serviço com mock de storage; o efeito no banco não é verificado neste cenário |
-| Notificação/push | ❌ | Fora do escopo da regra de anexo |
-| Regressão visual no front | ❌ | Coberta por E2E, não por esta suíte |
-
-**Leitura:** a suíte é forte na regra e no contrato, mas não substitui o E2E nem testes de persistência para esse fluxo. É exatamente o tipo de lacuna que a pirâmide distribui entre camadas.
-
----
-
-#### 7. Conclusão
-
-| Pergunta da disciplina | Resposta |
-|---|---|
-| Quantos casos falharam? | **5** |
-| Qual a porcentagem? | **3,73%** (5/134) |
-| A suíte detectou a quebra? | **Sim**, em unitário e integração |
-| O sistema voltou ao normal? | **Sim**, 134/134 após reverter |
-
-O experimento comprova que a suíte de regressão do chat é **sensível a mudanças de regra de negócio** e serve como gate confiável no pipeline.
-
----
-
-<a id="doc-17"></a>
-
-## 17. Relatório de Incidentes — Raiji
-
-**Arquivo:** `planos de texte/09-relatorio-incidentes.md`
-
----
-
-**Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
-
----
-
-#### 1. Resumo
-
-| Severidade | Abertos/Aceitos | Mitigados | Fechados | Total |
-|---|---:|---:|---:|---:|
-| Crítica | 0 | 0 | 0 | 0 |
-| Alta | 1 | 0 | 0 | 1 |
-| Média | 3 | 1 | 0 | 4 |
-| Baixa | 3 | 1 | 0 | 4 |
-| **Total** | **7** | **2** | **0** | **9** |
-
-Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de outbox), aceito e documentado.
-
----
-
-#### 2. Matriz de severidade
-
-| Severidade | Critério | Prazo de correção |
-|---|---|---|
-| **Crítica** | Perda de dados/dinheiro, indisponibilidade total, falha de segurança explorável | Imediato (hotfix) |
-| **Alta** | Risco arquitetural com perda silenciosa, fluxo crítico sem gate | Antes do próximo deploy |
-| **Média** | Suíte/gate comprometido, risco operacional mitigável | Próxima sprint |
-| **Baixa** | Documentação, código morto, ferramenta de apoio | Backlog |
-
-**Distribuição:** 0 crítica · 1 alta · 4 médias · 4 baixas.
-
----
-
-#### 3. Incidentes
-
-##### INC-01 — Teste de entrega falha por mock incompleto
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | `raiji-deliveries` / `DeliveryServiceTest` |
-| **Detectado em** | 29/11/2026, execução `mvn test` |
-| **Status** | Aberto |
-
-**Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` em `DeliveryService.java:102`, porque o mock de `deliveries.save(...)` não está configurado para devolver a entidade salva (`save` retorna `null`).
-
-**Evidência:** `Tests run: 142, Failures: 1` em [`evidencias/java-it/unitarias-deliveries.log`](planos de texte/../evidencias/java-it/unitarias-deliveries.log).
-
-**Impacto:** nenhum no código de produção; 1 de 142 testes do módulo fica vermelho e impede o gate.
-
-**Causa raiz:** teste escrito antes do retorno mockado; dependência de `save` sem `when(...).thenAnswer(...)`.
-
-**Ação corretiva:** configurar `when(deliveries.save(any())).thenAnswer(inv -> inv.getArgument(0))` e reexecutar o módulo.
-
-**Prazo:** antes do merge final.
-
----
-
-##### INC-02 — 12 ITs falham por stub de CNH desatualizado
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | `raiji-app` / `DriverVerificationApiIT`, `ReservaE2EIT`, `ApiCatalogIT` |
-| **Detectado em** | 29/11/2026, suíte completa de ITs |
-| **Status** | Aberto |
-
-**Descrição:** o fake de OCR (`FakeInfosimples.ocr`) devolve nome, CPF, registro e categoria, mas **não devolve a validade** da CNH. Como `CnhDecision.fromPhoto` exige `validade` para aprovar, toda verificação feita “só pela foto” retorna `REJECTED` com a mensagem “Não conseguimos ler a validade da CNH na foto”.
-
-**Efeito em cascata:**
-
-| Classe | Falhas | Efeito |
-|---|---:|---|
-| `DriverVerificationApiIT` | 6 | Espera `APPROVED`/`ERROR`/`SUSPENSA`; recebe `REJECTED` |
-| `ReservaE2EIT` | 5 | O motorista nunca fica `APPROVED`, então a reserva não avança |
-| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
-| **Total** | **12** | — |
-
-**Evidência:** [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log) (155 executados, 14 falhas).
-
-**Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
-
-**Causa raiz:** o stub foi escrito antes da regra que passou a exigir validade lida na foto; o contrato fake × serviço divergiu.
-
-**Ação corretiva:** adicionar `"validade": {"valor": "31/12/2027"}` ao bloco `campos` da resposta de OCR do fake e reexecutar `DriverVerificationApiIT`, `ReservaE2EIT` e `ApiCatalogIT`.
-
-**Prazo:** antes do merge final.
-
----
-
-##### INC-03 — Conflito de peer dependency no front
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | `FRONT-PWA` (npm) |
-| **Detectado em** | 29/11/2026, instalação de dependências |
-| **Status** | Mitigado |
-
-**Descrição:** `npm install` falha com `ERESOLVE`: `@testing-library/jest-dom@8` exige `vitest >= 5` (peer opcional), mas o projeto usa `vitest 4.1.12`.
-
-**Impacto:** qualquer pessoa ou pipeline que rode `npm ci` sem flag falha antes de testar.
-
-**Mitigação:** CI e documentação usam `npm ci --legacy-peer-deps`. O lock foi atualizado com essa flag.
-
-**Ação definitiva:** alinhar Vitest 5 + jest-dom 8 (ou fixar jest-dom 7) e remover a flag.
-
----
-
-##### INC-04 — Stryker incompatível com TypeScript 7 no chat
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | `MESSAGE-SERVICE` (ferramenta de mutação) |
-| **Detectado em** | 29/11/2026 |
-| **Status** | Mitigado |
-
-**Descrição:** `npx stryker run` falha com `ts.parseConfigFileTextToJson is not a function` porque o projeto declara TypeScript 7 e o Stryker 10 espera a API do TypeScript 5.
-
-**Impacto:** apenas a ferramenta de mutação; runtime e testes não são afetados.
-
-**Mitigação:** `typescript@5.9.3` fixado em `devDependencies` para a execução do Stryker (documentado no relatório 07).
-
-**Ação definitiva:** acompanhar suporte do Stryker ao TS 7 e remover o pin.
-
----
-
-##### INC-05 — IDs de casos de teste duplicados
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | Documentação / rastreabilidade |
-| **Detectado em** | 29/11/2026, extração dos `@DisplayName` |
-| **Status** | Aberto |
-
-**Descrição:** `CT-019`, `CT-020`, `CT-021` e `CT-022` aparecem em arquivos diferentes (`PerfilUsuarioApiIT`, `AutorizacaoAdminApiIT`, `TratamentoErrosApiIT`) com significados distintos.
-
-**Impacto:** relatórios e métricas por ID podem somar casos errados.
-
-**Ação corretiva:** renumerar por domínio (`CT-AUTH-*`, `CT-PROFILE-*`, `CT-RIDE-*`) ou usar sufixo (`CT-019b`).
-
----
-
-##### INC-06 — Modelo de usuário duplicado e sem cobertura
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | `MESSAGE-SERVICE` |
-| **Detectado em** | 29/11/2026, análise de cobertura |
-| **Status** | Aberto |
-
-**Descrição:** existem `src/models/user.model.ts` (0% de cobertura, não importado) e `src/modules/users/user.model.ts` (usado). O primeiro é código morto.
-
-**Impacto:** confusão de manutenção e queda artificial da cobertura.
-
-**Ação corretiva:** remover o arquivo não utilizado.
-
----
-
-##### INC-07 — Front sem compose de produção versionado
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | Implantação |
-| **Detectado em** | Análise de arquitetura (29/11/2026) |
-| **Status** | Aberto |
-
-**Descrição:** o `docker-compose.yml` do monólito sobe Postgres, Keycloak, RabbitMQ, RustFS, Kong e app, mas **não** o chat nem o front. O front roda em container separado (`raiji-front`) iniciado manualmente; o chat tem Mongo próprio.
-
-**Impacto:** o deploy AWS reproduz apenas o monólito; front/chat exigem passos manuais — risco de divergência entre ambientes.
-
-**Ação corretiva:** versionar um compose completo (ou compose por serviço) e incluí-lo no pipeline de deploy.
-
----
-
-##### INC-08 — Ausência de outbox (risco arquitetural)
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Alta |
-| **Componente** | Integração Keycloak/Monólito → RabbitMQ |
-| **Detectado em** | Análise de arquitetura |
-| **Status** | Aceito (risco conhecido) |
-
-**Descrição:** o evento é publicado **depois** do commit. Se o broker estiver indisponível nesse intervalo, o evento é perdido (o usuário existe no Keycloak/Postgres, mas não no chat).
-
-**Impacto:** inconsistência eventual entre serviços; grupos de carona ou usuários podem não ser criados.
-
-**Mitigação atual:** DLQ, retry e reconexão cobrem falhas do consumidor, não a perda na publicação.
-
-**Ação recomendada:** transactional outbox (tabela de eventos + relay) ou publicação idempotente com reconciliação periódica.
-
----
-
-##### INC-09 — 2 ITs de estorno falham por fake de Stripe sem registro
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | `raiji-app` / `StripeRefundApiIT` |
-| **Detectado em** | 29/11/2026, suíte completa de ITs |
-| **Status** | Aberto |
-
-**Descrição:** `caronaPagaCanceladaGeraRefund` e `falhaNoStripeNaoImpedeCancelamento` esperam que o fake de Stripe registre a chamada de estorno (`pi_IT_pago_1:5000`, `pi_IT_falha:2500`), mas a lista retorna vazia.
-
-**Impacto:** o caminho de estorno automático não é validado ponta a ponta no IT; o comportamento é coberto por testes unitários de `RideRefundServiceTest`.
-
-**Causa provável:** o fake/wiring de pagamento não está sendo injetado no cenário de cancelamento criado pelo teste (ou a chamada ocorre em outro bean).
-
-**Ação corretiva:** revisar o `FakeStripe` e o ponto de injeção no `RidePaymentService`; garantir que a chamada de refund seja registrada antes da asserção.
-
----
-
-#### 4. Observações (não incidentes)
-
-| # | Observação | Ação |
-|---|---|---|
-| OBS-01 | Estatísticas do RabbitMQ têm atraso de ~5 s; contagens imediatas podem enganar | Usar `rabbitmqctl list_queues` para evidência |
-| OBS-02 | Cobertura do front exclui `src/app`/`src/features` por decisão | Coberto por E2E e carga |
-| OBS-03 | `rabbitmq.ts` tem 22% de cobertura unitária | Coberto por testes reais de mensageria |
-| OBS-04 | E2E rodou em ambiente local, não na URL AWS | Executar via `E2E_BASE_URL` no workflow manual |
-
----
-
-#### 5. Ações por prioridade
-
-| Prioridade | Ação | Incidente |
-|---|---|---|
-| 1 | Corrigir mock do `DeliveryServiceTest` | INC-01 |
-| 2 | Adicionar `validade` ao fake de OCR (destrava 12 ITs) | INC-02 |
-| 3 | Revisar o fake de Stripe e o wiring de estorno | INC-09 |
-| 4 | Alinhar Vitest/jest-dom e remover `--legacy-peer-deps` | INC-03 |
-| 5 | Compose completo de front/chat no deploy | INC-07 |
-| 6 | Renumerar casos e remover modelo morto | INC-05, INC-06 |
-| 7 | Avaliar outbox | INC-08 |
-
----
-
-#### 6. Lições dos incidentes
-
-1. **Stub também é contrato.** 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.
-2. **Falha em cascata esconde a causa.** O `ReservaE2EIT` parecia problema de reserva; a causa estava na CNH.
-3. **Ferramenta nova traz dependência nova.** Stryker × TypeScript 7 exigiu pin de versão.
-4. **O ambiente precisa ser tão versionado quanto o código.** Compose incompleto e peer dependency quebram onboarding.
-5. **Risco arquitetural não se resolve com teste.** Outbox é decisão de design, não caso de teste.
-
----
-
-<a id="doc-18"></a>
-
-## 18. Relatório Resumo de Teste (Test Summary Report) — Raiji
+## 32. Relatório Resumo de Teste (Test Summary Report) — Raiji
 
 **Arquivo:** `planos de texte/10-resumo-de-teste.md`
 
@@ -3602,9 +5369,9 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ---
 
-<a id="doc-19"></a>
+<a id="doc-33"></a>
 
-## 19. Resumo Executivo — Qualidade do Produto Raiji
+## 33. Resumo Executivo — Qualidade do Produto Raiji
 
 **Arquivo:** `planos de texte/11-resumo-executivo.md`
 
@@ -3701,9 +5468,310 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-<a id="doc-20"></a>
+<a id="doc-34"></a>
 
-## 20. Pipeline de CI/CD — Raiji
+## 34. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+
+**Arquivo:** `planos de texte/15-resultados-parciais-licoes-demo.md`
+
+---
+
+**Documento:** 15 · **Data:** 29/11/2026
+**Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
+
+---
+
+#### 1. Evolução entre as entregas
+
+| Dimensão | 1ª entrega (planejamento) | 2ª entrega (execução) |
+|---|---|---|
+| Escopo | Definição de escopo, pirâmide e critérios | Escopo executado e medido |
+| Ferramentas | Escolha da stack | Stack em uso com evidências |
+| Casos de teste | Casos iniciais derivados das histórias | 893 execuções automatizadas |
+| Cobertura | Meta definida (80% monólito, 70% front) | 98,5% front, 89,9% chat, 93,6% deliveries |
+| Mensageria | Plano de DLQ/retry | DLQ, retenção e reprocessamento comprovados |
+| Carga | Parâmetros planejados | Curva 1×N executada e gargalo explicado |
+| Qualidade avançada | Métricas previstas | Mutação e regressão medidas |
+| CI/CD | Pipeline inicial | Build, lint, testes, cobertura, deploy, guardian e rollback |
+
+---
+
+#### 2. Resultados parciais por etapa
+
+| Etapa | O que já estava pronto | O que faltava | Evidência |
+|---|---|---|---|
+| Iniciação | Repositórios, Git Flow, primeiros módulos | Board formalizado, proteção de branch | Commits de 05–15/10 |
+| 1ª entrega | Arquitetura, requisitos, casos iniciais | Execução e métricas | Documentos 01 e 02 |
+| Desenvolvimento | Monólito, chat e front integrados | Testes sistemáticos | Commits de 10–23/11 |
+| Qualidade | Primeiras suítes (users, rides, deliveries) | Cobertura do chat/front, E2E, mutação | `test/coverage-vitest-jacoco` |
+| Carga | Locust do monólito | Comparativo 1×N e observabilidade | `test/perf-escalabilidade` |
+| Entrega final | Suítes verdes, E2E, mutação, DLQ | Correções pontuais (INC-01/02) | Documentos 03–10 |
+
+##### 2.1 Problemas encontrados e correções
+
+| Problema | Correção aplicada | Situação |
+|---|---|---|
+| Conflito de peer dependency no front | `npm ci --legacy-peer-deps` no CI e na documentação | Mitigado (INC-03) |
+| Stryker incompatível com TypeScript 7 | Pin `typescript@5.9.3` no `devDependencies` | Mitigado (INC-04) |
+| ESLint varrendo `.venv` e artefatos | `globalIgnores` para `load-tests`, `e2e`, `coverage` | Corrigido |
+| E2E sem suíte de navegador | Suíte Playwright com 13 cenários | Corrigido |
+| Sem CI no chat/front | Workflows `ci.yml` criados | Corrigido |
+| IDs de casos duplicados | Documentado para renumerar | Aberto (INC-05) |
+| Modelo de usuário morto no chat | Documentado para remoção | Aberto (INC-06) |
+| Fake de OCR desatualizado | Diagnóstico e correção documentados | Aberto (INC-02) |
+| Fake de Stripe sem registro de refund | Diagnóstico documentado | Aberto (INC-09) |
+
+---
+
+#### 3. Lições aprendidas
+
+1. **Cobertura não é qualidade.** O front tem 98,5% de linha e 79,44% de mutação — 72 mutantes sobreviveram. A métrica de mutação mudou a priorização dos testes.
+2. **Teste de integração é obrigatório em arquitetura distribuída.** O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.
+3. **Stub de teste também é código.** O fake de OCR sem o campo `validade` derrubou 12 ITs em cascata — o contrato fake × serviço precisa ser versionado junto com a regra de negócio.
+4. **Ambiente reproduzível vale ouro.** Docker Compose + seed + scripts reduziram o “na minha máquina funciona”.
+5. **Observabilidade acelera o diagnóstico.** O Grafana mostrou que o gargalo era o gerador de carga, não o chat — conclusão impossível só com RPS.
+6. **DLQ não basta; é preciso runbook.** Saber que a mensagem vai para a DLQ é metade; a outra metade é drenar, corrigir e reprocessar com segurança.
+7. **Pipeline deve falhar cedo.** Lint + typecheck + unitários em paralelo dão feedback em minutos; E2E e mutação ficam em jobs manuais/noturnos.
+8. **Documentar durante o processo é mais barato.** Reconstruir decisões e números no fim custa tempo e gera inconsistência.
+9. **Concentração de conhecimento é risco.** Front com bus factor 1 e testes concentrados em sessões assistidas exigem revisão cruzada.
+10. **Transparência fortalece a entrega.** Registrar falhas conhecidas (INC-01/02) e metas não atingidas (mutação do front) é mais defensável do que esconder.
+
+---
+
+#### 4. Roteiro de demonstração (20–25 min)
+
+##### 4.1 Antes da apresentação — checklist
+
+- [ ] `docker compose up -d` no monólito; chat, Mongo e front no ar
+- [ ] `curl http://localhost:8000/actuator/health` → `UP`
+- [ ] Login `teste/teste123` validado em aba anônima
+- [ ] Grupo de carona semeado visível em `/mensagens`
+- [ ] Grafana aberto em `http://localhost:3300`
+- [ ] Relatório E2E aberto (`FRONT-PWA/e2e/report/index.html`)
+- [ ] Relatórios de mutação abertos (front e chat)
+- [ ] Terminal com comandos de DLQ prontos
+- [ ] Plano B: prints/vídeos e relatórios HTML caso a rede falhe
+
+##### 4.2 Roteiro
+
+| Tempo | Bloco | Quem | O que mostrar |
+|---:|---|---|---|
+| 2 min | Abertura | Gestão | Problema, escopo e arquitetura em 1 slide |
+| 3 min | Login e perfil | Pablo | Login OIDC no Keycloak, homepage, perfil |
+| 4 min | Jornada de carona | Alan | Busca, detalhe da carona, reserva/aceite |
+| 3 min | Encomenda | Alan | Publicar encomenda, mural, código de coleta |
+| 3 min | Chat e push | Pablo | Conversa do grupo, envio de mensagem, notificação |
+| 3 min | Administração | Pablo | Repasses/pagamentos (se aplicável ao seed) |
+| 6 min | Qualidade ao vivo | Fabricio | E2E (1 cenário), cobertura, mutação, DLQ |
+| 3 min | Carga e observabilidade | Fabricio | Gráfico 1×N, CPU/memória/latência no Grafana |
+| 3 min | CI/CD | Fabricio | Actions: CI, deploy, guardian, rollback |
+| 5 min | Arguição | Todos | Perguntas da banca |
+
+##### 4.3 Demonstração de qualidade (sugestão de comandos)
+
+```bash
+# E2E de um cenário (30 s)
+cd FRONT-PWA/e2e
+npx playwright test tests/01-auth.spec.ts --project=desktop-chromium
+
+# Mutação (relatório já gerado)
+xdg-open ../reports/mutation/front/index.html
+
+# DLQ (mostrar fila e reprocessar)
+docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
+```
+
+---
+
+#### 5. Perguntas prováveis da banca (e respostas curtas)
+
+| Pergunta | Resposta |
+|---|---|
+| “Por que não 100% de cobertura?” | Cobertura mede execução, não detecção. Mutação e matriz de risco priorizam o que importa; 100% seria caro e frágil. |
+| “Por que o E2E é pequeno?” | Pirâmide: E2E é caro e instável. Cobrimos os fluxos de usuário; o domínio é coberto por unitários/integração. |
+| “Como provam a DLQ?” | Evidência real: fila retém com consumidor parado; payload inválido vai para `chat.user-events.dlq`; reprocessamento cria o usuário e zera a DLQ. |
+| “Qual o gargalo?” | No pico, o gerador de carga (8 workers no mesmo host) satura; as réplicas do chat ficam em 68–73% de 1 core. |
+| “O que falta para produção?” | Outbox, TLS, backup, RDS, compose completo de front/chat e testes de caos. |
+| “Qual o custo?” | ~US$ 39–43/mês para dois ambientes; ~US$ 117–128 em 3 meses. |
+| “O que vocês fariam diferente?” | Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front. |
+
+---
+
+#### 6. Plano de contingência da demonstração
+
+| Falha | Ação |
+|---|---|
+| Internet/AWS indisponível | Usar ambiente local (mesmo compose) |
+| Keycloak não responde | Reiniciar container; se persistir, usar vídeo do login |
+| Chat sem seed | Rodar script de seed; se falhar, mostrar relatório E2E e mensageria |
+| Grafana fora | Mostrar prints e o relatório de escalabilidade |
+| Projetor sem áudio | Narrar; vídeos têm legenda/roteiro |
+
+---
+
+#### 7. Conclusão
+
+A entrega evoluiu de **planejamento documental** para **execução medida**: 893 execuções, 98,32% de sucesso, evidências de resiliência e um pipeline que automatiza o ciclo. As lições aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que foi aprendido e como defender o resultado.
+
+---
+
+<a id="doc-35"></a>
+
+## 35. Avaliação Técnica do Projeto — Raiji
+
+**Arquivo:** `planos de texte/16-avaliacao-tecnica-do-projeto.md`
+
+---
+
+**Documento:** 16 · **Data:** 29/11/2026
+**Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
+
+---
+
+#### 1. Veredito geral
+
+| Dimensão | Nota (0–5) | Comentário |
+|---|---:|---|
+| Arquitetura | **4,0** | Serviços bem separados por responsabilidade; falta outbox e HA |
+| Código e domínio | **4,0** | Regras ricas e testadas; alguns pontos de acoplamento e código morto |
+| Segurança | **3,5** | JWT/roles/PKCE e anexos bem tratados; faltam TLS, rate limit e gestão de segredos |
+| Testes | **4,0** | 893 execuções, boa pirâmide; stubs de IT desatualizados |
+| Observabilidade | **4,0** | Prometheus/Grafana completos; falta tracing/logs centralizados |
+| DevOps | **4,5** | CI/CD, deploy, smoke, guardian e rollback acima da média |
+| Documentação | **4,5** | 21 documentos + evidências; ainda sem ADRs formais |
+| **Média** | **4,1** | Projeto sólido, com lacunas conhecidas e endereçáveis |
+
+---
+
+#### 2. Arquitetura
+
+##### 2.1 Pontos fortes
+
+- **Monólito modular** (6 módulos Maven) em vez de microsserviços prematuros — decisão adequada ao tamanho do time.
+- **Separação de dados** real: PostgreSQL para o monólito, MongoDB para o chat, S3 para mídia.
+- **Kong como entrada única**, com JWT validado também nos serviços (defesa em profundidade).
+- **Keycloak como fonte de identidade**, com listener de eventos via RabbitMQ.
+- **BFF no Next.js** simplifica o cliente e esconde o gateway.
+- **Preço/pagamento/repasse no servidor** — o app nunca informa valor pago.
+- **Idempotência** nos eventos e nas operações de perfil.
+
+##### 2.2 Fragilidades
+
+| Fragilidade | Efeito | Correção |
+|---|---|---|
+| Sem **outbox** | Evento pode ser perdido entre commit e publish | Tabela de outbox + relay |
+| **Acoplamento** `raiji-deliveries` → `raiji-rides` | Dificulta extração futura | Porta/adaptador ou evento |
+| Chat e front **fora do compose** de deploy | Deploy manual e divergente | Compose completo (INC-07) |
+| **Sem HA** | Instância única; indisponibilidade em manutenção | RDS + multi-AZ ou orquestrador |
+| Sem **rate limiting** | Risco de abuso/custo | Plugin do Kong ou bucket no serviço |
+
+---
+
+#### 3. Código e domínio
+
+| Indicador | Valor |
+|---|---|
+| Módulos Maven | 6 |
+| Controllers/advice | ~22 |
+| Entidades | 17 |
+| Migrações Flyway | 26 (V1–V27) |
+| Páginas do front | 45 |
+| Arquivos-fonte do chat | ~30 |
+| Testes automatizados | 893 execuções |
+
+**Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
+
+**Dívidas técnicas:** `src/models/user.model.ts` morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.
+
+---
+
+#### 4. Segurança
+
+| Controle | Situação |
+|---|---|
+| OIDC Authorization Code + PKCE | ✅ |
+| JWT RS256 validado por JWKS | ✅ |
+| Papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`) | ✅ |
+| Isolamento entre usuários/conversas | ✅ testado (404/403) |
+| URLs pré-assinadas para S3 | ✅ |
+| Bloqueio de SVG/HTML e limite de 10 MB | ✅ (mutação 100%) |
+| CORS restrito por origem | ✅ |
+| TLS/HTTPS | ❌ (HTTP na EC2) |
+| Rate limiting | ❌ não identificado |
+| Gestão de segredos | ⚠️ compose/realm com senhas de teste |
+| SSH aberto para 0.0.0.0/0 | ⚠️ no bootstrap |
+
+**Recomendação prioritária:** TLS + restringir SSH + Secrets Manager antes de qualquer exposição pública.
+
+---
+
+#### 5. Testes e qualidade
+
+- **Pirâmide real:** 712 unitários/integração de serviço + 155 ITs + 26 E2E.
+- **Cobertura:** 98,5% front, 89,9% chat, 93,6% deliveries.
+- **Mutação:** 86,8% chat, 79,4% front — o front é o ponto de atenção.
+- **Resiliência:** DLQ, retenção e reprocessamento comprovados.
+- **Carga:** curva 1×N medida; gargalo no gerador, não no serviço.
+
+**Lacuna principal:** 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é defeito de produção, mas impede o gate de CI de ficar 100% verde.
+
+---
+
+#### 6. Observabilidade e operação
+
+- Prometheus + Grafana + node-exporter + probe-exporter, com 90 painéis.
+- Alertas para serviço fora, latência, CPU/memória, filas/DLQ, bancos e disco.
+- Guardian a cada 10 min com rollback automático.
+- **Falta:** tracing distribuído (OpenTelemetry/Tempo), logs centralizados (Loki) e métricas JVM/HTTP nativas do monólito.
+
+---
+
+#### 7. DevOps
+
+| Prática | Situação |
+|---|---|
+| CI em PR (unit + verify + imagem) | ✅ |
+| CI no chat/front (typecheck, lint, testes, build) | ✅ criado nesta entrega |
+| Deploy dev/homolog | ✅ |
+| Smoke pós-deploy (4 checks) | ✅ |
+| Rollback automático/manual | ✅ |
+| Guardian contínuo | ✅ |
+| E2E no pipeline | ✅ manual (`base_url`) |
+| Mutação no pipeline | ✅ manual |
+| Branch protection | ⚠️ recomendada, não confirmada |
+
+---
+
+#### 8. Backlog priorizado (o que faria o projeto “produção-ready”)
+
+| Prioridade | Ação | Impacto | Esforço |
+|---|---|---|---|
+| P0 | TLS + SSH restrito + Secrets Manager | Segurança | Baixo |
+| P0 | Corrigir stubs de CNH/Stripe (14 ITs) | Gate 100% verde | Baixo |
+| P0 | Backup automatizado (Postgres/Mongo) | Continuidade | Médio |
+| P1 | Outbox transacional | Consistência entre serviços | Médio |
+| P1 | Compose completo (front/chat) no deploy | Reprodutibilidade | Médio |
+| P1 | Rate limiting no Kong | Abuso/custo | Baixo |
+| P2 | Tracing + logs centralizados | Diagnóstico | Médio |
+| P2 | Mutação do front ≥ 85% | Qualidade dos testes | Baixo |
+| P2 | Testes de caos (Rabbit/Mongo fora) | Resiliência | Médio |
+| P3 | ADRs e runbooks formais | Manutenção | Baixo |
+
+---
+
+#### 9. Conclusão
+
+O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são **conhecidas, localizadas e com correção de baixo esforço** — o que torna o projeto não apenas demonstrável, mas **evolutivo**.
+
+---
+
+<a id="parte-8"></a>
+
+# Parte VIII — CI/CD, infraestrutura e riscos
+
+<a id="doc-36"></a>
+
+## 36. Pipeline de CI/CD — Raiji
 
 **Arquivo:** `planos de texte/12-cicd.md`
 
@@ -3933,9 +6001,9 @@ Adicionado nesta entrega:
 
 ---
 
-<a id="doc-21"></a>
+<a id="doc-37"></a>
 
-## 21. Estimativa de Custos e Análise de Riscos — Raiji
+## 37. Estimativa de Custos e Análise de Riscos — Raiji
 
 **Arquivo:** `planos de texte/13-custos-e-riscos.md`
 
@@ -4109,1563 +6177,90 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 ---
 
-<a id="doc-22"></a>
+<a id="doc-38"></a>
 
-## 22. Matriz RACI por Etapa — Projeto Raiji
+## 38. Deploy dos três serviços — execução local
 
-**Arquivo:** `planos de texte/14-matriz-raci-por-etapa.md`
-
----
-
-**Documento:** 14 · **Data:** 29/11/2026
-**Base de análise:** histórico Git dos três repositórios (`--all`, 166 commits) e inventário de serviços
-**Repositórios:** `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA`
-**Branch de referência:** `test/entrega-final`
-
----
-
-#### 1. Como a matriz foi construída
-
-1. **Censo de commits** por autor e por repositório (`git shortlog`, `git log --name-only`).
-2. **Classificação por área** a partir dos caminhos alterados (módulos Maven, `src/` do chat, `src/app`/`src/features` do front, `test/`, `.github/`, `observability/`, `load-tests/`).
-3. **Leitura das mensagens de commit** (`feat`, `test`, `ci`, `fix`, `docs`) para identificar a atividade real.
-4. **Atribuição de papéis** com base na autoria e na propriedade dos serviços.
-5. **Validação cruzada** com os artefatos de teste produzidos na entrega final (documentos 01–13).
-
-> **Premissa:** o agente `openCode` aparece como autor de commits de testes, cobertura, mutação, E2E e observabilidade. Ele representa **sessões assistidas de qualidade**; o **A** dessas atividades é sempre uma pessoa da equipe (Fabricio, Pablo ou Alan), nunca a ferramenta.
-
----
-
-#### 2. Censo de contribuição (evidência)
-
-| Contribuidor | Monólito | Chat | Front | **Total** | **Sem merges** | Período | Áreas principais |
-|---|---:|---:|---:|---:|---:|---|---|
-| **Pablo Murilo** | 15 | 6 | 22 | **43** | 38 | 05/10 – 23/11 | Front/PWA, BFF, chat, integrações, pagamentos, board |
-| **Fabricio S.** | 38 | 2 | 2 | **42** | 29 | 11/10 – 29/11 | Monólito (rides/users), CI/CD, deploy AWS, carga, docs |
-| **Alan David** | 55 | 0 | 0 | **55** | 28 | 14/10 – 22/11 | Entregas/fretes, usuários/veículos, reservas; 27 merges de PR |
-| **openCode (assistido)** | 18 | 5 | 3 | **26** | 26 | 25–26/11 | Testes, cobertura, mutação, E2E, observabilidade |
-| **Total** | **126** | **13** | **27** | **166** | **121** | 05/10 – 29/11 | — |
-
-##### 2.1 Evidências por área
-
-| Área | Commits que comprovam | Autor(es) |
-|---|---|---|
-| Monólito — caronas/reservas/pagamentos | `feat(rides): API de publicação de caronas` (21/10), `feat(S2-02..S2-06)` (01–03/11), `feat(payment)` (20/11) | Fabricio, Alan, Pablo |
-| Monólito — entregas/fretes | `feat(entregas): ...` (15–22/11), `test(entregas)` (18–22/11) | Alan |
-| Monólito — usuários/veículos | `feat(users): ...` (31/10–01/11), `Concluindo os 70% de testes no raiji-users` (20/10) | Alan |
-| Chat | `initial models` (06/11), `integração com o monolito` (13/11), `grupo da carona/push` (22/11) | Pablo |
-| Front/BFF | `making login page` (09/10), `integração com o backend` (13/11), `board functionality` (23/11) | Pablo |
-| Infra (Kong/Keycloak/Rabbit/S3) | `implementando kong` (15/10), `adding keycloath dependencies` (09/11), `modifiying s3` (10/11) | Fabricio, Pablo |
-| CI/CD e deploy | `feat(S1-03): pipeline CI/CD + deploy AWS` (01/11), `ci(cd): ...` (22/11) | Fabricio |
-| Testes e cobertura | `test: suite Vitest com cobertura` (25/11), `test: cobertura JaCoCo` (25/11) | openCode |
-| Carga e observabilidade | `test(load): Locust` (25/11), `feat(observabilidade): Prometheus+Grafana` (25/11) | Fabricio, openCode |
-| E2E de reservas (backend) | `test(e2e): cobre fluxo de reservas` (04/11) | Fabricio |
-
----
-
-#### 3. Papéis considerados
-
-| Papel / coluna | Pessoa | Escopo principal |
-|---|---|---|
-| **Pablo** | Pablo Murilo | Front/PWA, BFF, chat, integrações, pagamentos, board |
-| **Fabricio** | Fabricio S. | Monólito (rides/users), infraestrutura, CI/CD, deploy, carga, documentação |
-| **Alan** | Alan David | Entregas, fretes, mural, usuários/veículos, reservas e seus testes |
-| **Qualidade (assistida)** | openCode + revisor humano | Suítes de teste, cobertura, mutação, E2E, observabilidade |
-| **Gestão** | Papel de gestão do projeto | Kanban, prazos, riscos, comunicação, apresentação |
-
-> A coluna **Gestão** não tem autoria de código identificável no Git (board e prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido pela equipe na versão de entrega.
-
-**Legenda RACI:** **R** = executa · **A** = aprova e responde (um por linha) · **C** = consultado · **I** = informado.
-
----
-
-#### 4. Propriedade dos serviços
-
-| Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
-|---|---|---|---|---|
-| Monólito — segurança/usuários/veículos | Fabricio | Alan | Pablo | Gestão, Qualidade |
-| Monólito — caronas/reservas/pagamentos | Fabricio | Alan, Pablo | Alan | Gestão, Qualidade |
-| Monólito — entregas/fretes/mural | Alan | Fabricio | Pablo | Gestão, Qualidade |
-| Chat/mensageria | Pablo | Fabricio (carga), Qualidade (testes) | Alan | Gestão |
-| Front/BFF | Pablo | Fabricio (Docker/carga), Qualidade (testes) | Alan | Gestão |
-| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | Fabricio | Pablo | Alan | Gestão, Qualidade |
-| CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
-
----
-
-#### 5. Etapa 0 — Iniciação e gestão contínua
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Criar repositórios, branches e proteção | C | **A/R** | C | I | I |
-| Definir Git Flow e convenção de commits | C | **A/R** | C | I | I |
-| Manter board Kanban e cronograma | C | C | C | I | **A/R** |
-| Code review e aprovação de PRs | R | **A** | R | C | I |
-| Gestão de riscos e plano de contingência | C | R | C | C | **A** |
-| Status semanal e comunicação | I | I | I | I | **A/R** |
-
----
-
-#### 6. Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
-
-##### 6.1 Documentos e arquitetura
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Documento de visão e requisitos | C | **A** | R | R | I |
-| Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
-| Diagrama de casos de uso | C | **A** | R | C | I |
-| Escopo de teste (in/out) | C | **A** | C | R | I |
-| Pirâmide de testes e justificativa | C | **A** | C | R | I |
-
-##### 6.2 Ferramentas, critérios e casos
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
-| Definir infraestrutura de teste (Docker Compose, CI) | C | **A/R** | I | C | I |
-| Critérios de entrada/saída por nível | C | **A** | C | R | I |
-| Casos iniciais — autenticação/perfil | C | **A** | R | R | I |
-| Casos iniciais — caronas/reservas | C | **A** | R | R | I |
-| Casos iniciais — entregas/fretes | C | C | **A/R** | R | I |
-| Casos iniciais — chat/front | **A** | C | C | R | I |
-| Relatório de resultados parciais | I | **A** | C | R | I |
-
----
-
-#### 7. Etapa 2 — Desenvolvimento dos serviços
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Monólito — segurança, usuários e veículos | C | **A** | R | I | I |
-| Monólito — caronas, reservas e pagamentos | R | **A** | R | I | I |
-| Monólito — entregas, fretes e mural | C | C | **A/R** | I | I |
-| Chat, grupos e mensageria | **A/R** | C | I | I | I |
-| Front/PWA e BFF | **A/R** | C | I | I | I |
-| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | R | **A** | I | I | I |
-| CI/CD e deploy AWS | C | **A/R** | I | C | I |
-| Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
-
----
-
-#### 8. Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
-
-##### 8.1 Pirâmide e cobertura
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Testes unitários/integração do monólito | C | **A** | R | R | I |
-| Testes do chat | **A** | C | I | R | I |
-| Testes do front | **A** | C | I | R | I |
-| Relatório de cobertura (Vitest/JaCoCo) | C | **A** | R | R | I |
-| E2E Playwright (desktop + mobile) | **A** | C | I | R | I |
-
-##### 8.2 Resiliência, carga e observabilidade
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Testes de mensageria (AMQP, idempotência) | R | **A** | C | R | I |
-| Simulação de falha, DLQ e reprocessamento | C | **A** | I | R | I |
-| Testes de carga (Locust) | C | **A/R** | I | R | I |
-| Comparativo 1 × N instâncias | C | **A** | I | R | I |
-| Análise de gargalo no Grafana | C | **A** | I | R | I |
-| Dashboards e alertas (Prometheus/Grafana) | C | **A** | I | R | I |
-
-##### 8.3 Métricas avançadas e governança
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Teste de mutação (Stryker) | C | **A** | C | R | I |
-| Análise dos mutantes sobreviventes | C | **A** | C | R | I |
-| Quebra proposital + regressão | R | **A** | C | R | I |
-| Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I | R | I |
-| Relatório de incidentes | R | **A** | R | R | I |
-| Resumo de teste | C | **A** | C | R | I |
-| Resumo executivo e custos/riscos | C | R | C | R | **A** |
-
----
-
-#### 9. Etapa 4 — Apresentação final
-
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Roteiro e divisão da apresentação | R | R | R | C | **A** |
-| Preparar e testar o ambiente de demonstração | R | **A/R** | I | C | I |
-| Demonstrar o sistema (fluxos completos) | R | R | R | C | **A** |
-| Apresentar métricas e relatórios | C | R | C | R | **A** |
-| Arguição técnica | R | R | R | C | **A** |
-
----
-
-#### 10. Concentração de conhecimento (bus factor)
-
-| Repositório | Distribuição dos commits | Risco |
-|---|---|---|
-| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% | 🔴 Bus factor 1 no front |
-| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% | 🟠 Dependência de Pablo |
-| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% | 🟢 Distribuído |
-| **Qualidade (testes/observabilidade)** | openCode assina **26 commits** de testes/cobertura/mutação/observabilidade; Alan e Fabricio também assinam testes das suas áreas | 🔴 Conhecimento de tooling não distribuído |
-
-> Excluindo merges, a distribuição fica mais equilibrada: Pablo 31,4%, Fabricio 24,0%, Alan 23,1%, Qualidade 21,5% — mas o **front** e a **camada de testes** continuam concentrados.
-
-##### 10.1 Mitigações recomendadas
-
-1. **Pair programming** no front (Pablo + Alan) e na camada de testes (Qualidade + Fabricio).
-2. **Code review obrigatório** em PRs de teste e de front, com checklist.
-3. **Documentar** os runbooks de carga, DLQ e observabilidade (já parcialmente nos documentos 05, 06 e 12).
-4. **Rodízio** na apresentação: cada integrante apresenta a área de outro.
-5. **Nomear formalmente** o responsável de Gestão na coluna RACI.
-
----
-
-#### 11. Resumo por entregável
-
-| Entregável | A | R principal | C | I |
-|---|---|---|---|---|
-| Plano de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Casos de Teste | Fabricio/Alan/Pablo (por domínio) | Alan, Qualidade | Fabricio | Gestão |
-| Relatório de Cobertura | Fabricio | Qualidade, Alan, Pablo | — | Gestão |
-| Relatório E2E | Pablo | Qualidade | Fabricio | Gestão, Alan |
-| Mensageria/DLQ | Fabricio | Qualidade, Pablo | Alan | Gestão |
-| Carga/Escalabilidade | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
-| Mutação | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Regressão | Fabricio | Qualidade, Pablo | Alan | Gestão |
-| Relatório de Incidentes | Fabricio | Qualidade, donos | Pablo, Alan | Gestão |
-| Resumo de Teste | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| CI/CD | Fabricio | Fabricio, Qualidade | Pablo | Gestão, Alan |
-| Custos e Riscos | Gestão | Fabricio, Qualidade | Pablo, Alan | — |
-| RACI | Gestão | Fabricio | Pablo, Alan | Qualidade |
-| Apresentação | Gestão | Todos | — | — |
-
----
-
-#### 12. Log de decisões
-
-| Data | Decisão | Justificativa | Quem aprovou |
-|---|---|---|---|
-| 11/10 | Monólito modular em Java/Spring | Reuso do domínio e integração com Keycloak | Fabricio |
-| 15/10 | Kong como entrada única | JWT, CORS e roteamento centralizados | Fabricio |
-| 06/11 | Chat em Bun/Fastify + Mongo | Baixa latência e modelo de documentos | Pablo |
-| 05/10 | Front em Next.js + BFF | Uma origem no cliente e SSR | Pablo |
-| 22/11 | Deploy AWS (ECR + EC2 + Compose) | Custo baixo e reprodutibilidade | Fabricio |
-| 25/11 | Vitest no front/chat e Stryker na qualidade | Stack nativa TS e mutação acessível | Fabricio |
-| 25/11 | Playwright para E2E | Velocidade, trace e dois viewports | Fabricio/Pablo |
-| 29/11 | Entrega com ressalvas (INC-01/02/09) | Falhas são de teste, não de produção | Equipe |
-
----
-
-#### 13. Observações e lacunas
-
-| Observação | Impacto | Ação |
-|---|---|---|
-| A coluna **Gestão** não tem autoria no Git | RACI incompleto nominalmente | Preencher o nome do responsável |
-| Alan concentra 27 merges de PR | Volume alto de integração manual | Automatizar merge/checagens |
-| `openCode` é autor de 26 commits | Rastreabilidade de autoria | Registrar o revisor humano em cada PR |
-| Não há commits de board/Kanban | Difícil auditar planejamento | Exportar o board ou registrar no README |
-| Front com bus factor 1 | Risco de continuidade | Pair programming e revisão |
-
----
-
-#### 14. Conclusão
-
-A matriz mostra uma equipe **funcionalmente distribuída por domínio** — Pablo no front/chat, Fabricio no monólito/infra/CI, Alan em entregas/usuários — com uma **camada de qualidade transversal** apoiada por sessões assistidas. O projeto tem boa cobertura de responsabilidades, mas apresenta **dois pontos de concentração** (front e testes) que devem ser tratados com revisão cruzada e rodízio antes da entrega final.
-
----
-
-<a id="doc-23"></a>
-
-## 23. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
-
-**Arquivo:** `planos de texte/15-resultados-parciais-licoes-demo.md`
-
----
-
-**Documento:** 15 · **Data:** 29/11/2026
-**Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
-
----
-
-#### 1. Evolução entre as entregas
-
-| Dimensão | 1ª entrega (planejamento) | 2ª entrega (execução) |
-|---|---|---|
-| Escopo | Definição de escopo, pirâmide e critérios | Escopo executado e medido |
-| Ferramentas | Escolha da stack | Stack em uso com evidências |
-| Casos de teste | Casos iniciais derivados das histórias | 893 execuções automatizadas |
-| Cobertura | Meta definida (80% monólito, 70% front) | 98,5% front, 89,9% chat, 93,6% deliveries |
-| Mensageria | Plano de DLQ/retry | DLQ, retenção e reprocessamento comprovados |
-| Carga | Parâmetros planejados | Curva 1×N executada e gargalo explicado |
-| Qualidade avançada | Métricas previstas | Mutação e regressão medidas |
-| CI/CD | Pipeline inicial | Build, lint, testes, cobertura, deploy, guardian e rollback |
-
----
-
-#### 2. Resultados parciais por etapa
-
-| Etapa | O que já estava pronto | O que faltava | Evidência |
-|---|---|---|---|
-| Iniciação | Repositórios, Git Flow, primeiros módulos | Board formalizado, proteção de branch | Commits de 05–15/10 |
-| 1ª entrega | Arquitetura, requisitos, casos iniciais | Execução e métricas | Documentos 01 e 02 |
-| Desenvolvimento | Monólito, chat e front integrados | Testes sistemáticos | Commits de 10–23/11 |
-| Qualidade | Primeiras suítes (users, rides, deliveries) | Cobertura do chat/front, E2E, mutação | `test/coverage-vitest-jacoco` |
-| Carga | Locust do monólito | Comparativo 1×N e observabilidade | `test/perf-escalabilidade` |
-| Entrega final | Suítes verdes, E2E, mutação, DLQ | Correções pontuais (INC-01/02) | Documentos 03–10 |
-
-##### 2.1 Problemas encontrados e correções
-
-| Problema | Correção aplicada | Situação |
-|---|---|---|
-| Conflito de peer dependency no front | `npm ci --legacy-peer-deps` no CI e na documentação | Mitigado (INC-03) |
-| Stryker incompatível com TypeScript 7 | Pin `typescript@5.9.3` no `devDependencies` | Mitigado (INC-04) |
-| ESLint varrendo `.venv` e artefatos | `globalIgnores` para `load-tests`, `e2e`, `coverage` | Corrigido |
-| E2E sem suíte de navegador | Suíte Playwright com 13 cenários | Corrigido |
-| Sem CI no chat/front | Workflows `ci.yml` criados | Corrigido |
-| IDs de casos duplicados | Documentado para renumerar | Aberto (INC-05) |
-| Modelo de usuário morto no chat | Documentado para remoção | Aberto (INC-06) |
-| Fake de OCR desatualizado | Diagnóstico e correção documentados | Aberto (INC-02) |
-| Fake de Stripe sem registro de refund | Diagnóstico documentado | Aberto (INC-09) |
-
----
-
-#### 3. Lições aprendidas
-
-1. **Cobertura não é qualidade.** O front tem 98,5% de linha e 79,44% de mutação — 72 mutantes sobreviveram. A métrica de mutação mudou a priorização dos testes.
-2. **Teste de integração é obrigatório em arquitetura distribuída.** O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.
-3. **Stub de teste também é código.** O fake de OCR sem o campo `validade` derrubou 12 ITs em cascata — o contrato fake × serviço precisa ser versionado junto com a regra de negócio.
-4. **Ambiente reproduzível vale ouro.** Docker Compose + seed + scripts reduziram o “na minha máquina funciona”.
-5. **Observabilidade acelera o diagnóstico.** O Grafana mostrou que o gargalo era o gerador de carga, não o chat — conclusão impossível só com RPS.
-6. **DLQ não basta; é preciso runbook.** Saber que a mensagem vai para a DLQ é metade; a outra metade é drenar, corrigir e reprocessar com segurança.
-7. **Pipeline deve falhar cedo.** Lint + typecheck + unitários em paralelo dão feedback em minutos; E2E e mutação ficam em jobs manuais/noturnos.
-8. **Documentar durante o processo é mais barato.** Reconstruir decisões e números no fim custa tempo e gera inconsistência.
-9. **Concentração de conhecimento é risco.** Front com bus factor 1 e testes concentrados em sessões assistidas exigem revisão cruzada.
-10. **Transparência fortalece a entrega.** Registrar falhas conhecidas (INC-01/02) e metas não atingidas (mutação do front) é mais defensável do que esconder.
-
----
-
-#### 4. Roteiro de demonstração (20–25 min)
-
-##### 4.1 Antes da apresentação — checklist
-
-- [ ] `docker compose up -d` no monólito; chat, Mongo e front no ar
-- [ ] `curl http://localhost:8000/actuator/health` → `UP`
-- [ ] Login `teste/teste123` validado em aba anônima
-- [ ] Grupo de carona semeado visível em `/mensagens`
-- [ ] Grafana aberto em `http://localhost:3300`
-- [ ] Relatório E2E aberto (`FRONT-PWA/e2e/report/index.html`)
-- [ ] Relatórios de mutação abertos (front e chat)
-- [ ] Terminal com comandos de DLQ prontos
-- [ ] Plano B: prints/vídeos e relatórios HTML caso a rede falhe
-
-##### 4.2 Roteiro
-
-| Tempo | Bloco | Quem | O que mostrar |
-|---:|---|---|---|
-| 2 min | Abertura | Gestão | Problema, escopo e arquitetura em 1 slide |
-| 3 min | Login e perfil | Pablo | Login OIDC no Keycloak, homepage, perfil |
-| 4 min | Jornada de carona | Alan | Busca, detalhe da carona, reserva/aceite |
-| 3 min | Encomenda | Alan | Publicar encomenda, mural, código de coleta |
-| 3 min | Chat e push | Pablo | Conversa do grupo, envio de mensagem, notificação |
-| 3 min | Administração | Pablo | Repasses/pagamentos (se aplicável ao seed) |
-| 6 min | Qualidade ao vivo | Fabricio | E2E (1 cenário), cobertura, mutação, DLQ |
-| 3 min | Carga e observabilidade | Fabricio | Gráfico 1×N, CPU/memória/latência no Grafana |
-| 3 min | CI/CD | Fabricio | Actions: CI, deploy, guardian, rollback |
-| 5 min | Arguição | Todos | Perguntas da banca |
-
-##### 4.3 Demonstração de qualidade (sugestão de comandos)
-
-```bash
-# E2E de um cenário (30 s)
-cd FRONT-PWA/e2e
-npx playwright test tests/01-auth.spec.ts --project=desktop-chromium
-
-# Mutação (relatório já gerado)
-xdg-open ../reports/mutation/front/index.html
-
-# DLQ (mostrar fila e reprocessar)
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-```
-
----
-
-#### 5. Perguntas prováveis da banca (e respostas curtas)
-
-| Pergunta | Resposta |
-|---|---|
-| “Por que não 100% de cobertura?” | Cobertura mede execução, não detecção. Mutação e matriz de risco priorizam o que importa; 100% seria caro e frágil. |
-| “Por que o E2E é pequeno?” | Pirâmide: E2E é caro e instável. Cobrimos os fluxos de usuário; o domínio é coberto por unitários/integração. |
-| “Como provam a DLQ?” | Evidência real: fila retém com consumidor parado; payload inválido vai para `chat.user-events.dlq`; reprocessamento cria o usuário e zera a DLQ. |
-| “Qual o gargalo?” | No pico, o gerador de carga (8 workers no mesmo host) satura; as réplicas do chat ficam em 68–73% de 1 core. |
-| “O que falta para produção?” | Outbox, TLS, backup, RDS, compose completo de front/chat e testes de caos. |
-| “Qual o custo?” | ~US$ 39–43/mês para dois ambientes; ~US$ 117–128 em 3 meses. |
-| “O que vocês fariam diferente?” | Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front. |
-
----
-
-#### 6. Plano de contingência da demonstração
-
-| Falha | Ação |
-|---|---|
-| Internet/AWS indisponível | Usar ambiente local (mesmo compose) |
-| Keycloak não responde | Reiniciar container; se persistir, usar vídeo do login |
-| Chat sem seed | Rodar script de seed; se falhar, mostrar relatório E2E e mensageria |
-| Grafana fora | Mostrar prints e o relatório de escalabilidade |
-| Projetor sem áudio | Narrar; vídeos têm legenda/roteiro |
-
----
-
-#### 7. Conclusão
-
-A entrega evoluiu de **planejamento documental** para **execução medida**: 893 execuções, 98,32% de sucesso, evidências de resiliência e um pipeline que automatiza o ciclo. As lições aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que foi aprendido e como defender o resultado.
-
----
-
-<a id="doc-24"></a>
-
-## 24. Avaliação Técnica do Projeto — Raiji
-
-**Arquivo:** `planos de texte/16-avaliacao-tecnica-do-projeto.md`
-
----
-
-**Documento:** 16 · **Data:** 29/11/2026
-**Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
-
----
-
-#### 1. Veredito geral
-
-| Dimensão | Nota (0–5) | Comentário |
-|---|---:|---|
-| Arquitetura | **4,0** | Serviços bem separados por responsabilidade; falta outbox e HA |
-| Código e domínio | **4,0** | Regras ricas e testadas; alguns pontos de acoplamento e código morto |
-| Segurança | **3,5** | JWT/roles/PKCE e anexos bem tratados; faltam TLS, rate limit e gestão de segredos |
-| Testes | **4,0** | 893 execuções, boa pirâmide; stubs de IT desatualizados |
-| Observabilidade | **4,0** | Prometheus/Grafana completos; falta tracing/logs centralizados |
-| DevOps | **4,5** | CI/CD, deploy, smoke, guardian e rollback acima da média |
-| Documentação | **4,5** | 21 documentos + evidências; ainda sem ADRs formais |
-| **Média** | **4,1** | Projeto sólido, com lacunas conhecidas e endereçáveis |
-
----
-
-#### 2. Arquitetura
-
-##### 2.1 Pontos fortes
-
-- **Monólito modular** (6 módulos Maven) em vez de microsserviços prematuros — decisão adequada ao tamanho do time.
-- **Separação de dados** real: PostgreSQL para o monólito, MongoDB para o chat, S3 para mídia.
-- **Kong como entrada única**, com JWT validado também nos serviços (defesa em profundidade).
-- **Keycloak como fonte de identidade**, com listener de eventos via RabbitMQ.
-- **BFF no Next.js** simplifica o cliente e esconde o gateway.
-- **Preço/pagamento/repasse no servidor** — o app nunca informa valor pago.
-- **Idempotência** nos eventos e nas operações de perfil.
-
-##### 2.2 Fragilidades
-
-| Fragilidade | Efeito | Correção |
-|---|---|---|
-| Sem **outbox** | Evento pode ser perdido entre commit e publish | Tabela de outbox + relay |
-| **Acoplamento** `raiji-deliveries` → `raiji-rides` | Dificulta extração futura | Porta/adaptador ou evento |
-| Chat e front **fora do compose** de deploy | Deploy manual e divergente | Compose completo (INC-07) |
-| **Sem HA** | Instância única; indisponibilidade em manutenção | RDS + multi-AZ ou orquestrador |
-| Sem **rate limiting** | Risco de abuso/custo | Plugin do Kong ou bucket no serviço |
-
----
-
-#### 3. Código e domínio
-
-| Indicador | Valor |
-|---|---|
-| Módulos Maven | 6 |
-| Controllers/advice | ~22 |
-| Entidades | 17 |
-| Migrações Flyway | 26 (V1–V27) |
-| Páginas do front | 45 |
-| Arquivos-fonte do chat | ~30 |
-| Testes automatizados | 893 execuções |
-
-**Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
-
-**Dívidas técnicas:** `src/models/user.model.ts` morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.
-
----
-
-#### 4. Segurança
-
-| Controle | Situação |
-|---|---|
-| OIDC Authorization Code + PKCE | ✅ |
-| JWT RS256 validado por JWKS | ✅ |
-| Papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`) | ✅ |
-| Isolamento entre usuários/conversas | ✅ testado (404/403) |
-| URLs pré-assinadas para S3 | ✅ |
-| Bloqueio de SVG/HTML e limite de 10 MB | ✅ (mutação 100%) |
-| CORS restrito por origem | ✅ |
-| TLS/HTTPS | ❌ (HTTP na EC2) |
-| Rate limiting | ❌ não identificado |
-| Gestão de segredos | ⚠️ compose/realm com senhas de teste |
-| SSH aberto para 0.0.0.0/0 | ⚠️ no bootstrap |
-
-**Recomendação prioritária:** TLS + restringir SSH + Secrets Manager antes de qualquer exposição pública.
-
----
-
-#### 5. Testes e qualidade
-
-- **Pirâmide real:** 712 unitários/integração de serviço + 155 ITs + 26 E2E.
-- **Cobertura:** 98,5% front, 89,9% chat, 93,6% deliveries.
-- **Mutação:** 86,8% chat, 79,4% front — o front é o ponto de atenção.
-- **Resiliência:** DLQ, retenção e reprocessamento comprovados.
-- **Carga:** curva 1×N medida; gargalo no gerador, não no serviço.
-
-**Lacuna principal:** 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é defeito de produção, mas impede o gate de CI de ficar 100% verde.
-
----
-
-#### 6. Observabilidade e operação
-
-- Prometheus + Grafana + node-exporter + probe-exporter, com 90 painéis.
-- Alertas para serviço fora, latência, CPU/memória, filas/DLQ, bancos e disco.
-- Guardian a cada 10 min com rollback automático.
-- **Falta:** tracing distribuído (OpenTelemetry/Tempo), logs centralizados (Loki) e métricas JVM/HTTP nativas do monólito.
-
----
-
-#### 7. DevOps
-
-| Prática | Situação |
-|---|---|
-| CI em PR (unit + verify + imagem) | ✅ |
-| CI no chat/front (typecheck, lint, testes, build) | ✅ criado nesta entrega |
-| Deploy dev/homolog | ✅ |
-| Smoke pós-deploy (4 checks) | ✅ |
-| Rollback automático/manual | ✅ |
-| Guardian contínuo | ✅ |
-| E2E no pipeline | ✅ manual (`base_url`) |
-| Mutação no pipeline | ✅ manual |
-| Branch protection | ⚠️ recomendada, não confirmada |
-
----
-
-#### 8. Backlog priorizado (o que faria o projeto “produção-ready”)
-
-| Prioridade | Ação | Impacto | Esforço |
-|---|---|---|---|
-| P0 | TLS + SSH restrito + Secrets Manager | Segurança | Baixo |
-| P0 | Corrigir stubs de CNH/Stripe (14 ITs) | Gate 100% verde | Baixo |
-| P0 | Backup automatizado (Postgres/Mongo) | Continuidade | Médio |
-| P1 | Outbox transacional | Consistência entre serviços | Médio |
-| P1 | Compose completo (front/chat) no deploy | Reprodutibilidade | Médio |
-| P1 | Rate limiting no Kong | Abuso/custo | Baixo |
-| P2 | Tracing + logs centralizados | Diagnóstico | Médio |
-| P2 | Mutação do front ≥ 85% | Qualidade dos testes | Baixo |
-| P2 | Testes de caos (Rabbit/Mongo fora) | Resiliência | Médio |
-| P3 | ADRs e runbooks formais | Manutenção | Baixo |
-
----
-
-#### 9. Conclusão
-
-O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são **conhecidas, localizadas e com correção de baixo esforço** — o que torna o projeto não apenas demonstrável, mas **evolutivo**.
-
----
-
-<a id="doc-25"></a>
-
-## 25. Visão, Requisitos e Arquitetura — Síntese
-
-**Arquivo:** `planos de texte/17-visao-requisitos-arquitetura.md`
-
----
-
-**Documento:** 17 · **Data:** 29/11/2026
-**Objetivo:** consolidar, em um único artefato, a visão do produto, os requisitos identificados no código/testes e a arquitetura — base para o Plano de Teste e para a rastreabilidade.
-**Complementa:** `projetos/` (modelo C4 completo) e `AVXAE-CORE-MONOLITH/docs/ARQUITETURA.md`.
-
----
-
-#### 1. Visão do produto
-
-**Problema:** organizar caronas e entregas em uma única plataforma, com pagamento, chat e gestão de motoristas, em um contexto de mobilidade urbana.
-
-**Proposta:** uma PWA (web e Android) que conecta passageiros, motoristas, remetentes e empresas, com:
-
-- busca e publicação de caronas;
-- reserva com bagagem e pagamento;
-- envio de encomendas (mural, frete e códigos de coleta/entrega);
-- chat por conversa direta e grupo de carona;
-- repasses e recompensas para motoristas;
-- identidade e papéis via Keycloak.
-
-**Público:** passageiros, motoristas, empresas (PJ) e administradores.
-
-**Fora do escopo:** transporte público, logística de longa distância, frota própria e marketplace de veículos.
-
----
-
-#### 2. Atores e casos de uso
-
-| Ator | Casos de uso principais |
-|---|---|
-| **Visitante** | Login/cadastro, recuperar senha |
-| **Passageiro** | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar, receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros, contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses, consultar painéis |
-
-##### 2.1 Casos de uso (visão)
-
-| Módulo | Casos de uso | IDs |
-|---|---|---|
-| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | UC01–UC08 |
-| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | UC09–UC15 |
-| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | UC16–UC20, UC32 |
-| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | UC21–UC31 |
-| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | UC33–UC38 |
-| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | UC39–UC42 |
-
-O detalhamento visual está em `projetos/05-dinamicas/` (9 diagramas de sequência) e em `projetos/07-casos-de-uso/` (diagrama único com os 42 casos + versões por módulo + catálogo).
-
----
-
-#### 3. Requisitos funcionais (síntese rastreável)
-
-> Numeração conforme aparece no código/testes; não é exaustiva.
-
-| ID | Requisito | Evidência de teste |
-|---|---|---|
-| RF02 | Cadastro de veículos | `VehicleApiIT`, `VehicleServiceTest` |
-| RF06 | Solicitação de reservas | `RideRequestApiIT`, `ReservaE2EIT` |
-| RF21/RF25/RF30 | Entregas: pedido, aceite, ciclo | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
-| RF22/RF23 | Entrega no percurso / frete exclusivo | `EmpresaFreteFluxoApiIT`, `BoardServiceTest` |
-| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | `PerfilUsuarioApiIT` (CT-011/012) |
-| — | Busca de caronas com filtros | `RideSearchApiIT` (CT-040..047) |
-| — | Pagamento e estorno | `PaymentServiceTest`, `StripeRefundApiIT` |
-| — | Chat e anexos | `routes.test.ts`, `attachment-rules.test.ts` |
-| — | Grupos de carona por evento | `ride-events.test.ts`, `RideChatSnapshotTest` |
-| — | Notificações/push | `NotificationServiceTest`, `message-events.test.ts` |
-
----
-
-#### 4. Regras de negócio relevantes
-
-| ID | Regra | Onde é testada |
-|---|---|---|
-| RN01 | Perfil define papel e tipo (PF/PJ) | `PerfilUsuarioApiIT` |
-| RN02 | Dados incompletos → 400 | `RideApiIT` (CT-038) |
-| RN03 | Assentos ≤ capacidade do veículo | `RideApiIT` (CT-034), `CapacityLockApiIT` |
-| RN08 | Preço pode ser alterado em `PLANNED` | `RideApiIT` (CT-037) |
-| RN10 | Carona até 3 meses à frente | `RideApiIT` (CT-033) |
-| RN12 | Carga ≤ capacidade | `CapacityLockApiIT`, `DeliveryRideBookingsTest` |
-| RN20 | Primeiro acesso é passageiro sem PF/PJ | `PerfilUsuarioApiIT` (CT-010) |
-| RN21 | JWT validado por JWKS | `AutenticacaoApiIT` (CT-006) |
-| RN22 | Admin exige role `admin` | `AutorizacaoAdminApiIT` (CT-019) |
-| — | Anexo ≤ 10 MB e MIME permitido | `attachment-rules`, `message.service` |
-| — | Conversa expira 3 dias após a carona | `expiration.job.test.ts` |
-
----
-
-#### 5. Requisitos não funcionais
-
-| Categoria | Requisito | Como foi verificado |
-|---|---|---|
-| Segurança | JWT RS256, papéis, PKCE, URLs assinadas | Testes de auth + E2E de login |
-| Segurança | Bloqueio de SVG/HTML e limite de anexo | Unitário + integração + mutação 100% |
-| Desempenho | p95 baixo em carga moderada | Locust: 321 req/s com p95 1 ms (1 réplica) |
-| Escalabilidade | Escala horizontal ~linear | 1×N: eficiência 0,95–0,98 |
-| Disponibilidade | Chat sobe sem broker | `app.test.ts` |
-| Resiliência | DLQ, retry e reprocessamento | Evidência real (documento 05) |
-| Observabilidade | Métricas de serviço, container, banco e fila | Prometheus/Grafana (90 painéis) |
-| Manutenibilidade | Cobertura e mutação mínimas | 98,5%/89,9%; 79,4%/86,8% |
-| Portabilidade | Docker Compose + PWA/Android | Compose local + Capacitor |
-
----
-
-#### 6. Arquitetura (resumo)
-
-```
-Cliente (PWA/Android)
-   │ HTTPS (produção) / HTTP (homolog)
-   ▼
-Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-   │                │                    │
-   │                ├──► Chat (Bun) ─────┼──► MongoDB
-   │                │                    └──► RabbitMQ
-   └──► Keycloak ◄──┘                         │
-                                        S3/RustFS (mídia)
-```
-
-| Decisão | Justificativa |
-|---|---|
-| Monólito modular | Time pequeno; evita custo de microsserviços prematuros |
-| BFF no Next.js | Uma origem para o cliente; esconde o Kong |
-| Kong | JWT, CORS e roteamento centralizados |
-| Keycloak | Identidade, papéis e evento de ciclo de usuário |
-| RabbitMQ | Integração assíncrona com DLQ |
-| Dados separados | Postgres (domínio) × Mongo (chat) × S3 (mídia) |
-| Deploy EC2 + ECR + Compose | Custo baixo e reprodutibilidade |
-
-Detalhes: `projetos/01-contexto` a `06-implantacao` (29 diagramas) e `docs/ARQUITETURA.md`.
-
----
-
-#### 7. Rastreabilidade requisito → teste → evidência
-
-| Requisito | Caso de teste | Evidência |
-|---|---|---|
-| RF34 (papéis) | CT-011/012/013/014 | `PerfilUsuarioApiIT` |
-| RF06 (reserva) | CT-RES-01..05 | `ReservaE2EIT` (4 falhas por stub de CNH) |
-| Busca | CT-040..047 | `RideSearchApiIT` |
-| Entregas | CT-DEL-01..16 | `EncomendaFluxoApiIT`, `DeliveryServiceTest` |
-| Chat | CT-CHAT-01..18 | `routes.test.ts`, `attachment-rules` |
-| Mensageria | CT-MSG-01..06 | Evidência DLQ (doc 05) |
-| Segurança | CT-005/006/019/022 | `AutenticacaoApiIT`, `AutorizacaoAdminApiIT` |
-
----
-
-#### 8. Lacunas de requisitos
-
-| Lacuna | Impacto | Ação |
-|---|---|---|
-| Requisitos não estão em formato único (RF/RN dispersos) | Dificulta rastreabilidade | Consolidar em catálogo |
-| Sem critérios de aceite por história | Teste depende de interpretação | Adicionar Definition of Done |
-| Sem requisitos de acessibilidade | Risco de exclusão | Definir WCAG AA |
-| Sem requisitos de retenção/LGPD | Risco legal | Política de dados |
-| Sem requisitos de disponibilidade (SLA) | Sem meta objetiva | Definir SLO |
-
----
-
-#### 9. Conclusão
-
-A visão, os requisitos e a arquitetura estão **implementados e testados**, mas dispersos entre código, testes e diagramas. Esta síntese fecha a lacuna documental e serve de base para o Plano de Teste (documento 01) e para a matriz de rastreabilidade.
-
----
-
-<a id="doc-26"></a>
-
-## 26. Técnicas de Teste por Nível — Raiji
-
-**Arquivo:** `planos de texte/18-tecnicas-de-teste-por-nivel.md`
-
----
-
-**Documento:** 18 · **Data:** 30/11/2026
-**Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
-
----
-
-#### 1. Unitário
-
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Partição de equivalência** | Uma entrada representativa de cada classe válida/inválida | MIME de imagem, documento e áudio vs. SVG/HTML (`attachment-rules`) |
-| **Valor-limite** | Abaixo, no limite e acima | Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade (`CapacityLockApiIT`) |
-| **Tabela de decisão** | Uma combinação por regra | `CnhDecision`: válida, vencida, suspensa, nome divergente, fonte indisponível |
-| **Teste de exceção** | Entrada nula, vazia, tipo errado, formato inválido | `ZodError`, `ResponseStatusException`, 409/415 |
-| **Teste de estado** | Transições válidas e inválidas | Carona `PLANNED → IN_PROGRESS → FINISHED`; encomenda `PAID → PICKED_UP → DELIVERED` |
-
-**Critério de dados:** menor conjunto que exercita a regra; valores de fronteira explícitos; nenhuma dependência de rede/banco.
-
-**Ferramentas:** JUnit 5 + Mockito + AssertJ (Java), Vitest (TS).
-
----
-
-#### 2. Integração
-
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco | `POST /api/rides` → 201 + `PLANNED` + vaga criada |
-| **Contrato de resposta** | Campos obrigatórios e formato | `/api/me` com `sub`, `email`, `realmRoles` |
-| **Idempotência** | Repetir a operação e comparar estado | `user.created` repetido; `PUT /account-type` |
-| **Isolamento de acesso** | Usuário B tenta acessar recurso de A | Conversa de terceiro → 404; veículo de outro → 403 |
-| **Estado do banco** | Asserção no repositório após a chamada | Reserva criada, vaga decrementada, auditoria registrada |
-| **Testcontainers** | Infra real e efêmera | PostgreSQL/PostGIS + Keycloak reais (`raiji-app`) |
-
-**Critério de dados:** criar o agregado mínimo + um ator de outro tenant/usuário para provar isolamento; massa criada e destruída por execução.
-
-**Ferramentas:** RestAssured + Testcontainers (Java), Fastify `inject` + MongoDB Memory Server (chat), MSW/fixtures (front).
-
----
-
-#### 3. Mensageria e resiliência
-
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Injeção de payload inválido** | JSON malformado ou campo obrigatório ausente | `user.created` sem `userId` → DLQ |
-| **Indisponibilidade do consumidor** | Parar o chat e publicar evento | Fila retém a mensagem; ao religar, processa |
-| **Reentrega / retry** | Falha transitória (Mongo fora) | `nack(requeue=true)` após 5 s |
-| **DLQ** | Evento inválido vai para `<fila>.dlq` | `chat.user-events.dlq` |
-| **Reprocessamento** | Drenar DLQ, corrigir e republicar | Usuário criado, DLQ zerada |
-| **Idempotência de evento** | Repetir o mesmo evento | `user.created` e `ride.*` idempotentes |
-
-**Critério de dados:** payload válido, sem campo obrigatório, com tipo errado e reentrega; usar um `userId`/`rideId` que não colida com a massa.
-
-**Ferramentas:** Locust + pika, RabbitMQ Management API, `rabbitmqctl`.
-
----
-
-#### 4. Sistema / E2E
-
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Fluxo do usuário** | Jornada real no navegador | Login OIDC → homepage → chat → mensagem |
-| **Smoke de rotas** | Percorrer rotas e coletar erros de console | 9 rotas, 0 erro |
-| **Dois viewports** | Desktop + mobile | Chrome + Pixel 7 |
-| **Validação de formulário** | Submeter sem dados e verificar bloqueio | Nova viagem/encomenda sem rota |
-| **Sessão e autorização** | Acessar rota protegida sem/login | `/perfil` → `/login`; logout limpa sessão |
-
-**Critério de dados:** massa semeada estável; usuário `teste`; nenhum dado sensível real; `E2E_BASE_URL` parametrizável.
-
-**Ferramenta:** Playwright.
-
----
-
-#### 5. Carga e desempenho
-
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
-| **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
-| **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | 321 → 632 → 1.225 req/s |
-| **Locust distribuído** | 8 processos para vencer o gerador | 12.390 → 11.470 → 11.283 req/s |
-
-**Critério de dados:** massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.
-
-**Ferramenta:** Locust (+ pika para AMQP).
-
----
-
-#### 6. Mutação e regressão
-
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Mutação** | Operadores de literal, condicional, aritmético e regex | `>` → `>=`, remoção de `^`/`$` |
-| **Escore** | `mortos / (mortos + sobreviventes)` | Front 79,44%; chat 86,84% |
-| **Quebra controlada** | Alterar regra e medir detecção | Limite 10 → 20 MB + SVG permitido |
-| **Regressão** | Rodar suíte completa e medir falhas | 5/134 = 3,73% |
-
-**Critério de dados:** código de regra pura (sem I/O) para mutação; quebra realista para regressão.
-
-**Ferramentas:** StrykerJS, Vitest.
-
----
-
-#### 7. Critérios de seleção dos dados (resumo)
-
-| Técnica | Critério |
-|---|---|
-| Partição de equivalência | Uma entrada por classe válida e inválida |
-| Valor-limite | Limite − 1, limite, limite + 1 |
-| Tabela de decisão | Uma combinação por regra, incluindo impossíveis |
-| Exceção | Nulo, vazio, tipo errado, formato inválido |
-| Integração | Agregado mínimo + ator de outro tenant |
-| Mensageria | Válido, incompleto, tipo errado, reentrega |
-| E2E | Massa semeada estável, sem dado real |
-| Carga | Massa sintética dimensionada |
-| Mutação | Código puro, sem I/O |
-
----
-
-#### 8. Rastreabilidade
-
-| Nível | Onde está |
-|---|---|
-| Unitário | `*/src/test`, `test/unit` |
-| Integração | `raiji-app/src/test/java/com/raiji/it`, `test/integration` |
-| Mensageria | `load-tests/messaging_locustfile.py`, `test/integration/*-events` |
-| E2E | `FRONT-PWA/e2e/tests` |
-| Carga | `*/load-tests` |
-| Mutação | `stryker.conf.json` |
-| Regressão | `Documentos/qualidade/08-relatorio-regressao.md` |
-
-> Este documento complementa o Plano de Teste (01) e os Casos de Teste (02).
-
----
-
-<a id="doc-27"></a>
-
-## 27. Comparativo de Escalabilidade 1 × N — Raiji
-
-**Arquivo:** `planos de texte/19-comparativo-1xN.md`
-
----
-
-**Documento:** 19 · **Data:** 30/11/2026
-**Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
-**Evidência:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../evidencias/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
-#### 1. Objetivo
-
-Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
-
-```
-eficiência = (RPS_N / N) / RPS_1
-```
-
-- `1,0` = escala linear;
-- `< 1,0` = ganho sublinear (gargalo compartilhado ou gerador saturado).
-
----
-
-#### 2. Método
-
-| Item | Configuração |
-|---|---|
-| Gerador | Locust (`run-scale.sh`) |
-| Alvo | Chat via IP do container (`USE_IPS=1`) |
-| Réplicas | 1, 2 e 4 |
-| Rota | `/health` (sem auth; caminho HTTP/Node) |
-| Duração | 15–20 s por rodada |
-| Métricas | RPS, p50/p95/p99, falhas; CPU/memória por container; host; filas |
-| Host | 16 vCPU, Docker bridge |
-
----
-
-#### 3. Experimento A — carga moderada (50 usuários/instância)
-
-Espera de 50–200 ms, 1 processo Locust.
-
-| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 50 | 321 | 1 ms | 13 ms | 0 | 6,7% | 1,00 |
-| 2 | 100 | 632 | 2 ms | 4 ms | 0 | 7,8% | **0,98** |
-| 4 | 200 | 1.225 | 4 ms | 14 ms | 0 | 5,2–7,8% | **0,95** |
-
-**Leitura:** escala praticamente linear; latência baixa; CPU por réplica < 8%.
-
----
-
-#### 4. Experimento B — saturação com 1 gerador
-
-Sem espera (0–5 ms), 100 usuários/instância.
-
-| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica |
-|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 2.182 | 46 ms | 54 ms | 0 | 23% |
-| 2 | 200 | 2.098 | 92 ms | 99 ms | 0 | 11% |
-| 4 | 400 | 2.022 | 180 ms | 190 ms | 0 | 5–23% |
-
-**Leitura:** a vazão **para de crescer** (~2 mil req/s) e a latência dobra a cada aumento; CPU do serviço/host fica baixa. O limitante é o **gerador**.
-
----
-
-#### 5. Experimento C — Locust distribuído (8 processos)
-
-Mesma carga do B, 8 workers, conexão direta no IP do container.
-
-| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | **12.390** | 6 ms | 7 ms | 0 | 100% (1 core) | 1,00 |
-| 2 | 200 | **11.470** | 15 ms | 18 ms | 0 | ~68% | 0,46 |
-| 4 | 400 | **11.283** | 33 ms | 39 ms | 0 | 68–73% | 0,23 |
-
-Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
-
----
-
-#### 6. Conclusão
-
-- **Carga moderada:** 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.
-- **Saturação:** a vazão estabiliza porque o **gerador de carga** (8 workers no mesmo host) consome ~8 cores; as réplicas do chat ficam em 68–73% de 1 core, com folga.
-- **Não é gargalo do serviço:** softirq baixo, memória estável (113–134 MB), sem falhas.
-- **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
-
----
-
-#### 7. Reprodução
-
-```bash
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```
-
-> Uma rodada por configuração, sem repetição estatística; números de um host único.
-
----
-
-<a id="doc-28"></a>
-
-## 28. Análise de Gargalos com Grafana — Raiji
-
-**Arquivo:** `planos de texte/20-analise-gargalos-grafana.md`
-
----
-
-**Documento:** 20 · **Data:** 30/11/2026
-**Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../evidencias/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
-#### 1. Objetivo
-
-Correlacionar **CPU, memória e latência** durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.
-
----
-
-#### 2. Painéis utilizados
-
-| Dashboard | Painéis | Para que serve |
-|---|---|---|
-| `Raiji · Escalabilidade 1×N` | RPS, p95, p99, eficiência | Ver se a vazão cresce com N |
-| `Raiji · Gargalos` | CPU/memória por container, host, latência | Localizar o recurso saturado |
-| `Raiji · Visão geral` | Serviços UP, latência HTTP, filas | Confirmar saúde geral |
-| `Raiji · Bancos` | Postgres/Mongo | Descartar banco como gargalo |
-| `Raiji · Mensageria` | Filas/DLQ | Descartar broker como gargalo |
-
-Acesso local: `http://localhost:3300` (admin/admin).
-
----
-
-#### 3. Coleta
-
-- **Locust** → RPS/latência/falhas.
-- **probe-exporter** (5 s) → HTTP dos 5 serviços, containers via Docker API, Rabbit/Kong/Postgres/Mongo.
-- **node-exporter** → CPU, RAM, disco, load, rede do host.
-- **Prometheus** → séries e regras de alerta.
-
----
-
-#### 4. Correlação no experimento C (8 geradores)
-
-| Métrica | N=1 | N=2 | N=4 | Leitura |
-|---|---:|---:|---:|---|
-| RPS | 12.390 | 11.470 | 11.283 | Vazão **plana** com N |
-| p95 | 6 ms | 15 ms | 33 ms | Latência **cresce** com N |
-| CPU/réplica | 100% de 1 core | ~68% | 68–73% | Réplica com folga |
-| CPU/host | — | — | **58,6%** | Gerador consome ~8 cores |
-| Softirq | — | — | **2,3%** | Não é rede |
-| Mem/réplica | 134 MB | ~114 MB | 113–123 MB | Estável |
-
-**Interpretação:**
-
-1. A vazão não aumenta com N e a latência sobe → o recurso limitante **não é o chat**.
-2. As réplicas ficam em 68–73% de **um** core (Node é single-thread) → sobra ~30%.
-3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
-4. Softirq baixo e memória estável → não é rede nem memória.
-
----
-
-#### 5. Evidência nos painéis
-
-| Painel | Série | Comportamento |
-|---|---|---|
-| Escalabilidade 1×N | `raiji_scale_rps` | Plano com N no experimento C |
-| Escalabilidade 1×N | `raiji_scale_p95_ms` | 6 → 15 → 33 ms |
-| Gargalos | CPU por container | Réplicas < 80%, host ~59% |
-| Gargalos | Memória por container | 113–134 MB |
-| Visão geral | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
-| Visão geral | Latência HTTP | Acompanha o gerador, não o serviço |
-
----
-
-#### 6. Conclusão técnica
-
-- **Gargalo identificado:** ambiente de geração de carga (Locust em host único), não o microsserviço.
-- **Capacidade observada:** em carga moderada, 1 réplica = 321 req/s com 6,7% de CPU; 4 réplicas = 1.225 req/s com eficiência 0,95.
-- **Ação recomendada:** distribuir o Locust (workers em outros hosts) e repetir com rotas reais; em produção, usar HPA/KEDA com limites de p95/erro.
-
----
-
-#### 7. Limitações
-
-1. Um host para gerador e serviço.
-2. Rota `/health` trivial (não inclui Mongo/Rabbit).
-3. Uma rodada por configuração.
-4. Métricas de container via Docker API (5 s), não instrumentação da aplicação.
-
----
-
-<a id="doc-29"></a>
-
-## 29. Governança, Git Flow, Kanban e Evidências de Commits — Raiji
-
-**Arquivo:** `planos de texte/21-governanca-gitflow-kanban.md`
-
----
-
-**Documento:** 21 · **Data:** 30/11/2026
-**Objetivo:** registrar as práticas de gestão e colaboração exigidas: Kanban, Git Flow, commits por integrante, Pull Requests/code review e pipeline.
-
----
-
-#### 1. Repositórios e branches
-
-| Repositório | Branch principal | Branch de integração | Branch de entrega |
-|---|---|---|---|
-| `AVXAE-CORE-MONOLITH` | `main` | `develop` | `test/entrega-final` |
-| `MESSAGE-SERVICE` | `main` | `develop` | `test/entrega-final` |
-| `FRONT-PWA` | `main` | `develop` | `test/entrega-final` |
-
-**Git Flow adotado:**
-
-```
-main        ●──────────────●──────────────●
-             \            /              /
-develop       ●──●──●──●──●──●──●──●──●──●
-                 \     /     \     /
-feature/*         ●───●       ●───●
-test/*            (cobertura, mensageria, performance, E2E)
-fix/*             correções pontuais
-```
-
-- `feature/*`: desenvolvimento por história/issue.
-- `test/*`: trabalho de qualidade (cobertura, mensageria, carga, E2E).
-- `fix/*`: correções.
-- Merge sempre via **Pull Request**.
-
----
-
-#### 2. Commits por integrante (evidência)
-
-| Contribuidor | Monólito | Chat | Front | Total | Sem merges | Período |
-|---|---:|---:|---:|---:|---:|---|
-| Pablo Murilo | 15 | 6 | 22 | **43** | 38 | 05/10 – 23/11 |
-| Fabricio S. | 38 | 2 | 2 | **42** | 29 | 11/10 – 29/11 |
-| Alan David | 55 | 0 | 0 | **55** | 28 | 14/10 – 22/11 |
-| openCode (assistido) | 18 | 5 | 3 | **26** | 26 | 25–26/11 |
-| **Total** | **126** | **13** | **27** | **166** | **121** | — |
-
-**Leitura:** a contribuição é distribuída por domínio; o front concentra-se em Pablo e a qualidade em sessões assistidas. A matriz RACI (documento 14) detalha os papéis.
-
----
-
-#### 3. Pull Requests e code review
-
-| Evidência | Onde |
-|---|---|
-| PRs #65–#81 (entregas, histórico, confirmação) | `AVXAE-CORE-MONOLITH` (commits de merge de Alan) |
-| PR #2 (estrutura inicial do chat) | `MESSAGE-SERVICE` |
-| PRs de integração (chat/Kong, parte 2) | `AVXAE-CORE-MONOLITH` (commits de Pablo) |
-| Merge de `test/coverage-vitest-jacoco` em `test/entrega-final` | Monólito e chat (Fabricio) |
-
-**Rotina de review:** todo merge passa por PR; o revisor confere build, testes e escopo. O histórico de merges é a evidência objetiva.
-
----
-
-#### 4. Kanban
-
-**Ferramenta sugerida:** GitHub Projects (board do repositório).
-
-| Coluna | Critério de saída |
-|---|---|
-| **Backlog** | História priorizada e estimada |
-| **A fazer** | Critérios de aceite definidos |
-| **Em andamento** | Branch criada e desenvolvimento ativo |
-| **Em revisão** | PR aberto, CI verde, revisor designado |
-| **Concluído** | Merge na `develop`, critérios atendidos |
-
-**Campos do card:** título, descrição, responsável, data de início, data de fim, progresso, labels (`feat`, `test`, `infra`, `bug`).
-
-> O board é mantido no GitHub Projects; este documento registra o modelo e as regras. Para a entrega, anexar o export/print do board com as colunas e os cards.
-
----
-
-#### 5. Convenção de commits
-
-| Prefixo | Uso | Exemplo |
-|---|---|---|
-| `feat` | Nova funcionalidade | `feat(rides): API de publicação de caronas` |
-| `fix` | Correção | `fix(observabilidade): corrige keycloak` |
-| `test` | Testes | `test: suite Vitest com cobertura` |
-| `ci` | Pipeline | `ci(cd): aplica correções do CD` |
-| `chore` | Manutenção | `chore: atualiza bun.lock` |
-| `docs` | Documentação | `docs: plano de teste` |
-
-**Benefício:** histórico legível, rastreável por issue e por área.
-
----
-
-#### 6. Pipeline e qualidade no merge
-
-| Gate | Onde |
-|---|---|
-| Build + testes + cobertura (80%) | `AVXAE-CORE-MONOLITH/.github/workflows/ci.yml` |
-| Typecheck + testes + cobertura | `MESSAGE-SERVICE/.github/workflows/ci.yml` |
-| Lint + testes + build | `FRONT-PWA/.github/workflows/ci.yml` |
-| Deploy + smoke + rollback | `deploy*.yml`, `guardian.yml`, `rollback.yml` |
-
-Detalhes no documento 12.
-
----
-
-#### 7. Evidências a anexar na apresentação
-
-- [ ] Print/export do board Kanban (colunas e cards)
-- [ ] Lista de PRs com revisores e status
-- [ ] Gráfico de commits por integrante (`git shortlog -sn --all`)
-- [ ] Histórico de branches (`git branch -a`)
-- [ ] Pipeline verde no GitHub Actions
-
-```bash
-# comandos para gerar as evidências
-git shortlog -sn --all
-git branch -a
-git log --merges --oneline | head -30
-```
-
----
-
-#### 8. Observações
-
-- O board não é versionado no repositório; deve ser exportado para a entrega.
-- O autor `openCode` representa sessões assistidas; o revisor humano está registrado no PR.
-- A branch `test/entrega-final` integra os testes, a carga, a observabilidade e o E2E.
-
----
-
-<a id="parte-3"></a>
-
-# Parte III — Documentos por serviço
-
-<a id="doc-30"></a>
-
-## 30. Documento de Visão e Requisitos — Raiji
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md`
-
----
-
-**Serviço:** `AVXAE-CORE-MONOLITH` (núcleo de domínio)
-**Versão:** 1.0 · **Data:** 30/11/2026
-**Complementa:** `planos de texte/17-visao-requisitos-arquitetura.md`, `docs/ARQUITETURA.md`, `docs/API.md` e o modelo C4.
-
----
-
-#### 1. Visão do produto
-
-**Problema:** organizar caronas, encomendas e fretes em uma única plataforma,
-com pagamento, chat e gestão de motoristas, em contexto de mobilidade urbana.
-
-**Proposta:** uma PWA (web e Android) que conecta passageiros, motoristas,
-remetentes e empresas, com:
-
-- publicação e busca de caronas;
-- reserva com bagagem e pagamento;
-- encomendas em caronas, mural da região e frete de empresas;
-- chat direto e grupo de carona;
-- repasses e recompensas para motoristas;
-- identidade e papéis centralizados no Keycloak.
-
-**Público:** passageiros, motoristas, empresas (PJ) e administradores.
-
-**Fora do escopo:** transporte público, logística de longa distância, frota
-própria e marketplace de veículos.
-
----
-
-#### 2. Atores
-
-| Ator | Principais responsabilidades |
-|---|---|
-| **Visitante** | Login, cadastro e recuperação de senha |
-| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria |
-
----
-
-#### 3. Requisitos funcionais
-
-| ID | Requisito | Evidência principal |
-|---|---|---|
-| RF01 | Autenticar via OIDC Authorization Code + PKCE | `AutenticacaoApiIT`, E2E `01-auth` |
-| RF02 | Cadastrar e gerenciar veículos | `VehicleApiIT`, `VehicleServiceTest` |
-| RF03 | Enviar CNH e obter decisão de verificação | `DriverVerificationApiIT`, `CnhDecision` |
-| RF04 | Completar perfil e definir PF/PJ e papel | `PerfilUsuarioApiIT` |
-| RF05 | Publicar carona com preço, assentos e carga | `RideApiIT` |
-| RF06 | Solicitar reserva e aceitar/recusar | `RideRequestApiIT`, `ReservaE2EIT` |
-| RF07 | Cancelar reserva e liberar vaga | `RideCancelApiIT` |
-| RF08 | Pagar reserva e encomenda via Stripe | `PaymentServiceTest`, `StripeRefundApiIT` |
-| RF09 | Estornar pagamento em cancelamento | `RideRefundServiceTest` |
-| RF10 | Iniciar/finalizar carona e scheduler de status | `RideStatusSchedulerTest` |
-| RF11 | Buscar caronas com filtros e geolocalização | `RideSearchApiIT`, PostGIS |
-| RF12 | Criar encomenda em carona | `EncomendaFluxoApiIT` |
-| RF13 | Publicar pedido no mural e receber ofertas | `MuralFluxoApiIT`, `BoardServiceTest` |
-| RF14 | Criar frete de empresa (direto/público) | `EmpresaFreteFluxoApiIT`, `FreightServiceTest` |
-| RF15 | Validar coleta/entrega por código e palavra-chave | `DeliveryCodesTest` |
-| RF16 | Gerenciar empresas, membros e convites | `CompanyController`, `CompanyService` |
-| RF17 | Gerenciar repasses e chaves Pix | `DriverPayoutController`, `DriverPayoutServiceTest` |
-| RF18 | Conceder cupons e recompensas | `RewardsController`, `CouponServiceTest` |
-| RF19 | Notificar e enviar push | `NotificationServiceTest`, `FcmSenderTest` |
-| RF20 | Sincronizar grupos de carona com o chat | `RideChatSnapshotTest`, `ride-events` |
-| RF21 | Excluir usuário e cascatear no chat | `user-events`, `deleteUserCascade` |
-
----
-
-#### 4. Regras de negócio relevantes
-
-| ID | Regra | Onde é testada |
-|---|---|---|
-| RN01 | Perfil define papel e tipo (PF/PJ) | `PerfilUsuarioApiIT` |
-| RN02 | Dados incompletos retornam 400 | `RideApiIT` |
-| RN03 | Assentos não podem exceder a capacidade | `RideApiIT`, `CapacityLockApiIT` |
-| RN04 | Cancelamento de carona paga gera estorno | `RideRefundServiceTest` |
-| RN05 | Carona vira `IN_PROGRESS` no horário de partida | `RideStatusSchedulerTest` |
-| RN06 | Cancelamento só antes do início | `RideCancelApiIT` |
-| RN07 | Preço e pagamento são calculados no servidor | `PaymentServiceTest` |
-| RN08 | Preço pode ser alterado em `PLANNED` | `RideApiIT` |
-| RN09 | Busca não expõe localização em tempo real | `RideSearchApiIT` |
-| RN10 | Carona pode ser publicada até 3 meses à frente | `RideApiIT` |
-| RN11 | Bagagem tem tipo, quantidade e dimensões válidas | `BaggageApiIT` |
-| RN12 | Peso/volume não podem exceder a capacidade | `CapacityLockApiIT` |
-| RN13 | Encomenda segue código de coleta e palavra-chave | `DeliveryCodesTest` |
-| RN14 | Repasse usa preço cheio; cupom é da plataforma | `DriverPayoutServiceTest` |
-| RN15 | Admin exige role `admin` | `AutorizacaoAdminApiIT` |
-| RN16 | JWT é validado por JWKS | `AutenticacaoApiIT` |
-
----
-
-#### 5. Requisitos não funcionais
-
-| Categoria | Requisito | Verificação |
-|---|---|---|
-| Segurança | JWT RS256, papéis, PKCE e URLs assinadas | Testes de auth + E2E |
-| Segurança | Bloqueio de SVG/HTML e limite de 10 MB no chat | Unitário + integração + mutação |
-| Desempenho | p95 baixo em carga moderada | Locust, docs 06/19/20 |
-| Escalabilidade | Ganho quase linear de 1 → N réplicas | Comparativo 1×N |
-| Resiliência | DLQ, retry e reprocessamento | Evidência de mensageria |
-| Observabilidade | Métricas de serviço, container, banco e fila | Prometheus/Grafana |
-| Portabilidade | Docker Compose + PWA/Android | Compose + Capacitor |
-| Manutenibilidade | Cobertura e mutação mínimas | Vitest/JaCoCo/Stryker |
-
----
-
-#### 6. Arquitetura (resumo)
-
-```
-Cliente (PWA/Android)
-   │ HTTP(S)
-   ▼
-Next.js BFF ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-   │                │                    │
-   │                ├──► Chat (Bun) ─────┼──► MongoDB
-   │                │                    └──► RabbitMQ
-   └──► Keycloak ◄──┘                         │
-                                        S3/RustFS (mídia)
-```
-
-**Decisões:** monólito modular; BFF no Next.js; Kong como entrada única;
-Keycloak como fonte de identidade; RabbitMQ para eventos; PostgreSQL para o
-domínio, MongoDB para o chat e S3 para mídia.
-
----
-
-#### 7. Rastreabilidade
-
-| Requisito | Teste/evidência |
-|---|---|
-| RF05, RF06, RF07 | `RideApiIT`, `RideRequestApiIT`, `RideCancelApiIT` |
-| RF08, RF09 | `PaymentServiceTest`, `StripeRefundApiIT` |
-| RF12–RF15 | `EncomendaFluxoApiIT`, `DeliveryServiceTest`, `DeliveryCodesTest` |
-| RF13, RF14 | `MuralFluxoApiIT`, `EmpresaFreteFluxoApiIT` |
-| RF20 | `RideChatSnapshotTest`, `MESSAGE-SERVICE/test/integration/ride-events.test.ts` |
-| RN03, RN12 | `CapacityLockApiIT` |
-| RN15 | `AutorizacaoAdminApiIT` |
-
-O detalhamento visual está em `Modelo-C4/`, `Diagramas-Sequencia/` e
-`07-casos-de-uso/`.
-
----
-
-<a id="doc-31"></a>
-
-## 31. Qualidade e Cobertura — AVXAE-CORE-MONOLITH
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md`
-
----
-
-**Data da execução:** 30/11/2026
-**Ambiente:** local (Java 21, Maven 3.8.7, Spring Boot 3.5.0)
-**Evidências:** [`../_evidencias/monolith-test.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-test.log)
-
----
-
-#### 1. Unitários (Maven Surefire)
-
-Comando executado:
-
-```bash
-mvn -B -ntp test
-```
-
-| Módulo | Testes | Falhas | Situação |
-|---|---:|---:|---|
-| `raiji-users` | 67 | 0 | ✅ |
-| `raiji-rides` | 131 | 0 | ✅ |
-| `raiji-deliveries` | 142 | 1 | ⚠️ falha conhecida |
-| `raiji-app` | — | — | não executou (reactor parou em deliveries) |
-| **Total executado** | **340** | **1** | **339/340 = 99,7%** |
-
-**Falha:** `DeliveryServiceTest.exigeCaronaQueLevaEncomendaEAceitaPedidos`
-— `NullPointerException` porque o mock de `deliveries.save(...)` não devolve a
-entidade salva. É o incidente **INC-01**, já documentado; não é falha de código
-de produção.
-
----
-
-#### 2. Integração (Testcontainers)
-
-A suíte de IT do `raiji-app` tem **155 execuções** (24 classes). A última
-execução registrada em `testes/java-it/it-full.log` resultou em:
-
-| Resultado | Quantidade |
-|---|---:|
-| Sucesso | 140 |
-| Falha | 14 |
-| Ignorado | 1 |
-| **Taxa** | **90,3%** |
-
-As 14 falhas são de **stubs de teste**, não de produção:
-
-- 12 por fake de OCR/CNH sem o campo `validade` (INC-02);
-- 2 por fake de Stripe que não registra o estorno (INC-09).
-
-> Esta rodada de 30/11 executou apenas os unitários; a suíte de IT não foi
-> reexecutada para não mascarar os incidentes já conhecidos. A evidência
-> permanece em `testes/java-it/`.
-
----
-
-#### 3. Cobertura
-
-| Módulo | Linhas | Branches | Origem |
-|---|---:|---:|---|
-| `raiji-deliveries` | **93,6%** | 83,6% | JaCoCo da entrega anterior |
-| `raiji-app/web` | **92,9%** | 100% | JaCoCo da entrega anterior |
-| `raiji-users` / `raiji-rides` | não consolidado | — | não têm gate próprio |
-
-O gate JaCoCo do `raiji-app` está configurado em **80%** (`coverage.minimum=0.80`).
-
-> A cobertura Java não foi recalculada nesta rodada. Os números acima são os
-> últimos relatórios registrados e estão identificados como tal.
-
----
-
-#### 4. Mutação
-
-O monólito **não possui mutação Java** configurada. A mutação foi aplicada
-apenas nos serviços TypeScript:
-
-| Serviço | Escore |
-|---|---:|
-| FRONT-PWA | 79,44% |
-| MESSAGE-SERVICE | 86,84% |
-
-Para o monólito, a qualidade é medida por unitários, ITs com Testcontainers e
-JaCoCo.
-
----
-
-#### 5. Conclusão
-
-- **Ponto forte:** 339/340 unitários verdes e 90,3% dos ITs aprovados, com
-  regras críticas cobertas.
-- **Ponto de atenção:** 1 unitário vermelho (INC-01) e 14 ITs vermelhos por
-  stubs desatualizados (INC-02/INC-09).
-- **Ação:** corrigir o mock de `save` e o fake de OCR/Stripe para deixar a
-  suíte 100% verde.
-
----
-
-<a id="doc-32"></a>
-
-## 32. Análise Estática — AVXAE-CORE-MONOLITH
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md`
+**Arquivo:** `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md`
 
 ---
 
 **Data:** 30/11/2026
-**Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
-**Comando:**
+**Objetivo:** registrar como os três serviços foram executados juntos e o que
+foi validado. **Não é um deploy de produção.**
+
+---
+
+#### 1. Topologia executada
+
+| Serviço | Como subiu | Endereço |
+|---|---|---|
+| Monólito (`raiji-app`) | `docker compose up -d` | interno `:8080`, via Kong |
+| PostgreSQL/PostGIS | Compose | `127.0.0.1:5433` |
+| Keycloak | Compose | `127.0.0.1:8180` e via Kong `/realms` |
+| Kong | Compose | `http://localhost:8000` |
+| RabbitMQ | Compose | `127.0.0.1:15672` (painel) |
+| RustFS | Compose | `127.0.0.1:9010/9001` |
+| Chat (`raiji-chat`) | `docker compose --profile chat up -d mongo chat` | interno `:3000`, via Kong `/chat` |
+| MongoDB | Compose (profile chat) | interno `:27017` |
+| Front (`raiji-front`) | container já em execução | `http://localhost:3000` |
+
+#### 2. Comandos usados
 
 ```bash
-mvn -B -ntp org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd -DskipTests
+cd AVXAE-CORE-MONOLITH
+docker compose up -d
+docker compose --profile chat up -d mongo chat
 ```
 
-**Resultado do build:** `BUILD SUCCESS` (o PMD não está configurado como gate
-de falha; ele apenas gera o relatório).
+O front estava no container `raiji-front`, publicado em `0.0.0.0:3000`.
+O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 
-**Evidências:** [`../_evidencias/monolith-pmd.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-pmd.log),
-[`pmd-rides.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-rides.xml) e
-[`pmd-deliveries.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-deliveries.xml).
+#### 3. Verificações
 
----
+| Verificação | Resultado |
+|---|---|
+| `GET http://localhost:8000/actuator/health` | 200 `{"status":"UP"}` |
+| `GET http://localhost:8000/realms/raiji` | 200 |
+| `POST /realms/raiji/protocol/openid-connect/token` | 200 + token |
+| `GET /api/me` com Bearer | 200 |
+| Smoke script | **4/4 PASS** |
+| Chat `/health` | `{"status":"ok"}` |
+| E2E Playwright | **26/26 PASS** |
+| Front | 200 |
 
-#### 1. Resumo
+#### 4. O que está comprovado
 
-| Módulo | Violações |
-|---|---:|
-| `raiji-common` | 0 |
-| `raiji-security` | 0 |
-| `raiji-users` | 0 |
-| `raiji-rides` | 6 |
-| `raiji-deliveries` | 4 |
-| `raiji-app` | 0 |
-| **Total** | **10** |
+- Os três serviços conversam entre si: front → BFF → Kong → monólito/chat.
+- O Keycloak emite token e o Kong valida o JWT.
+- O chat conecta em MongoDB e RabbitMQ.
+- O fluxo de login OIDC funciona no navegador (E2E).
+- O monólito responde às rotas de negócio cobertas pelo E2E e pelo smoke.
 
----
+#### 5. O que não está comprovado
 
-#### 2. Violações encontradas
+| Item | Situação |
+|---|---|
+| Deploy na AWS (EC2 + ECR) | **não executado nesta rodada** |
+| URL pública de produção/homologação | **não disponível** |
+| Front/chat no compose de deploy | **não versionado** |
+| HTTPS/TLS | **não configurado** |
+| Pipeline remoto verde | **falhando** (ver `PIPELINE-CICD.md`) |
 
-##### `raiji-rides` — 6
+#### 6. Para a apresentação
 
-| Regra | Arquivo:linha | Descrição |
-|---|---|---|
-| `UnusedPrivateMethod` | `Ride.java:158` | Método privado `validateCargo()` não utilizado |
-| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:85` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:184` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:185` | `java.util.UUID` já está importado |
-| `UnusedFormalParameter` | `PayoutRepository.java:138` | Parâmetro `n` não utilizado |
-| `UnusedFormalParameter` | `CouponRepository.java:111` | Parâmetro `row` não utilizado |
-
-##### `raiji-deliveries` — 4
-
-| Regra | Arquivo:linha | Descrição |
-|---|---|---|
-| `UnnecessaryImport` | `BoardService.java:37` | Import de `SegmentPricing` não utilizado |
-| `UnnecessaryFullyQualifiedName` | `Delivery.java:99` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `Delivery.java:190` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `Delivery.java:191` | `java.util.UUID` já está importado |
+1. Subir o Compose local.
+2. Abrir `http://localhost:3000`.
+3. Login `teste/teste123`.
+4. Demonstrar carona, encomenda, chat e repasse.
+5. Mostrar o smoke 4/4 e o E2E 26/26.
+6. Se houver URL AWS, rodar `E2E_BASE_URL=https://<host> npx playwright test`.
 
 ---
 
-#### 3. Interpretação
+<a id="doc-39"></a>
 
-- Nenhuma violação é de **segurança** ou de **correção funcional**; são
-  principalmente estilo (nome totalmente qualificado redundante) e código
-  morto/parâmetros não usados.
-- O método `Ride.validateCargo()` morto pode ser removido ou passar a ser
-  usado; o mesmo vale para o import de `SegmentPricing` em `BoardService`.
-- O projeto **não tem** SpotBugs, Checkstyle, PMD ou Sonar configurados no
-  `pom.xml` nem no CI. Esta execução foi um **diagnóstico avulso** para cobrir
-  a exigência de análise estática da 2ª entrega.
-
-#### 4. Recomendações
-
-1. Fixar o PMD no `pom.xml` com ruleset versionado.
-2. Adicionar SpotBugs para análise de bytecode (bugs de null, concorrência etc.).
-3. Publicar o relatório como artefato do CI.
-4. Corrigir as 10 violações atuais e definir `failOnViolation` para novas.
-
----
-
-<a id="doc-33"></a>
-
-## 33. Pipeline CI/CD — AVXAE-CORE-MONOLITH
+## 39. Pipeline CI/CD — AVXAE-CORE-MONOLITH
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md`
 
@@ -5749,9 +6344,9 @@ Consulta feita com `gh run list` em 30/11/2026:
 
 ---
 
-<a id="doc-34"></a>
+<a id="doc-40"></a>
 
-## 34. Deploy e Demonstração — AVXAE-CORE-MONOLITH
+## 40. Deploy e Demonstração — AVXAE-CORE-MONOLITH
 
 **Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md`
 
@@ -5857,364 +6452,9 @@ E2E_BASE_URL=https://<host> npx playwright test
 
 ---
 
-<a id="doc-35"></a>
+<a id="doc-41"></a>
 
-## 35. Kanban e Code Review — Raiji
-
-**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md`
-
----
-
-**Data:** 30/11/2026
-**Base:** histórico Git dos três repositórios, Pull Requests no GitHub e
-documentos `planos de texte/14-matriz-raci-por-etapa.md` e
-`21-governanca-gitflow-kanban.md`.
-**Evidências:** [`../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-AVXAE-CORE-MONOLITH.json),
-[`gh-prs-MESSAGE-SERVICE.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-MESSAGE-SERVICE.json),
-[`gh-prs-FRONT-PWA.json`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/gh-prs-FRONT-PWA.json).
-
----
-
-#### 1. Git Flow
-
-| Branch | Papel |
-|---|---|
-| `main` | Produção/homologação |
-| `develop` | Integração |
-| `feature/*` | Desenvolvimento por história |
-| `test/*` | Qualidade (cobertura, mensageria, carga, E2E) |
-| `fix/*` | Correções |
-
-A branch de entrega avaliada é `test/entrega-final`; ela integra os testes,
-carga, observabilidade e E2E.
-
----
-
-#### 2. Contribuição por integrante
-
-| Contribuidor | Monólito | Chat | Front | Total |
-|---|---:|---:|---:|---:|
-| Pablo Murilo | 15 | 6 | 22 | **43** |
-| Fabricio S. | 38 | 2 | 2 | **42** |
-| Alan David | 55 | 0 | 0 | **55** |
-| openCode (assistido) | 18 | 5 | 3 | **26** |
-| **Total** | **126** | **13** | **27** | **166** |
-
-> Os números vêm de `git shortlog -sn --all` e batem com os documentos 14 e 21.
-
----
-
-#### 3. Kanban reconstruído
-
-O board do GitHub Projects **não está exportado/versionado** no repositório.
-Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
-atividades a partir dos commits e PRs. Ela **não substitui** o print do board
-oficial; serve como registro auditável do que foi feito.
-
-| Coluna | Atividades | Responsável | Período | Status |
-|---|---|---|---|---|
-| Backlog | Requisitos, histórias e casos de uso | Equipe | 01/09–29/09 | Concluído |
-| A fazer | Arquitetura C4, plano de teste, casos iniciais | Fabricio/Alan | 29–30/09 | Concluído |
-| Em andamento | Monólito (users, rides, deliveries) | Alan/Fabricio | 10–23/11 | Concluído |
-| Em andamento | Chat, grupos, anexos e eventos | Pablo | 06–22/11 | Concluído |
-| Em andamento | Front/PWA, BFF, pagamentos e board | Pablo | 05/10–23/11 | Concluído |
-| Em revisão | PRs de entregas, usuários, rides e chat | Alan/Pablo | 19–22/11 | Mergeados |
-| Em revisão | Cobertura, mutação, E2E, mensageria e carga | Fabricio/Qualidade | 25–29/11 | Concluído |
-| Concluído | Documentação final e evidências | Fabricio/Qualidade | 29–30/11 | Concluído (com ressalvas) |
-
-**Pendência:** anexar o export/print do GitHub Projects com as colunas,
-status, progresso, datas de início/fim e autor de cada card.
-
----
-
-#### 4. Pull Requests e code review
-
-##### 4.1 Monólito
-
-Consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
-`MERGED`. Exemplos:
-
-| PR | Título | Autor | Reviews |
-|---:|---|---|---:|
-| #81 | testes e documentação de entregas | Alan | 0 |
-| #80 | histórico e acompanhamento de entregas | Alan | 0 |
-| #79 | ciclo de confirmação de entregas | Alan | 0 |
-| #78 | estrutura de confirmação | Alan | 0 |
-| #77 | testes e relatório de cobertura | Alan | 0 |
-| #76 | endpoints de aceite/recusa | Alan | 0 |
-| #75 | aceite e recusa de encomendas | Alan | 0 |
-| #74 | estrutura de aceite e frete | Alan | 0 |
-| #73 | testes da API e regras | Alan | 0 |
-| #72 | API de solicitação e consulta | Alan | 0 |
-
-##### 4.2 Chat
-
-| PR | Título | Autor | Reviews |
-|---:|---|---|---:|
-| #2 | adding new models and a few routes | Pablo | 0 |
-
-##### 4.3 Front
-
-Nenhum PR retornado pela API (`gh pr list` vazio).
-
-##### 4.4 Leitura
-
-- O fluxo de **Pull Request existe** e foi usado no monólito e no chat.
-- **Não há revisões formais registradas** (`reviews: []` em todos os PRs).
-- O front não tem PRs registrados; o histórico é de commits diretos.
-- A exigência de “code review para compartilhar conhecimento” está
-  **parcialmente atendida**: há PRs, mas não há aprovação/revisão registrada.
-
----
-
-#### 5. Ações para a entrega
-
-1. Exportar o board do GitHub Projects (print/CSV) e anexar.
-2. Registrar revisores e aprovações nos PRs, ou documentar a revisão informal.
-3. Abrir PR para as mudanças de front/chat que hoje estão em commits diretos.
-4. Manter a tabela de commits por integrante como evidência complementar.
-
----
-
-<a id="doc-36"></a>
-
-## 36. Qualidade e Cobertura — FRONT-PWA
-
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md`
-
----
-
-**Data da execução:** 30/11/2026
-**Ambiente:** Node 22.23.4, Next.js 16.3.8, Vitest 4.1.12
-**Evidências:** [`../_evidencias/front-coverage.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-coverage.log),
-[`front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log),
-[`front-build.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-build.log)
-
----
-
-#### 1. Testes automatizados
-
-Comando:
-
-```bash
-npm run coverage
-```
-
-| Métrica | Resultado |
-|---|---:|
-| Arquivos de teste | **17** |
-| Testes executados | **238** |
-| Aprovados | **238** |
-| Falhas | **0** |
-| Tempo | ~20 s |
-
-Cobertura V8:
-
-| Métrica | Resultado |
-|---|---:|
-| Linhas | **98,50%** (985/1000) |
-| Statements | **96,93%** (1201/1239) |
-| Funções | **94,68%** (356/376) |
-| Branches | **92,01%** (876/952) |
-
-**Escopo medido:** `src/utils`, `src/hooks`, `src/services`, `src/server` e
-`src/components`. **Não entram** `src/app` (rotas Next) e `src/features`
-(telas), que são exercitados pelo E2E e pelos testes de carga, conforme decisão
-registrada no `vitest.config.ts`.
-
----
-
-#### 2. Mutação
-
-| Escopo | Escore |
-|---|---:|
-| `phone.ts`, `formatDate.ts`, `driverValidation.ts`, `attachments.ts`, `board.ts` | **79,44%** |
-| Mortos / sobreviventes | 282 / 72 (+1 sem cobertura) |
-
-O escore fica **0,56 p.p. abaixo da meta de 80%**. As lacunas estão em
-fronteiras de validação (tamanho de anexo, placa, CPF, telefone e endereço
-nulo). O detalhamento está em `planos de texte/07-relatorio-mutacao.md`.
-
----
-
-#### 3. Lint e build
-
-| Etapa | Comando | Resultado |
-|---|---|---|
-| Lint | `npm run lint` | **0 erros**, 25 avisos (`no-unused-vars` em testes) |
-| Build de produção | `npm run build` | **Sucesso** (45 rotas geradas) |
-| Typecheck | embutido no `next build` | **Sucesso** |
-
----
-
-#### 4. Conclusão
-
-- **Ponto forte:** 238/238 testes e 98,5% de cobertura de linhas na camada de
-  lógica/serviços.
-- **Ponto de atenção:** mutação do front abaixo da meta e cobertura que não
-  inclui páginas/telas.
-- **Ação:** adicionar casos de valor-limite para `attachments` e
-  `driverValidation` e ampliar a cobertura de `src/features` via E2E.
-
----
-
-<a id="doc-37"></a>
-
-## 37. Teste de Sistema / E2E — FRONT-PWA
-
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md`
-
----
-
-**Data da execução:** 30/11/2026
-**Ferramenta:** Playwright 1.65.1 (Chromium)
-**Suíte:** `FRONT-PWA/e2e`
-**Evidências:** [`../_evidencias/e2e.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e.log),
-[`e2e-results.json`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.json),
-[`e2e-results.xml`](Documentos-Servicos/FRONT-PWA/../_evidencias/e2e-results.xml)
-
----
-
-#### 1. Comando
-
-```bash
-cd FRONT-PWA/e2e
-E2E_BASE_URL=http://localhost:3000 npx playwright test
-```
-
-#### 2. Ambiente
-
-| Item | Valor |
-|---|---|
-| URL base | `http://localhost:3000` |
-| API | Kong `http://localhost:8000` |
-| Identidade | Keycloak 26.0.5 (realm `raiji`, usuário `teste`) |
-| Bancos | PostgreSQL/PostGIS + MongoDB |
-| Mensageria | RabbitMQ 4 |
-| Navegador | Chromium headless |
-| Viewports | Desktop Chrome + Pixel 7 |
-
-#### 3. Resultado
-
-| Métrica | Resultado |
-|---|---:|
-| Cenários | **13** |
-| Execuções (desktop + mobile) | **26** |
-| Aprovadas | **26** |
-| Falhas | **0** |
-| Flaky | **0** |
-| Tempo | **36,1 s** |
-
-##### Cenários
-
-| # | Arquivo | Cenário |
-|---:|---|---|
-| 1 | `01-auth` | Rota protegida redireciona para login |
-| 2 | `01-auth` | Login válido retorna à homepage |
-| 3 | `01-auth` | Credenciais inválidas não criam sessão |
-| 4 | `01-auth` | Logout encerra a sessão |
-| 5 | `02-navegacao` | 9 rotas principais sem erro de console |
-| 6 | `02-navegacao` | Busca exibe as três abas |
-| 7 | `03-perfil` | Perfil exibe nome, e-mail e seções |
-| 8 | `03-perfil` | Notificações abrem com estado vazio/lista |
-| 9 | `04-chat` | Envia mensagem em grupo e vê no log |
-| 10 | `04-chat` | Composer vazio não permite enviar |
-| 11 | `05-validacao` | Nova viagem exige rota confirmada |
-| 12 | `05-validacao` | Nova encomenda exige rota confirmada |
-| 13 | `05-validacao` | Telefone inválido é rejeitado |
-
-#### 4. O que isso comprova
-
-- login OIDC Authorization Code + PKCE real contra o Keycloak;
-- sessão no BFF e isolamento de rota;
-- navegação autenticada sem erro de console;
-- chat ponta a ponta (front → BFF → Kong → chat → MongoDB);
-- validações de formulário dos fluxos de publicação.
-
-#### 5. Limitação de produção
-
-A execução foi em **localhost**, não na URL de produção da AWS. O documento
-`planos de texte/04-relatorio-e2e.md` já registra que a URL AWS não estava
-acessível na janela de execução.
-
-Para rodar contra produção/homologação:
-
-```bash
-E2E_BASE_URL=https://<host> E2E_USER=teste E2E_PASSWORD='<senha>' \
-  npx playwright test --project=desktop-chromium
-```
-
-> **Pendência:** anexar o resultado de uma execução contra a URL de produção
-> ou declarar formalmente que a demonstração será local.
-
----
-
-<a id="doc-38"></a>
-
-## 38. Análise Estática — FRONT-PWA
-
-**Arquivo:** `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md`
-
----
-
-**Data:** 30/11/2026
-**Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
-**Comando:**
-
-```bash
-npm run lint
-```
-
-**Evidência:** [`../_evidencias/front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log)
-
----
-
-#### 1. Resultado
-
-| Métrica | Resultado |
-|---|---:|
-| Erros | **0** |
-| Avisos | **25** |
-| Arquivos com avisos | testes de UI e serviços |
-
-##### Principais avisos
-
-| Regra | Ocorrências | Exemplo |
-|---|---:|---|
-| `@typescript-eslint/no-unused-vars` | 25 | parâmetros `_url`, `_init` em mocks de `mapbox` e `messages` |
-
-Os avisos estão concentrados em **arquivos de teste** (`test/ui/services-mapbox.test.ts`,
-`test/ui/services-messages.test.ts`), não em código de produção.
-
-#### 2. Typecheck e build
-
-O `next build` faz a checagem de tipos e compilou **45 rotas** com sucesso:
-
-```bash
-npm run build
-```
-
-Resultado: **sucesso** (ver `_evidencias/front-build.log`).
-
-#### 3. Interpretação
-
-- Não há erro de lint que impeça o build.
-- Os 25 avisos são de legibilidade em mocks; podem ser eliminados prefixando
-  os parâmetros com `_` ou removendo-os.
-- O front **não tem** análise de complexidade/segurança além do ESLint; para a
-  entrega, o ESLint + `tsc` do build atendem à análise estática do serviço.
-
-#### 4. Recomendação
-
-1. Zerar os 25 avisos para deixar o lint limpo.
-2. Adicionar `npm run typecheck` (`tsc --noEmit`) explícito no CI.
-3. Opcional: adicionar `eslint-plugin-security` ou Sonar para análise extra.
-
----
-
-<a id="doc-39"></a>
-
-## 39. Pipeline CI/CD — FRONT-PWA
+## 41. Pipeline CI/CD — FRONT-PWA
 
 **Arquivo:** `Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md`
 
@@ -6280,243 +6520,9 @@ não foi enviada ao remoto nesta rodada.
 
 ---
 
-<a id="doc-40"></a>
-
-## 40. Qualidade e Cobertura — MESSAGE-SERVICE
-
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md`
-
----
-
-**Data da execução:** 30/11/2026
-**Ambiente:** Bun 1.4.2/1.4.5, Fastify 5, Vitest 5.1
-**Evidências:** [`../_evidencias/chat-coverage.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-coverage.log),
-[`chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
-
----
-
-#### 1. Testes automatizados
-
-Comando:
-
-```bash
-bun run coverage
-```
-
-| Métrica | Resultado |
-|---|---:|
-| Arquivos de teste | **13** |
-| Testes executados | **134** |
-| Aprovados | **134** |
-| Falhas | **0** |
-| Tempo | ~14 s |
-
-Cobertura V8:
-
-| Métrica | Resultado |
-|---|---:|
-| Linhas | **89,88%** (453/504) |
-| Statements | **89,48%** (519/580) |
-| Funções | **90,55%** (115/127) |
-| Branches | **88,16%** (231/262) |
-
-##### Arquivos com melhor cobertura
-
-| Arquivo | Linhas | Branches |
-|---|---:|---:|
-| `conversation.service.ts` | 100% | 98,1% |
-| `expiration.job.ts` | 100% | 100% |
-| `attachment-rules.ts` | 100% | 100% |
-| `message-events.ts` | 100% | 100% |
-| `ride-events.ts` | 100% | 100% |
-| `user-events.ts` | 100% | 100% |
-| `auth.ts` | 100% | 100% |
-
-##### Ponto de atenção
-
-`plugins/rabbitmq.ts` tem **22,2%** de cobertura unitária. É esperado: o teste
-`app.test.ts` sobe o serviço **sem broker** de propósito; o caminho real é
-coberto pela evidência de mensageria e pelo E2E de chat.
-
----
-
-#### 2. Mutação
-
-| Arquivo | Escore |
-|---|---:|
-| `attachment-rules.ts` | **100%** |
-| `schemas.ts` | 80% |
-| `storage.ts` | 66,67% |
-| **Total** | **86,84%** |
-
-O escore está acima da meta de 80% e é o melhor dos três serviços.
-
----
-
-#### 3. Regressão
-
-| Métrica | Resultado |
-|---|---:|
-| Baseline | 134/134 |
-| Quebra proposital (limite 10 → 20 MB + SVG) | **5 falhas / 134 = 3,73%** |
-| Após reverter | 134/134 |
-
----
-
-#### 4. Typecheck
-
-```bash
-bunx tsc --noEmit
-```
-
-Resultado: **0 erros** (log em `_evidencias/chat-tsc.log`).
-
-#### 5. Conclusão
-
-- **Ponto forte:** 134/134 testes, 89,9% de linhas, mutação 86,8% e regra de
-  anexos com 100% de mutação.
-- **Ponto de atenção:** `rabbitmq.ts` com baixa cobertura unitária e
-  `app.ts` com 72,7% de linhas.
-- **Ação:** adicionar testes de integração com broker real ou ampliar o teste
-  de resiliência.
-
----
-
-<a id="doc-41"></a>
-
-## 41. Mensageria e Resiliência — MESSAGE-SERVICE
-
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md`
-
----
-
-**Data:** 30/11/2026
-**Runtime verificado:** `raiji-chat` + `raiji-chat-mongo` + `raiji-rabbitmq`
-**Evidências:** [`../_evidencias/docker-ps.txt`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/docker-ps.txt),
-`testes/mensageria/dlq-e-retencao.md`, `planos de texte/05-relatorio-mensageria-resiliencia.md`
-
----
-
-#### 1. Arquitetura de eventos
-
-| Exchange | Produtor | Consumidor | Fila | DLQ |
-|---|---|---|---|---|
-| `raiji.users` | Keycloak (plugin) | Chat | `chat.user-events` | `chat.user-events.dlq` |
-| `raiji.rides` | Monólito | Chat | `chat.ride-events` | `chat.ride-events.dlq` |
-| `raiji.chat` | Chat | Monólito | `monolith.chat-messages` | — |
-
-O chat declara as DLXs (`<exchange>.dlx`) e usa:
-
-- **payload inválido** (JSON/Zod) → `nack(requeue=false)` → DLQ;
-- **falha transitória** (Mongo fora/evento fora de ordem) → reentrega após 5 s;
-- **broker indisponível na subida** → a API continua no ar, sem grupos/push;
-- **reconexão** → `amqplib` recria exchanges/filas.
-
----
-
-#### 2. Estado atual do runtime
-
-| Container | Status |
-|---|---|
-| `raiji-chat` | **Up (healthy)** |
-| `raiji-chat-mongo` | **Up (healthy)** |
-| `raiji-rabbitmq` | **Up (healthy)** |
-
-O chat respondeu `{"status":"ok"}` em `/health` e registrou o consumo das filas
-`chat.user-events` e `chat.ride-events`.
-
----
-
-#### 3. Evidência de resiliência já registrada
-
-| Cenário | Resultado |
-|---|---|
-| Consumidor parado | Mensagem retida em `chat.user-events`; após religar, processada |
-| Payload inválido | `user.created` sem `userId` → `chat.user-events.dlq` |
-| Reprocessamento | DLQ drenada, payload corrigido, usuário criado no Mongo, DLQ zerada |
-| Serviço sem broker | `/health` 200 e rotas protegidas funcionando |
-
-A evidência detalhada está em `testes/mensageria/dlq-e-retencao.md` e no
-documento 05. Nesta rodada o stack foi subido e o chat ficou saudável com
-Mongo/Rabbit; os cenários de falha não foram reexecutados.
-
----
-
-#### 4. Limitações
-
-1. **Sem outbox** — se o RabbitMQ cair entre o commit e o publish, o evento
-   pode ser perdido.
-2. **DLQ sem reprocessador automático** — o reprocessamento é manual.
-3. **Métricas de fila** vêm do exporter (5 s), não de instrumentação interna.
-
-#### 5. Conclusão
-
-O comportamento esperado de um sistema distribuído está comprovado:
-retenção, DLQ, retry, reprocessamento e degradação graciosa sem broker. O
-ponto arquitetural em aberto é o **outbox**.
-
----
-
 <a id="doc-42"></a>
 
-## 42. Análise Estática — MESSAGE-SERVICE
-
-**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md`
-
----
-
-**Data:** 30/11/2026
-**Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
-**Comando:**
-
-```bash
-bunx tsc --noEmit
-```
-
-**Evidência:** [`../_evidencias/chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
-
----
-
-#### 1. Resultado
-
-| Verificação | Resultado |
-|---|---|
-| Erros de tipo | **0** |
-| Arquivos analisados | `src/**/*.ts` |
-| Build/runtime | Bun executa TypeScript direto, sem etapa de build |
-
-O projeto **não possui ESLint configurado**; a análise estática disponível é o
-`tsc --noEmit`, executado no CI e nesta rodada.
-
-#### 2. Cobertura e mutação
-
-| Métrica | Resultado |
-|---|---:|
-| Cobertura de linhas | 89,88% |
-| Cobertura de branches | 88,16% |
-| Mutação | 86,84% |
-| `attachment-rules.ts` (mutação) | 100% |
-
-#### 3. Interpretação
-
-- O typecheck está limpo, o que reduz risco de contrato de tipos entre rotas,
-  modelos e eventos.
-- A ausência de lint deixa passar padrões de estilo e alguns usos perigosos
-  que o `tsc` não cobre.
-- O arquivo vazio `src/models/user.model.ts` é código morto e já está
-  registrado como INC-06; o modelo efetivo é `src/modules/users/user.model.ts`.
-
-#### 4. Recomendação
-
-1. Adicionar ESLint + `@typescript-eslint` ao CI.
-2. Remover o arquivo morto `src/models/user.model.ts`.
-3. Manter `tsc --noEmit` como gate obrigatório.
-
----
-
-<a id="doc-43"></a>
-
-## 43. Pipeline CI/CD — MESSAGE-SERVICE
+## 42. Pipeline CI/CD — MESSAGE-SERVICE
 
 **Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md`
 
@@ -6580,13 +6586,220 @@ não foi enviada ao remoto nesta rodada.
 
 ---
 
-<a id="parte-4"></a>
+<a id="parte-9"></a>
 
-# Parte IV — Evidências, dados e índices de diagramas
+# Parte IX — Análise estática e qualidade de código
+
+<a id="doc-43"></a>
+
+## 43. Análise Estática — AVXAE-CORE-MONOLITH
+
+**Arquivo:** `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md`
+
+---
+
+**Data:** 30/11/2026
+**Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
+**Comando:**
+
+```bash
+mvn -B -ntp org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd -DskipTests
+```
+
+**Resultado do build:** `BUILD SUCCESS` (o PMD não está configurado como gate
+de falha; ele apenas gera o relatório).
+
+**Evidências:** [`../_evidencias/monolith-pmd.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-pmd.log),
+[`pmd-rides.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-rides.xml) e
+[`pmd-deliveries.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-deliveries.xml).
+
+---
+
+#### 1. Resumo
+
+| Módulo | Violações |
+|---|---:|
+| `raiji-common` | 0 |
+| `raiji-security` | 0 |
+| `raiji-users` | 0 |
+| `raiji-rides` | 6 |
+| `raiji-deliveries` | 4 |
+| `raiji-app` | 0 |
+| **Total** | **10** |
+
+---
+
+#### 2. Violações encontradas
+
+##### `raiji-rides` — 6
+
+| Regra | Arquivo:linha | Descrição |
+|---|---|---|
+| `UnusedPrivateMethod` | `Ride.java:158` | Método privado `validateCargo()` não utilizado |
+| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:85` | `java.util.UUID` já está importado |
+| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:184` | `java.util.UUID` já está importado |
+| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:185` | `java.util.UUID` já está importado |
+| `UnusedFormalParameter` | `PayoutRepository.java:138` | Parâmetro `n` não utilizado |
+| `UnusedFormalParameter` | `CouponRepository.java:111` | Parâmetro `row` não utilizado |
+
+##### `raiji-deliveries` — 4
+
+| Regra | Arquivo:linha | Descrição |
+|---|---|---|
+| `UnnecessaryImport` | `BoardService.java:37` | Import de `SegmentPricing` não utilizado |
+| `UnnecessaryFullyQualifiedName` | `Delivery.java:99` | `java.util.UUID` já está importado |
+| `UnnecessaryFullyQualifiedName` | `Delivery.java:190` | `java.util.UUID` já está importado |
+| `UnnecessaryFullyQualifiedName` | `Delivery.java:191` | `java.util.UUID` já está importado |
+
+---
+
+#### 3. Interpretação
+
+- Nenhuma violação é de **segurança** ou de **correção funcional**; são
+  principalmente estilo (nome totalmente qualificado redundante) e código
+  morto/parâmetros não usados.
+- O método `Ride.validateCargo()` morto pode ser removido ou passar a ser
+  usado; o mesmo vale para o import de `SegmentPricing` em `BoardService`.
+- O projeto **não tem** SpotBugs, Checkstyle, PMD ou Sonar configurados no
+  `pom.xml` nem no CI. Esta execução foi um **diagnóstico avulso** para cobrir
+  a exigência de análise estática da 2ª entrega.
+
+#### 4. Recomendações
+
+1. Fixar o PMD no `pom.xml` com ruleset versionado.
+2. Adicionar SpotBugs para análise de bytecode (bugs de null, concorrência etc.).
+3. Publicar o relatório como artefato do CI.
+4. Corrigir as 10 violações atuais e definir `failOnViolation` para novas.
+
+---
 
 <a id="doc-44"></a>
 
-## 44. Índice de Evidências
+## 44. Análise Estática — FRONT-PWA
+
+**Arquivo:** `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md`
+
+---
+
+**Data:** 30/11/2026
+**Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
+**Comando:**
+
+```bash
+npm run lint
+```
+
+**Evidência:** [`../_evidencias/front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log)
+
+---
+
+#### 1. Resultado
+
+| Métrica | Resultado |
+|---|---:|
+| Erros | **0** |
+| Avisos | **25** |
+| Arquivos com avisos | testes de UI e serviços |
+
+##### Principais avisos
+
+| Regra | Ocorrências | Exemplo |
+|---|---:|---|
+| `@typescript-eslint/no-unused-vars` | 25 | parâmetros `_url`, `_init` em mocks de `mapbox` e `messages` |
+
+Os avisos estão concentrados em **arquivos de teste** (`test/ui/services-mapbox.test.ts`,
+`test/ui/services-messages.test.ts`), não em código de produção.
+
+#### 2. Typecheck e build
+
+O `next build` faz a checagem de tipos e compilou **45 rotas** com sucesso:
+
+```bash
+npm run build
+```
+
+Resultado: **sucesso** (ver `_evidencias/front-build.log`).
+
+#### 3. Interpretação
+
+- Não há erro de lint que impeça o build.
+- Os 25 avisos são de legibilidade em mocks; podem ser eliminados prefixando
+  os parâmetros com `_` ou removendo-os.
+- O front **não tem** análise de complexidade/segurança além do ESLint; para a
+  entrega, o ESLint + `tsc` do build atendem à análise estática do serviço.
+
+#### 4. Recomendação
+
+1. Zerar os 25 avisos para deixar o lint limpo.
+2. Adicionar `npm run typecheck` (`tsc --noEmit`) explícito no CI.
+3. Opcional: adicionar `eslint-plugin-security` ou Sonar para análise extra.
+
+---
+
+<a id="doc-45"></a>
+
+## 45. Análise Estática — MESSAGE-SERVICE
+
+**Arquivo:** `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md`
+
+---
+
+**Data:** 30/11/2026
+**Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
+**Comando:**
+
+```bash
+bunx tsc --noEmit
+```
+
+**Evidência:** [`../_evidencias/chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
+
+---
+
+#### 1. Resultado
+
+| Verificação | Resultado |
+|---|---|
+| Erros de tipo | **0** |
+| Arquivos analisados | `src/**/*.ts` |
+| Build/runtime | Bun executa TypeScript direto, sem etapa de build |
+
+O projeto **não possui ESLint configurado**; a análise estática disponível é o
+`tsc --noEmit`, executado no CI e nesta rodada.
+
+#### 2. Cobertura e mutação
+
+| Métrica | Resultado |
+|---|---:|
+| Cobertura de linhas | 89,88% |
+| Cobertura de branches | 88,16% |
+| Mutação | 86,84% |
+| `attachment-rules.ts` (mutação) | 100% |
+
+#### 3. Interpretação
+
+- O typecheck está limpo, o que reduz risco de contrato de tipos entre rotas,
+  modelos e eventos.
+- A ausência de lint deixa passar padrões de estilo e alguns usos perigosos
+  que o `tsc` não cobre.
+- O arquivo vazio `src/models/user.model.ts` é código morto e já está
+  registrado como INC-06; o modelo efetivo é `src/modules/users/user.model.ts`.
+
+#### 4. Recomendação
+
+1. Adicionar ESLint + `@typescript-eslint` ao CI.
+2. Remover o arquivo morto `src/models/user.model.ts`.
+3. Manter `tsc --noEmit` como gate obrigatório.
+
+---
+
+<a id="parte-10"></a>
+
+# Parte X — Evidências e modelos
+
+<a id="doc-46"></a>
+
+## 46. Índice de Evidências
 
 **Arquivo:** `testes/README.md`
 
@@ -6635,165 +6848,6 @@ cd ../FRONT-PWA && npx stryker run
 ```
 
 > Requisitos: Docker, Node 22, Bun 1.4, Java 21 e Maven 3.9. O stack completo sobe com `docker compose up -d` em `AVXAE-CORE-MONOLITH/`.
-
----
-
-<a id="doc-45"></a>
-
-## 45. Relatório — comparativo 1 × N e gargalo (MESSAGE-SERVICE/chat)
-
-**Arquivo:** `testes/carga/RELATORIO-ESCALABILIDADE.md`
-
----
-
-Execução local, **um host** (16 vCPU), Docker Compose/bridge, Mongo e RabbitMQ
-compartilhados, métricas coletadas pelo `probe-exporter` (5 s) → Prometheus →
-Grafana. Data: 2026-11-25.
-
-#### Como foi medido
-
-- **Carga**: Locust (`MESSAGE-SERVICE/load-tests/run-scale.sh`), mesma carga por
-  instância, `/health` (sem auth; trivial — mede o caminho HTTP/Node).
-- **Métricas**: RPS/p50/p95/p99 do Locust; CPU/memória por container (Docker API);
-  CPU/RAM do host (node_exporter); filas RabbitMQ.
-- **Configurações**: 1, 2 e 4 réplicas do chat, mesmos Mongo/Rabbit, mesmas
-  portas internas, instâncias removidas entre rodadas.
-- **Grafana**: dashboards `Raiji · Escalabilidade 1×N`, `Raiji · Gargalos` e
-  `Raiji · Visão geral` (`http://localhost:3300`).
-
-#### Experimento A — carga moderada (50 usuários por instância)
-
-Espera 50–200 ms por requisição, 15–20 s, 1 processo Locust.
-
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | Mem/réplica | Eficiência |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 50 | 321 | 1 ms | 1 ms | 13 ms | 0 | 6,7% | 95 MB | 1,00 |
-| 2 | 100 | 632 | 1 ms | 2 ms | 4 ms | 0 | 7,8% | 103 MB | **0,98** |
-| 4 | 200 | 1.225 | 1 ms | 4 ms | 14 ms | 0 | 5,2–7,8% | 93–103 MB | **0,95** |
-
-**Leitura:** escala praticamente linear, latência baixa e CPU por réplica < 8%.
-Neste regime **não há gargalo** — o serviço acompanha o aumento de réplicas.
-
-#### Experimento B — saturação com 1 processo Locust (100 usuários/instância)
-
-Sem espera entre requisições (0–5 ms).
-
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | CPU host |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 2.182 | 32 ms | 46 ms | 54 ms | 0 | 23% | ≤15% |
-| 2 | 200 | 2.098 | 68 ms | 92 ms | 99 ms | 0 | 11% | ≤15% |
-| 4 | 400 | 2.022 | 140 ms | 180 ms | 190 ms | 0 | 5–23% | ≤15% |
-
-**Leitura:** vazão **para de crescer** (~2 mil req/s) e a latência **dobra** a cada
-aumento de carga, enquanto **CPU do serviço e do host ficam baixas**. O limitante
-é o **gerador de carga** (um processo Locust), não o microsserviço.
-
-#### Experimento C — Locust distribuído (8 processos, IPs dos containers)
-
-Mesma carga do B, agora com 8 processos Locust e sem `docker-proxy`
-(`USE_IPS=1`, conexão direta no IP do container).
-
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU réplica | Mem/réplica | Eficiência |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | **12.390** | 4 ms | 6 ms | 7 ms | 0 | 100% (1 core) | 134 MB | 1,00 |
-| 2 | 200 | **11.470** | 10 ms | 15 ms | 18 ms | 0 | ~68% | ~114 MB | 0,46 |
-| 4 | 400 | **11.283** | 24 ms | 33 ms | 39 ms | 0 | 68–73% | 113–123 MB | 0,23 |
-
-Host no pico: **58,6% de CPU** (≈9 de 16 cores), softirq máx **2,3%**.
-
-#### Gargalo identificado e explicação técnica
-
-1. **A vazão não aumenta com N** (12,4k → 11,3k) e o p95 sobe de 6 ms para 33 ms.
-2. **CPU por réplica fica em 68–73% de um core** (Node é single-thread): cada
-   réplica tem folga e não está saturada; a soma do serviço é ~2,8 cores.
-3. **CPU do host em 58,6%**: os **8 workers do Locust** consomem
-   aproximadamente 8 cores — o próprio gerador de carga ocupa o host.
-4. **Softirq baixo (2,3%)** e sem aumento de tráfego de rede relevante → não é a
-   pilha de rede.
-5. Aumentar apenas o número de réplicas **não** melhora a vazão, porque o
-   gerador (master + workers em um único host) já está no limite de CPU e
-   agregação de estatísticas.
-
-**Conclusão:** no regime saturado, o gargalo é o **ambiente de geração de carga
-(Locust em um único host)**, não o chat. O microsserviço escala de forma
-quase linear quando a carga é moderada (eficiência 0,95–0,98) e, no pico,
-ainda tinha ~30% de folga por réplica.
-
-**Evidência nos painéis:**
-- *Escalabilidade 1×N*: `raiji_scale_rps` plano com N, `raiji_scale_p95_ms`
-  crescendo (6 → 33 ms) e eficiência caindo (0,23).
-- *Gargalos*: CPU das réplicas < 80%, host ~59%, latência subindo — o recurso
-  saturado é externo aos containers do serviço.
-- *Visão geral*: filas do RabbitMQ estáveis (o `/health` não usa broker).
-
-#### Recomendações
-
-1. **Distribuir o Locust** (workers em outras máquinas ou múltiplos masters)
-   para medir a capacidade real do chat; repetir o experimento C.
-2. Testar **rotas reais** com `RAIJI_SCALE_TOKEN` e
-   `RAIJI_SCALE_PATH=/conversations` para incluir Mongo/Rabbit no caminho e
-   verificar pool/filas nos painéis.
-3. Para produção, escalar com orquestrador (HPA/KEDA) e reavaliar com geradores
-   externos; o harness e os dashboards já estão prontos para isso.
-
-#### Reprodução
-
-```bash
-# 1) observabilidade
-cd AVXAE-CORE-MONOLITH/observability
-docker network inspect avxae-core-monolith_default >/dev/null || docker network create avxae-core-monolith_default
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-# 2) comparativo (chat)
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```
-
-> Observação: os números são de **uma rodada por configuração** (sem repetição
-> estatística) e de um `/health` trivial. Para conclusões de capacidade de
-> produção, repita 3×, use carga aberta (taxa constante) e rotas reais.
-
----
-
-<a id="doc-46"></a>
-
-## 46. Escalabilidade (1×N) — MESSAGE-SERVICE
-
-**Arquivo:** `testes/carga/SCALE-chat.md`
-
----
-
-Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
-resultados no Grafana (via `observability/exporter/results/scale.json`).
-
-```bash
-./run-scale.sh                 # N=1,2 · 40 usuários fixos
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-  RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-  RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-  ./run-scale.sh
-```
-
-Variáveis:
-
-| Variável | Efeito |
-|---|---|
-| `N_LIST` | configurações de N (ex.: `1 2 4`) |
-| `USERS_PER_INSTANCE` | carga **por instância** (total = N × valor); padrão: `USERS` fixo |
-| `PROCS` | processos Locust (`--processes`) para não limitar no gerador |
-| `USE_IPS=1` | fala direto no IP do container (sem `docker-proxy`) |
-| `RAIJI_SCALE_WAIT_MIN/MAX` | espera por usuário (0 = saturação) |
-| `RAIJI_SCALE_TOKEN/PATH` | rota autenticada (ex.: `/conversations?limit=50`) |
-| `START_INFRA=1` | sobe Mongo/Rabbit temporários na rede do compose |
-| `RAIJI_SCALE_RESULTS` | JSON lido pelo probe-exporter/Grafana |
-
-Saídas: `reports/scale-n<N>-<stamp>_{stats,failures}.csv` e `.html`; a tabela de
-eficiência aparece no terminal e no dashboard **Raiji · Escalabilidade 1×N**.
-
-Detalhes do método e do gargalo medido: `AVXAE-CORE-MONOLITH/observability/RELATORIO-ESCALABILIDADE.md`.
 
 ---
 
@@ -7106,9 +7160,9 @@ Os arquivos originais não foram alterados.
 
 ---
 
-<a id="parte-5"></a>
+<a id="parte-11"></a>
 
-# Parte V — Resultados dos testes (01/12/2026)
+# Parte XI — Resultados dos testes (01/12/2026)
 
 <a id="doc-51"></a>
 
@@ -7644,9 +7698,9 @@ As 2 falhas ocorreram no encerramento forçado do processo
 
 ---
 
-<a id="parte-6"></a>
+<a id="parte-12"></a>
 
-# Parte VI — Diagramas (fontes Mermaid)
+# Parte XII — Diagramas (fontes Mermaid)
 
 As seções seguintes trazem as fontes Mermaid incorporadas. Os visualizadores HTML individuais foram removidos; os diagramas renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.
 

@@ -33,45 +33,77 @@ HTML_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.html"
 
 def ordered_markdown() -> list[tuple[str, list[str]]]:
     parts: list[tuple[str, list[str]]] = [
-        ("Parte I — Índices, visão geral, gestão e entrega", [
+        ("Parte I — Visão, requisitos e arquitetura", [
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md",
+            "planos de texte/17-visao-requisitos-arquitetura.md",
+        ]),
+        ("Parte II — Gestão do projeto e governança", [
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
             "Documentos-Servicos/DIARIO-DE-BORDO.md",
             "Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md",
-            "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
             "Documentos-Entrega/INDICE-DOCUMENTOS-ENTREGA.md",
             "Documentos-Entrega/RESUMO-GERAL-DOCUMENTOS.md",
-            "Documentos-Entrega/RELATORIO-TESTES.md",
-        ]),
-        ("Parte II — Planejamento, qualidade e testes", [
-            "planos de texte/README.md",
-            *[f"planos de texte/{i:02d}-" for i in range(1, 22)],
-        ]),
-        ("Parte III — Documentos por serviço", [
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md",
+            "planos de texte/14-matriz-raci-por-etapa.md",
+            "planos de texte/21-governanca-gitflow-kanban.md",
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/KANBAN-E-CODE-REVIEW.md",
+        ]),
+        ("Parte III — Planejamento de testes", [
+            "planos de texte/README.md",
+            "planos de texte/01-plano-de-teste.md",
+            "planos de texte/02-casos-de-teste.md",
+            "planos de texte/18-tecnicas-de-teste-por-nivel.md",
+        ]),
+        ("Parte IV — Execução, cobertura e sistema", [
+            "planos de texte/03-relatorio-cobertura.md",
+            "planos de texte/04-relatorio-e2e.md",
+            "planos de texte/05-relatorio-mensageria-resiliencia.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/QUALIDADE-E-COBERTURA.md",
             "Documentos-Servicos/FRONT-PWA/QUALIDADE-E-COBERTURA.md",
             "Documentos-Servicos/FRONT-PWA/E2E-SISTEMA.md",
-            "Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md",
-            "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
             "Documentos-Servicos/MESSAGE-SERVICE/QUALIDADE-E-COBERTURA.md",
             "Documentos-Servicos/MESSAGE-SERVICE/MENSAGERIA-E-RESILIENCIA.md",
-            "Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md",
-            "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
         ]),
-        ("Parte IV — Evidências, dados e índices de diagramas", [
-            "testes/README.md",
+        ("Parte V — Carga, desempenho e escalabilidade", [
+            "planos de texte/06-relatorio-carga-escalabilidade.md",
+            "planos de texte/19-comparativo-1xN.md",
+            "planos de texte/20-analise-gargalos-grafana.md",
             "testes/carga/RELATORIO-ESCALABILIDADE.md",
             "testes/carga/SCALE-chat.md",
+        ]),
+        ("Parte VI — Mutação, regressão e incidentes", [
+            "planos de texte/07-relatorio-mutacao.md",
+            "planos de texte/08-relatorio-regressao.md",
+            "planos de texte/09-relatorio-incidentes.md",
+        ]),
+        ("Parte VII — Resumos e avaliação", [
+            "Documentos-Entrega/RELATORIO-TESTES.md",
+            "planos de texte/10-resumo-de-teste.md",
+            "planos de texte/11-resumo-executivo.md",
+            "planos de texte/15-resultados-parciais-licoes-demo.md",
+            "planos de texte/16-avaliacao-tecnica-do-projeto.md",
+        ]),
+        ("Parte VIII — CI/CD, infraestrutura e riscos", [
+            "planos de texte/12-cicd.md",
+            "planos de texte/13-custos-e-riscos.md",
+            "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/DEPLOY-E-DEMONSTRACAO.md",
+            "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
+            "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
+        ]),
+        ("Parte IX — Análise estática e qualidade de código", [
+            "Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md",
+            "Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md",
+            "Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md",
+        ]),
+        ("Parte X — Evidências e modelos", [
+            "testes/README.md",
             "testes/mensageria/dlq-e-retencao.md",
             "Entidade relacionamento/README.md",
             "Diagramas-C4-Completos/README.md",
             "Diagramas-Sequencia-Mermaid/README.md",
         ]),
-        ("Parte V — Resultados dos testes (01/12/2026)", [
+        ("Parte XI — Resultados dos testes (01/12/2026)", [
             "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
             "Testes-2026-12-01/FRONT-PWA/RELATORIO-TESTES-FRONT-PWA.md",
             "Testes-2026-12-01/AVXAE-CORE-MONOLITH/RELATORIO-TESTES-MONOLITO.md",
@@ -255,14 +287,14 @@ def build_markdown() -> tuple[str, int, int]:
     part_no = len(parts) + 1
     part_anchor = f"parte-{part_no}"
     sections.append(
-        f'<a id="{part_anchor}"></a>\n\n# Parte VI — Diagramas (fontes Mermaid)\n'
+        f'<a id="{part_anchor}"></a>\n\n# Parte XII — Diagramas (fontes Mermaid)\n'
     )
     sections.append(
         "As seções seguintes trazem as fontes Mermaid incorporadas. "
         "Os visualizadores HTML individuais foram removidos; os diagramas "
         "renderizam no próprio `VISAO-GERAL-DOCUMENTOS.html`.\n"
     )
-    index.append(f"\n### [Parte VI — Diagramas (fontes Mermaid)](#{part_anchor})\n")
+    index.append(f"\n### [Parte XII — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
         "Os diagramas estão separados por tipo: **C4**, **sequências** e "
         "**modelo de dados/ER**.\n"
