@@ -8,31 +8,38 @@ diagramas C4, sequências e modelo de dados).
 
 | Arquivo | Uso |
 |---|---|
-| `Raiji-Apresentacao.pptx` | Versão editável (18 slides, 16:9, com notas do apresentador) |
+| `Raiji-Apresentacao.pptx` | Versão editável (22 slides, 16:9, com notas do apresentador) |
 | `Raiji-Apresentacao.pdf` | Versão para projetar, com fontes embutidas |
 | `ROTEIRO-DE-APRESENTACAO.md` | Tempos, mensagens-chave, números e perguntas prováveis |
 | `gerar_apresentacao.py` | Script que gera o `.pptx` (python-pptx) |
 
 ## Estrutura da apresentação
 
+A primeira metade é dedicada à **proposta**; a segunda prova que ela funciona
+e mostra como evolui.
+
 1. Capa
 2. Agenda
-3. Problema e proposta
-4. Personas e escopo
-5. Funcionalidades (42 casos de uso)
-6. Arquitetura
-7. Stack e decisões
-8. Dados e integrações
-9. Estratégia de qualidade
-10. Resultados dos testes
-11. Cobertura e mutação
-12. Resiliência e mensageria
-13. Desempenho e escalabilidade
-14. Observabilidade e CI/CD
-15. Gestão, prazos e custos
-16. Riscos e pendências
-17. Lições aprendidas
-18. Conclusão / Obrigado
+3. Contexto e problema
+4. Proposta de valor
+5. Públicos e personas
+6. Jornada do usuário
+7. Cenários de uso
+8. Funcionalidades (42 casos de uso)
+9. Diferenciais
+10. Garantias do produto
+11. Arquitetura
+12. Estratégia de qualidade
+13. Resultados dos testes
+14. Cobertura e mutação
+15. Resiliência e mensageria
+16. Desempenho e escalabilidade
+17. Observabilidade e CI/CD
+18. Gestão, prazos e custos
+19. Riscos e pendências
+20. Evolução da proposta
+21. Lições aprendidas
+22. Conclusão / Obrigado
 
 ## Regenerar
 

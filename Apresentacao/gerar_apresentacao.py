@@ -12,6 +12,7 @@ from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
 from pptx.oxml.ns import qn
 from lxml import etree
 import os
+import itertools
 
 # ---------------------------------------------------------------- design system
 FONT = "Inter"
@@ -37,6 +38,7 @@ FOOTER_Y = 7.05
 prs = Presentation()
 prs.slide_width = Inches(W)
 prs.slide_height = Inches(H)
+_slide_numbers = itertools.count(2)  # slide 1 é a capa, criada manualmente
 
 # ---------------------------------------------------------------- helpers
 
@@ -162,6 +164,8 @@ def label(slide, x, y, w, h, text, size=9, color=MUTED, bold=False,
 
 
 def new_slide(kicker, title, subtitle=None, number=None, dark=False):
+    if number is None:
+        number = next(_slide_numbers)
     slide = prs.slides.add_slide(prs.slide_layouts[6])
     bg = shape(slide, MSO_SHAPE.RECTANGLE, 0, 0, W, H,
                fill=(NAVY if dark else WHITE), line=None)
@@ -287,14 +291,14 @@ add_text(s, 0.95, 3.0, 8.2, 0.5,
          "Caronas, encomendas e fretes em uma única plataforma",
          size=22, color=RGBColor(0xDA, 0xE6, 0xEE), line_spacing=1.1)
 shape(s, MSO_SHAPE.RECTANGLE, 0.97, 3.75, 1.1, 0.06, fill=LIME, line=None)
-add_text(s, 0.95, 3.98, 7.6, 1.0,
-         "PWA web/Android · monólito Java/Spring · chat em Bun — "
-         "arquitetura, qualidade e operação medidas de ponta a ponta.",
+add_text(s, 0.95, 3.98, 7.9, 1.0,
+         "A proposta: transformar trajetos em caronas, entregas e renda — "
+         "com confiança de ponta a ponta.",
          size=13, color=RGBColor(0xA9, 0xBC, 0xCB), line_spacing=1.4)
 
 # chips de destaque
-stats = [("893", "execuções automatizadas"), ("98,32%", "de sucesso"),
-         ("3", "serviços integrados"), ("4,1/5", "avaliação técnica")]
+stats = [("4", "públicos conectados"), ("42", "casos de uso"),
+         ("893", "execuções automatizadas"), ("98,32%", "de sucesso")]
 x0 = 0.95
 for i, (v, l) in enumerate(stats):
     cx = x0 + i * 2.28
@@ -307,19 +311,19 @@ add_text(s, 0.95, 6.85, 8.0, 0.3,
          color=RGBColor(0xDA, 0xE6, 0xEE), bold=True)
 add_text(s, 9.3, 6.85, 3.4, 0.3, "Entrega final · 30/11/2026", size=10,
          color=RGBColor(0x9B, 0xAF, 0xBF), align=PP_ALIGN.RIGHT)
-notes(s, "Abertura (1 min). O Raiji nasceu como app de caronas e evoluiu para uma plataforma "
-         "que também leva carga junto com as pessoas. Três serviços, três integrantes, entrega em 30/11. "
-         "Os números da capa são o resumo da entrega: 893 execuções, 98,32% de sucesso, avaliação técnica 4,1/5.")
+notes(s, "Abertura (1 min). O Raiji propõe uma coisa simples e ambiciosa: usar o trajeto que já acontece para "
+         "levar pessoas e carga, com confiança e preço justo. Quatro públicos, 42 casos de uso. "
+         "Os números da capa mostram que a proposta não ficou no papel: 893 execuções e 98,32% de sucesso.")
 
 # ================================================================ 02 · AGENDA
-s = new_slide("Agenda", "O que vamos apresentar", number=2)
+s = new_slide("Agenda", "O que vamos apresentar")
 items = [
-    ("01", "Problema e proposta", "Por que caronas e entregas no mesmo lugar", "O contexto e o valor do produto"),
-    ("02", "Produto e escopo", "Personas, funcionalidades e o que ficou fora do MVP", "42 casos de uso em 6 módulos"),
-    ("03", "Arquitetura", "Três serviços, dados separados e integração por eventos", "C4, decisões e stack"),
-    ("04", "Qualidade", "Quatro camadas de teste e evidências reproduzíveis", "893 execuções e métricas"),
-    ("05", "Operação", "Resiliência, carga, observabilidade e CI/CD", "DLQ, 1×N e 90 painéis"),
-    ("06", "Gestão e conclusão", "Prazos, custos, riscos e lições aprendidas", "Transparência e próximos passos"),
+    ("01", "Contexto e proposta", "Do problema ao valor: por que caronas e cargas juntas", "O QUE O RAIJI PROPÕE"),
+    ("02", "Públicos e jornada", "Quem usa, como a experiência acontece e três histórias concretas", "4 PERSONAS · 5 MOMENTOS · 3 CENÁRIOS"),
+    ("03", "Diferenciais e produto", "O que só o Raiji faz, módulos e garantias da proposta", "42 CASOS DE USO"),
+    ("04", "Arquitetura", "Como a proposta se sustenta em três serviços", "C4 · STACK · DADOS"),
+    ("05", "Qualidade e operação", "Evidências de que a proposta funciona na prática", "893 EXECUÇÕES"),
+    ("06", "Gestão e evolução", "Prazos, custos, riscos e para onde a proposta vai", "TRANSPARÊNCIA E ROADMAP"),
 ]
 for i, (num, title, desc, tag) in enumerate(items):
     col = i % 2
@@ -331,16 +335,17 @@ for i, (num, title, desc, tag) in enumerate(items):
     add_text(s, x + 0.95, y + 0.2, 4.75, 0.35, title, size=15, color=NAVY, bold=True)
     add_text(s, x + 0.95, y + 0.58, 4.75, 0.35, desc, size=10.5, color=MUTED)
     add_text(s, x + 0.95, y + 0.98, 4.75, 0.25, tag.upper(), size=8.5, color=TEAL_DARK, bold=True)
-notes(s, "Roteiro rápido: contexto, produto, arquitetura, qualidade, operação e gestão. "
-         "A apresentação inteira foi desenhada para a banca: cada afirmação tem evidência nos documentos.")
+notes(s, "Roteiro rápido: contexto e proposta, públicos e jornada, diferenciais e produto, arquitetura, "
+         "qualidade/operação e gestão/evolução. A primeira metade explica o que o Raiji propõe; a segunda mostra "
+         "que a proposta funciona e o que falta para evoluí-la.")
 
 # ================================================================ 03 · PROBLEMA
-s = new_slide("01 · Problema e proposta", "Deslocar pessoas e coisas ainda é caro e desorganizado",
-              number=3)
+s = new_slide("01 · Contexto", "Deslocar pessoas e coisas ainda é caro e desorganizado",
+              "O veículo já vai; o problema é organizar quem vai junto e o que vai junto.")
 # left card
-card(s, 0.62, 1.72, 5.85, 3.35, fill=LIGHT)
-add_text(s, 0.92, 1.95, 5.2, 0.3, "O PROBLEMA", size=9.5, color=RED, bold=True)
-add_bullets(s, 0.92, 2.32, 5.25, 2.6, [
+card(s, 0.62, 1.82, 5.85, 3.25, fill=LIGHT)
+add_text(s, 0.92, 2.05, 5.2, 0.3, "O PROBLEMA", size=9.5, color=RED, bold=True)
+add_bullets(s, 0.92, 2.42, 5.25, 2.45, [
     ("Custo alto de deslocamento", " — viagens com assentos vazios e despesas que poderiam ser divididas."),
     ("Caronas sem confiança", " — pouca informação sobre bagagem, motorista e trajeto."),
     ("Envio de encomendas caro", " — sem alternativa barata para volumes pequenos e médios."),
@@ -348,9 +353,9 @@ add_bullets(s, 0.92, 2.32, 5.25, 2.6, [
 ], size=12, space_after=8)
 
 # right card
-card(s, 6.82, 1.72, 5.89, 3.35, fill=TEAL_SOFT, line=RGBColor(0xC8, 0xE9, 0xE3))
-add_text(s, 7.12, 1.95, 5.2, 0.3, "A PROPOSTA", size=9.5, color=TEAL_DARK, bold=True)
-add_bullets(s, 7.12, 2.32, 5.25, 2.6, [
+card(s, 6.82, 1.82, 5.89, 3.25, fill=TEAL_SOFT, line=RGBColor(0xC8, 0xE9, 0xE3))
+add_text(s, 7.12, 2.05, 5.2, 0.3, "A PROPOSTA", size=9.5, color=TEAL_DARK, bold=True)
+add_bullets(s, 7.12, 2.42, 5.25, 2.45, [
     ("Uma plataforma, quatro públicos", " — passageiro, motorista, remetente e empresa."),
     ("Caronas com reserva e pagamento", " — bagagem, aceite, estorno e repasse no servidor."),
     ("Entregas integradas ao percurso", " — encomenda na carona, mural da região e frete PJ."),
@@ -369,9 +374,46 @@ for i, (t, d) in enumerate(vals):
 notes(s, "O problema tem duas faces: mobilidade cara e logística informal. A proposta une as duas jornadas "
          "no mesmo veículo. O diferencial não é só a carona: a carga viaja com as pessoas, com controle e confiança.")
 
-# ================================================================ 04 · PERSONAS / ESCOPO
-s = new_slide("02 · Produto", "Quatro personas, um fluxo integrado",
-              "PWA web e Android (Capacitor); administração via painéis e papéis no Keycloak.", number=4)
+# ================================================================ 04 · PROPOSTA DE VALOR
+s = new_slide("01 · Proposta", "Uma plataforma, dois fluxos: pessoas e carga",
+              "Não é só dividir a viagem: é reaproveitar o espaço ocioso e dar confiança ao que viaja junto.")
+pilares = [
+    ("01", "Aproveitar o trajeto", "Assentos vazios viram caronas; o espaço ocioso vira entrega. Cada viagem rende mais sem sair do caminho.", TEAL),
+    ("02", "Gerar renda", "O motorista divide despesas e recebe por entregas; a empresa acessa frete sem manter frota própria.", TEAL),
+    ("03", "Criar confiança", "Identidade, CNH, pagamento no servidor, códigos e chat reduzem o acordo informal e o risco.", AMBER),
+]
+for i, (num, name, desc, accent) in enumerate(pilares):
+    x = 0.62 + i * 4.06
+    card(s, x, 1.85, 3.88, 2.3)
+    shape(s, MSO_SHAPE.RECTANGLE, x, 1.85, 3.88, 0.06, fill=accent, line=None)
+    add_text(s, x + 0.24, 2.05, 0.6, 0.3, num, size=12, color=TEAL, bold=True)
+    add_text(s, x + 0.24, 2.4, 3.4, 0.3, name, size=15, color=NAVY, bold=True)
+    add_text(s, x + 0.24, 2.85, 3.4, 1.1, desc, size=10.2, color=MUTED, line_spacing=1.35)
+
+add_text(s, 0.62, 4.38, 3.0, 0.25, "A MUDANÇA QUE O RAIJI PROPÕE", size=8.5, color=MUTED, bold=True)
+mudancas = [
+    ("De viagens isoladas", "para uma rede de caronas e entregas"),
+    ("De acordos informais", "para pagamento, código e histórico"),
+    ("De frete caro", "para capacidade ociosa reaproveitada"),
+]
+for i, (de, para) in enumerate(mudancas):
+    x = 0.62 + i * 4.06
+    card(s, x, 4.7, 3.88, 0.92, fill=LIGHT)
+    add_text(s, x + 0.2, 4.78, 3.45, 0.22, de.upper(), size=7.4, color=MUTED, bold=True)
+    add_text(s, x + 0.2, 5.02, 3.45, 0.45, para, size=9.8, color=NAVY, bold=True, line_spacing=1.2)
+
+card(s, 0.62, 5.85, 12.09, 0.75, fill=TEAL_SOFT, line=RGBColor(0xC8, 0xE9, 0xE3))
+add_text(s, 0.9, 5.99, 11.6, 0.45,
+         [("Em uma frase:  ", {"bold": True, "color": TEAL_DARK, "size": 11}),
+          ("cada trajeto já existe — o Raiji organiza quem vai junto, o que vai junto e quanto cada parte ganha com isso.",
+           {"size": 11, "color": INK})], line_spacing=1.25)
+notes(s, "O coração da proposta: a viagem já acontece. O Raiji não cria demanda nova, ele organiza a capacidade ociosa "
+         "do veículo — assentos e espaço de carga. Isso gera economia para quem viaja, renda para quem dirige e "
+         "logística acessível para quem envia. A confiança é o terceiro pilar: sem ela, nenhum dos outros dois escala.")
+
+# ================================================================ 05 · PERSONAS / ESCOPO
+s = new_slide("02 · Públicos", "Quatro personas, um fluxo integrado",
+              "PWA web e Android (Capacitor); administração via painéis e papéis no Keycloak.")
 personas = [
     ("Passageiro", "Busca, reserva e paga a carona", ["Buscar por origem/destino", "Reservar com bagagem", "Conversar e avaliar"],
      "Busca → reserva → pagamento"),
@@ -410,9 +452,90 @@ notes(s, "Quatro personas com jornadas que se cruzam: o passageiro reserva o ass
          "o remetente usa o mesmo percurso e a empresa contrata frete. O escopo foi cortado de forma explícita: "
          "o que está fora não foi implementado e está documentado — não vendemos o que não existe.")
 
-# ================================================================ 05 · FUNCIONALIDADES
-s = new_slide("02 · Produto", "Seis módulos, 42 casos de uso implementados",
-              "Cada módulo tem requisitos, regras de negócio, casos de uso e testes rastreáveis.", number=5)
+# ================================================================ 06 · JORNADA
+s = new_slide("02 · Jornada", "A jornada é a mesma — muda o que vai junto",
+              "Passageiro, remetente e empresa atravessam os mesmos cinco momentos; o motorista é o elo.")
+etapas = [
+    ("01", "Descobrir", "Motorista publica a rota; passageiro busca; remetente vê o mural da região.",
+     "Filtros por origem, destino e região."),
+    ("02", "Combinar", "Reserva com bagagem; a encomenda entra no percurso; o grupo de chat é criado.",
+     "Capacidade e bagagem declaradas."),
+    ("03", "Pagar", "Preço calculado no servidor; cupom, cobrança e estorno via Stripe.",
+     "O app nunca define o valor pago."),
+    ("04", "Executar", "Início e fim da carona; coleta e entrega com código e palavra-chave.",
+     "Confirmação nos dois lados."),
+    ("05", "Fechar", "Avaliação, histórico, repasse ao motorista e recompensas.",
+     "Dinheiro e reputação registrados."),
+]
+for i, (num, name, desc, garantia) in enumerate(etapas):
+    x = 0.62 + i * 2.45
+    card(s, x, 1.9, 2.29, 3.3)
+    shape(s, MSO_SHAPE.RECTANGLE, x, 1.9, 2.29, 0.06, fill=(TEAL if i < 4 else AMBER), line=None)
+    add_text(s, x + 0.16, 2.08, 0.5, 0.25, num, size=9, color=TEAL, bold=True)
+    add_text(s, x + 0.16, 2.35, 1.95, 0.3, name, size=13.5, color=NAVY, bold=True)
+    add_text(s, x + 0.16, 2.75, 1.98, 1.35, desc, size=8.8, color=MUTED, line_spacing=1.3)
+    shape(s, MSO_SHAPE.RECTANGLE, x + 0.16, 4.18, 1.9, 0.015, fill=BORDER, line=None)
+    add_text(s, x + 0.16, 4.28, 1.98, 0.75, garantia, size=8.2, color=TEAL_DARK, bold=True, line_spacing=1.2)
+    if i < 4:
+        arrow(s, x + 2.31, 3.55, x + 2.43, 3.55, color=RGBColor(0xB9, 0xC8, 0xD3), width=1.5)
+
+card(s, 0.62, 5.4, 12.09, 1.2, fill=LIGHT)
+add_text(s, 0.85, 5.52, 1.2, 0.22, "OFERTA", size=7.6, color=MUTED, bold=True)
+add_text(s, 0.85, 5.74, 3.5, 0.6, "Motorista (PF) e empresa (PJ)\noferecem trajeto e capacidade.",
+         size=9.5, color=INK, line_spacing=1.25)
+add_text(s, 4.55, 5.52, 1.2, 0.22, "DEMANDA", size=7.6, color=MUTED, bold=True)
+add_text(s, 4.55, 5.74, 3.5, 0.6, "Passageiro e remetente\nprecisam ir ou enviar.",
+         size=9.5, color=INK, line_spacing=1.25)
+add_text(s, 8.25, 5.52, 1.5, 0.22, "O QUE CONECTA", size=7.6, color=MUTED, bold=True)
+add_text(s, 8.25, 5.74, 4.2, 0.6, "Trajeto, capacidade e confiança —\no mesmo fluxo para carona, encomenda e frete.",
+         size=9.5, color=INK, line_spacing=1.25)
+notes(s, "A jornada foi desenhada para ser a mesma nos três casos: carona urbana, encomenda pequena e frete "
+         "corporativo. O que muda é o objeto transportado; o que permanece é a sequência descobrir → combinar → "
+         "pagar → executar → fechar. Em cada etapa existe uma garantia do produto, não só uma tela.")
+
+# ================================================================ 07 · CENÁRIOS
+s = new_slide("02 · Cenários", "Três histórias que a proposta precisa resolver",
+              "A mesma plataforma, três intenções diferentes — e uma experiência consistente.")
+cenarios = [
+    ("CARONA URBANA", "Ana, passageira", TEAL,
+     "Ana volta do trabalho e encontra uma carona que já ia para o mesmo bairro. Reserva dois assentos, divide o custo e combina o ponto de encontro pelo chat.",
+     ["Busca por origem e destino", "Reserva com bagagem", "Pagamento e avaliação"],
+     "Custo dividido e assento que ia vazio aproveitado."),
+    ("ENCOMENDA", "Carlos, remetente", AMBER,
+     "Carlos precisa enviar um pacote pequeno. Publica no mural da região e um motorista que já vai para o destino aceita a encomenda no percurso.",
+     ["Mural por região", "Coleta com código", "Entrega com palavra-chave"],
+     "Envio barato sem depender de transportadora."),
+    ("FRETE PJ", "Empresa, CNPJ", RGBColor(0x4C, 0x7F, 0xD9),
+     "Uma empresa precisa escoar uma carga. Publica o frete, acompanha pelos membros da conta e recebe o comprovante com o repasse registrado.",
+     ["Frete exclusivo", "Membros e permissões", "Comprovante e repasse"],
+     "Frete sem frota própria e comprovante no sistema."),
+]
+for i, (tag, persona, accent, historia, entregas, resultado) in enumerate(cenarios):
+    x = 0.62 + i * 4.06
+    card(s, x, 1.85, 3.88, 4.25)
+    shape(s, MSO_SHAPE.RECTANGLE, x, 1.85, 3.88, 0.06, fill=accent, line=None)
+    add_text(s, x + 0.24, 2.02, 2.6, 0.22, tag, size=8, color=(RGBColor(0x9A, 0x6B, 0x12) if i == 1 else accent), bold=True)
+    add_text(s, x + 0.24, 2.3, 3.4, 0.28, persona, size=11.5, color=MUTED, bold=True)
+    add_text(s, x + 0.24, 2.68, 3.4, 1.45, historia, size=9.3, color=INK, line_spacing=1.35)
+    shape(s, MSO_SHAPE.RECTANGLE, x + 0.24, 4.28, 3.35, 0.012, fill=BORDER, line=None)
+    add_text(s, x + 0.24, 4.4, 3.4, 0.22, "O QUE O RAIJI ENTREGA", size=7.4, color=MUTED, bold=True)
+    add_bullets(s, x + 0.24, 4.68, 3.4, 0.9, entregas, size=8.8, bullet="· ", space_after=5,
+                bullet_color=(RGBColor(0x9A, 0x6B, 0x12) if i == 1 else accent))
+    add_text(s, x + 0.24, 5.55, 3.4, 0.45,
+             [("Resultado: ", {"bold": True, "size": 8.2,
+                               "color": (RGBColor(0x9A, 0x6B, 0x12) if i == 1 else TEAL_DARK)}),
+              (resultado, {"size": 8.2, "color": MUTED})], line_spacing=1.2)
+
+add_text(s, 0.62, 6.4, 12.09, 0.3,
+         "Cenários ilustrativos derivados das histórias e casos de uso documentados. A necessidade muda; a confiança exigida é a mesma.",
+         size=8.5, color=MUTED, align=PP_ALIGN.CENTER)
+notes(s, "Três histórias para tornar a proposta concreta. Ana usa a capacidade ociosa de um carro que já ia para o bairro dela. "
+         "Carlos usa o mesmo trajeto para enviar um pacote. A empresa usa a plataforma para escoar carga sem frota própria. "
+         "Em todos os casos, o que muda é o objeto; o que permanece é a confiança no preço, no código e no repasse.")
+
+# ================================================================ 08 · FUNCIONALIDADES
+s = new_slide("03 · Produto", "Seis módulos cobrem a jornada inteira",
+              "42 casos de uso, rastreados a requisitos, regras de negócio e testes.")
 mods = [
     ("Conta e acesso", "UC01–UC08", "Login OIDC + PKCE, cadastro, perfil PF/PJ, veículos, CNH e contato.",
      "PerfilUsuarioApiIT · AutorizacaoAdminApiIT", TEAL),
@@ -447,9 +570,71 @@ notes(s, "O produto cobre o ciclo completo: identidade, carona, pagamento, entre
          "Os 42 casos de uso estão catalogados e ligados a requisitos e testes. O chat é um serviço separado "
          "porque tem ciclo de vida e carga diferentes do núcleo transacional.")
 
-# ================================================================ 06 · ARQUITETURA
-s = new_slide("03 · Arquitetura", "Três serviços, uma entrada única, dados separados",
-              number=6)
+# ================================================================ 07 · DIFERENCIAIS
+s = new_slide("03 · Diferenciais", "O que o Raiji faz que um app de carona comum não faz",
+              "O diferencial nasce de tratar pessoas e carga como parte do mesmo trajeto.")
+shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.62, 1.85, 5.55, 0.72, fill=LIGHT, line=BORDER, radius=0.08)
+add_text(s, 0.85, 2.06, 5.1, 0.3, "APP DE CARONA COMUM", size=10, color=MUTED, bold=True)
+shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 6.78, 1.85, 5.93, 0.72, fill=NAVY, line=None, radius=0.08)
+add_text(s, 7.01, 2.06, 5.5, 0.3, "RAIJI", size=10, color=TEAL, bold=True)
+
+comparativo = [
+    ("Conecta motorista e passageiro", "Conecta passageiro, remetente, empresa e motorista"),
+    ("Capacidade medida em assentos", "Capacidade de assentos + espaço de carga"),
+    ("Pagamento e acordo fora da plataforma", "Pagamento, código e palavra-chave no fluxo"),
+    ("Conversa individual, quando existe", "Chat direto + grupo da carona com anexos"),
+    ("Receita da corrida", "Corrida, entrega, frete e repasse"),
+]
+for i, (comum, raiji) in enumerate(comparativo):
+    y = 2.7 + i * 0.78
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.62, y, 5.55, 0.66, fill=WHITE, line=BORDER, radius=0.1)
+    add_text(s, 0.85, y + 0.11, 5.05, 0.45, comum, size=9.6, color=MUTED, line_spacing=1.15)
+    arrow(s, 6.22, y + 0.33, 6.72, y + 0.33, color=TEAL, width=1.6)
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 6.78, y, 5.93, 0.66, fill=TEAL_SOFT, line=RGBColor(0xC8, 0xE9, 0xE3), radius=0.1)
+    add_text(s, 7.01, y + 0.11, 5.45, 0.45, raiji, size=9.8, color=NAVY, bold=True, line_spacing=1.15)
+
+add_text(s, 0.62, 6.7, 12.09, 0.3,
+         "Em vez de mais um app de corrida, o Raiji transforma o trajeto existente em infraestrutura de mobilidade e logística.",
+         size=9.8, color=TEAL_DARK, bold=True, align=PP_ALIGN.CENTER)
+notes(s, "A comparação não é com concorrente específico, é com a categoria: um app de carona comum conecta motorista "
+         "e passageiro e para por aí. O Raiji adiciona carga, mural, frete PJ, códigos, chat de grupo e repasse. "
+         "A tese é transformar o trajeto existente em infraestrutura de mobilidade e logística.")
+
+# ================================================================ 09 · GARANTIAS
+s = new_slide("03 · Garantias", "A confiança não é discurso: é regra no produto",
+              "Cada promessa da proposta vira uma regra verificável — do preço ao código de entrega.")
+garantias = [
+    ("01", "Preço justo e previsível", "Preço, pagamento, cupom, estorno e repasse calculados no servidor. O app nunca informa quanto foi pago.", TEAL),
+    ("02", "Capacidade real", "Assentos respeitam o veículo; a carga respeita o espaço disponível; a bagagem é declarada antes da reserva.", TEAL),
+    ("03", "Entrega confirmada", "Código de coleta e palavra-chave que o motorista não conhece antes. Tentativa, cancelamento e estorno previstos.", AMBER),
+    ("04", "Identidade e privacidade", "Papéis PF/PJ, CNH e CNPJ validados; conversas isoladas; anexos até 10 MB; acesso expira 3 dias após a carona.", AMBER),
+]
+for i, (num, name, desc, accent) in enumerate(garantias):
+    col, row = i % 2, i // 2
+    x = 0.62 + col * 6.16
+    y = 1.85 + row * 1.62
+    card(s, x, y, 5.93, 1.45)
+    shape(s, MSO_SHAPE.RECTANGLE, x, y + 0.16, 0.05, 1.13, fill=accent, line=None)
+    add_text(s, x + 0.24, y + 0.16, 0.5, 0.22, num, size=8.5, color=TEAL, bold=True)
+    add_text(s, x + 0.7, y + 0.14, 4.95, 0.28, name, size=13.2, color=NAVY, bold=True)
+    add_text(s, x + 0.7, y + 0.48, 5.0, 0.8, desc, size=9.3, color=MUTED, line_spacing=1.3)
+
+add_text(s, 0.62, 5.12, 5.0, 0.22, "PARCEIROS QUE VIABILIZAM A PROPOSTA", size=8, color=MUTED, bold=True)
+integ = ["Keycloak", "Stripe", "Mapbox", "FCM", "Resend", "Infosimples", "BrasilAPI", "AdMob"]
+for i, name in enumerate(integ):
+    chip(s, 0.62 + i * 1.5, 5.38, 1.42, 0.32, name, fill=LIGHT, color=INK, size=8.3)
+
+card(s, 0.62, 5.95, 12.09, 0.7, fill=TEAL_SOFT, line=RGBColor(0xC8, 0xE9, 0xE3))
+add_text(s, 0.85, 6.07, 11.65, 0.45,
+         [("Regra no servidor, não no aplicativo:  ", {"bold": True, "color": TEAL_DARK, "size": 10.5}),
+          ("é isso que permite ao passageiro confiar no preço, ao motorista confiar no repasse e à empresa confiar na entrega.",
+           {"size": 10.2, "color": INK})], line_spacing=1.25)
+notes(s, "A proposta só se sustenta se a confiança for verificável. Por isso as regras críticas ficam no servidor: "
+         "preço, capacidade, códigos e privacidade. O aplicativo não decide valor nem status de entrega. "
+         "Keycloak, Stripe, Infosimples, BrasilAPI e os demais parceiros viabilizam identidade, dinheiro e validação.")
+
+# ================================================================ 10 · ARQUITETURA
+s = new_slide("04 · Arquitetura", "Três serviços, uma entrada única, dados separados")
 
 # client / bff / kong
 b1 = shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, 0.62, 2.95, 1.85, 0.95, fill=NAVY, line=None, radius=0.08)
@@ -497,111 +682,24 @@ label(s, 9.48, 3.6, 0.62, 0.2, "AMQP", size=7.5)
 label(s, 9.48, 4.95, 0.62, 0.2, "mídia", size=7.5)
 label(s, 5.5, 4.15, 0.8, 0.2, "OIDC / JWKS", size=7.5, align=PP_ALIGN.LEFT)
 
-# bottom strip
-card(s, 0.62, 6.28, 12.09, 0.55, fill=LIGHT)
-add_text(s, 0.85, 6.4, 11.6, 0.3,
-         [("Leitura  ", {"bold": True, "color": TEAL_DARK, "size": 8.8}),
-          ("HTTPS até o BFF → Kong valida o JWT → monólito ou chat. Keycloak emite tokens e publica eventos; "
-           "RabbitMQ distribui entre serviços; Prometheus/Grafana observam todos os containers.",
-           {"size": 8.8, "color": MUTED})], size=8.8)
+# bottom strip: stack + leitura
+card(s, 0.62, 6.1, 12.09, 0.82, fill=LIGHT)
+stack_chips = ["Next.js/React", "Java 21/Spring", "Bun/Fastify", "PostgreSQL", "MongoDB",
+               "RabbitMQ", "Keycloak", "Kong", "S3/RustFS", "Grafana"]
+for i, name in enumerate(stack_chips):
+    chip(s, 0.75 + i * 1.19, 6.18, 1.12, 0.25, name, fill=WHITE, color=INK, size=6.9)
+add_text(s, 0.75, 6.5, 11.8, 0.3,
+         [("Leitura  ", {"bold": True, "color": TEAL_DARK, "size": 7.8}),
+          ("HTTPS → BFF → Kong valida o JWT → monólito ou chat · eventos no RabbitMQ · métricas no Prometheus/Grafana.",
+           {"size": 7.8, "color": MUTED})], size=7.8)
 notes(s, "Arquitetura em uma imagem: o cliente fala com o BFF Next.js, que esconde o Kong; o Kong roteia para o "
          "monólito Java ou para o chat em Bun. Keycloak emite tokens e publica eventos de usuário no RabbitMQ. "
          "Cada serviço tem seu armazenamento: Postgres para o domínio, Mongo para conversas, S3 para mídia. "
          "A decisão central foi monólito modular — evita microsserviços prematuros com um time de três pessoas.")
 
-# ================================================================ 07 · STACK
-s = new_slide("03 · Arquitetura", "Stack escolhida por responsabilidade, não por moda",
-              number=7)
-repos = [
-    ("AVXAE-CORE-MONOLITH", "Núcleo transacional", TEAL,
-     ["Java 21 · Spring Boot 3.5", "PostgreSQL / PostGIS", "Keycloak · Kong · Stripe", "RabbitMQ · Flyway"],
-     "Usuários, caronas, reservas, entregas, pagamentos e repasses."),
-    ("MESSAGE-SERVICE", "Comunicação em tempo real", AMBER,
-     ["Bun · Fastify 5", "MongoDB", "RabbitMQ · S3/RustFS", "Vitest · StrykerJS"],
-     "Conversas, grupos de carona, mensagens, anexos e notificações."),
-    ("FRONT-PWA", "Experiência e borda", RGBColor(0x4C, 0x7F, 0xD9),
-     ["Next.js 16 · React 19", "MUI · Capacitor 8", "OIDC + PKCE · BFF", "Playwright · Vitest"],
-     "PWA web/Android, BFF, login e integração com as APIs."),
-]
-for i, (name, role, accent, stack, desc) in enumerate(repos):
-    x = 0.62 + i * 4.06
-    card(s, x, 1.78, 3.88, 3.5)
-    shape(s, MSO_SHAPE.RECTANGLE, x, 1.78, 3.88, 0.07, fill=accent, line=None)
-    add_text(s, x + 0.25, 2.0, 3.4, 0.3, name, size=10, color=accent if accent != AMBER else RGBColor(0x9A, 0x6B, 0x12), bold=True)
-    add_text(s, x + 0.25, 2.32, 3.4, 0.3, role, size=15, color=NAVY, bold=True)
-    add_text(s, x + 0.25, 2.72, 3.4, 0.55, desc, size=9.5, color=MUTED, line_spacing=1.3)
-    yy = 3.38
-    for item in stack:
-        chip(s, x + 0.25, yy, 3.35, 0.31, item, fill=LIGHT, color=INK, size=8.8)
-        yy += 0.39
-
-# decisions
-add_text(s, 0.62, 5.45, 3.5, 0.25, "DECISÕES QUE SUSTENTAM A ARQUITETURA", size=8.5, color=MUTED, bold=True)
-decisoes = [
-    ("Monólito modular", "time pequeno, limites claros"),
-    ("BFF no Next.js", "uma origem, gateway escondido"),
-    ("Kong", "JWT, CORS e rota central"),
-    ("Keycloak", "identidade e papéis"),
-    ("RabbitMQ + DLQ", "integração assíncrona"),
-    ("Dados separados", "transacional × chat × mídia"),
-]
-for i, (t, d) in enumerate(decisoes):
-    x = 0.62 + i * 2.03
-    card(s, x, 5.75, 1.9, 0.92)
-    add_text(s, x + 0.14, 5.87, 1.65, 0.28, t, size=9.5, color=NAVY, bold=True)
-    add_text(s, x + 0.14, 6.15, 1.65, 0.42, d, size=8, color=MUTED, line_spacing=1.15)
-notes(s, "Três repositórios com stacks distintas e propósito claro. As decisões foram guiadas por custo e time: "
-         "monólito modular no núcleo, chat separado por carga e ciclo de vida, BFF para simplificar o cliente. "
-         "Kong centraliza segurança e roteamento; Keycloak evita reinventar identidade.")
-
-# ================================================================ 08 · DADOS
-s = new_slide("03 · Arquitetura", "Dados modelados para o domínio — e para o chat",
-              number=8)
-# model cards
-add_text(s, 0.62, 1.68, 5.5, 0.25, "MODELO DE DADOS", size=9, color=MUTED, bold=True)
-data_cards = [
-    ("Caronas e dinheiro", "PostgreSQL", "22 tabelas no total · Flyway", "Veículos, caronas, reservas, bagagem, pagamentos, cupons, estornos e repasses.", TEAL),
-    ("Empresas e entregas", "PostgreSQL", "PostGIS para geografia", "Empresas, membros, fretes, encomendas, mural e códigos de coleta/entrega.", TEAL),
-    ("Chat e identidade", "MongoDB + S3", "6 coleções + objetos", "Conversas, mensagens, grupos, anexos e documentos (CNH, veículos).", AMBER),
-]
-for i, (name, store, meta, desc, accent) in enumerate(data_cards):
-    y = 2.0 + i * 1.38
-    card(s, 0.62, y, 6.25, 1.18)
-    shape(s, MSO_SHAPE.RECTANGLE, 0.62, y + 0.12, 0.05, 0.94, fill=accent, line=None)
-    add_text(s, 0.85, y + 0.13, 2.7, 0.28, name, size=12.5, color=NAVY, bold=True)
-    add_text(s, 0.85, y + 0.45, 2.5, 0.24, store, size=8.5, color=accent if accent != AMBER else RGBColor(0x9A, 0x6B, 0x12), bold=True)
-    add_text(s, 2.95, y + 0.16, 2.0, 0.24, meta, size=7.8, color=MUTED, align=PP_ALIGN.RIGHT)
-    add_text(s, 0.85, y + 0.72, 5.95, 0.4, desc, size=9.2, color=MUTED, line_spacing=1.25)
-
-card(s, 0.62, 6.02, 6.25, 0.62, fill=LIGHT)
-add_text(s, 0.85, 6.14, 6.0, 0.4,
-         [("Integridade no backend  ", {"bold": True, "color": TEAL_DARK, "size": 9.2}),
-          ("— 26 migrações Flyway, PostGIS e regras validadas no servidor.",
-           {"size": 9.0, "color": MUTED})], line_spacing=1.2)
-
-# integrations
-add_text(s, 6.95, 1.68, 4.8, 0.25, "INTEGRAÇÕES EXTERNAS", size=9, color=MUTED, bold=True)
-integ = ["Keycloak", "Stripe", "Mapbox", "FCM", "Resend", "Infosimples", "BrasilAPI", "AdMob"]
-for i, name in enumerate(integ):
-    col, row = i % 4, i // 4
-    chip(s, 6.95 + col * 1.43, 1.98 + row * 0.44, 1.3, 0.34, name, fill=LIGHT, color=INK, size=8.5)
-
-card(s, 6.95, 3.1, 5.55, 3.1, fill=TEAL_SOFT, line=RGBColor(0xC8, 0xE9, 0xE3))
-add_text(s, 7.18, 3.28, 5.0, 0.25, "REGRAS DE NEGÓCIO VALIDADAS NO SERVIDOR", size=8.5, color=TEAL_DARK, bold=True)
-add_bullets(s, 7.18, 3.62, 5.1, 2.4, [
-    ("Assentos ≤ capacidade do veículo", " — e carga ≤ capacidade disponível."),
-    ("Preço, pagamento e repasse", " — calculados no backend; o app nunca informa o valor pago."),
-    ("Carona até 3 meses à frente", " — e dados incompletos retornam 400."),
-    ("Anexo ≤ 10 MB e MIME permitido", " — SVG/HTML bloqueados; conversa expira 3 dias após a carona."),
-], size=9.8, space_after=7)
-notes(s, "O modelo tem 22 tabelas no Postgres, 6 coleções no Mongo e 26 migrações Flyway. "
-         "PostGIS resolve geografia; S3 guarda mídia e documentos. As regras sensíveis ficam no servidor: "
-         "preço, assentos, capacidade de carga, validade da carona e limites de anexo. Isso aparece nos testes de unidade, "
-         "integração e mutação.")
-
 # ================================================================ 09 · QUALIDADE ESTRATÉGIA
-s = new_slide("04 · Qualidade", "Quatro camadas de verificação, uma estratégia só",
-              "Pirâmide real: base larga de unitários, integração com Testcontainers e E2E enxuto.", number=9)
+s = new_slide("05 · Qualidade", "Quatro camadas de verificação, uma estratégia só",
+              "A proposta só se sustenta se funcionar: pirâmide real, integração com Testcontainers e E2E enxuto.")
 layers = [
     ("Unitário", "712", "Vitest · JUnit 5 · Mockito", "Regras de domínio, serviços e validações", TEAL),
     ("Integração", "155", "Testcontainers · Vitest", "Contratos reais com Postgres, Mongo, Rabbit e S3", TEAL),
@@ -644,8 +742,8 @@ notes(s, "A estratégia tem quatro camadas. Unitários provam regras; integraç�
          "O princípio é simples: cada número precisa de evidência reproduzível.")
 
 # ================================================================ 10 · RESULTADOS
-s = new_slide("04 · Qualidade", "893 execuções automatizadas, 98,32% de sucesso",
-              "15 falhas — todas de teste/ambiente, nenhuma de produto. 1 teste ignorado.", number=10)
+s = new_slide("05 · Qualidade", "893 execuções automatizadas, 98,32% de sucesso",
+              "15 falhas — todas de teste/ambiente, nenhuma de produto. 1 teste ignorado.")
 kpis = [("893", "execuções", "5 suítes automatizadas"), ("98,32%", "taxa de sucesso", "877 de 892"),
         ("26/26", "E2E", "desktop + mobile · 36 s"), ("90,3%", "ITs", "140 de 155 · Testcontainers")]
 for i, (v, l, sub) in enumerate(kpis):
@@ -697,8 +795,8 @@ notes(s, "893 execuções em cinco suítes; 877 passam. As 15 falhas são de tes
          "A transparência é proposital: cada falha tem incidente e ação.")
 
 # ================================================================ 11 · COBERTURA E MUTAÇÃO
-s = new_slide("04 · Qualidade", "Cobertura alta — e a mutação mostra onde ainda há risco",
-              "Linhas cobertas por serviço e percentual de mutantes mortos (StrykerJS).", number=11)
+s = new_slide("05 · Qualidade", "Cobertura alta — e a mutação mostra onde ainda há risco",
+              "Linhas cobertas por serviço e percentual de mutantes mortos (StrykerJS).")
 add_text(s, 0.62, 1.75, 5.6, 0.25, "COBERTURA DE LINHAS", size=9, color=MUTED, bold=True)
 cov = [("Front · Vitest", 98.5, "98,5%"), ("Chat · Vitest", 89.9, "89,9%"),
        ("Deliveries", 93.6, "93,6%")]
@@ -738,7 +836,7 @@ notes(s, "Cobertura é alta em todos os serviços, mas a mutação do front fica
 
 # ================================================================ 12 · RESILIÊNCIA
 s = new_slide("05 · Operação", "Se o broker cair, o chat continua — e nada se perde",
-              "RabbitMQ com exchanges por domínio, DLQ e reprocessamento comprovados na prática.", number=12)
+              "RabbitMQ com exchanges por domínio, DLQ e reprocessamento comprovados na prática.")
 
 # lanes
 def lane(y, producer, exchange, consumer, queue, dlq, color):
@@ -790,7 +888,7 @@ notes(s, "Resiliência foi provada, não só projetada: com o consumidor parado 
 
 # ================================================================ 13 · DESEMPENHO
 s = new_slide("05 · Operação", "Escala quase linear — e um gargalo inesperado",
-              "Locust, 1 host de 16 vCPU, réplicas do chat com o mesmo Mongo/Rabbit.", number=13)
+              "Locust, 1 host de 16 vCPU, réplicas do chat com o mesmo Mongo/Rabbit.")
 chart_data = CategoryChartData()
 chart_data.categories = ["1 réplica", "2 réplicas", "4 réplicas"]
 chart_data.add_series("Requisições por segundo", (321, 632, 1225))
@@ -838,8 +936,7 @@ notes(s, "Em carga moderada, 1, 2 e 4 réplicas entregam 321, 632 e 1.225 req/s 
          "o RPS sozinho não daria.")
 
 # ================================================================ 14 · OBSERVABILIDADE + CI/CD
-s = new_slide("05 · Operação", "Observabilidade e entrega contínua fecham o ciclo",
-              number=14)
+s = new_slide("05 · Operação", "Observabilidade e entrega contínua fecham o ciclo")
 # left observability
 card(s, 0.62, 1.78, 6.0, 4.85, fill=NAVY, line=None)
 add_text(s, 0.9, 1.98, 4.8, 0.25, "OBSERVABILIDADE", size=9, color=TEAL, bold=True)
@@ -890,7 +987,7 @@ notes(s, "Observabilidade: 90 painéis em 10 temas, com alertas de serviço, lat
 
 # ================================================================ 15 · GESTÃO
 s = new_slide("06 · Gestão", "Três meses, três integrantes, marcos cumpridos",
-              "Planejamento em setembro; desenvolvimento de outubro a 23/11; qualidade e entrega em 24–30/11.", number=15)
+              "Planejamento em setembro; desenvolvimento de outubro a 23/11; qualidade e entrega em 24–30/11.")
 # timeline
 phases = [("SET", "Planejamento", "Visão, requisitos, C4, casos de uso e plano de teste", TEAL),
           ("OUT", "Núcleo", "Usuários, caronas, entregas, pagamentos e deploy AWS", TEAL),
@@ -938,7 +1035,7 @@ notes(s, "O cronograma teve quatro marcos: planejamento em setembro, núcleo em 
 
 # ================================================================ 16 · RISCOS
 s = new_slide("06 · Gestão", "O que está pendente — com impacto e ação definidos",
-              "9 incidentes registrados, 0 críticos. Avaliação técnica média: 4,1/5.", number=16)
+              "9 incidentes registrados, 0 críticos. Avaliação técnica média: 4,1/5.")
 rows = [
     ["Pendência / risco", "Impacto", "Ação planejada"],
     ["15 testes vermelhos (stubs de CNH/Stripe e mock)", "Gate de CI não fica 100% verde", "Corrigir fakes e mock (INC-01/02/09)"],
@@ -956,9 +1053,58 @@ notes(s, "Transparência é parte da entrega. As 15 falhas são de teste; a muta
          "não há outbox; front e chat ficaram fora do compose de deploy; o CI remoto e o deploy AWS não foram comprovados; "
          "e faltam TLS, rate limit e backup para produção. Nada disso é surpresa: está em incidentes com ação.")
 
-# ================================================================ 17 · LIÇÕES
-s = new_slide("06 · Gestão", "O que o projeto ensinou",
-              "Lições extraídas da execução — não do discurso.", number=17)
+# ================================================================ 19 · EVOLUÇÃO
+s = new_slide("06 · Evolução", "A proposta não termina no MVP",
+              "O que já está no radar — separado por risco e valor, não por desejo.")
+horizontes = [
+    ("AGORA", "Consolidar a confiança", "0–3 meses", TEAL, [
+        "CI remoto verde e branch publicada",
+        "Corrigir stubs (INC-01/02/09)",
+        "Outbox transacional",
+        "TLS, rate limit e segredos",
+        "Backup e compose completo"]),
+    ("PRÓXIMO", "Completar a jornada", "3–9 meses", RGBColor(0x4C, 0x7F, 0xD9), [
+        "PIN de embarque",
+        "POD com foto e assinatura",
+        "Rastreio público da encomenda",
+        "Linhas recorrentes",
+        "Detecção de desvio de rota"]),
+    ("DEPOIS", "Escalar a rede", "9+ meses", AMBER, [
+        "Aplicativo iOS",
+        "IA e recomendações por histórico",
+        "Múltiplos hosts e alta disponibilidade",
+        "RDS/ElastiCache gerenciados",
+        "Tracing e testes de caos"]),
+]
+for i, (when, name, prazo, accent, itens) in enumerate(horizontes):
+    x = 0.62 + i * 4.06
+    card(s, x, 1.9, 3.88, 3.55)
+    shape(s, MSO_SHAPE.RECTANGLE, x, 1.9, 3.88, 0.06, fill=accent, line=None)
+    add_text(s, x + 0.24, 2.08, 2.0, 0.22, when, size=8.5, color=(RGBColor(0x9A, 0x6B, 0x12) if i == 2 else accent), bold=True)
+    add_text(s, x + 0.24, 2.33, 2.1, 0.22, prazo, size=8, color=MUTED)
+    add_text(s, x + 0.24, 2.62, 3.4, 0.55, name, size=14, color=NAVY, bold=True, line_spacing=1.1)
+    add_bullets(s, x + 0.24, 3.2, 3.4, 1.7, itens, size=9.3, bullet="· ", space_after=6,
+                bullet_color=(RGBColor(0x9A, 0x6B, 0x12) if i == 2 else accent))
+    shape(s, MSO_SHAPE.RECTANGLE, x + 0.24, 4.9, 3.35, 0.012, fill=BORDER, line=None)
+    footer = ["Proteger a operação", "Fechar a promessa", "Crescer com segurança"][i]
+    add_text(s, x + 0.24, 5.02, 3.4, 0.25, footer.upper(), size=7.5,
+             color=(RGBColor(0x9A, 0x6B, 0x12) if i == 2 else accent), bold=True)
+    if i < 2:
+        arrow(s, x + 3.9, 3.6, x + 4.02, 3.6, color=RGBColor(0xB9, 0xC8, 0xD3), width=1.6)
+
+card(s, 0.62, 5.75, 12.09, 0.85, fill=LIGHT)
+add_text(s, 0.85, 5.88, 11.6, 0.55,
+         [("Critério de priorização:  ", {"bold": True, "color": TEAL_DARK, "size": 10}),
+          ("primeiro o que protege a operação; depois o que fecha a promessa do produto; por último o que escala a rede. "
+           "Os itens já estão mapeados no diário de bordo e no backlog técnico.",
+           {"size": 9.7, "color": MUTED})], line_spacing=1.3)
+notes(s, "A evolução está separada em três horizontes. Agora: fechar a base de operação — CI, stubs, outbox, TLS e backup. "
+         "Próximo: completar a promessa com PIN, POD, rastreio público, linhas recorrentes e desvio de rota. "
+         "Depois: escalar a rede com iOS, IA, HA e tracing. A ordem é por risco e valor, não por entusiasmo.")
+
+# ================================================================ 20 · LIÇÕES
+s = new_slide("06 · Lições", "O que o projeto ensinou",
+              "Lições extraídas da execução — não do discurso.")
 licoes = [
     ("Cobertura não é detecção", "98,5% de linha no front conviveu com 79,4% de mutação. A métrica mudou a priorização."),
     ("Integração revela o que o unitário não vê", "14 falhas só apareceram com Testcontainers e contratos reais."),
@@ -991,15 +1137,15 @@ for cx, cy, d, alpha in [(10.9, 0.5, 4.2, 9), (12.4, 4.9, 2.8, 8)]:
 add_text(s, 0.95, 0.95, 8.0, 0.3, "CONCLUSÃO", size=10, color=TEAL, bold=True)
 add_text(s, 0.95, 1.35, 8.0, 0.9, "Obrigado.", size=62, color=WHITE, bold=True, line_spacing=0.95)
 add_text(s, 0.95, 2.35, 8.4, 1.2,
-         "O Raiji entrega um sistema funcional, observável e testado — com uma estratégia de qualidade "
-         "que mede a eficácia dos testes, prova a resiliência sob falha e explica o desempenho sob carga.",
+         "O Raiji propõe transformar o trajeto existente em mobilidade e logística — e entrega "
+         "um sistema funcional, observável e testado para provar que a proposta se sustenta.",
          size=15, color=RGBColor(0xC9, 0xD6, 0xDF), line_spacing=1.45)
 shape(s, MSO_SHAPE.RECTANGLE, 0.97, 3.7, 1.1, 0.06, fill=LIME, line=None)
 
 # três destaques
-destaques = [("Funcional", "3 serviços integrados, smoke 4/4 e E2E 26/26"),
-             ("Observável", "90 painéis, DLQ e curva 1×N explicada"),
-             ("Evolutivo", "pendências localizadas, priorizadas e com ação")]
+destaques = [("Proposta", "caronas, encomendas e fretes no mesmo trajeto"),
+             ("Execução", "3 serviços, 893 execuções e 98,32% de sucesso"),
+             ("Evolução", "pendências e roadmap priorizados por risco")]
 for i, (t, d) in enumerate(destaques):
     x = 0.95 + i * 3.0
     shape(s, MSO_SHAPE.RECTANGLE, x, 4.05, 0.04, 1.0, fill=TEAL, line=None)
