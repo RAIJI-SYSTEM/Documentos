@@ -9,7 +9,7 @@ evidência para a arguição.
 
 | Arquivo | Uso |
 |---|---|
-| `Raiji-Apresentacao.pptx` | Versão editável (17 slides, 16:9, com notas do apresentador) |
+| `Raiji-Apresentacao.pptx` | Versão editável (16 slides, 16:9, com notas do apresentador) |
 | `Raiji-Apresentacao.pdf` | Versão para projetar, com fontes embutidas |
 | `ROTEIRO-DE-APRESENTACAO.md` | Tempos, mensagens-chave, números e perguntas prováveis |
 | `gerar_apresentacao.py` | Script que gera o `.pptx` (python-pptx) |
@@ -27,15 +27,14 @@ está pronto. A parte técnica aparece apenas como consequência.
 6. Como funciona
 7. Na prática
 8. Por que o Raiji é diferente
-9. Onde o Raiji se posiciona
-10. Confiança
-11. O que já está funcionando
-12. Qualidade: o que foi testado
-13. Como o Raiji pode se sustentar
-14. Quem construiu o Raiji
-15. O que ainda precisa melhorar
-16. Próximos passos
-17. Conclusão / Obrigado
+9. Confiança
+10. O que já está funcionando
+11. Qualidade: o que foi testado
+12. Como o Raiji pode se sustentar
+13. Quem construiu o Raiji
+14. O que ainda precisa melhorar
+15. Próximos passos
+16. Conclusão / Obrigado
 
 ## Regenerar
 

@@ -295,8 +295,6 @@ shape(s, MSO_SHAPE.RECTANGLE, 0.97, 5.45, 1.1, 0.05, fill=TEAL, line=None)
 add_text(s, 0.95, 5.6, 4.0, 0.25, "EQUIPE", size=9, color=TEAL, bold=True)
 add_text(s, 0.95, 5.85, 11.2, 0.5, "Alan David  ·  Pablo Murilo  ·  Fabricio Guilherme",
          size=22, color=WHITE, bold=True)
-add_text(s, 9.3, 6.45, 3.4, 0.3, "Entrega final · 30/11/2026", size=11,
-         color=RGBColor(0x9B, 0xAF, 0xBF), align=PP_ALIGN.RIGHT)
 notes(s, "Abertura. O Raiji parte de uma ideia simples: o carro já vai. Se ele leva pessoas e também encomendas, "
          "o trajeto rende mais para todo mundo. Quatro públicos, 42 casos de uso e 893 testes depois, a proposta "
          "saiu do papel. Esta apresentação mostra o problema, a proposta, como funciona e o que já está pronto.")
@@ -306,7 +304,7 @@ s = new_slide("Agenda", "O que vamos apresentar")
 items = [
     ("01", "O problema", "Por que ainda é caro e desorganizado", "O CUSTO DE HOJE"),
     ("02", "A proposta", "Pessoas e carga no mesmo caminho", "O QUE O RAIJI FAZ DIFERENTE"),
-    ("03", "O produto", "Como funciona, na prática, e por que é diferente", "JORNADA · HISTÓRIAS · POSICIONAMENTO"),
+    ("03", "O produto", "Como funciona, na prática, e por que é diferente", "JORNADA · HISTÓRIAS · CONFIANÇA"),
     ("04", "O que já funciona", "Produto construído e qualidade medida", "O QUE ESTÁ PRONTO"),
     ("05", "Negócio e equipe", "Como pode se sustentar e quem construiu", "HIPÓTESES E PESSOAS"),
     ("06", "O que falta", "Cuidados, melhorias e próximos passos", "SEM ESCONDER NADA"),
@@ -530,54 +528,6 @@ add_text(s, 0.62, 6.7, 12.09, 0.3,
 notes(s, "A comparação é com a categoria, não com uma empresa. Um app de carona comum leva pessoas e para por aí. "
          "O Raiji leva pessoas e encomendas, conta o espaço de carga, resolve pagamento e código dentro do app e "
          "permite frete de empresa. É o caminho inteiro, não só o assento.")
-
-# ================================================================ 09 · POSICIONAMENTO
-s = new_slide("03 · Posicionamento", "Onde o Raiji se posiciona",
-              "Entre a carona informal e a logística tradicional — com pessoas e carga no mesmo lugar.")
-card(s, 0.62, 1.8, 7.35, 4.55, fill=LIGHT)
-
-# eixos
-arrow(s, 1.4, 5.55, 7.6, 5.55, color=RGBColor(0xA9, 0xB8, 0xC3), width=1.3)
-arrow(s, 1.4, 5.55, 1.4, 1.95, color=RGBColor(0xA9, 0xB8, 0xC3), width=1.3)
-add_text(s, 0.68, 1.95, 0.62, 0.5, "ORGANIZADO\nE SEGURO", size=6.6, color=MUTED, bold=True, line_spacing=1.1)
-add_text(s, 0.68, 5.2, 0.62, 0.25, "INFORMAL", size=6.8, color=MUTED, bold=True)
-add_text(s, 1.4, 5.66, 2.4, 0.22, "SÓ PESSOAS", size=7.4, color=MUTED, bold=True)
-add_text(s, 5.15, 5.66, 2.45, 0.22, "PESSOAS + CARGA", size=7.4, color=MUTED, bold=True, align=PP_ALIGN.RIGHT)
-
-# pontos
-pontos = [
-    ("App de corrida", 2.85, 2.75, 0.18, RGBColor(0x4C, 0x7F, 0xD9), "app organiza, mas só leva pessoas"),
-    ("Carona informal", 2.45, 4.85, 0.18, RGBColor(0x8F, 0xA5, 0xB6), "aproveita o trajeto, mas sem confiança"),
-    ("Motoboy", 5.95, 4.45, 0.18, AMBER, "leva carga, mas de forma informal"),
-    ("Transportadora", 5.15, 2.95, 0.18, RGBColor(0x8F, 0xA5, 0xB6), "leva carga, mas não leva pessoas"),
-]
-for name, x, y, d, color, sub in pontos:
-    shape(s, MSO_SHAPE.OVAL, x, y, d, d, fill=color, line=WHITE, line_w=1.5)
-    add_text(s, x - 0.7, y - 0.27, 1.75, 0.22, name, size=8.2, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
-
-shape(s, MSO_SHAPE.OVAL, 6.5, 2.15, 0.26, 0.26, fill=TEAL, line=WHITE, line_w=2)
-add_text(s, 6.2, 2.45, 1.5, 0.28, "Raiji", size=12, color=TEAL_DARK, bold=True, align=PP_ALIGN.CENTER)
-
-# painel lateral
-add_text(s, 8.2, 1.86, 4.4, 0.25, "O ESPAÇO QUE NINGUÉM OCUPA", size=8.5, color=MUTED, bold=True)
-add_bullets(s, 8.2, 2.22, 4.4, 2.5, [
-    ("App de corrida", " — organiza a viagem, mas só leva pessoas."),
-    ("Motoboy e transportadora", " — levam carga, mas não aproveitam o trajeto de quem já viaja."),
-    ("Carona informal", " — aproveita o trajeto, mas sem confiança nem registro."),
-], size=10, space_after=8)
-
-card(s, 8.2, 4.35, 4.45, 1.3, fill=NAVY, line=None)
-add_text(s, 8.42, 4.5, 4.0, 1.0,
-         [("O Raiji junta o que hoje está separado: ", {"size": 10, "color": RGBColor(0xC3, 0xD2, 0xDC)}),
-          ("confiança de app + capacidade de carga, no mesmo caminho.", {"size": 10, "color": WHITE, "bold": True})],
-         line_spacing=1.35)
-add_text(s, 0.62, 6.45, 12.09, 0.22, "Posicionamento qualitativo, sem dados de mercado.",
-         size=7.8, color=MUTED)
-notes(s, "Este é um mapa qualitativo, não um estudo de mercado. No eixo horizontal, vai de quem só leva pessoas "
-         "a quem leva pessoas e carga. No vertical, do informal ao organizado. O app de corrida está em cima à esquerda: "
-         "organizado, mas só pessoas. Motoboy e transportadora embaixo à direita: carga, mas sem aproveitar o trajeto. "
-         "A carona informal embaixo à esquerda. O canto superior direito — organizado e com pessoas + carga — é o espaço "
-         "que o Raiji quer ocupar.")
 
 # ================================================================ 10 · CONFIANÇA
 s = new_slide("03 · Confiança", "Confiança não é promessa: é regra",

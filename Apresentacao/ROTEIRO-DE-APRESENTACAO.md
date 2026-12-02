@@ -1,8 +1,8 @@
 # Roteiro de apresentação — Raiji
 
-**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 17 slides, 16:9)
+**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 16 slides, 16:9)
 **Versão para projetar:** `Raiji-Apresentacao.pdf` (fontes embutidas)
-**Duração sugerida:** 22–25 min de apresentação + 5–8 min de arguição
+**Duração sugerida:** 20–23 min de apresentação + 5–8 min de arguição
 **Público:** banca avaliadora e gestão
 
 > **Versão simplificada:** o foco é a proposta e o produto, com o mínimo de
@@ -27,17 +27,16 @@
 | 6 | Como funciona | 2 min | Cinco passos simples, do começo ao fim | Encontrar → combinar → pagar → viajar/enviar → fechar |
 | 7 | Na prática | 2 min | Três histórias que acontecem todo dia | Ana (carona), Carlos (encomenda) e empresa (frete) |
 | 8 | Diferenciais | 1,5 min | O que um app de carona comum não faz | Pessoas + carga, espaço de carga, pagamento e código no app |
-| 9 | Posicionamento | 1,5 min | Onde o Raiji se posiciona | Mapa qualitativo: confiança × pessoas + carga |
-| 10 | Confiança | 1,5 min | Confiança não é promessa, é regra | Preço, lugar, entrega e privacidade |
-| 11 | O que já funciona | 1,5 min | Produto construído e conectado | Caronas, entregas, conversa e dinheiro |
-| 12 | Qualidade | 1,5 min | O que foi testado | 893 testes, 98,32%, 26/26 jornadas, 0 falhas de produto |
-| 13 | Negócio | 1,5 min | Como o Raiji pode se sustentar | Comissão, plano PJ, destaque e anúncios — hipóteses |
-| 14 | Equipe | 1 min | Quem construiu e em quanto tempo | Três frentes, gerência compartilhada, 166 commits |
-| 15 | O que falta | 1,5 min | Nada escondido | 15 testes, proteção, avisos e backup |
-| 16 | Próximos passos | 1 min | Para onde o Raiji vai | Agora, em seguida e depois |
-| 17 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando, passos definidos | Abrir para perguntas |
+| 9 | Confiança | 1,5 min | Confiança não é promessa, é regra | Preço, lugar, entrega e privacidade |
+| 10 | O que já funciona | 1,5 min | Produto construído e conectado | Caronas, entregas, conversa e dinheiro |
+| 11 | Qualidade | 1,5 min | O que foi testado | 893 testes, 98,32%, 26/26 jornadas, 0 falhas de produto |
+| 12 | Negócio | 1,5 min | Como o Raiji pode se sustentar | Comissão, plano PJ, destaque e anúncios — hipóteses |
+| 13 | Equipe | 1 min | Quem construiu e em quanto tempo | Três frentes, gerência compartilhada, 166 commits |
+| 14 | O que falta | 1,5 min | Nada escondido | 15 testes, proteção, avisos e backup |
+| 15 | Próximos passos | 1 min | Para onde o Raiji vai | Agora, em seguida e depois |
+| 16 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando, passos definidos | Abrir para perguntas |
 
-**Total:** ~24 min. Se precisar de 12 min, mantenha 3, 4, 6, 7, 9, 12 e 13 e conte
+**Total:** ~22 min. Se precisar de 12 min, mantenha 3, 4, 6, 7, 9, 11 e 12 e conte
 o restante em uma frase.
 
 ---
