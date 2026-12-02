@@ -1,21 +1,5 @@
 # Casos de Teste
 
-### Requisitos citados nos casos
-
-| ID | O que faz no sistema |
-|---|---|
-| RF34 | Sincroniza o papel escolhido (passageiro/motorista) como role no Keycloak para liberar as funcionalidades corretas. |
-| RN01 | Define o papel e o tipo de conta que controlam permissões e experiência do usuário. |
-| RN02 | Impede cadastro de carona com dados obrigatórios incompletos. |
-| RN03 | Garante que as vagas não ultrapassem a capacidade do veículo. |
-| RN08 | Permite alterar o preço somente enquanto a carona está planejada. |
-| RN10 | Limita o agendamento de caronas a três meses de antecedência. |
-| RN20 | Inicia o usuário como passageiro e exige a definição do perfil no primeiro acesso. |
-| RN21 | Valida a assinatura do JWT com as chaves públicas do Keycloak. |
-| RN22 | Restringe endpoints administrativos à role `admin`. |
-
----
-
 ## 1. Autenticação, identidade e perfil
 
 | ID | Descrição | Pré-condição | Passos | Resultado esperado |

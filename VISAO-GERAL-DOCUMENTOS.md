@@ -926,70 +926,11 @@ O teste é considerado concluído quando:
 
 ---
 
-#### 8. Matriz de rastreabilidade (risco → teste → evidência)
-
-| Risco | Teste que protege | Evidência |
-|---|---|---|
-| Acesso indevido a dados de terceiros | `routes.test.ts`, `conversation.service`, `AutorizacaoAdminApiIT` | 03, 04 |
-| Preço/reserva inconsistente | `RideApiIT`, `RidePassengerServiceTest`, `ReservaE2EIT` | 03, 09 |
-| Pagamento/estorno errado | `PaymentServiceTest`, `RideRefundServiceTest`, `StripeRefundApiIT` | 03 |
-| Encomenda perdida ou entregue a quem não deve | `DeliveryServiceTest`, `DeliveryCodesTest`, `BoardServiceTest` | 03, 02 |
-| Anexo malicioso | `attachment-rules`, `message.service`, `routes.test` | 03, 07 |
-| Grupo de carona duplicado/errado | `ride-events.test.ts`, `RideChatSnapshotTest` | 03, 05 |
-| Evento perdido com consumidor fora | Teste de retenção + DLQ | 05 |
-| Usuário excluído deixa dados órfãos | `user.service`, `user-events`, `deleteUserCascade` | 03 |
-| Chat não escala | Locust 1×N | 06 |
-| Regressão silenciosa | Suíte + mutação + regressão | 07, 08 |
-| Deploy quebrado | CI + smoke + guardian | 12 |
-
----
-
-#### 9. Riscos do plano de teste
-
-| Risco | Prob. | Impacto | Mitigação |
-|---|---|---|---|
-| Ambiente Docker instável | Média | Alto | Smoke antes da suíte; `depends_on` com healthcheck |
-| Teste frágil (flaky) | Média | Médio | `workers: 1`, seletores por papel/label, retry só em CI |
-| Massa de dados insuficiente | Média | Médio | Seed reproduzível (`users.csv`, scripts) |
-| Integrações externas indisponíveis | Alta | Médio | Fakes determinísticos (Stripe, FCM, Infosimples) |
-| Cobertura alta sem qualidade | Média | Alto | Mutação + revisão de mutantes sobreviventes |
-| Tempo de execução | Média | Baixo | Paralelismo por módulo no CI, cache de dependências |
-
----
-
-#### 10. Campos do modelo institucional de Plano de Teste
-
-| Campo | Conteúdo |
-|---|---|
-| **Nome do projeto** | Raiji — Sistema de Apoio a Caronas e Entregas |
-| **Pessoas envolvidas** | Equipe Raiji |
-| **Funcionalidades/módulos** | Autenticação, perfil, caronas, reservas, entregas, mural, frete, chat, pagamentos, repasses, notificações |
-| **Equipamentos/softwares** | Servidor Linux (Docker/EC2), navegador desktop e mobile, Java 21/Maven, Bun, Node 22, PostgreSQL/PostGIS, MongoDB, RabbitMQ, Keycloak, Kong |
-| **Local dos testes** | Ambiente local dockerizado da equipe; CI no GitHub Actions; ambientes dev/homolog na AWS; E2E parametrizável por `E2E_BASE_URL` |
-| **Critério para considerar o teste finalizado** | Seção 7 (todos os casos com resultado “Executado com sucesso” ou falha aceita e registrada) |
-| **Observações** | O relatório de incidentes é compartilhado com os desenvolvedores a cada alteração; são produzidos casos de teste, relatório de incidentes e relatório resumo de teste |
-
 ---
 
 <a id="doc-6"></a>
 
 ## 6. Casos de Teste
-
-##### Requisitos citados nos casos
-
-| ID | O que faz no sistema |
-|---|---|
-| RF34 | Sincroniza o papel escolhido (passageiro/motorista) como role no Keycloak para liberar as funcionalidades corretas. |
-| RN01 | Define o papel e o tipo de conta que controlam permissões e experiência do usuário. |
-| RN02 | Impede cadastro de carona com dados obrigatórios incompletos. |
-| RN03 | Garante que as vagas não ultrapassem a capacidade do veículo. |
-| RN08 | Permite alterar o preço somente enquanto a carona está planejada. |
-| RN10 | Limita o agendamento de caronas a três meses de antecedência. |
-| RN20 | Inicia o usuário como passageiro e exige a definição do perfil no primeiro acesso. |
-| RN21 | Valida a assinatura do JWT com as chaves públicas do Keycloak. |
-| RN22 | Restringe endpoints administrativos à role `admin`. |
-
----
 
 #### 1. Autenticação, identidade e perfil
 
