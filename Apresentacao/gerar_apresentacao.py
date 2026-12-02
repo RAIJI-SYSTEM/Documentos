@@ -628,32 +628,42 @@ notes(s, "O que já funciona: caronas, entregas, conversa e dinheiro. Não são 
          "pagamento e aviso. Está disponível no navegador e no celular Android.")
 
 # ================================================================ 11 · QUALIDADE
-s = new_slide("04 · Qualidade", "Qualidade: o que foi testado",
-              "A pergunta não é só “funciona?”, mas “funciona em todas as situações importantes?”.")
+s = new_slide("04 · Qualidade", "Qualidade: os números apurados",
+              "893 execuções, 98,32% de aprovação e zero falhas de produto.")
 kpis = [("893", "testes realizados", "cobrindo as funções principais"),
         ("98,32%", "de aprovação", "877 de 892 testes"),
         ("26/26", "jornadas completas", "no computador e no celular"),
-        ("0", "falhas de produto", "nenhum defeito no sistema")] 
+        ("0", "falhas de produto", "nenhum defeito no sistema")]
 for i, (v, l, sub) in enumerate(kpis):
-    kpi(s, 0.62 + i * 3.09, 1.8, 2.92, 1.3, v, l, sub)
+    kpi(s, 0.62 + i * 3.09, 1.75, 2.92, 1.28, v, l, sub)
 
-card(s, 0.62, 3.45, 6.2, 2.6, fill=LIGHT)
-add_text(s, 0.85, 3.62, 5.7, 0.25, "O QUE FOI TESTADO", size=8.5, color=MUTED, bold=True)
-add_bullets(s, 0.85, 3.95, 5.65, 1.9, [
-    ("Cada função tem seu teste.", " As regras de preço, capacidade, entrega e acesso são verificadas separadamente."),
-    ("As jornadas principais foram feitas como um usuário faria,", " no computador e no celular."),
-    ("As falhas foram registradas", " com causa e correção — nenhuma foi escondida."),
-], size=9.8, space_after=6)
+metricas = [
+    ("Cobertura de linhas", "98,5%", "front · 89,9% chat · 93,6% deliveries", TEAL),
+    ("Mutação", "86,8%", "chat · 79,4% front", TEAL),
+    ("Integração", "90,3%", "140 de 155 ITs com Testcontainers", TEAL),
+    ("Regressão", "3,73%", "5 de 134 detectados · reversão 134/134", TEAL),
+    ("Carga", "1.225", "req/s com 4 réplicas · 321 → 632 → 1.225", RGBColor(0x4C, 0x7F, 0xD9)),
+    ("Mensageria", "0", "falhas em 202 amostras · DLQ e reprocessamento", AMBER),
+]
+for i, (name, value, detail, accent) in enumerate(metricas):
+    col, row = i % 3, i // 3
+    x = 0.62 + col * 4.06
+    y = 3.22 + row * 1.28
+    card(s, x, y, 3.88, 1.12)
+    shape(s, MSO_SHAPE.RECTANGLE, x, y + 0.14, 0.05, 0.84, fill=accent, line=None)
+    add_text(s, x + 0.24, y + 0.12, 2.4, 0.22, name.upper(), size=7.5, color=MUTED, bold=True)
+    add_text(s, x + 0.24, y + 0.34, 1.3, 0.35, value, size=19, color=NAVY, bold=True)
+    add_text(s, x + 1.55, y + 0.38, 2.25, 0.6, detail, size=8, color=MUTED, line_spacing=1.2)
 
-card(s, 6.95, 3.45, 5.75, 2.6, fill=AMBER_SOFT, line=RGBColor(0xF0, 0xDA, 0xB4))
-add_text(s, 7.2, 3.62, 5.2, 0.25, "AS 15 FALHAS", size=8.5, color=RGBColor(0x9A, 0x6B, 0x12), bold=True)
-add_text(s, 7.2, 3.98, 5.2, 0.5, "Nenhuma era defeito do produto.", size=16, color=NAVY, bold=True)
-add_text(s, 7.2, 4.55, 5.2, 1.2,
-         "Eram de ambiente ou de dados simulados nos testes. Cada uma foi diagnosticada e tem correção pontual.",
-         size=10, color=MUTED, line_spacing=1.35)
-notes(s, "893 testes, 98,32% de aprovação, 26 jornadas completas e zero defeitos de produto. As 15 falhas eram de "
-         "ambiente ou de dados simulados. O importante não é o número bonito: é que as jornadas principais foram testadas "
-         "como um usuário faria, no computador e no celular.")
+card(s, 0.62, 5.92, 12.09, 0.72, fill=AMBER_SOFT, line=RGBColor(0xF0, 0xDA, 0xB4))
+add_text(s, 0.85, 6.06, 11.65, 0.45,
+         [("As 15 falhas:  ", {"bold": True, "color": RGBColor(0x9A, 0x6B, 0x12), "size": 10.5}),
+          ("todas de ambiente ou de dados simulados. Nenhuma de produto; todas registradas com causa e correção.",
+           {"size": 10.2, "color": INK})], line_spacing=1.25)
+notes(s, "Agora os dados apurados: 893 testes, 98,32% de aprovação, 26 de 26 jornadas completas e zero defeitos de produto. "
+         "Cobertura de 98,5% no front, 89,9% no chat e 93,6% em deliveries. Mutação de 86,8% no chat e 79,4% no front. "
+         "Integração com 140 de 155 testes passando. Regressão detectou 5 de 134 quebras. Carga de 321 a 1.225 req/s. "
+         "E a mensageria comprovou retenção, DLQ e reprocessamento. As 15 falhas eram de ambiente ou simulação.")
 
 # ================================================================ 12 · C4 CONTEXTO
 diagram_slide(
