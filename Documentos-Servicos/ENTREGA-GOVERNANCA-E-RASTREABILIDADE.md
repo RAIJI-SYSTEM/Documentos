@@ -21,7 +21,7 @@ code review), a matriz RACI e a lista única de pendências.
 | `MESSAGE-SERVICE` | `main` | `develop` |
 | `FRONT-PWA` | `main` | `develop` |
 
-### 1.2 Convenção de commits
+### 1.2 Fluxo adotado
 
 | Prefixo | Uso | Exemplo |
 |---|---|---|
