@@ -2296,14 +2296,31 @@ testes.</p>
 <hr />
 <h4>2. Sistema sob teste</h4>
 <h5>2.1 Arquitetura</h5>
-<pre><code>PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-        │                   │                    │
-        │                   ├──► Chat (Bun/Fastify) ──► MongoDB
-        │                   │            │
-        └──► Keycloak ◄─────┘            └──► RabbitMQ (raiji.users / raiji.rides / raiji.chat)
-                                                    │
-                                              S3/RustFS (anexos)
-</code></pre>
+<pre class="mermaid">
+flowchart LR
+  PWA["PWA&lt;br/&gt;Next.js + BFF"]
+  KONG["Kong :8000"]
+  KC["Keycloak"]
+  MONO["Monólito&lt;br/&gt;Spring Boot"]
+  CHAT["Chat&lt;br/&gt;Bun / Fastify"]
+  PG[("PostgreSQL&lt;br/&gt;PostGIS")]
+  MONGO[("MongoDB")]
+  S3[("S3 / RustFS&lt;br/&gt;anexos e CNH")]
+  RMQ{{"RabbitMQ&lt;br/&gt;raiji.users · raiji.rides · raiji.chat"}}
+
+  PWA --&gt;|"login OIDC"| KC
+  PWA --&gt;|"HTTP"| KONG
+  KONG --&gt;|"/api"| MONO
+  KONG --&gt;|"/chat"| CHAT
+  KONG -.-&gt;|"valida JWT"| KC
+  MONO --&gt;|"SQL"| PG
+  CHAT --&gt;|"Mongoose"| MONGO
+  MONO &lt;--&gt;|"eventos"| RMQ
+  CHAT &lt;--&gt;|"eventos"| RMQ
+  CHAT --&gt;|"mídia"| S3
+  MONO --&gt;|"foto CNH"| S3
+</pre>
+
 <h5>2.2 Componentes e riscos principais</h5>
 <table>
 <thead>

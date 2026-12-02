@@ -789,14 +789,29 @@ O plano é **executável e rastreável**: cada critério aponta para um teste, u
 
 ##### 2.1 Arquitetura
 
-```
-PWA (Next.js + BFF) ──► Kong :8000 ──► Monólito (Spring Boot) ──► PostgreSQL/PostGIS
-        │                   │                    │
-        │                   ├──► Chat (Bun/Fastify) ──► MongoDB
-        │                   │            │
-        └──► Keycloak ◄─────┘            └──► RabbitMQ (raiji.users / raiji.rides / raiji.chat)
-                                                    │
-                                              S3/RustFS (anexos)
+```mermaid
+flowchart LR
+  PWA["PWA<br/>Next.js + BFF"]
+  KONG["Kong :8000"]
+  KC["Keycloak"]
+  MONO["Monólito<br/>Spring Boot"]
+  CHAT["Chat<br/>Bun / Fastify"]
+  PG[("PostgreSQL<br/>PostGIS")]
+  MONGO[("MongoDB")]
+  S3[("S3 / RustFS<br/>anexos e CNH")]
+  RMQ{{"RabbitMQ<br/>raiji.users · raiji.rides · raiji.chat"}}
+
+  PWA -->|"login OIDC"| KC
+  PWA -->|"HTTP"| KONG
+  KONG -->|"/api"| MONO
+  KONG -->|"/chat"| CHAT
+  KONG -.->|"valida JWT"| KC
+  MONO -->|"SQL"| PG
+  CHAT -->|"Mongoose"| MONGO
+  MONO <-->|"eventos"| RMQ
+  CHAT <-->|"eventos"| RMQ
+  CHAT -->|"mídia"| S3
+  MONO -->|"foto CNH"| S3
 ```
 
 ##### 2.2 Componentes e riscos principais
