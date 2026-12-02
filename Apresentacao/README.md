@@ -9,7 +9,7 @@ evidência para a arguição.
 
 | Arquivo | Uso |
 |---|---|
-| `Raiji-Apresentacao.pptx` | Versão editável (24 slides, 16:9, com notas do apresentador) |
+| `Raiji-Apresentacao.pptx` | Versão editável (31 slides, 16:9, com notas do apresentador) |
 | `Raiji-Apresentacao.pdf` | Versão para projetar, com fontes embutidas |
 | `ROTEIRO-DE-APRESENTACAO.md` | Tempos, mensagens-chave, números e perguntas prováveis |
 | `gerar_apresentacao.py` | Script que gera o `.pptx` (python-pptx) |
@@ -31,8 +31,10 @@ está pronto. A parte técnica aparece apenas como consequência.
 9. Confiança
 10. O que já está funcionando
 11. Qualidade: o que foi testado
-12–23. Anexo técnico: C4, ER, sequências e testes
-24. Conclusão / Obrigado
+12–21. Anexo: C4, ER e sequências
+22–29. Anexo: um slide por tipo de teste
+30. Como ler os números
+31. Conclusão / Obrigado
 
 ## Regenerar
 

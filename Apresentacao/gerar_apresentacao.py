@@ -275,6 +275,29 @@ def style_chart(chart, label_size=10.5):
     chart.font.color.rgb = INK
 
 
+def test_slide(kicker, title, subtitle, kpis, columns, rows, bullets, proof,
+               widths=None, proof_color=TEAL_SOFT):
+    s = new_slide(kicker, title, subtitle)
+    for i, (v, l, sub) in enumerate(kpis):
+        kpi(s, 0.62 + i * 3.09, 1.78, 2.92, 1.05, v, l, sub, vsize=24, compact=True)
+    nrows = len(rows) + 1
+    row_h = min(0.8, 2.55 / nrows)
+    if widths is None:
+        widths = {2: [3.4, 3.4], 3: [2.8, 1.8, 1.8],
+                  4: [2.6, 1.6, 1.6, 1.5]}.get(len(columns), [1] * len(columns))
+    table(s, 0.62, 3.08, 7.35, widths,
+          [columns] + rows, row_h=row_h, font=9.3)
+    add_text(s, 8.3, 3.08, 4.4, 0.25, "O QUE FOI TESTADO", size=8.5, color=MUTED, bold=True)
+    add_bullets(s, 8.3, 3.4, 4.35, 2.2, bullets, size=9.3, space_after=6)
+    card(s, 0.62, 6.0, 12.09, 0.72, fill=proof_color,
+         line=(RGBColor(0xC8, 0xE9, 0xE3) if proof_color == TEAL_SOFT else RGBColor(0xF0, 0xDA, 0xB4)))
+    add_text(s, 0.85, 6.13, 11.65, 0.45,
+             [("O que prova:  ", {"bold": True, "size": 10.5,
+                                 "color": (TEAL_DARK if proof_color == TEAL_SOFT else RGBColor(0x9A, 0x6B, 0x12))}),
+              (proof, {"size": 10, "color": INK})], line_spacing=1.25)
+    return s
+
+
 def diagram_slide(kicker, title, subtitle, image_name, bullets, note=None,
                   panel_title="O QUE O DIAGRAMA MOSTRA"):
     s = new_slide(kicker, title, subtitle)
@@ -804,24 +827,145 @@ diagram_slide(
     panel_title="O QUE O FLUXO MOSTRA",
 )
 
-# ================================================================ 22 · TESTES
-s = new_slide("Anexo · Qualidade", "O que cada tipo de teste provou",
-              "Sete frentes de verificação, com resultado medido — não só “passou”.")
-rows = [
-    ["Tipo de teste", "O que prova", "Resultado medido"],
-    ["Unitário", "Regras isoladas de domínio e serviços", "712 execuções · 238 front · 134 chat · 340 monólito"],
-    ["Integração", "Contratos reais com Postgres, Mongo, Rabbit e S3", "155 ITs · 140 passam (90,3%)"],
-    ["Sistema / E2E", "Jornada completa no navegador", "26/26 · desktop + mobile · 36 s"],
-    ["Mutação", "Qualidade dos testes, não só cobertura", "Front 79,44% · chat 86,84%"],
-    ["Regressão", "Detecta uma quebra proposital", "5/134 = 3,73% · reversão 134/134"],
-    ["Carga", "Escala e ponto de saturação", "321 → 632 → 1.225 req/s · eficiência 0,98/0,95"],
-    ["Mensageria", "Resiliência a falhas de fila", "Retenção, DLQ e reprocessamento comprovados"],
-]
-table(s, 0.62, 1.8, 12.09, [1.5, 4.7, 5.9], rows, row_h=0.53, font=9.2)
-add_text(s, 0.62, 6.28, 12.09, 0.4,
-         "Total: 893 execuções · 877 sucessos · 98,32% · 0 falhas de produto.   "
-         "Cobertura de linhas: front 98,5% · chat 89,9% · deliveries 93,6%.",
-         size=8.7, color=MUTED, align=PP_ALIGN.CENTER, line_spacing=1.3)
+# ================================================================ 22 · TESTE UNITÁRIO
+test_slide(
+    "Anexo · Teste 1/8", "Testes unitários: a base da pirâmide",
+    "Regras isoladas, rápidas e repetíveis.",
+    [("712", "execuções", "front + chat + monólito"),
+     ("99,9%", "de aprovação", "711 de 712"),
+     ("1", "falha de teste", "mock, não produto")],
+    ["Serviço", "Execuções", "Aprovados", "Falhas"],
+    [["Front (Vitest)", "238", "238", "0"],
+     ["Chat (Vitest)", "134", "134", "0"],
+     ["Monólito (JUnit)", "340", "339", "1"],
+     ["Total", "712", "711", "1"]],
+    [("Preço, capacidade, cancelamento e permissões", " testados isoladamente."),
+     ("238 no front, 134 no chat e 340 no monólito", " com Vitest, JUnit e Mockito."),
+     ("Feedback rápido", " e ponto exato do defeito.")],
+    "Regras isoladas falham rápido e apontam o ponto exato. A única falha era de mock, não de produto.",
+)
+
+# ================================================================ 23 · TESTE DE INTEGRAÇÃO
+test_slide(
+    "Anexo · Teste 2/8", "Integração: contratos reais com os serviços",
+    "APIs, banco, identidade e eventos rodando de verdade.",
+    [("155", "testes de integração", "Testcontainers"),
+     ("90,3%", "de sucesso", "140 de 155"),
+     ("14", "falhas de stub", "CNH e Stripe")],
+    ["Resultado", "Quantidade"],
+    [["Passam", "140"],
+     ["Falham por stub de CNH", "12"],
+     ["Falham por stub de Stripe", "2"],
+     ["Ignorados", "1"]],
+    [("Contratos reais", " com Postgres/PostGIS, Keycloak, Mongo, Rabbit e S3."),
+     ("Fluxos de API", " de reserva, entrega, pagamento, CNH e admin."),
+     ("Stubs desatualizados", " explicam as 14 falhas, não o produto.")],
+    "Contratos reais com banco, identidade e eventos. As 14 falhas são de stubs de CNH/Stripe; o produto não falhou.",
+)
+
+# ================================================================ 24 · TESTE E2E
+test_slide(
+    "Anexo · Teste 3/8", "Sistema/E2E: a jornada no navegador",
+    "O usuário de verdade, no computador e no celular.",
+    [("26", "execuções", "13 cenários × 2 dispositivos"),
+     ("26/26", "aprovadas", "nenhuma falha"),
+     ("36,1 s", "de execução", "suíte completa")],
+    ["Dispositivo", "Cenários", "Aprovados"],
+    [["Desktop Chromium", "13", "13"],
+     ["Mobile", "13", "13"],
+     ["Total", "26", "26"]],
+    [("Login OIDC, home, busca, reserva, chat e validações", " no navegador."),
+     ("13 cenários", " executados em desktop e mobile."),
+     ("36 segundos", " para caber no feedback da entrega.")],
+    "A jornada do usuário funciona de ponta a ponta no computador e no celular.",
+)
+
+# ================================================================ 25 · MUTAÇÃO
+test_slide(
+    "Anexo · Teste 4/8", "Mutação: os testes realmente detectam?",
+    "O código é alterado de propósito para ver se a suíte percebe.",
+    [("79,44%", "mutação no front", "meta 80% · 72 sobreviventes"),
+     ("86,84%", "mutação no chat", "10 sobreviventes"),
+     ("82", "mutantes sobreviventes", "front + chat")],
+    ["Serviço", "Mortos", "Sobreviventes", "Escore"],
+    [["Front", "282", "72", "79,44%"],
+     ["Chat", "66", "10", "86,84%"]],
+    [("StrykerJS", " altera o código de propósito e vê se o teste falha."),
+     ("Front", ": 282 mortos e 72 sobreviventes."),
+     ("Chat", ": 66 mortos e 10 sobreviventes.")],
+    "Mede a qualidade dos testes: o front cobre 98,5% das linhas, mas deixa passar 72 mutantes — ação em fronteiras.",
+)
+
+# ================================================================ 26 · REGRESSÃO
+test_slide(
+    "Anexo · Teste 5/8", "Regressão: a suíte sente a mudança",
+    "Uma quebra proposital para medir a detecção real.",
+    [("5/134", "testes falharam", "na quebra proposital"),
+     ("3,73%", "de detecção", "5 de 134"),
+     ("134/134", "após reverter", "suíte 100% verde")],
+    ["Etapa", "Resultado"],
+    [["Quebra proposital", "5 falhas"],
+     ["Detecção", "3,73% (5/134)"],
+     ["Reversão", "134/134 (100%)"]],
+    [("Quebra proposital", " em uma regra do chat."),
+     ("5 testes falharam", " — a suíte percebeu a mudança."),
+     ("Reversão", " devolveu 134/134 verdes.")],
+    "A suíte detecta uma mudança real e volta ao verde depois da correção.",
+)
+
+# ================================================================ 27 · CARGA
+test_slide(
+    "Anexo · Teste 6/8", "Carga: quanto o chat aguenta?",
+    "Locust com 1, 2 e 4 réplicas, 50 usuários por instância.",
+    [("1.225", "req/s", "com 4 réplicas"),
+     ("0,98/0,95", "eficiência", "quase linear"),
+     ("4 ms", "p95", "0 falhas na carga moderada")],
+    ["Réplicas", "Req/s", "p95", "Eficiência"],
+    [["1", "321", "1 ms", "1,00"],
+     ["2", "632", "2 ms", "0,98"],
+     ["4", "1.225", "4 ms", "0,95"]],
+    [("50 usuários por instância", " e 0 falhas."),
+     ("Pico", ": 12.390 req/s com 8 geradores."),
+     ("Gargalo", ": o gerador de carga, não o chat.")],
+    "Escala quase linear em carga moderada; no pico, o gargalo é o gerador, não o serviço.",
+)
+
+# ================================================================ 28 · MENSAGERIA
+test_slide(
+    "Anexo · Teste 7/8", "Mensageria: resiliência a falhas de fila",
+    "O que acontece quando o consumidor, o payload ou o broker falham.",
+    [("202", "amostras", "132 chat + 70 monólito"),
+     ("0", "falhas", "nas amostras"),
+     ("3", "exchanges", "users, rides e chat")],
+    ["Cenário", "Resultado"],
+    [["Consumidor parado", "mensagem retida"],
+     ["Payload inválido", "vai para a DLQ"],
+     ["Reprocessamento", "DLQ zerada"],
+     ["Broker fora", "chat responde /health"]],
+    [("RabbitMQ", " com 3 exchanges e DLQs por domínio."),
+     ("Consumidor parado", ": a mensagem fica retida."),
+     ("Payload inválido", ": vai para a DLQ e pode ser reprocessado.")],
+    "Resiliência comprovada; sem outbox, um evento ainda pode se perder entre commit e publish.",
+)
+
+# ================================================================ 29 · ESTÁTICA
+test_slide(
+    "Anexo · Teste 8/8", "Análise estática: o código sob a lupa",
+    "PMD, ESLint e TypeScript antes de rodar a aplicação.",
+    [("0", "erros de lint/tsc", "front e chat"),
+     ("10", "violações PMD", "6 rides · 4 deliveries"),
+     ("OK", "build de produção", "front compila")],
+    ["Ferramenta", "Resultado"],
+    [["PMD 7.3", "10 violações"],
+     ["ESLint", "0 erros · 25 avisos"],
+     ["TypeScript (tsc)", "0 erros"],
+     ["Build de produção", "sucesso"]],
+    [("PMD, ESLint e tsc", " no monólito, front e chat."),
+     ("Sem erros de tipo ou lint", " no front/chat."),
+     ("10 violações PMD", " de estilo e código morto.")],
+    "Nenhuma violação de segurança ou correção; são dívidas de estilo e código morto, com correção localizada.",
+    proof_color=AMBER_SOFT,
+)
 
 # ================================================================ 23 · LEITURA
 s = new_slide("Anexo · Qualidade", "Como ler esses números",
