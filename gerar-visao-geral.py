@@ -401,8 +401,7 @@ def build_markdown() -> tuple[str, int, int]:
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
         "Cada diagrama tem controles de zoom de 10 em 10% e pode ser "
-        "arrastado para mover a visualização. A fonte fica em um bloco "
-        "recolhível; o link abre o PNG original.\n"
+        "arrastado para mover a visualização.\n"
     )
     index.append(f"\n### [Parte XII — Diagramas (fontes Mermaid)](#{part_anchor})\n")
     index.append(
@@ -437,20 +436,14 @@ def build_markdown() -> tuple[str, int, int]:
             code = file.read_text(encoding="utf-8", errors="replace").strip()
             image_rel = f"VISAO-GERAL-DIAGRAMAS/{label.lower()}.png"
             if (ROOT / image_rel).exists():
-                visual = (
-                    f'**Abrir em tamanho real:** [{label} — {file.stem}]({image_rel})\n\n'
-                    f'![{label} — {file.stem}]({image_rel})\n\n'
-                )
-                source = (
-                    "<details>\n<summary>Fonte Mermaid</summary>\n\n"
-                    f"```text\n{code}\n```\n\n</details>\n"
-                )
+                visual = f'![{label} — {file.stem}]({image_rel})\n\n'
+                source = ""
             else:
                 visual = ""
                 source = f"````mermaid\n{code}\n````\n"
             sections.append(
                 f'<a id="{anchor}"></a>\n\n### {label}. {file.stem}\n\n'
-                f"**Arquivo:** `{rel}`\n\n{visual}{source}\n---\n"
+                f"{visual}{source}\n---\n"
             )
 
     header = f"""# Documento de Visão Geral
