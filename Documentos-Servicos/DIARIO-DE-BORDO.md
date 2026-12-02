@@ -101,7 +101,6 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.
 
-
 ## 5. Pendências e próximos passos
 
 As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13 (custos e riscos).

@@ -29,12 +29,10 @@ Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
 
 Cobertura detalhada: documento 03. Mutação: documento 07.
 
-
 ## 3. Falhas encontradas
 
 As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
 Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
-
 
 ## 4. Detalhe por serviço
 

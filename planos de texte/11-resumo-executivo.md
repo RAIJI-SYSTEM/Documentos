@@ -12,7 +12,6 @@ Os números consolidados — execuções, taxa de sucesso, cobertura, mutação,
 e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 única dos indicadores. Este resumo mantém a leitura qualitativa e o scorecard.
 
-
 ## 3. Scorecard de qualidade (autoavaliação)
 
 | Dimensão | Nota | Base |
@@ -25,7 +24,6 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 | Automação | **A−** | CI/CD completo; E2E/mutação manuais |
 | Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
 | Documentação | **A** | Documentos e evidências rastreáveis |
-
 
 ---
 
@@ -43,7 +41,6 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 As pendências, incidentes e ações estão no **Relatório de Incidentes
 (documento 09)** e na **análise de custos e riscos (documento 13)**.
-
 
 ## 6. Por que isso importa para o negócio
 

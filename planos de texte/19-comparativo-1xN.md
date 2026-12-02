@@ -2,10 +2,7 @@
 
 ## 1. Objetivo
 
-Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
-
-
-
+Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**.
 
 ---
 

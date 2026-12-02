@@ -2,6 +2,8 @@
 
 ## 1. Matriz de execução por evento
 
+O pipeline reage a cada evento da seguinte forma:
+
 | Evento | Monólito | Chat | Front |
 |---|---|---|---|
 | Pull Request | unit (matriz) + verify + docker image | typecheck + testes + cobertura | lint + testes + cobertura + build |

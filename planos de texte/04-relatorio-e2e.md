@@ -42,7 +42,6 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Push/FCM | Requer dispositivo Android | Teste manual + `FcmSenderTest` |
 | Administração de repasses | Requer role admin e massa | `AutorizacaoAdminApiIT` |
 
-
 ---
 
 ## 5. Conclusão

@@ -17,6 +17,8 @@ e a matriz RACI.
 
 ### 1.2 Fluxo adotado
 
+Os commits seguem uma convenção por prefixo:
+
 | Prefixo | Uso | Exemplo |
 |---|---|---|
 | `feat` | Nova funcionalidade | `feat(rides): API de publicação de caronas` |

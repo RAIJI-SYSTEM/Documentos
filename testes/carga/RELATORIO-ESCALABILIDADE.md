@@ -1,6 +1,6 @@
 # Relatório de Escalabilidade 1 × N (consolidado)
 
-Este documento foi incorporado a **Relatório de Carga, Escalabilidade e Gargalos (documento 06)**, que reúne o conteúdo completo com as evidências correspondentes.
+Este documento foi incorporado a **Relatório de Carga, Escalabilidade e Gargalos (documento 06)**, que reúne o conteúdo consolidado e as evidências correspondentes.
 
 **Documento canônico:** [../../planos de texte/06-relatorio-carga-escalabilidade.md](../../planos de texte/06-relatorio-carga-escalabilidade.md)
 

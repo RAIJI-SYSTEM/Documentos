@@ -169,7 +169,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Docker Compose no ar (Postgres/PostGIS, RabbitMQ, Mongo, MinIO/RustFS, Kong); contratos de API definidos |
 | **Saída** | Publicação e consumo validados nos três exchanges; falha do consumidor sem perda; payload inválido na DLQ; reprocessamento comprovado; ITs com taxa de sucesso ≥ 90% (falhas conhecidas registradas) |
-| **Evidência** | `../evidencias/java-it/`, relatório de mensageria, comandos e saídas da seção 5 do documento 05 |
+| **Evidência** | `../evidencias/java-it/` e o relatório de mensageria (documento 05) |
 
 ### 6.3 Sistema / E2E
 

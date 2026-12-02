@@ -2,6 +2,8 @@
 
 ## 1. Arquitetura de eventos
 
+O chat troca eventos com o Keycloak e o monólito em três exchanges:
+
 | Exchange | Produtor | Consumidor | Fila | DLQ |
 |---|---|---|---|---|
 | `raiji.users` | Keycloak (plugin SPI) | Chat | `chat.user-events` | `chat.user-events.dlq` |
@@ -13,6 +15,8 @@ Cada exchange tem um **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que r
 ---
 
 ## 2. Política de tratamento de falhas (implementada)
+
+Cada situação de falha tem um comportamento definido:
 
 | Situação | Comportamento | Garantia |
 |---|---|---|
@@ -57,7 +61,7 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 
 ---
 
-## 5. Monitoramento e runbook operacional
+## 5. Monitoramento
 
 ### 5.1 O que monitorar
 

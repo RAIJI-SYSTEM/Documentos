@@ -49,4 +49,4 @@
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
 contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
-está no documento 04 (seção 9).
+está no documento 04.

@@ -93,7 +93,6 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 Os riscos e pendências do projeto estão nos documentos 09 (incidentes) e 13 (custos e riscos).
 
-
 ## 7. Conclusão
 
 O sistema está **apto para a entrega final**, com ressalvas controladas:

@@ -89,7 +89,6 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 | O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
 | Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
 
-
 ---
 
 ## 7. Correlação no Grafana e comparativo

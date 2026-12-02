@@ -50,7 +50,6 @@
 | Páginas do front | 45 |
 | Arquivos-fonte do chat | ~30 |
 
-
 **Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
 
 **Dívidas técnicas:** `src/models/user.model.ts` morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.
@@ -90,7 +89,6 @@ ponto de vista de avaliação técnica, os pontos relevantes são:
 
 **Lacuna principal:** 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é
 defeito de produção, mas impede o gate de CI de ficar 100% verde.
-
 
 ## 6. Observabilidade e operação
 

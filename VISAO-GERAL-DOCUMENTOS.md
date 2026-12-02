@@ -545,7 +545,6 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.
 
-
 #### 5. Pendências e próximos passos
 
 As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13 (custos e riscos).
@@ -572,6 +571,8 @@ e a matriz RACI.
 | `FRONT-PWA` | `main` | `develop` |
 
 ##### 1.2 Fluxo adotado
+
+Os commits seguem uma convenção por prefixo:
 
 | Prefixo | Uso | Exemplo |
 |---|---|---|
@@ -867,7 +868,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Docker Compose no ar (Postgres/PostGIS, RabbitMQ, Mongo, MinIO/RustFS, Kong); contratos de API definidos |
 | **Saída** | Publicação e consumo validados nos três exchanges; falha do consumidor sem perda; payload inválido na DLQ; reprocessamento comprovado; ITs com taxa de sucesso ≥ 90% (falhas conhecidas registradas) |
-| **Evidência** | `../evidencias/java-it/`, relatório de mensageria, comandos e saídas da seção 5 do documento 05 |
+| **Evidência** | `../evidencias/java-it/` e o relatório de mensageria (documento 05) |
 
 ##### 6.3 Sistema / E2E
 
@@ -1338,7 +1339,6 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Push/FCM | Requer dispositivo Android | Teste manual + `FcmSenderTest` |
 | Administração de repasses | Requer role admin e massa | `AutorizacaoAdminApiIT` |
 
-
 ---
 
 #### 5. Conclusão
@@ -1353,6 +1353,8 @@ A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login
 
 #### 1. Arquitetura de eventos
 
+O chat troca eventos com o Keycloak e o monólito em três exchanges:
+
 | Exchange | Produtor | Consumidor | Fila | DLQ |
 |---|---|---|---|---|
 | `raiji.users` | Keycloak (plugin SPI) | Chat | `chat.user-events` | `chat.user-events.dlq` |
@@ -1364,6 +1366,8 @@ Cada exchange tem um **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que r
 ---
 
 #### 2. Política de tratamento de falhas (implementada)
+
+Cada situação de falha tem um comportamento definido:
 
 | Situação | Comportamento | Garantia |
 |---|---|---|
@@ -1408,7 +1412,7 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 
 ---
 
-#### 5. Monitoramento e runbook operacional
+#### 5. Monitoramento
 
 ##### 5.1 O que monitorar
 
@@ -1519,7 +1523,6 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 | O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
 | Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
 
-
 ---
 
 #### 7. Correlação no Grafana e comparativo
@@ -1554,10 +1557,7 @@ A correlação de CPU, memória e latência nos painéis do Grafana está no
 
 #### 1. Objetivo
 
-Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
-
-
-
+Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**.
 
 ---
 
@@ -2622,7 +2622,6 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 Os riscos e pendências do projeto estão nos documentos 09 (incidentes) e 13 (custos e riscos).
 
-
 #### 7. Conclusão
 
 O sistema está **apto para a entrega final**, com ressalvas controladas:
@@ -2655,7 +2654,6 @@ Os números consolidados — execuções, taxa de sucesso, cobertura, mutação,
 e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 única dos indicadores. Este resumo mantém a leitura qualitativa e o scorecard.
 
-
 #### 3. Scorecard de qualidade (autoavaliação)
 
 | Dimensão | Nota | Base |
@@ -2668,7 +2666,6 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 | Automação | **A−** | CI/CD completo; E2E/mutação manuais |
 | Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
 | Documentação | **A** | Documentos e evidências rastreáveis |
-
 
 ---
 
@@ -2686,7 +2683,6 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 As pendências, incidentes e ações estão no **Relatório de Incidentes
 (documento 09)** e na **análise de custos e riscos (documento 13)**.
-
 
 #### 6. Por que isso importa para o negócio
 
@@ -2868,7 +2864,6 @@ documento 10.
 | Páginas do front | 45 |
 | Arquivos-fonte do chat | ~30 |
 
-
 **Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
 
 **Dívidas técnicas:** `src/models/user.model.ts` morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.
@@ -2908,7 +2903,6 @@ ponto de vista de avaliação técnica, os pontos relevantes são:
 
 **Lacuna principal:** 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é
 defeito de produção, mas impede o gate de CI de ficar 100% verde.
-
 
 #### 6. Observabilidade e operação
 
@@ -2965,6 +2959,8 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 ## 23. Pipeline de CI/CD
 
 #### 1. Matriz de execução por evento
+
+O pipeline reage a cada evento da seguinte forma:
 
 | Evento | Monólito | Chat | Front |
 |---|---|---|---|
@@ -3359,7 +3355,7 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
 contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
-está no documento 04 (seção 9).
+está no documento 04.
 
 ---
 
@@ -3550,12 +3546,10 @@ Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
 
 Cobertura detalhada: documento 03. Mutação: documento 07.
 
-
 #### 3. Falhas encontradas
 
 As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
 Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
-
 
 #### 4. Detalhe por serviço
 
