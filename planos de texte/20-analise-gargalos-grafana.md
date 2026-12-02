@@ -1,11 +1,5 @@
 # Análise de Gargalos com Grafana
 
-**Documento:** 20 · **Data:** 30/11/2026
-**Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../testes/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
 ## 1. Objetivo
 
 Correlacionar **CPU, memória e latência** durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.

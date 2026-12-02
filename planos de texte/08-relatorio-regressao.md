@@ -1,10 +1,5 @@
 # Relatório de Regressão e Análise de Falhas
 
-**Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
-**Evidências:** [`evidencias/regressao/regressao-chat.log`](../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](../evidencias/regressao/regressao-chat-revert.log)
-
----
-
 ## 1. Objetivo
 
 Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcionalidade**, executar a suíte de regressão automatizada e reportar **quantos casos falharam e qual o percentual** em relação ao total.

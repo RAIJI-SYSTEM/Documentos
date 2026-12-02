@@ -1,10 +1,5 @@
 # Relatório de Teste de Mutação
 
-**Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
-**Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
-
----
-
 ## 1. O que é e por que foi feito
 
 Cobertura de linha responde “o teste executou este código?”. Mutação responde “o teste **detectaria** um defeito aqui?”. O Stryker altera pequenas partes do código (trocando `>` por `>=`, removendo uma condição, mudando um literal) e executa a suíte:
@@ -97,32 +92,6 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
 
-### 5.1 Plano de ação para elevar o escore
-
-| Ação | Arquivo | Casos a adicionar | Ganho estimado |
-|---|---|---|---|
-| Valor-limite de tamanho | `attachments.ts` | 1023/1024/1025 bytes, 1 MB ± 1 | +10 a 15 mortos |
-| Extensão ausente/ambígua | `attachments.ts` | `arquivo`, `a.b.c`, `.hidden` | +5 a 8 |
-| Prefixo/sufixo de placa | `driverValidation.ts` | `ABC1234XYZ`, `XABC1234` | +8 a 12 |
-| CPF repetido | `driverValidation.ts` | `11111111111` | +2 |
-| Telefone com letras | `phone.ts` | `"abc"`, `"11a9999b8888"` | +2 a 4 |
-| Ponto sem endereço | `board.ts` | `{ name, address: null }` | +1 a 2 |
-| Storage sem endpoint/região | `storage.ts` | combinações de env | +4 a 6 |
-| ObjectId com 24 hex no meio | `schemas.ts` | `"x" + 24 hex + "y"` | +2 |
-
-**Meta:** front ≥ 85% e chat ≥ 90% no próximo ciclo.
-
-### 5.2 Mutantes equivalentes
-
-Nem todo sobrevivente é um buraco real. Alguns mutantes não alteram o comportamento observável (ex.: troca de literal usada apenas como fallback de configuração). A equipe deve classificá-los como **equivalentes** e documentar a justificativa, em vez de criar testes artificiais só para “matar” o mutante.
-
-| Arquivo | Mutante provável equivalente | Justificativa |
-|---|---|---|
-| `storage.ts` | literais de bucket/path-style | O valor é sobrescrito por env em produção |
-| `formatDate.ts` | objeto de opções vazio | `Intl.DateTimeFormat` usa defaults equivalentes |
-
----
-
 ## 6. Como reproduzir
 
 ```bash
@@ -136,8 +105,6 @@ cd MESSAGE-SERVICE
 bun install --frozen-lockfile
 npx stryker run
 ```
-
-> **Nota técnica:** o chat declara TypeScript 5.9.3 no `devDependencies` porque o Stryker 10 ainda não é compatível com o TypeScript 7 usado originalmente no projeto (o runner falha em `ts.parseConfigFileTextToJson`). O runtime Bun não é afetado.
 
 ---
 

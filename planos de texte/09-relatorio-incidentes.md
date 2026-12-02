@@ -1,9 +1,5 @@
 # Relatório de Incidentes
 
-**Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
-
----
-
 ## 1. Resumo
 
 | Severidade | Abertos/Aceitos | Mitigados | Fechados | Total |

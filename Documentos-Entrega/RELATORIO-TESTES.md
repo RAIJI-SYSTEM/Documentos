@@ -1,13 +1,5 @@
 # Relatório Técnico de Testes e Observabilidade — Projeto Raiji
 
-**Autoria:** equipe de desenvolvimento (sessão de implementação assistida)  
-**Data:** 26/11/2026  
-**Repositórios:** AVXAE-CORE-MONOLITH, MESSAGE-SERVICE, FRONT-PWA  
-**Branches entregues:** `test/coverage-vitest-jacoco`, `test/mensageria-locust`, `test/perf-escalabilidade`  
-**Público-alvo:** professores avaliadores e integrantes do projeto
-
----
-
 ## 1. Sumário executivo
 
 Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em quatro camadas**, sem alterar o código de produção:

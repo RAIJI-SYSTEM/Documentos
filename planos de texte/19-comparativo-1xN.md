@@ -1,11 +1,5 @@
 # Comparativo de Escalabilidade 1 × N
 
-**Documento:** 19 · **Data:** 30/11/2026
-**Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
-**Evidência:** [`evidencias/carga/SCALE-chat.md`](../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../testes/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
 ## 1. Objetivo
 
 Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:

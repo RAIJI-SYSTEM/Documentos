@@ -1886,11 +1886,6 @@ Isso atende aos critérios de saída da camada de integração/mensageria defini
 
 ## 11. Relatório de Carga, Escalabilidade e Gargalos
 
-**Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
-**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
 #### 1. Objetivo
 
 Responder três perguntas:
@@ -1898,8 +1893,6 @@ Responder três perguntas:
 1. O chat **aguenta** a carga esperada?
 2. **Escalar horizontalmente** (1 → N instâncias) aumenta a vazão de forma proporcional?
 3. Quando satura, **qual recurso é o gargalo** — e como o Grafana comprova?
-
-> **Resposta curta:** em carga moderada o chat escala quase linearmente (eficiência 0,95–0,98); no pico, o limitante é o **gerador de carga em host único**, não o serviço (réplicas com ~30% de folga). Detalhes nas seções 3–6.
 
 ---
 
@@ -2033,12 +2026,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 ## 12. Comparativo de Escalabilidade 1 × N
 
-**Documento:** 19 · **Data:** 30/11/2026
-**Serviço:** MESSAGE-SERVICE (chat) · **Ferramenta:** Locust
-**Evidência:** [`evidencias/carga/SCALE-chat.md`](planos de texte/../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
 #### 1. Objetivo
 
 Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
@@ -2119,12 +2106,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 <a id="doc-13"></a>
 
 ## 13. Análise de Gargalos com Grafana
-
-**Documento:** 20 · **Data:** 30/11/2026
-**Stack:** Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-**Evidência:** [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md)
-
----
 
 #### 1. Objetivo
 
@@ -2248,11 +2229,6 @@ Método, resultados e gargalo medido: documento 06 (`planos de texte/06-relatori
 
 ## 15. Relatório de Teste de Mutação
 
-**Documento:** 07 · **Data:** 29/11/2026 · **Ferramenta:** StrykerJS 10.1.1
-**Alvos:** FRONT-PWA e MESSAGE-SERVICE · **Evidências:** `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/`
-
----
-
 #### 1. O que é e por que foi feito
 
 Cobertura de linha responde “o teste executou este código?”. Mutação responde “o teste **detectaria** um defeito aqui?”. O Stryker altera pequenas partes do código (trocando `>` por `>=`, removendo uma condição, mudando um literal) e executa a suíte:
@@ -2345,32 +2321,6 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
 
-##### 5.1 Plano de ação para elevar o escore
-
-| Ação | Arquivo | Casos a adicionar | Ganho estimado |
-|---|---|---|---|
-| Valor-limite de tamanho | `attachments.ts` | 1023/1024/1025 bytes, 1 MB ± 1 | +10 a 15 mortos |
-| Extensão ausente/ambígua | `attachments.ts` | `arquivo`, `a.b.c`, `.hidden` | +5 a 8 |
-| Prefixo/sufixo de placa | `driverValidation.ts` | `ABC1234XYZ`, `XABC1234` | +8 a 12 |
-| CPF repetido | `driverValidation.ts` | `11111111111` | +2 |
-| Telefone com letras | `phone.ts` | `"abc"`, `"11a9999b8888"` | +2 a 4 |
-| Ponto sem endereço | `board.ts` | `{ name, address: null }` | +1 a 2 |
-| Storage sem endpoint/região | `storage.ts` | combinações de env | +4 a 6 |
-| ObjectId com 24 hex no meio | `schemas.ts` | `"x" + 24 hex + "y"` | +2 |
-
-**Meta:** front ≥ 85% e chat ≥ 90% no próximo ciclo.
-
-##### 5.2 Mutantes equivalentes
-
-Nem todo sobrevivente é um buraco real. Alguns mutantes não alteram o comportamento observável (ex.: troca de literal usada apenas como fallback de configuração). A equipe deve classificá-los como **equivalentes** e documentar a justificativa, em vez de criar testes artificiais só para “matar” o mutante.
-
-| Arquivo | Mutante provável equivalente | Justificativa |
-|---|---|---|
-| `storage.ts` | literais de bucket/path-style | O valor é sobrescrito por env em produção |
-| `formatDate.ts` | objeto de opções vazio | `Intl.DateTimeFormat` usa defaults equivalentes |
-
----
-
 #### 6. Como reproduzir
 
 ```bash
@@ -2384,8 +2334,6 @@ cd MESSAGE-SERVICE
 bun install --frozen-lockfile
 npx stryker run
 ```
-
-> **Nota técnica:** o chat declara TypeScript 5.9.3 no `devDependencies` porque o Stryker 10 ainda não é compatível com o TypeScript 7 usado originalmente no projeto (o runner falha em `ts.parseConfigFileTextToJson`). O runtime Bun não é afetado.
 
 ---
 
@@ -2401,11 +2349,6 @@ npx stryker run
 <a id="doc-16"></a>
 
 ## 16. Relatório de Regressão e Análise de Falhas
-
-**Documento:** 08 · **Data:** 29/11/2026 · **Alvo:** MESSAGE-SERVICE (chat)
-**Evidências:** [`evidencias/regressao/regressao-chat.log`](planos de texte/../evidencias/regressao/regressao-chat.log), [`regressao-chat-revert.log`](planos de texte/../evidencias/regressao/regressao-chat-revert.log)
-
----
 
 #### 1. Objetivo
 
@@ -2557,10 +2500,6 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 <a id="doc-17"></a>
 
 ## 17. Relatório de Incidentes
-
-**Documento:** 09 · **Data:** 29/11/2026 · **Período:** 01/09/2026 a 29/11/2026
-
----
 
 #### 1. Resumo
 
@@ -2815,14 +2754,6 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 <a id="doc-18"></a>
 
 ## 18. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
-
-**Autoria:** equipe de desenvolvimento (sessão de implementação assistida)  
-**Data:** 26/11/2026  
-**Repositórios:** AVXAE-CORE-MONOLITH, MESSAGE-SERVICE, FRONT-PWA  
-**Branches entregues:** `test/coverage-vitest-jacoco`, `test/mensageria-locust`, `test/perf-escalabilidade`  
-**Público-alvo:** professores avaliadores e integrantes do projeto
-
----
 
 #### 1. Sumário executivo
 

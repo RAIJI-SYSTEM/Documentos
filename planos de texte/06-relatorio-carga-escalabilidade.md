@@ -1,10 +1,5 @@
 # Relatório de Carga, Escalabilidade e Gargalos
 
-**Documento:** 06 · **Data:** 29/11/2026 · **Ferramenta:** Locust 2.32+ (pika para AMQP)
-**Serviço avaliado:** MESSAGE-SERVICE (chat) · **Fonte primária:** [`evidencias/carga/SCALE-chat.md`](../testes/carga/SCALE-chat.md) e [`evidencias/carga/RELATORIO-ESCALABILIDADE.md`](../testes/carga/RELATORIO-ESCALABILIDADE.md)
-
----
-
 ## 1. Objetivo
 
 Responder três perguntas:
@@ -12,8 +7,6 @@ Responder três perguntas:
 1. O chat **aguenta** a carga esperada?
 2. **Escalar horizontalmente** (1 → N instâncias) aumenta a vazão de forma proporcional?
 3. Quando satura, **qual recurso é o gargalo** — e como o Grafana comprova?
-
-> **Resposta curta:** em carga moderada o chat escala quase linearmente (eficiência 0,95–0,98); no pico, o limitante é o **gerador de carga em host único**, não o serviço (réplicas com ~30% de folga). Detalhes nas seções 3–6.
 
 ---
 

@@ -5285,9 +5285,6 @@ reexecutados — a evidência permanece a das seções 3 a 5.</p>
 <h1>Parte V — Carga, desempenho e escalabilidade</h1>
 <p><a id="doc-11"></a></p>
 <h2>11. Relatório de Carga, Escalabilidade e Gargalos</h2>
-<p><strong>Documento:</strong> 06 · <strong>Data:</strong> 29/11/2026 · <strong>Ferramenta:</strong> Locust 2.32+ (pika para AMQP)
-<strong>Serviço avaliado:</strong> MESSAGE-SERVICE (chat) · <strong>Fonte primária:</strong> <a href="planos de texte/../testes/carga/SCALE-chat.md"><code>evidencias/carga/SCALE-chat.md</code></a> e <a href="planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
-<hr />
 <h4>1. Objetivo</h4>
 <p>Responder três perguntas:</p>
 <ol>
@@ -5295,9 +5292,6 @@ reexecutados — a evidência permanece a das seções 3 a 5.</p>
 <li><strong>Escalar horizontalmente</strong> (1 → N instâncias) aumenta a vazão de forma proporcional?</li>
 <li>Quando satura, <strong>qual recurso é o gargalo</strong> — e como o Grafana comprova?</li>
 </ol>
-<blockquote>
-<p><strong>Resposta curta:</strong> em carga moderada o chat escala quase linearmente (eficiência 0,95–0,98); no pico, o limitante é o <strong>gerador de carga em host único</strong>, não o serviço (réplicas com ~30% de folga). Detalhes nas seções 3–6.</p>
-</blockquote>
 <hr />
 <h4>2. Método</h4>
 <table>
@@ -5594,10 +5588,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 <hr />
 <p><a id="doc-12"></a></p>
 <h2>12. Comparativo de Escalabilidade 1 × N</h2>
-<p><strong>Documento:</strong> 19 · <strong>Data:</strong> 30/11/2026
-<strong>Serviço:</strong> MESSAGE-SERVICE (chat) · <strong>Ferramenta:</strong> Locust
-<strong>Evidência:</strong> <a href="planos de texte/../testes/carga/SCALE-chat.md"><code>evidencias/carga/SCALE-chat.md</code></a> e <a href="planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
-<hr />
 <h4>1. Objetivo</h4>
 <p>Medir o ganho de vazão ao passar de <strong>1 para N instâncias</strong> do chat e calcular a <strong>eficiência de escala</strong>:</p>
 <pre><code>eficiência = (RPS_N / N) / RPS_1
@@ -5728,10 +5718,6 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 <hr />
 <p><a id="doc-13"></a></p>
 <h2>13. Análise de Gargalos com Grafana</h2>
-<p><strong>Documento:</strong> 20 · <strong>Data:</strong> 30/11/2026
-<strong>Stack:</strong> Prometheus 2.55 + Grafana 11.3 + node-exporter + probe-exporter
-<strong>Evidência:</strong> <a href="planos de texte/../testes/carga/RELATORIO-ESCALABILIDADE.md"><code>evidencias/carga/RELATORIO-ESCALABILIDADE.md</code></a></p>
-<hr />
 <h4>1. Objetivo</h4>
 <p>Correlacionar <strong>CPU, memória e latência</strong> durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.</p>
 <hr />
@@ -5965,9 +5951,6 @@ eficiência aparece no terminal e no dashboard <strong>Raiji · Escalabilidade 1
 <h1>Parte VI — Mutação, regressão e incidentes</h1>
 <p><a id="doc-15"></a></p>
 <h2>15. Relatório de Teste de Mutação</h2>
-<p><strong>Documento:</strong> 07 · <strong>Data:</strong> 29/11/2026 · <strong>Ferramenta:</strong> StrykerJS 10.1.1
-<strong>Alvos:</strong> FRONT-PWA e MESSAGE-SERVICE · <strong>Evidências:</strong> <code>../evidencias/mutacao-front/</code>, <code>../evidencias/mutacao-chat/</code></p>
-<hr />
 <h4>1. O que é e por que foi feito</h4>
 <p>Cobertura de linha responde “o teste executou este código?”. Mutação responde “o teste <strong>detectaria</strong> um defeito aqui?”. O Stryker altera pequenas partes do código (trocando <code>&gt;</code> por <code>&gt;=</code>, removendo uma condição, mudando um literal) e executa a suíte:</p>
 <ul>
@@ -6217,92 +6200,6 @@ eficiência aparece no terminal e no dashboard <strong>Raiji · Escalabilidade 1
 </tbody>
 </table>
 <p>O front ilustra bem por que mutação é necessária: <strong>98,5% de linha</strong> não impediu 72 mutantes de sobreviverem.</p>
-<h5>5.1 Plano de ação para elevar o escore</h5>
-<table>
-<thead>
-<tr>
-<th>Ação</th>
-<th>Arquivo</th>
-<th>Casos a adicionar</th>
-<th>Ganho estimado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Valor-limite de tamanho</td>
-<td><code>attachments.ts</code></td>
-<td>1023/1024/1025 bytes, 1 MB ± 1</td>
-<td>+10 a 15 mortos</td>
-</tr>
-<tr>
-<td>Extensão ausente/ambígua</td>
-<td><code>attachments.ts</code></td>
-<td><code>arquivo</code>, <code>a.b.c</code>, <code>.hidden</code></td>
-<td>+5 a 8</td>
-</tr>
-<tr>
-<td>Prefixo/sufixo de placa</td>
-<td><code>driverValidation.ts</code></td>
-<td><code>ABC1234XYZ</code>, <code>XABC1234</code></td>
-<td>+8 a 12</td>
-</tr>
-<tr>
-<td>CPF repetido</td>
-<td><code>driverValidation.ts</code></td>
-<td><code>11111111111</code></td>
-<td>+2</td>
-</tr>
-<tr>
-<td>Telefone com letras</td>
-<td><code>phone.ts</code></td>
-<td><code>"abc"</code>, <code>"11a9999b8888"</code></td>
-<td>+2 a 4</td>
-</tr>
-<tr>
-<td>Ponto sem endereço</td>
-<td><code>board.ts</code></td>
-<td><code>{ name, address: null }</code></td>
-<td>+1 a 2</td>
-</tr>
-<tr>
-<td>Storage sem endpoint/região</td>
-<td><code>storage.ts</code></td>
-<td>combinações de env</td>
-<td>+4 a 6</td>
-</tr>
-<tr>
-<td>ObjectId com 24 hex no meio</td>
-<td><code>schemas.ts</code></td>
-<td><code>"x" + 24 hex + "y"</code></td>
-<td>+2</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Meta:</strong> front ≥ 85% e chat ≥ 90% no próximo ciclo.</p>
-<h5>5.2 Mutantes equivalentes</h5>
-<p>Nem todo sobrevivente é um buraco real. Alguns mutantes não alteram o comportamento observável (ex.: troca de literal usada apenas como fallback de configuração). A equipe deve classificá-los como <strong>equivalentes</strong> e documentar a justificativa, em vez de criar testes artificiais só para “matar” o mutante.</p>
-<table>
-<thead>
-<tr>
-<th>Arquivo</th>
-<th>Mutante provável equivalente</th>
-<th>Justificativa</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>storage.ts</code></td>
-<td>literais de bucket/path-style</td>
-<td>O valor é sobrescrito por env em produção</td>
-</tr>
-<tr>
-<td><code>formatDate.ts</code></td>
-<td>objeto de opções vazio</td>
-<td><code>Intl.DateTimeFormat</code> usa defaults equivalentes</td>
-</tr>
-</tbody>
-</table>
-<hr />
 <h4>6. Como reproduzir</h4>
 <pre><code class="language-bash"># front
 cd FRONT-PWA
@@ -6314,9 +6211,6 @@ cd MESSAGE-SERVICE
 bun install --frozen-lockfile
 npx stryker run
 </code></pre>
-<blockquote>
-<p><strong>Nota técnica:</strong> o chat declara TypeScript 5.9.3 no <code>devDependencies</code> porque o Stryker 10 ainda não é compatível com o TypeScript 7 usado originalmente no projeto (o runner falha em <code>ts.parseConfigFileTextToJson</code>). O runtime Bun não é afetado.</p>
-</blockquote>
 <hr />
 <h4>7. Conclusão</h4>
 <ul>
@@ -6328,9 +6222,6 @@ npx stryker run
 <hr />
 <p><a id="doc-16"></a></p>
 <h2>16. Relatório de Regressão e Análise de Falhas</h2>
-<p><strong>Documento:</strong> 08 · <strong>Data:</strong> 29/11/2026 · <strong>Alvo:</strong> MESSAGE-SERVICE (chat)
-<strong>Evidências:</strong> <a href="planos de texte/../evidencias/regressao/regressao-chat.log"><code>evidencias/regressao/regressao-chat.log</code></a>, <a href="planos de texte/../evidencias/regressao/regressao-chat-revert.log"><code>regressao-chat-revert.log</code></a></p>
-<hr />
 <h4>1. Objetivo</h4>
 <p>Cumprir o exercício formal da disciplina: <strong>quebrar propositalmente uma funcionalidade</strong>, executar a suíte de regressão automatizada e reportar <strong>quantos casos falharam e qual o percentual</strong> em relação ao total.</p>
 <hr />
@@ -6565,8 +6456,6 @@ bun run test
 <hr />
 <p><a id="doc-17"></a></p>
 <h2>17. Relatório de Incidentes</h2>
-<p><strong>Documento:</strong> 09 · <strong>Data:</strong> 29/11/2026 · <strong>Período:</strong> 01/09/2026 a 29/11/2026</p>
-<hr />
 <h4>1. Resumo</h4>
 <table>
 <thead>
@@ -7068,12 +6957,6 @@ bun run test
 <h1>Parte VII — Resumos e avaliação</h1>
 <p><a id="doc-18"></a></p>
 <h2>18. Relatório Técnico de Testes e Observabilidade — Projeto Raiji</h2>
-<p><strong>Autoria:</strong> equipe de desenvolvimento (sessão de implementação assistida)<br />
-<strong>Data:</strong> 26/11/2026<br />
-<strong>Repositórios:</strong> AVXAE-CORE-MONOLITH, MESSAGE-SERVICE, FRONT-PWA<br />
-<strong>Branches entregues:</strong> <code>test/coverage-vitest-jacoco</code>, <code>test/mensageria-locust</code>, <code>test/perf-escalabilidade</code><br />
-<strong>Público-alvo:</strong> professores avaliadores e integrantes do projeto</p>
-<hr />
 <h4>1. Sumário executivo</h4>
 <p>Este trabalho adicionou ao projeto Raiji uma <strong>estratégia de qualidade em quatro camadas</strong>, sem alterar o código de produção:</p>
 <ol>
