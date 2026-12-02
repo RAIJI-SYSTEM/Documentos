@@ -1,10 +1,5 @@
 # Relatório Resumo de Teste (Test Summary Report)
 
-**Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
-**Elaborado por:** Equipe Raiji · **Aprovação:** ver última seção
-
----
-
 ## 1. Escopo executado
 
 | Nível | Serviço | Execuções |
@@ -112,16 +107,3 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 **Decisão:** aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).
 
 ---
-
-## 8. Lições aprendidas
-
-As lições aprendidas consolidadas estão no documento 15 (seção 3).
-
-
-## 9. Aprovação
-
-| Nome | Papel | Data | Assinatura |
-|---|---|---|---|
-| | Gestão de projeto | | |
-| | Qualidade / DevOps | | |
-| | Desenvolvimento | | |

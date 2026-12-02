@@ -1,9 +1,5 @@
 # Resumo Executivo — Qualidade do Produto Raiji
 
-**Documento:** 11 · **Data:** 29/11/2026 · **Público:** banca avaliadora e gestão
-
----
-
 ## 1. O que foi entregue
 
 O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou **quatro camadas** de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.
@@ -30,7 +26,6 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 | Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
 | Documentação | **A** | Documentos e evidências rastreáveis |
 
-> Notas subjetivas da equipe; as métricas que as sustentam estão nos documentos 03–10.
 
 ---
 
@@ -63,8 +58,3 @@ As pendências, incidentes e ações estão no **Relatório de Incidentes
 
 As ações priorizadas estão nos documentos 09 (incidentes) e 13
 (custos e riscos).
-
-
-## 8. Frase de encerramento
-
-> O Raiji entrega um sistema **funcional, observável e testado**, com uma estratégia de qualidade que não se limita a executar testes: mede a eficácia deles, prova a resiliência sob falha e explica o desempenho sob carga.

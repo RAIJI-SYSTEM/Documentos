@@ -93,8 +93,6 @@ block-beta
 | `test/mensageria-locust` | testes AMQP | depende de RabbitMQ e dos serviços no ar |
 | `test/perf-escalabilidade` | escala 1×N + observabilidade | depende de containers/metricas |
 
-> Em AVXAE e MESSAGE-SERVICE a branch de performance nasceu da branch de mensageria, por isso **não contém** os testes de cobertura. No FRONT-PWA a branch de performance nasceu da cobertura e contém ambas. Essa separação evita misturar pré-requisitos (banco em memória × Rabbit real × containers). **Os 523 testes não rodam juntos em uma única branch**: 134+142+9 estão na branch de cobertura; 238 do front estão na cobertura e também na perf do front.
-
 ---
 
 ## 5. Arquitetura e fluxos cobertos

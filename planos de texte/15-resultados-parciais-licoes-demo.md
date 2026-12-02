@@ -1,10 +1,5 @@
 # Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
-**Documento:** 15 · **Data:** 29/11/2026
-**Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
-
----
-
 ## 1. Evolução entre as entregas
 
 | Dimensão | 1ª entrega (planejamento) | 2ª entrega (execução) |
@@ -30,13 +25,6 @@
 | Qualidade | Primeiras suítes (users, rides, deliveries) | Cobertura do chat/front, E2E, mutação | `test/coverage-vitest-jacoco` |
 | Carga | Locust do monólito | Comparativo 1×N e observabilidade | `test/perf-escalabilidade` |
 | Entrega final | Suítes verdes, E2E, mutação, DLQ | Correções pontuais (INC-01/02) | Documentos 03–10 |
-
-### 2.1 Problemas encontrados e correções
-
-A tabela completa de incidentes, com causa raiz, correção e status, está no
-**Relatório de Incidentes (documento 09)**.
-
----
 
 ## 3. Lições aprendidas
 

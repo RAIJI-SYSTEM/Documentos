@@ -7088,9 +7088,6 @@ block-beta
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Em AVXAE e MESSAGE-SERVICE a branch de performance nasceu da branch de mensageria, por isso <strong>não contém</strong> os testes de cobertura. No FRONT-PWA a branch de performance nasceu da cobertura e contém ambas. Essa separação evita misturar pré-requisitos (banco em memória × Rabbit real × containers). <strong>Os 523 testes não rodam juntos em uma única branch</strong>: 134+142+9 estão na branch de cobertura; 238 do front estão na cobertura e também na perf do front.</p>
-</blockquote>
 <hr />
 <h4>5. Arquitetura e fluxos cobertos</h4>
 <pre class="mermaid">
@@ -8032,9 +8029,6 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 <hr />
 <p><a id="doc-19"></a></p>
 <h2>19. Relatório Resumo de Teste (Test Summary Report)</h2>
-<p><strong>Documento:</strong> 10 · <strong>Data:</strong> 29/11/2026 · <strong>Branch:</strong> <code>test/entrega-final</code>
-<strong>Elaborado por:</strong> Equipe Raiji · <strong>Aprovação:</strong> ver última seção</p>
-<hr />
 <h4>1. Escopo executado</h4>
 <table>
 <thead>
@@ -8338,44 +8332,9 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 </ul>
 <p><strong>Decisão:</strong> aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).</p>
 <hr />
-<h4>8. Lições aprendidas</h4>
-<p>As lições aprendidas consolidadas estão no documento 15 (seção 3).</p>
-<h4>9. Aprovação</h4>
-<table>
-<thead>
-<tr>
-<th>Nome</th>
-<th>Papel</th>
-<th>Data</th>
-<th>Assinatura</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td>Gestão de projeto</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>Qualidade / DevOps</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>Desenvolvimento</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
 <hr />
 <p><a id="doc-20"></a></p>
 <h2>20. Resumo Executivo — Qualidade do Produto Raiji</h2>
-<p><strong>Documento:</strong> 11 · <strong>Data:</strong> 29/11/2026 · <strong>Público:</strong> banca avaliadora e gestão</p>
-<hr />
 <h4>1. O que foi entregue</h4>
 <p>O Raiji é uma plataforma de <strong>caronas e entregas</strong> com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou <strong>quatro camadas</strong> de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.</p>
 <hr />
@@ -8435,9 +8394,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Notas subjetivas da equipe; as métricas que as sustentam estão nos documentos 03–10.</p>
-</blockquote>
 <hr />
 <h4>4. Principais conquistas técnicas</h4>
 <ol>
@@ -8462,16 +8418,9 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 <h4>7. Próximos passos</h4>
 <p>As ações priorizadas estão nos documentos 09 (incidentes) e 13
 (custos e riscos).</p>
-<h4>8. Frase de encerramento</h4>
-<blockquote>
-<p>O Raiji entrega um sistema <strong>funcional, observável e testado</strong>, com uma estratégia de qualidade que não se limita a executar testes: mede a eficácia deles, prova a resiliência sob falha e explica o desempenho sob carga.</p>
-</blockquote>
 <hr />
 <p><a id="doc-21"></a></p>
 <h2>21. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração</h2>
-<p><strong>Documento:</strong> 15 · <strong>Data:</strong> 29/11/2026
-<strong>Complementa:</strong> documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)</p>
-<hr />
 <h4>1. Evolução entre as entregas</h4>
 <table>
 <thead>
@@ -8574,10 +8523,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<h5>2.1 Problemas encontrados e correções</h5>
-<p>A tabela completa de incidentes, com causa raiz, correção e status, está no
-<strong>Relatório de Incidentes (documento 09)</strong>.</p>
-<hr />
 <h4>3. Lições aprendidas</h4>
 <ol>
 <li><strong>Cobertura não é qualidade.</strong> O front executa quase toda a linha, mas a mutação revelou mutantes sobreviventes; a métrica mudou a priorização dos testes (doc. 07).</li>
@@ -8771,9 +8716,6 @@ documento 10.</p>
 <hr />
 <p><a id="doc-22"></a></p>
 <h2>22. Avaliação Técnica do Projeto</h2>
-<p><strong>Documento:</strong> 16 · <strong>Data:</strong> 29/11/2026
-<strong>Método:</strong> leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.</p>
-<hr />
 <h4>1. Veredito geral</h4>
 <table>
 <thead>

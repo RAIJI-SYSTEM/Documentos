@@ -1,10 +1,5 @@
 # Avaliação Técnica do Projeto
 
-**Documento:** 16 · **Data:** 29/11/2026
-**Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
-
----
-
 ## 1. Veredito geral
 
 | Dimensão | Nota (0–5) | Comentário |

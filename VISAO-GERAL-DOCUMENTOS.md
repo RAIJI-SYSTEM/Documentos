@@ -2848,8 +2848,6 @@ block-beta
 | `test/mensageria-locust` | testes AMQP | depende de RabbitMQ e dos serviços no ar |
 | `test/perf-escalabilidade` | escala 1×N + observabilidade | depende de containers/metricas |
 
-> Em AVXAE e MESSAGE-SERVICE a branch de performance nasceu da branch de mensageria, por isso **não contém** os testes de cobertura. No FRONT-PWA a branch de performance nasceu da cobertura e contém ambas. Essa separação evita misturar pré-requisitos (banco em memória × Rabbit real × containers). **Os 523 testes não rodam juntos em uma única branch**: 134+142+9 estão na branch de cobertura; 238 do front estão na cobertura e também na perf do front.
-
 ---
 
 #### 5. Arquitetura e fluxos cobertos
@@ -3186,11 +3184,6 @@ O conjunto implementado transforma qualidade em **processo mensurável**: os tes
 
 ## 19. Relatório Resumo de Teste (Test Summary Report)
 
-**Documento:** 10 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
-**Elaborado por:** Equipe Raiji · **Aprovação:** ver última seção
-
----
-
 #### 1. Escopo executado
 
 | Nível | Serviço | Execuções |
@@ -3299,28 +3292,11 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 ---
 
-#### 8. Lições aprendidas
-
-As lições aprendidas consolidadas estão no documento 15 (seção 3).
-
-
-#### 9. Aprovação
-
-| Nome | Papel | Data | Assinatura |
-|---|---|---|---|
-| | Gestão de projeto | | |
-| | Qualidade / DevOps | | |
-| | Desenvolvimento | | |
-
 ---
 
 <a id="doc-20"></a>
 
 ## 20. Resumo Executivo — Qualidade do Produto Raiji
-
-**Documento:** 11 · **Data:** 29/11/2026 · **Público:** banca avaliadora e gestão
-
----
 
 #### 1. O que foi entregue
 
@@ -3348,7 +3324,6 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 | Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
 | Documentação | **A** | Documentos e evidências rastreáveis |
 
-> Notas subjetivas da equipe; as métricas que as sustentam estão nos documentos 03–10.
 
 ---
 
@@ -3382,21 +3357,11 @@ As pendências, incidentes e ações estão no **Relatório de Incidentes
 As ações priorizadas estão nos documentos 09 (incidentes) e 13
 (custos e riscos).
 
-
-#### 8. Frase de encerramento
-
-> O Raiji entrega um sistema **funcional, observável e testado**, com uma estratégia de qualidade que não se limita a executar testes: mede a eficácia deles, prova a resiliência sob falha e explica o desempenho sob carga.
-
 ---
 
 <a id="doc-21"></a>
 
 ## 21. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
-
-**Documento:** 15 · **Data:** 29/11/2026
-**Complementa:** documentos 10 (Resumo de Teste) e 11 (Resumo Executivo)
-
----
 
 #### 1. Evolução entre as entregas
 
@@ -3423,13 +3388,6 @@ As ações priorizadas estão nos documentos 09 (incidentes) e 13
 | Qualidade | Primeiras suítes (users, rides, deliveries) | Cobertura do chat/front, E2E, mutação | `test/coverage-vitest-jacoco` |
 | Carga | Locust do monólito | Comparativo 1×N e observabilidade | `test/perf-escalabilidade` |
 | Entrega final | Suítes verdes, E2E, mutação, DLQ | Correções pontuais (INC-01/02) | Documentos 03–10 |
-
-##### 2.1 Problemas encontrados e correções
-
-A tabela completa de incidentes, com causa raiz, correção e status, está no
-**Relatório de Incidentes (documento 09)**.
-
----
 
 #### 3. Lições aprendidas
 
@@ -3530,11 +3488,6 @@ documento 10.
 <a id="doc-22"></a>
 
 ## 22. Avaliação Técnica do Projeto
-
-**Documento:** 16 · **Data:** 29/11/2026
-**Método:** leitura dos três repositórios, execução das suítes, análise de commits e dos artefatos de qualidade.
-
----
 
 #### 1. Veredito geral
 
