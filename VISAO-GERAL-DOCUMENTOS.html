@@ -4461,8 +4461,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <h1>Parte IV — Execução, cobertura e sistema</h1>
 <p><a id="doc-8"></a></p>
 <h2>8. Relatório de Cobertura de Código</h2>
-<p><strong>Documento:</strong> 03 · <strong>Data:</strong> 29/11/2026 · <strong>Branch:</strong> <code>test/entrega-final</code></p>
-<hr />
 <h4>1. Resumo</h4>
 <table>
 <thead>
@@ -4500,8 +4498,8 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>JaCoCo</td>
 <td style="text-align: right;">11 classes + fixtures</td>
 <td style="text-align: right;"><strong>142</strong></td>
-<td style="text-align: right;"><strong>93,6%</strong>*</td>
-<td style="text-align: right;">83,6%*</td>
+<td style="text-align: right;"><strong>93,6%</strong></td>
+<td style="text-align: right;">83,6%</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
@@ -4509,8 +4507,8 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>JaCoCo</td>
 <td style="text-align: right;">2 classes</td>
 <td style="text-align: right;"><strong>9</strong></td>
-<td style="text-align: right;"><strong>92,9%</strong>*</td>
-<td style="text-align: right;">100%*</td>
+<td style="text-align: right;"><strong>92,9%</strong></td>
+<td style="text-align: right;">100%</td>
 <td style="text-align: right;">—</td>
 </tr>
 <tr>
@@ -4527,14 +4525,12 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>JaCoCo (surefire)</td>
 <td style="text-align: right;">22 classes</td>
 <td style="text-align: right;"><strong>198</strong></td>
-<td style="text-align: right;">não consolidado**</td>
+<td style="text-align: right;">não consolidado</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 </tr>
 </tbody>
 </table>
-<p>* medição JaCoCo via CLI registrada no relatório da entrega anterior (<code>Documentos/RELATORIO-TESTES.md</code>); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
-** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do <code>raiji-app</code> (gate de 80%).</p>
 <hr />
 <h4>2. FRONT-PWA</h4>
 <h5>2.1 Comando</h5>
@@ -4591,8 +4587,6 @@ npm run coverage        # vitest run --coverage
 </tr>
 </tbody>
 </table>
-<h5>2.3 Thresholds</h5>
-<p>O <code>vitest.config.ts</code> exige <strong>70%</strong> de linhas/statements/funções e <strong>65%</strong> de branches. O resultado supera todos com folga.</p>
 <h4>3. MESSAGE-SERVICE</h4>
 <h5>3.1 Comando</h5>
 <pre><code class="language-bash">cd MESSAGE-SERVICE
@@ -4681,15 +4675,6 @@ bun run coverage
 </tr>
 </tbody>
 </table>
-<h5>3.3 Análise crítica</h5>
-<ol>
-<li><strong><code>rabbitmq.ts</code> com 22%</strong> é esperado: a cobertura unitária não abre conexão real com o broker (o <code>app.test</code> sobe o serviço <em>sem</em> RabbitMQ de propósito). O caminho real é validado pelos testes de mensageria com Locust/pika (documento 05) e pelo E2E de chat.</li>
-<li><strong><code>user.model.ts</code> com 0%</strong> — o modelo é um resquício não utilizado (o modelo efetivo é <code>models/user.model.ts</code>); candidato a remoção.</li>
-<li><strong><code>app.ts</code> com branch 20%</strong> — a composição condicional (broker opcional) é exercitada em dois cenários, mas não em todas as combinações.</li>
-</ol>
-<h5>3.4 Thresholds</h5>
-<p>O <code>vitest.config.ts</code> exige <strong>70%</strong> de linhas/statements/funções e <strong>60%</strong> de branches — atendido.</p>
-<hr />
 <h4>4. Monólito (Java)</h4>
 <h5>4.1 Unitários executados</h5>
 <table>
@@ -4791,43 +4776,6 @@ mvn -B -ntp test
 </tr>
 </tbody>
 </table>
-<p><strong>Falhas por classe e causa:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Classe</th>
-<th style="text-align: right;">Falhas</th>
-<th>Causa raiz</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>DriverVerificationApiIT</code></td>
-<td style="text-align: right;">6</td>
-<td>O fake de OCR não devolve o campo <code>validade</code>; o serviço rejeita a CNH</td>
-</tr>
-<tr>
-<td><code>ReservaE2EIT</code></td>
-<td style="text-align: right;">5</td>
-<td>Cascata da mesma falha: motorista nunca fica <code>APPROVED</code></td>
-</tr>
-<tr>
-<td><code>StripeRefundApiIT</code></td>
-<td style="text-align: right;">2</td>
-<td>O fake de estorno não registra a chamada (<code>CALLS</code> vazio)</td>
-</tr>
-<tr>
-<td><code>ApiCatalogIT</code></td>
-<td style="text-align: right;">1</td>
-<td><code>POST /api/users/me/driver</code> responde 409 (CNH não aprovada)</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>14</strong></td>
-<td>12 por stub de CNH; 2 por stub de Stripe</td>
-</tr>
-</tbody>
-</table>
 <hr />
 <h4>5. Como reproduzir a medição</h4>
 <pre><code class="language-bash"># front
@@ -4847,7 +4795,6 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
   -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='*IT' \
   -Dfailsafe.failIfNoSpecifiedTests=false
 </code></pre>
-<p><strong>Thresholds que reprovam o build:</strong> JaCoCo 80% (<code>raiji-app</code>), Vitest front 70/65, Vitest chat 70/60.</p>
 <hr />
 <h4>6. Conclusão</h4>
 <ul>

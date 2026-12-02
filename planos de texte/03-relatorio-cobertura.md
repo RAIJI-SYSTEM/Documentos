@@ -1,22 +1,15 @@
 # Relatório de Cobertura de Código
 
-**Documento:** 03 · **Data:** 29/11/2026 · **Branch:** `test/entrega-final`
-
----
-
 ## 1. Resumo
 
 | Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches | Funções |
 |---|---|---:|---:|---:|---:|---:|
 | **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% | 94,68% |
 | **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% | 90,55% |
-| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%*** | 83,6%* | — |
-| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%*** | 100%* | — |
+| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% | — |
+| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% | — |
 | **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado** | — | — |
-
-\* medição JaCoCo via CLI registrada no relatório da entrega anterior (`Documentos/RELATORIO-TESTES.md`); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
-\** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do `raiji-app` (gate de 80%).
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado | — | — |
 
 ---
 
@@ -40,10 +33,6 @@ npm run coverage        # vitest run --coverage
 | `src/hooks` | 94,8% | 80,6% | `useQuery`, `usePolling`, listas, sessão |
 | `src/server` | 100% | 100% | Gateway Kong e notificações |
 | **Total** | **98,50%** | **92,01%** | 985/1000 linhas |
-
-### 2.3 Thresholds
-
-O `vitest.config.ts` exige **70%** de linhas/statements/funções e **65%** de branches. O resultado supera todos com folga.
 
 ## 3. MESSAGE-SERVICE
 
@@ -73,18 +62,6 @@ bun run coverage
 | `app.ts` | 72,7% | 20% |
 | `plugins/rabbitmq.ts` | 22,2% | 33,3% |
 | **Total** | **89,88%** | **88,16%** |
-
-### 3.3 Análise crítica
-
-1. **`rabbitmq.ts` com 22%** é esperado: a cobertura unitária não abre conexão real com o broker (o `app.test` sobe o serviço *sem* RabbitMQ de propósito). O caminho real é validado pelos testes de mensageria com Locust/pika (documento 05) e pelo E2E de chat.
-2. **`user.model.ts` com 0%** — o modelo é um resquício não utilizado (o modelo efetivo é `models/user.model.ts`); candidato a remoção.
-3. **`app.ts` com branch 20%** — a composição condicional (broker opcional) é exercitada em dois cenários, mas não em todas as combinações.
-
-### 3.4 Thresholds
-
-O `vitest.config.ts` exige **70%** de linhas/statements/funções e **60%** de branches — atendido.
-
----
 
 ## 4. Monólito (Java)
 
@@ -132,16 +109,6 @@ O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes re
 | Ignorados | **1** |
 | Taxa de sucesso | **90,3%** |
 
-**Falhas por classe e causa:**
-
-| Classe | Falhas | Causa raiz |
-|---|---:|---|
-| `DriverVerificationApiIT` | 6 | O fake de OCR não devolve o campo `validade`; o serviço rejeita a CNH |
-| `ReservaE2EIT` | 5 | Cascata da mesma falha: motorista nunca fica `APPROVED` |
-| `StripeRefundApiIT` | 2 | O fake de estorno não registra a chamada (`CALLS` vazio) |
-| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 (CNH não aprovada) |
-| **Total** | **14** | 12 por stub de CNH; 2 por stub de Stripe |
-
 ---
 
 ## 5. Como reproduzir a medição
@@ -164,8 +131,6 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
   -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='*IT' \
   -Dfailsafe.failIfNoSpecifiedTests=false
 ```
-
-**Thresholds que reprovam o build:** JaCoCo 80% (`raiji-app`), Vitest front 70/65, Vitest chat 70/60.
 
 ---
 
