@@ -366,7 +366,7 @@ items = [
     ("01", "O problema", "Por que ainda é caro e desorganizado", "O CUSTO DE HOJE"),
     ("02", "A proposta", "Pessoas e carga no mesmo caminho", "O QUE O RAIJI FAZ DIFERENTE"),
     ("03", "O produto", "Como funciona, na prática, e por que é diferente", "JORNADA · HISTÓRIAS · CONFIANÇA"),
-    ("04", "O que já funciona", "Produto construído e qualidade medida", "O QUE ESTÁ PRONTO"),
+    ("04", "O que já funciona", "Produto construído e testado", "O QUE ESTÁ PRONTO"),
 ]
 for i, (num, title, desc, tag) in enumerate(items):
     col = i % 2
@@ -650,44 +650,6 @@ add_text(s, 0.85, 5.6, 11.6, 0.55,
 notes(s, "O que já funciona: caronas, entregas, conversa e dinheiro. Não são telas soltas: uma reserva dispara conversa, "
          "pagamento e aviso. Está disponível no navegador e no celular Android.")
 
-# ================================================================ 11 · QUALIDADE
-s = new_slide("04 · Qualidade", "Qualidade: os números apurados",
-              "893 execuções, 98,32% de aprovação e zero falhas de produto.")
-kpis = [("893", "testes realizados", "cobrindo as funções principais"),
-        ("98,32%", "de aprovação", "877 de 892 testes"),
-        ("26/26", "jornadas completas", "no computador e no celular"),
-        ("0", "falhas de produto", "nenhum defeito no sistema")]
-for i, (v, l, sub) in enumerate(kpis):
-    kpi(s, 0.62 + i * 3.09, 1.75, 2.92, 1.28, v, l, sub)
-
-metricas = [
-    ("Cobertura de linhas", "98,5%", "front · 89,9% chat · 93,6% deliveries", TEAL),
-    ("Mutação", "86,8%", "chat · 79,4% front", TEAL),
-    ("Integração", "90,3%", "140 de 155 ITs com Testcontainers", TEAL),
-    ("Regressão", "3,73%", "5 de 134 detectados · reversão 134/134", TEAL),
-    ("Carga", "1.225", "req/s com 4 réplicas · 321 → 632 → 1.225", RGBColor(0x4C, 0x7F, 0xD9)),
-    ("Mensageria", "0", "falhas em 202 amostras · DLQ e reprocessamento", AMBER),
-]
-for i, (name, value, detail, accent) in enumerate(metricas):
-    col, row = i % 3, i // 3
-    x = 0.62 + col * 4.06
-    y = 3.22 + row * 1.28
-    card(s, x, y, 3.88, 1.12)
-    shape(s, MSO_SHAPE.RECTANGLE, x, y + 0.14, 0.05, 0.84, fill=accent, line=None)
-    add_text(s, x + 0.24, y + 0.12, 2.4, 0.22, name.upper(), size=7.5, color=MUTED, bold=True)
-    add_text(s, x + 0.24, y + 0.34, 1.3, 0.35, value, size=19, color=NAVY, bold=True)
-    add_text(s, x + 1.55, y + 0.38, 2.25, 0.6, detail, size=8, color=MUTED, line_spacing=1.2)
-
-card(s, 0.62, 5.92, 12.09, 0.72, fill=AMBER_SOFT, line=RGBColor(0xF0, 0xDA, 0xB4))
-add_text(s, 0.85, 6.06, 11.65, 0.45,
-         [("As 15 falhas:  ", {"bold": True, "color": RGBColor(0x9A, 0x6B, 0x12), "size": 10.5}),
-          ("todas de ambiente ou de dados simulados. Nenhuma de produto; todas registradas com causa e correção.",
-           {"size": 10.2, "color": INK})], line_spacing=1.25)
-notes(s, "Agora os dados apurados: 893 testes, 98,32% de aprovação, 26 de 26 jornadas completas e zero defeitos de produto. "
-         "Cobertura de 98,5% no front, 89,9% no chat e 93,6% em deliveries. Mutação de 86,8% no chat e 79,4% no front. "
-         "Integração com 140 de 155 testes passando. Regressão detectou 5 de 134 quebras. Carga de 321 a 1.225 req/s. "
-         "E a mensageria comprovou retenção, DLQ e reprocessamento. As 15 falhas eram de ambiente ou simulação.")
-
 # ================================================================ 12 · C4 CONTEXTO
 diagram_slide(
     "Anexo · C4", "C4 — Contexto: quem usa e com o que se conecta",
@@ -829,7 +791,7 @@ diagram_slide(
 
 # ================================================================ 22 · TESTE UNITÁRIO
 test_slide(
-    "Anexo · Teste 1/8", "Testes unitários: a base da pirâmide",
+    "Anexo · Teste 1/7", "Testes unitários: a base da pirâmide",
     "Regras isoladas, rápidas e repetíveis.",
     [("712", "execuções", "front + chat + monólito"),
      ("99,9%", "de aprovação", "711 de 712"),
@@ -847,7 +809,7 @@ test_slide(
 
 # ================================================================ 23 · TESTE DE INTEGRAÇÃO
 test_slide(
-    "Anexo · Teste 2/8", "Integração: contratos reais com os serviços",
+    "Anexo · Teste 2/7", "Integração: contratos reais com os serviços",
     "APIs, banco, identidade e eventos rodando de verdade.",
     [("155", "testes de integração", "Testcontainers"),
      ("90,3%", "de sucesso", "140 de 155"),
@@ -865,7 +827,7 @@ test_slide(
 
 # ================================================================ 24 · TESTE E2E
 test_slide(
-    "Anexo · Teste 3/8", "Sistema/E2E: a jornada no navegador",
+    "Anexo · Teste 3/7", "Sistema/E2E: a jornada no navegador",
     "O usuário de verdade, no computador e no celular.",
     [("26", "execuções", "13 cenários × 2 dispositivos"),
      ("26/26", "aprovadas", "nenhuma falha"),
@@ -882,7 +844,7 @@ test_slide(
 
 # ================================================================ 25 · MUTAÇÃO
 test_slide(
-    "Anexo · Teste 4/8", "Mutação: os testes realmente detectam?",
+    "Anexo · Teste 4/7", "Mutação: os testes realmente detectam?",
     "O código é alterado de propósito para ver se a suíte percebe.",
     [("79,44%", "mutação no front", "meta 80% · 72 sobreviventes"),
      ("86,84%", "mutação no chat", "10 sobreviventes"),
@@ -898,7 +860,7 @@ test_slide(
 
 # ================================================================ 26 · REGRESSÃO
 test_slide(
-    "Anexo · Teste 5/8", "Regressão: a suíte sente a mudança",
+    "Anexo · Teste 5/7", "Regressão: a suíte sente a mudança",
     "Uma quebra proposital para medir a detecção real.",
     [("5/134", "testes falharam", "na quebra proposital"),
      ("3,73%", "de detecção", "5 de 134"),
@@ -915,7 +877,7 @@ test_slide(
 
 # ================================================================ 27 · CARGA
 test_slide(
-    "Anexo · Teste 6/8", "Carga: quanto o chat aguenta?",
+    "Anexo · Teste 6/7", "Carga: quanto o chat aguenta?",
     "Locust com 1, 2 e 4 réplicas, 50 usuários por instância.",
     [("1.225", "req/s", "com 4 réplicas"),
      ("0,98/0,95", "eficiência", "quase linear"),
@@ -932,7 +894,7 @@ test_slide(
 
 # ================================================================ 28 · MENSAGERIA
 test_slide(
-    "Anexo · Teste 7/8", "Mensageria: resiliência a falhas de fila",
+    "Anexo · Teste 7/7", "Mensageria: resiliência a falhas de fila",
     "O que acontece quando o consumidor, o payload ou o broker falham.",
     [("202", "amostras", "132 chat + 70 monólito"),
      ("0", "falhas", "nas amostras"),
@@ -947,50 +909,6 @@ test_slide(
      ("Payload inválido", ": vai para a DLQ e pode ser reprocessado.")],
     "Resiliência comprovada; sem outbox, um evento ainda pode se perder entre commit e publish.",
 )
-
-# ================================================================ 29 · ESTÁTICA
-test_slide(
-    "Anexo · Teste 8/8", "Análise estática: o código sob a lupa",
-    "PMD, ESLint e TypeScript antes de rodar a aplicação.",
-    [("0", "erros de lint/tsc", "front e chat"),
-     ("10", "violações PMD", "6 rides · 4 deliveries"),
-     ("OK", "build de produção", "front compila")],
-    ["Ferramenta", "Resultado"],
-    [["PMD 7.3", "10 violações"],
-     ["ESLint", "0 erros · 25 avisos"],
-     ["TypeScript (tsc)", "0 erros"],
-     ["Build de produção", "sucesso"]],
-    [("PMD, ESLint e tsc", " no monólito, front e chat."),
-     ("Sem erros de tipo ou lint", " no front/chat."),
-     ("10 violações PMD", " de estilo e código morto.")],
-    "Nenhuma violação de segurança ou correção; são dívidas de estilo e código morto, com correção localizada.",
-    proof_color=AMBER_SOFT,
-)
-
-# ================================================================ 23 · LEITURA
-s = new_slide("Anexo · Qualidade", "Como ler esses números",
-              "O que os testes provam — e o que eles não provam.")
-leituras = [
-    ("Cobertura não é detecção",
-     "98,5% de linhas no front, mas 79,4% de mutação. Os testes executam quase tudo e ainda deixam passar fronteiras.", TEAL),
-    ("O gargalo era o gerador",
-     "No pico, 12.390 req/s com 8 geradores; as réplicas ficaram em 68–73% de um core. O serviço não era o limite.", RGBColor(0x4C, 0x7F, 0xD9)),
-    ("0 defeitos de produto",
-     "As 15 falhas eram de ambiente ou de dados simulados. Todas registradas com causa e correção.", AMBER),
-]
-for i, (name, desc, accent) in enumerate(leituras):
-    x = 0.62 + i * 4.06
-    card(s, x, 1.85, 3.88, 3.3)
-    shape(s, MSO_SHAPE.RECTANGLE, x, 1.85, 3.88, 0.06, fill=accent, line=None)
-    add_text(s, x + 0.24, 2.08, 3.4, 0.55, name, size=13.5, color=NAVY, bold=True, line_spacing=1.1)
-    add_text(s, x + 0.24, 2.75, 3.4, 1.9, desc, size=9.7, color=MUTED, line_spacing=1.35)
-
-card(s, 0.62, 5.45, 12.09, 0.85, fill=NAVY, line=None)
-add_text(s, 0.9, 5.6, 11.6, 0.5,
-         "Resultado: 893 execuções · 877 sucessos · 98,32% de aprovação · 0 falhas de produto.",
-         size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
-notes(s, "A leitura dos números: cobertura não é detecção; o gargalo de carga era o gerador, não o chat; e nenhuma "
-         "das 15 falhas era defeito de produto. Os detalhes estão nos documentos 03 a 10.")
 
 # ================================================================ 24 · CONCLUSÃO
 s = prs.slides.add_slide(prs.slide_layouts[6])

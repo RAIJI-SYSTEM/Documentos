@@ -1,8 +1,8 @@
 # Roteiro de apresentação — Raiji
 
-**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 31 slides, 16:9)
+**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 28 slides, 16:9)
 **Versão para projetar:** `Raiji-Apresentacao.pdf` (fontes embutidas)
-**Duração sugerida:** 18–20 min de narrativa + 12–15 min de anexo (opcional) + arguição
+**Duração sugerida:** 17–19 min de narrativa + 10–12 min de anexo (opcional) + arguição
 **Público:** banca avaliadora e gestão
 
 > **Versão simplificada:** o foco é a proposta e o produto, com o mínimo de
@@ -28,38 +28,33 @@
 | 7 | Na prática | 2 min | Três histórias que acontecem todo dia | Ana (carona), Carlos (encomenda) e empresa (frete) |
 | 8 | Diferenciais | 1,5 min | O que um app de carona comum não faz | Pessoas + carga, espaço de carga, pagamento e código no app |
 | 9 | Confiança | 1,5 min | Confiança não é promessa, é regra | Preço, lugar, entrega e privacidade |
-| 10 | O que já funciona | 1,5 min | Produto construído e conectado | Caronas, entregas, conversa e dinheiro |
-| 11 | Qualidade | 1,5 min | O que foi testado | 893 testes, 98,32%, 26/26 jornadas, 0 falhas de produto |
-| 12–30 | Anexo técnico | 12–15 min | Diagramas e métricas para a arguição | C4, ER, 4 sequências, 8 slides de testes e leitura dos números |
-| 31 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando | Abrir para perguntas |
+| 10 | O que já funciona | 1,5 min | Produto construído e testado | Caronas, entregas, conversa e dinheiro |
+| 11–27 | Anexo técnico | 10–12 min | Diagramas e métricas para a arguição | C4, ER, 4 sequências e 7 slides de testes |
+| 28 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando | Abrir para perguntas |
 
-**Total:** ~18 min de narrativa. O anexo (12–23) entra só se houver tempo ou se a banca pedir detalhe.
+**Total:** ~17 min de narrativa. O anexo (11–27) entra só se houver tempo ou se a banca pedir detalhe.
 
-### Anexo técnico (slides 12–30)
+### Anexo técnico (slides 11–27)
 
 | # | Slide | O que mostra |
 |---:|---|---|
-| 12 | C4 — Contexto | Atores e sistemas externos |
-| 13 | C4 — Containers | Clientes, Kong, BFF, monólito, chat e dados |
-| 14 | C4 — Componentes | Módulos do monólito, chat, BFF e listener |
-| 15 | C4 — Código | Agregados de carona, entrega e dinheiro |
-| 16 | ER — Caronas e dinheiro | Tabelas e relações do domínio principal |
-| 17 | ER — Chat e identidade | MongoDB, Keycloak e S3 |
-| 18 | Sequência — Login | OIDC + PKCE, token e validação |
-| 19 | Sequência — Reserva e pagamento | Reserva, aceite e Stripe |
-| 20 | Sequência — Encomenda | Coleta, palavra-chave e entrega |
-| 21 | Sequência — Chat e push | Anexos no S3, evento e FCM |
-| 22 | Testes unitários | 712 execuções, 711 aprovados e 1 falha de mock |
-| 23 | Testes de integração | 155 ITs, 140 passam, 14 falhas de stub |
-| 24 | Sistema/E2E | 26/26 em desktop e mobile, 36,1 s |
-| 25 | Mutação | Front 79,44% e chat 86,84%, com 82 sobreviventes |
-| 26 | Regressão | 5/134 = 3,73% e reversão 134/134 |
-| 27 | Carga | 321 → 632 → 1.225 req/s e eficiência 0,98/0,95 |
-| 28 | Mensageria | 202 amostras, 0 falhas, DLQ e reprocessamento |
-| 29 | Análise estática | 0 erros de lint/tsc, 10 violações PMD |
-| 30 | Como ler os números | Cobertura ≠ detecção, gargalo e 0 defeitos de produto |
-
----
+| 11 | C4 — Contexto | Atores e sistemas externos |
+| 12 | C4 — Containers | Clientes, Kong, BFF, monólito, chat e dados |
+| 13 | C4 — Componentes | Módulos do monólito, chat, BFF e listener |
+| 14 | C4 — Código | Agregados de carona, entrega e dinheiro |
+| 15 | ER — Caronas e dinheiro | Tabelas e relações do domínio principal |
+| 16 | ER — Chat e identidade | MongoDB, Keycloak e S3 |
+| 17 | Sequência — Login | OIDC + PKCE, token e validação |
+| 18 | Sequência — Reserva e pagamento | Reserva, aceite e Stripe |
+| 19 | Sequência — Encomenda | Coleta, palavra-chave e entrega |
+| 20 | Sequência — Chat e push | Anexos no S3, evento e FCM |
+| 21 | Testes unitários | 712 execuções, 711 aprovados e 1 falha de mock |
+| 22 | Testes de integração | 155 ITs, 140 passam, 14 falhas de stub |
+| 23 | Sistema/E2E | 26/26 em desktop e mobile, 36,1 s |
+| 24 | Mutação | Front 79,44% e chat 86,84%, com 82 sobreviventes |
+| 25 | Regressão | 5/134 = 3,73% e reversão 134/134 |
+| 26 | Carga | 321 → 632 → 1.225 req/s e eficiência 0,98/0,95 |
+| 27 | Mensageria | 202 amostras, 0 falhas, DLQ e reprocessamento |
 
 ## 2. Números essenciais
 
