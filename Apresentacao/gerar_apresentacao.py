@@ -849,28 +849,10 @@ for cx, cy, d, alpha in [(10.9, 0.5, 4.2, 9), (12.4, 4.9, 2.8, 8)]:
 
 add_text(s, 0.95, 0.95, 8.0, 0.3, "CONCLUSÃO", size=10, color=TEAL, bold=True)
 add_text(s, 0.95, 1.35, 8.0, 0.9, "Obrigado.", size=62, color=WHITE, bold=True, line_spacing=0.95)
-add_text(s, 0.95, 2.35, 11.4, 1.3,
-         "O Raiji usa o caminho que já existe para levar pessoas e coisas — "
-         "com preço justo, confiança e uma experiência simples.",
-         size=21, color=RGBColor(0xC9, 0xD6, 0xDF), line_spacing=1.3)
-shape(s, MSO_SHAPE.RECTANGLE, 0.97, 3.7, 1.1, 0.06, fill=LIME, line=None)
-
-destaques = [("Proposta", "pessoas e carga no mesmo caminho"),
-             ("Produto", "caronas, entregas, conversa e dinheiro"),
-             ("Evolução", "cuidados e melhorias já priorizados")]
-for i, (t, d) in enumerate(destaques):
-    x = 0.95 + i * 3.0
-    shape(s, MSO_SHAPE.RECTANGLE, x, 3.95, 0.04, 1.2, fill=TEAL, line=None)
-    add_text(s, x + 0.18, 3.92, 2.7, 0.4, t, size=21, color=WHITE, bold=True)
-    add_text(s, x + 0.18, 4.35, 2.65, 0.8, d, size=17, color=RGBColor(0x9F, 0xB4, 0xC4), line_spacing=1.2)
-
-add_text(s, 0.95, 5.55, 8.0, 0.3, "RESUMO", size=12, color=TEAL, bold=True)
-add_text(s, 0.95, 5.9, 11.4, 0.4,
-         "4 públicos  ·  42 casos de uso  ·  893 testes  ·  98,32% de aprovação  ·  0 falhas de produto",
-         size=17, color=RGBColor(0xC9, 0xD6, 0xDF), line_spacing=1.3)
+add_text(s, 0.62, 3.55, 12.09, 1.4, "Perguntas?", size=86, color=LIME,
+         bold=True, align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
 add_text(s, 0.95, 6.6, 8.6, 0.3, "Alan David  ·  Pablo Murilo  ·  Fabricio Guilherme", size=17,
          color=WHITE, bold=True)
-add_text(s, 8.6, 6.62, 4.0, 0.35, "Perguntas?", size=24, color=LIME, bold=True, align=PP_ALIGN.RIGHT)
 notes(s, "Fechamento. O Raiji propõe usar o caminho que já existe para levar pessoas e coisas, com preço justo e confiança. "
          "O produto já funciona em caronas, entregas, conversa e dinheiro; os próximos passos estão priorizados. Obrigado.")
 
