@@ -354,37 +354,7 @@ O `probe-exporter` foi criado justamente para **não modificar** os serviços: e
 
 ---
 
-## 10. Reprodutibilidade
-
-```bash
-# Cobertura
-git checkout test/coverage-vitest-jacoco
-cd MESSAGE-SERVICE && npm install && npm run coverage
-cd ../FRONT-PWA && npm install && npm run coverage
-cd ../AVXAE-CORE-MONOLITH && mvn test
-
-# Mensageria
-git checkout test/mensageria-locust
-cd MESSAGE-SERVICE/load-tests && ./run-messaging.sh deps && ./run-messaging.sh smoke
-cd ../../AVXAE-CORE-MONOLITH/tests/load && ./run-messaging.sh deps && ./run-messaging.sh smoke
-
-# Escalabilidade
-git checkout test/perf-escalabilidade
-cd MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=50 SPAWN=100 HOLD=15 USE_IPS=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-
-# Observabilidade
-cd ../../AVXAE-CORE-MONOLITH/observability
-docker network inspect avxae-core-monolith_default >/dev/null || docker network create avxae-core-monolith_default
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-# Grafana: http://localhost:3300  (admin/admin)
-```
-
----
-
-## 11. Impacto e próximos passos
+## 10. Impacto e próximos passos
 
 **Impacto imediato**
 
@@ -403,7 +373,7 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 
 ---
 
-## 12. Glossário
+## 11. Glossário
 
 | Termo | Significado |
 |---|---|
@@ -419,6 +389,6 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 
 ---
 
-## 13. Conclusão
+## 12. Conclusão
 
 O conjunto implementado transforma qualidade em **processo mensurável**: os testes de cobertura protegem o domínio, os de mensageria protegem a integração assíncrona, os de escala respondem “aguenta quanto?”, e a observabilidade responde “o que está acontecendo agora?”. Tudo foi construído **sem alterar o código de produção**, com branches isoladas, resultados reproduzíveis e documentação — condição essencial para que professores possam avaliar e o time possa evoluir com segurança.

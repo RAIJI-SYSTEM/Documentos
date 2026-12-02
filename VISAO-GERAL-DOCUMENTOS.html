@@ -6674,33 +6674,7 @@ flowchart LR
 <li><strong>Cobertura não é suficiência</strong>: 90% de linha não garante todos os caminhos; a matriz de risco acima prioriza o que importa.</li>
 </ol>
 <hr />
-<h4>10. Reprodutibilidade</h4>
-<pre><code class="language-bash"># Cobertura
-git checkout test/coverage-vitest-jacoco
-cd MESSAGE-SERVICE &amp;&amp; npm install &amp;&amp; npm run coverage
-cd ../FRONT-PWA &amp;&amp; npm install &amp;&amp; npm run coverage
-cd ../AVXAE-CORE-MONOLITH &amp;&amp; mvn test
-
-# Mensageria
-git checkout test/mensageria-locust
-cd MESSAGE-SERVICE/load-tests &amp;&amp; ./run-messaging.sh deps &amp;&amp; ./run-messaging.sh smoke
-cd ../../AVXAE-CORE-MONOLITH/tests/load &amp;&amp; ./run-messaging.sh deps &amp;&amp; ./run-messaging.sh smoke
-
-# Escalabilidade
-git checkout test/perf-escalabilidade
-cd MESSAGE-SERVICE/load-tests
-N_LIST=&quot;1 2 4&quot; USERS_PER_INSTANCE=50 SPAWN=100 HOLD=15 USE_IPS=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-
-# Observabilidade
-cd ../../AVXAE-CORE-MONOLITH/observability
-docker network inspect avxae-core-monolith_default &gt;/dev/null || docker network create avxae-core-monolith_default
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-# Grafana: http://localhost:3300  (admin/admin)
-</code></pre>
-<hr />
-<h4>11. Impacto e próximos passos</h4>
+<h4>10. Impacto e próximos passos</h4>
 <p><strong>Impacto imediato</strong></p>
 <ul>
 <li>Regras críticas agora têm rede de segurança automatizada.</li>
@@ -6717,7 +6691,7 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 <li>Testes de caos (Rabbit/Mongo indisponíveis) e autoscaling (K8s/KEDA).</li>
 </ol>
 <hr />
-<h4>12. Glossário</h4>
+<h4>11. Glossário</h4>
 <table>
 <thead>
 <tr>
@@ -6765,7 +6739,7 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 </tbody>
 </table>
 <hr />
-<h4>13. Conclusão</h4>
+<h4>12. Conclusão</h4>
 <p>O conjunto implementado transforma qualidade em <strong>processo mensurável</strong>: os testes de cobertura protegem o domínio, os de mensageria protegem a integração assíncrona, os de escala respondem “aguenta quanto?”, e a observabilidade responde “o que está acontecendo agora?”. Tudo foi construído <strong>sem alterar o código de produção</strong>, com branches isoladas, resultados reproduzíveis e documentação — condição essencial para que professores possam avaliar e o time possa evoluir com segurança.</p>
 <hr />
 <p><a id="doc-19"></a></p>
