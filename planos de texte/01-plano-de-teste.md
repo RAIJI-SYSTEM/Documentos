@@ -165,8 +165,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 | **homolog (AWS EC2)** | Deploy da `main`, validação final | `deploy-homolog.yml` → smoke → release |
 | **Produção** | Demonstração da banca | URL do Kong (`http://<host>:<porta>`) |
 
-> O E2E é parametrizado por `E2E_BASE_URL`: a mesma suíte roda em `localhost:3000`, em homolog ou em produção, sem alteração de código.
-
 ### 5.3 Dados de teste
 
 | Serviço | Estratégia | Exemplos |
@@ -268,41 +266,11 @@ O teste é considerado concluído quando:
 1. todos os casos das camadas unitária, integração, E2E e mensageria estiverem com resultado **“Executado com sucesso”** (ou falha conhecida e aceita, registrada em incidente);
 2. a cobertura atender aos limites da seção 6.1;
 3. o escore de mutação estiver acima do mínimo;
-4. o pipeline de CI/CD estiver verde;
-5. o [Resumo de Teste](10-resumo-de-teste.md) estiver assinado pela equipe.
+4. o pipeline de CI/CD estiver verde.
 
 ---
 
-## 8. Cronograma
-
-| Etapa | Período | Entregáveis |
-|---|---|---|
-| Planejamento | 01/09 – 29/09 | Escopo, pirâmide, ferramentas, critérios, casos iniciais |
-| 1ª entrega | 29–30/09 | Documentos e arquitetura |
-| Execução — unitários | 01/10 – 15/11 | Suítes JUnit/Vitest, cobertura |
-| Execução — integração/mensageria | 15/11 – 22/11 | ITs, DLQ, load tests de mensageria |
-| Execução — E2E e carga | 22/11 – 27/11 | Playwright, Locust 1×N, Grafana |
-| Métricas avançadas | 27/11 – 29/11 | Mutação, regressão, incidentes |
-| 2ª entrega | 29–30/11 | Relatórios finais e demonstração |
-
----
-
-## 9. Papéis e responsabilidades
-
-| Papel | Responsabilidade |
-|---|---|
-| **Gestão de projeto** | Kanban, prazos, riscos, comunicação |
-| **Desenvolvimento — monólito** | Casos JUnit/IT, correções, JaCoCo |
-| **Desenvolvimento — chat** | Casos Vitest, AMQP/DLQ, Stryker |
-| **Desenvolvimento — front** | Casos Vitest, Playwright, acessibilidade básica |
-| **Qualidade / DevOps** | Pipeline, cobertura, carga, observabilidade, relatórios |
-| **Todos** | Code review (PR), commits convencionais, execução da suíte antes do merge |
-
-> O repositório mantém o histórico de commits por integrante e o board Kanban, conforme exigido na orientação do projeto.
-
----
-
-## 10. Matriz de rastreabilidade (risco → teste → evidência)
+## 8. Matriz de rastreabilidade (risco → teste → evidência)
 
 | Risco | Teste que protege | Evidência |
 |---|---|---|
@@ -320,7 +288,7 @@ O teste é considerado concluído quando:
 
 ---
 
-## 11. Riscos do plano de teste
+## 9. Riscos do plano de teste
 
 | Risco | Prob. | Impacto | Mitigação |
 |---|---|---|---|
@@ -333,25 +301,14 @@ O teste é considerado concluído quando:
 
 ---
 
-## 12. Aprovação
-
-| Nome | Papel | Data | Assinatura |
-|---|---|---|---|
-| | Gestão de projeto | | |
-| | Qualidade / DevOps | | |
-| | Desenvolvimento | | |
-
----
-
-## 13. Campos do modelo institucional de Plano de Teste
+## 10. Campos do modelo institucional de Plano de Teste
 
 | Campo | Conteúdo |
 |---|---|
 | **Nome do projeto** | Raiji — Sistema de Apoio a Caronas e Entregas |
-| **Pessoas envolvidas** | Equipe Raiji (papéis na seção 9) |
+| **Pessoas envolvidas** | Equipe Raiji |
 | **Funcionalidades/módulos** | Autenticação, perfil, caronas, reservas, entregas, mural, frete, chat, pagamentos, repasses, notificações |
 | **Equipamentos/softwares** | Servidor Linux (Docker/EC2), navegador desktop e mobile, Java 21/Maven, Bun, Node 22, PostgreSQL/PostGIS, MongoDB, RabbitMQ, Keycloak, Kong |
-| **Cronograma** | Seção 8 |
 | **Local dos testes** | Ambiente local dockerizado da equipe; CI no GitHub Actions; ambientes dev/homolog na AWS; E2E parametrizável por `E2E_BASE_URL` |
 | **Critério para considerar o teste finalizado** | Seção 7 (todos os casos com resultado “Executado com sucesso” ou falha aceita e registrada) |
 | **Observações** | O relatório de incidentes é compartilhado com os desenvolvedores a cada alteração; são produzidos casos de teste, relatório de incidentes e relatório resumo de teste |

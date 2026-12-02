@@ -1,13 +1,5 @@
 # Casos de Teste
 
-**Documento:** 02 · **Versão:** 2.0 · **Data:** 29/11/2026
-
-Os casos abaixo foram derivados das histórias de usuário e regras de negócio (RN/RF) implementadas. Os identificadores `CT-xxx` já existem no código (`@DisplayName` dos testes Java); os demais seguem a convenção `CT-<domínio>-<n>`.
-
-**Legenda de status:** ✅ automatizado e executado (nesta entrega ou em entrega anterior) · ⚠️ automatizado com falha conhecida · 🔜 planejado (não automatizado nesta versão)
-
-> **Escopo executado nesta entrega:** os totais por suíte estão no documento 10. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09), detalhadas no documento 09.
-
 ### Requisitos citados nos casos
 
 | ID | O que faz no sistema |

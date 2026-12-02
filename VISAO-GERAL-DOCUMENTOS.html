@@ -2673,9 +2673,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>O E2E é parametrizado por <code>E2E_BASE_URL</code>: a mesma suíte roda em <code>localhost:3000</code>, em homolog ou em produção, sem alteração de código.</p>
-</blockquote>
 <h5>5.3 Dados de teste</h5>
 <table>
 <thead>
@@ -2928,98 +2925,10 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <li>todos os casos das camadas unitária, integração, E2E e mensageria estiverem com resultado <strong>“Executado com sucesso”</strong> (ou falha conhecida e aceita, registrada em incidente);</li>
 <li>a cobertura atender aos limites da seção 6.1;</li>
 <li>o escore de mutação estiver acima do mínimo;</li>
-<li>o pipeline de CI/CD estiver verde;</li>
-<li>o <a href="planos de texte/10-resumo-de-teste.md">Resumo de Teste</a> estiver assinado pela equipe.</li>
+<li>o pipeline de CI/CD estiver verde.</li>
 </ol>
 <hr />
-<h4>8. Cronograma</h4>
-<table>
-<thead>
-<tr>
-<th>Etapa</th>
-<th>Período</th>
-<th>Entregáveis</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Planejamento</td>
-<td>01/09 – 29/09</td>
-<td>Escopo, pirâmide, ferramentas, critérios, casos iniciais</td>
-</tr>
-<tr>
-<td>1ª entrega</td>
-<td>29–30/09</td>
-<td>Documentos e arquitetura</td>
-</tr>
-<tr>
-<td>Execução — unitários</td>
-<td>01/10 – 15/11</td>
-<td>Suítes JUnit/Vitest, cobertura</td>
-</tr>
-<tr>
-<td>Execução — integração/mensageria</td>
-<td>15/11 – 22/11</td>
-<td>ITs, DLQ, load tests de mensageria</td>
-</tr>
-<tr>
-<td>Execução — E2E e carga</td>
-<td>22/11 – 27/11</td>
-<td>Playwright, Locust 1×N, Grafana</td>
-</tr>
-<tr>
-<td>Métricas avançadas</td>
-<td>27/11 – 29/11</td>
-<td>Mutação, regressão, incidentes</td>
-</tr>
-<tr>
-<td>2ª entrega</td>
-<td>29–30/11</td>
-<td>Relatórios finais e demonstração</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>9. Papéis e responsabilidades</h4>
-<table>
-<thead>
-<tr>
-<th>Papel</th>
-<th>Responsabilidade</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Gestão de projeto</strong></td>
-<td>Kanban, prazos, riscos, comunicação</td>
-</tr>
-<tr>
-<td><strong>Desenvolvimento — monólito</strong></td>
-<td>Casos JUnit/IT, correções, JaCoCo</td>
-</tr>
-<tr>
-<td><strong>Desenvolvimento — chat</strong></td>
-<td>Casos Vitest, AMQP/DLQ, Stryker</td>
-</tr>
-<tr>
-<td><strong>Desenvolvimento — front</strong></td>
-<td>Casos Vitest, Playwright, acessibilidade básica</td>
-</tr>
-<tr>
-<td><strong>Qualidade / DevOps</strong></td>
-<td>Pipeline, cobertura, carga, observabilidade, relatórios</td>
-</tr>
-<tr>
-<td><strong>Todos</strong></td>
-<td>Code review (PR), commits convencionais, execução da suíte antes do merge</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>O repositório mantém o histórico de commits por integrante e o board Kanban, conforme exigido na orientação do projeto.</p>
-</blockquote>
-<hr />
-<h4>10. Matriz de rastreabilidade (risco → teste → evidência)</h4>
+<h4>8. Matriz de rastreabilidade (risco → teste → evidência)</h4>
 <table>
 <thead>
 <tr>
@@ -3087,7 +2996,7 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </tbody>
 </table>
 <hr />
-<h4>11. Riscos do plano de teste</h4>
+<h4>9. Riscos do plano de teste</h4>
 <table>
 <thead>
 <tr>
@@ -3137,39 +3046,7 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </tbody>
 </table>
 <hr />
-<h4>12. Aprovação</h4>
-<table>
-<thead>
-<tr>
-<th>Nome</th>
-<th>Papel</th>
-<th>Data</th>
-<th>Assinatura</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td></td>
-<td>Gestão de projeto</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>Qualidade / DevOps</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td></td>
-<td>Desenvolvimento</td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>13. Campos do modelo institucional de Plano de Teste</h4>
+<h4>10. Campos do modelo institucional de Plano de Teste</h4>
 <table>
 <thead>
 <tr>
@@ -3184,7 +3061,7 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </tr>
 <tr>
 <td><strong>Pessoas envolvidas</strong></td>
-<td>Equipe Raiji (papéis na seção 9)</td>
+<td>Equipe Raiji</td>
 </tr>
 <tr>
 <td><strong>Funcionalidades/módulos</strong></td>
@@ -3193,10 +3070,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <td><strong>Equipamentos/softwares</strong></td>
 <td>Servidor Linux (Docker/EC2), navegador desktop e mobile, Java 21/Maven, Bun, Node 22, PostgreSQL/PostGIS, MongoDB, RabbitMQ, Keycloak, Kong</td>
-</tr>
-<tr>
-<td><strong>Cronograma</strong></td>
-<td>Seção 8</td>
 </tr>
 <tr>
 <td><strong>Local dos testes</strong></td>
@@ -3215,12 +3088,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <hr />
 <p><a id="doc-6"></a></p>
 <h2>6. Casos de Teste</h2>
-<p><strong>Documento:</strong> 02 · <strong>Versão:</strong> 2.0 · <strong>Data:</strong> 29/11/2026</p>
-<p>Os casos abaixo foram derivados das histórias de usuário e regras de negócio (RN/RF) implementadas. Os identificadores <code>CT-xxx</code> já existem no código (<code>@DisplayName</code> dos testes Java); os demais seguem a convenção <code>CT-&lt;domínio&gt;-&lt;n&gt;</code>.</p>
-<p><strong>Legenda de status:</strong> ✅ automatizado e executado (nesta entrega ou em entrega anterior) · ⚠️ automatizado com falha conhecida · 🔜 planejado (não automatizado nesta versão)</p>
-<blockquote>
-<p><strong>Escopo executado nesta entrega:</strong> os totais por suíte estão no documento 10. Os casos marcados com ⚠️ correspondem às falhas de IT causadas por stubs de CNH/Stripe (INC-02 e INC-09), detalhadas no documento 09.</p>
-</blockquote>
 <h5>Requisitos citados nos casos</h5>
 <table>
 <thead>
