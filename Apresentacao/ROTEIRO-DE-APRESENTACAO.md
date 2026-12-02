@@ -38,10 +38,10 @@
 
 | # | Slide | O que mostra |
 |---:|---|---|
-| 11 | C4 — Contexto | Atores e sistemas externos |
-| 12 | C4 — Containers | Clientes, Kong, BFF, monólito, chat e dados |
-| 13 | C4 — Componentes | Módulos do monólito, chat, BFF e listener |
-| 14 | C4 — Código | Agregados de carona, entrega e dinheiro |
+| 11 | Arquitetura — visão geral | Públicos, plataforma e parceiros |
+| 12 | Arquitetura — serviços | Cliente, BFF, Kong, monólito, chat e dados |
+| 13 | Arquitetura — módulos | Módulos do monólito, chat, BFF e eventos |
+| 14 | Arquitetura — dados | Onde cada informação vive |
 | 15 | ER — Caronas e dinheiro | Tabelas e relações do domínio principal |
 | 16 | ER — Chat e identidade | MongoDB, Keycloak e S3 |
 | 17 | Sequência — Login | OIDC + PKCE, token e validação |

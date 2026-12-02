@@ -13,7 +13,9 @@ evidência para a arguição.
 | `Raiji-Apresentacao.pdf` | Versão para projetar, com fontes embutidas |
 | `ROTEIRO-DE-APRESENTACAO.md` | Tempos, mensagens-chave, números e perguntas prováveis |
 | `gerar_apresentacao.py` | Script que gera o `.pptx` (python-pptx) |
-| `assets/` | Diagramas C4, ER e sequências usados nos slides |
+| `assets/` | Diagramas ER e sequências usados nos slides |
+| `diagramas-simplificados/` | Diagramas de arquitetura simplificados (contexto, serviços, módulos e dados) |
+| `gerar-diagramas-simplificados.py` | Script que gera os diagramas simplificados |
 
 ## Estrutura da apresentação
 
@@ -30,7 +32,7 @@ está pronto. A parte técnica aparece apenas como consequência.
 8. Por que o Raiji é diferente
 9. Confiança
 10. O que já está funcionando
-11–20. Anexo: C4, ER e sequências
+11–20. Anexo: arquitetura simplificada, ER e sequências
 21–27. Anexo: um slide por tipo de teste
 28. Conclusão / Obrigado
 

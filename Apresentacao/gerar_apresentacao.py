@@ -295,9 +295,9 @@ def test_slide(kicker, title, subtitle, kpis, columns, rows, bullets, proof,
     return s
 
 def diagram_slide(kicker, title, subtitle, image_name, bullets, note=None,
-                  panel_title="O QUE O DIAGRAMA MOSTRA"):
+                  panel_title="O QUE O DIAGRAMA MOSTRA", subdir="assets"):
     s = new_slide(kicker, title, subtitle)
-    path = os.path.normpath(os.path.join(BASE_DIR, "assets", image_name))
+    path = os.path.normpath(os.path.join(BASE_DIR, subdir, image_name))
     iw, ih = PILImage.open(path).size
     ar = iw / ih
     ax, ay, aw, ah = 0.62, 1.95, 7.55, 4.6
@@ -588,55 +588,60 @@ add_text(s, 0.85, 5.45, 11.6, 0.9,
 notes(s, "O que já funciona: caronas, entregas, conversa e dinheiro. Não são telas soltas: uma reserva gera conversa, "
          "pagamento e aviso.")
 
-# ================================================================ 12 · C4 CONTEXTO
+# ================================================================ 11 · ARQUITETURA VISÃO GERAL
 diagram_slide(
-    "Anexo · C4", "C4 — Contexto: quem usa e com o que se conecta",
-    "A fronteira do sistema: quatro atores e os parceiros externos.",
-    "c4-1.png",
+    "Anexo · Arquitetura", "Arquitetura — visão geral",
+    "Quatro públicos, uma plataforma e poucos parceiros.",
+    "01-visao-geral.png",
     [
-        ("4 atores", " — passageiro, motorista, empresa e admin."),
-        ("Parceiros", " — Keycloak, Stripe, Mapbox, FCM e outros."),
-        ("Mídia", " — S3 guarda anexos e documentos."),
+        ("4 públicos", " — passageiro, motorista, empresa e admin."),
+        ("Parceiros", " — Keycloak, Stripe, Mapbox, FCM e S3."),
+        ("Uma plataforma", " — toda a jornada passa pelo Raiji."),
     ],
-    note="Diagrama completo: amplie no PDF.",
+    note="Diagrama simplificado.",
+    subdir="diagramas-simplificados",
 )
 
-# ================================================================ 13 · C4 CONTAINERS
+# ================================================================ 12 · ARQUITETURA SERVIÇOS
 diagram_slide(
-    "Anexo · C4", "C4 — Containers: a divisão em serviços",
-    "Clientes, entrada única, serviços e dados — cada um com seu papel.",
-    "c4-2.png",
+    "Anexo · Arquitetura", "Arquitetura — serviços",
+    "Cliente, entrada única, serviços e dados.",
+    "02-containers.png",
     [
-        ("Cliente", " — PWA/Android → BFF → Kong."),
+        ("Entrada única", " — Kong valida JWT e roteia."),
         ("Serviços", " — monólito Java + chat Bun."),
-        ("Dados", " — Postgres, Mongo, RabbitMQ, S3 e Keycloak."),
+        ("Dados", " — Postgres, Mongo, RabbitMQ e S3."),
     ],
-    note="Diagrama completo: amplie no PDF ou no draw.io.",
+    note="Diagrama simplificado.",
+    subdir="diagramas-simplificados",
 )
 
-# ================================================================ 14 · C4 COMPONENTES
+# ================================================================ 13 · ARQUITETURA MÓDULOS
 diagram_slide(
-    "Anexo · C4", "C4 — Componentes: os módulos por dentro",
-    "O que existe dentro do monólito, do chat e do BFF.",
-    "c4-3.png",
+    "Anexo · Arquitetura", "Arquitetura — módulos",
+    "O que existe dentro do monólito e do chat.",
+    "03-componentes.png",
     [
-        ("6 módulos", " no monólito: app, users, rides, deliveries e mais."),
-        ("Chat", " — rotas, serviços, repositórios e eventos."),
-        ("BFF e listener", " — interface e eventos do Keycloak."),
+        ("6 módulos", " no monólito."),
+        ("Chat", " — auth, mensagens e anexos."),
+        ("BFF", " — interface e sessão."),
     ],
-    note="Diagrama completo: amplie no PDF ou no draw.io.",
+    note="Diagrama simplificado.",
+    subdir="diagramas-simplificados",
 )
 
-# ================================================================ 15 · C4 CÓDIGO
+# ================================================================ 14 · ARQUITETURA DADOS
 diagram_slide(
-    "Anexo · C4", "C4 — Código: os agregados do domínio",
-    "Como as regras de carona, entrega e dinheiro se organizam.",
-    "c4-4.png",
+    "Anexo · Arquitetura", "Arquitetura — dados",
+    "Onde cada informação vive.",
+    "04-dados.png",
     [
-        ("Caronas", " — carona, reserva, bagagem e estados."),
-        ("Entregas", " — encomenda, mural, frete e códigos."),
-        ("Dinheiro", " — pagamento, cupom e repasse."),
+        ("PostgreSQL", " — caronas, pagamentos e empresas."),
+        ("MongoDB", " — conversas e mensagens."),
+        ("S3 e RabbitMQ", " — mídia e eventos."),
     ],
+    note="Diagrama simplificado.",
+    subdir="diagramas-simplificados",
 )
 
 # ================================================================ 16 · ER CARONAS
