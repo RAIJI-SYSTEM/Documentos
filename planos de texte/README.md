@@ -39,13 +39,6 @@ Este diretório reúne os artefatos de qualidade das **duas entregas** do Projet
 
 ---
 
-## Cobertura dos itens exigidos no enunciado
-
-O mapeamento entre as exigências do enunciado e os arquivos entregues está no
-documento **Entrega, Governança e Rastreabilidade** (seções 1.1 e 1.2).
-
----
-
 ## Números da entrega
 
 Os indicadores consolidados — execuções, taxa de sucesso, cobertura, mutação,

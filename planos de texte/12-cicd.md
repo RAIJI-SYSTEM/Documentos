@@ -151,7 +151,7 @@ Adicionado nesta entrega:
 ## 7. Revisão e retenção
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-**Entrega, Governança e Rastreabilidade** (seção 3).
+**Entrega, Governança e Rastreabilidade** (seção 1).
 
 ### 7.1 Proteção de branch (recomendada)
 

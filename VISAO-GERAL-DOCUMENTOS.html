@@ -1489,7 +1489,7 @@ implementação (ver seção 2).</p>
 <h4>4. Lições aprendidas</h4>
 <p>As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.</p>
 <h4>5. Pendências e próximos passos</h4>
-<p>A lista única de pendências e ações está no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 8).</p>
+<p>A lista única de pendências e ações está no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
 <hr />
 <p><a id="doc-4"></a></p>
 <h2>4. Entrega, Governança e Rastreabilidade</h2>
@@ -1498,487 +1498,11 @@ implementação (ver seção 2).</p>
 (<code>--all</code>, 166 commits), Pull Requests no GitHub e documentos produzidos em
 <code>planos de texte/</code> e <code>Documentos-Servicos/</code>.
 <strong>Branch de referência:</strong> <code>test/entrega-final</code></p>
-<p>Este documento reúne, sem repetições, o mapa da documentação da entrega, o
-checklist de exigências, a governança (Git Flow, Kanban, commits e code review),
-a matriz RACI e a lista única de pendências.</p>
+<p>Este documento reúne, sem repetições, a governança (Git Flow, Kanban, commits e
+code review), a matriz RACI e a lista única de pendências.</p>
 <hr />
-<h4>1. Mapa da documentação</h4>
-<table>
-<thead>
-<tr>
-<th>Conjunto</th>
-<th style="text-align: right;">Quantidade</th>
-<th>Conteúdo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>qualidade/</code></td>
-<td style="text-align: right;"><strong>21 documentos</strong> + índice</td>
-<td>Plano, casos, cobertura, E2E, mensageria, carga, mutação, regressão, incidentes, resumos, CI/CD, custos, RACI, avaliação, visão/requisitos, técnicas, 1×N, gargalos, governança</td>
-</tr>
-<tr>
-<td><code>evidencias/</code></td>
-<td style="text-align: right;"><strong>27 arquivos</strong></td>
-<td>Logs, HTML/JSON/XML de testes, mutação, E2E, DLQ, carga, CI</td>
-</tr>
-<tr>
-<td><code>Modelo-C4/</code></td>
-<td style="text-align: right;"><strong>38 <code>.drawio</code></strong> + análise</td>
-<td>Arquitetura C4 (contexto, containers, componentes, código, dinâmicas, implantação)</td>
-</tr>
-<tr>
-<td><code>Modelo-C4-Mermaid/</code></td>
-<td style="text-align: right;">HTML navegável</td>
-<td>Mesmo modelo C4 em páginas HTML/Mermaid</td>
-</tr>
-<tr>
-<td><code>Diagramas-Sequencia/</code></td>
-<td style="text-align: right;"><strong>31 <code>.mmd</code></strong> + HTML</td>
-<td>Sequências dos fluxos principais</td>
-</tr>
-<tr>
-<td><code>Modelo-Dados/</code></td>
-<td style="text-align: right;"><strong>4 <code>.mmd</code></strong> + HTML</td>
-<td>ER PostgreSQL, MongoDB/Keycloak/S3</td>
-</tr>
-<tr>
-<td><code>projetos/</code></td>
-<td style="text-align: right;"><strong>29 <code>.drawio</code></strong></td>
-<td>Modelo C4 completo + análise geral</td>
-</tr>
-<tr>
-<td><code>projetos/07-casos-de-uso/</code></td>
-<td style="text-align: right;"><strong>42 requisitos</strong></td>
-<td>Diagramas PlantUML/Mermaid + catálogo</td>
-</tr>
-<tr>
-<td><code>RELATORIO-TESTES.md</code></td>
-<td style="text-align: right;">1 relatório</td>
-<td>Primeira rodada de qualidade (cobertura, mensageria, escala, observabilidade)</td>
-</tr>
-</tbody>
-</table>
-<h5>1.1 Documentos exigidos no enunciado</h5>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Documento exigido</th>
-<th>Arquivo</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Plano de Teste</td>
-<td><code>qualidade/01-plano-de-teste.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Relatório de Cobertura</td>
-<td><code>qualidade/03-relatorio-cobertura.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Relatório de Sistema/E2E</td>
-<td><code>qualidade/04-relatorio-e2e.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Mensageria/Resiliência</td>
-<td><code>qualidade/05-relatorio-mensageria-resiliencia.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Carga/Desempenho</td>
-<td><code>qualidade/06-relatorio-carga-escalabilidade.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Comparativo 1×N</td>
-<td><code>qualidade/19-comparativo-1xN.md</code></td>
-<td>✅ novo</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Análise de Gargalos (Grafana)</td>
-<td><code>qualidade/20-analise-gargalos-grafana.md</code></td>
-<td>✅ novo</td>
-</tr>
-<tr>
-<td>8</td>
-<td>Teste de Mutação</td>
-<td><code>qualidade/07-relatorio-mutacao.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>9</td>
-<td>Regressão e Análise de Falhas</td>
-<td><code>qualidade/08-relatorio-regressao.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>10</td>
-<td>Relatório de Incidentes</td>
-<td><code>qualidade/09-relatorio-incidentes.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Resumo de Teste</td>
-<td><code>qualidade/10-resumo-de-teste.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>12</td>
-<td>Pipeline CI/CD</td>
-<td><code>qualidade/12-cicd.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>13</td>
-<td>Resumo Executivo</td>
-<td><code>qualidade/11-resumo-executivo.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>14</td>
-<td>Custos e Riscos</td>
-<td><code>qualidade/13-custos-e-riscos.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>15</td>
-<td>Casos de Teste</td>
-<td><code>qualidade/02-casos-de-teste.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>16</td>
-<td>Técnicas por Nível</td>
-<td><code>qualidade/18-tecnicas-de-teste-por-nivel.md</code></td>
-<td>✅ novo</td>
-</tr>
-</tbody>
-</table>
-<h5>1.2 Documentos complementares</h5>
-<table>
-<thead>
-<tr>
-<th>Documento</th>
-<th>Arquivo</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Resultados parciais, lições e demonstração</td>
-<td><code>qualidade/15-resultados-parciais-licoes-demo.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Avaliação técnica do projeto</td>
-<td><code>qualidade/16-avaliacao-tecnica-do-projeto.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Visão, requisitos e arquitetura</td>
-<td><code>Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Matriz RACI, governança e checklist</td>
-<td><strong>este documento</strong></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Relatório técnico da 1ª rodada</td>
-<td><code>RELATORIO-TESTES.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Índice da pasta qualidade</td>
-<td><code>qualidade/README.md</code></td>
-<td>✅</td>
-</tr>
-</tbody>
-</table>
-<h5>1.3 Evidências</h5>
-<table>
-<thead>
-<tr>
-<th>Conjunto</th>
-<th>Arquivo/pasta</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Índice de evidências</td>
-<td><code>evidencias/README.md</code></td>
-</tr>
-<tr>
-<td>Cobertura</td>
-<td><code>evidencias/cobertura/</code></td>
-</tr>
-<tr>
-<td>E2E</td>
-<td><code>evidencias/e2e/</code></td>
-</tr>
-<tr>
-<td>Java IT</td>
-<td><code>evidencias/java-it/</code></td>
-</tr>
-<tr>
-<td>Mutação</td>
-<td><code>evidencias/mutacao-front/</code>, <code>evidencias/mutacao-chat/</code></td>
-</tr>
-<tr>
-<td>Regressão</td>
-<td><code>evidencias/regressao/</code></td>
-</tr>
-<tr>
-<td>Mensageria/DLQ</td>
-<td><code>evidencias/mensageria/</code></td>
-</tr>
-<tr>
-<td>Carga</td>
-<td><code>evidencias/carga/</code></td>
-</tr>
-<tr>
-<td>CI/CD</td>
-<td><code>evidencias/ci/</code></td>
-</tr>
-</tbody>
-</table>
-<h5>1.4 Diagramas e modelos</h5>
-<table>
-<thead>
-<tr>
-<th>Conjunto</th>
-<th>Pasta</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>C4 (draw.io)</td>
-<td><code>Modelo-C4/</code></td>
-</tr>
-<tr>
-<td>C4 navegável</td>
-<td><code>Modelo-C4-Mermaid/</code></td>
-</tr>
-<tr>
-<td>Sequências</td>
-<td><code>Diagramas-Sequencia/</code></td>
-</tr>
-<tr>
-<td>Modelo de dados</td>
-<td><code>Modelo-Dados/</code></td>
-</tr>
-<tr>
-<td>Requisitos funcionais</td>
-<td><code>../projetos/07-casos-de-uso/</code></td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>2. Checklist da 2ª entrega</h4>
-<p>Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/comprovado.</p>
-<h5>2.1 Demonstração do sistema</h5>
-<table>
-<thead>
-<tr>
-<th>Exigência</th>
-<th>Documento/evidência</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sistema em funcionamento</td>
-<td><code>DEPLOY-TRES-SERVICOS.md</code>, <code>smoke-test.log</code>, <code>docker-ps.txt</code></td>
-<td>✅ local</td>
-</tr>
-<tr>
-<td>Apresentação em ambiente de produção</td>
-<td>—</td>
-<td>❌ (execução local)</td>
-</tr>
-<tr>
-<td>Fluxos completos de utilização</td>
-<td><code>FRONT-PWA/E2E-SISTEMA.md</code>, <code>e2e-results.json</code></td>
-<td>✅ local</td>
-</tr>
-<tr>
-<td>Métricas e resultados</td>
-<td><code>README.md</code>, docs 03–11, 19–20</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Validação das tecnologias</td>
-<td><code>VISAO-E-REQUISITOS.md</code>, C4, <code>16-avaliacao-tecnica</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Custos e riscos</td>
-<td><code>planos de texte/13-custos-e-riscos.md</code></td>
-<td>✅</td>
-</tr>
-</tbody>
-</table>
-<h5>2.2 Qualidade</h5>
-<table>
-<thead>
-<tr>
-<th>Exigência</th>
-<th>Documento/evidência</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Plano de Teste</td>
-<td><code>01-plano-de-teste.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Relatório de incidentes</td>
-<td><code>09-relatorio-incidentes.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Relatório de resumo de teste</td>
-<td><code>10-resumo-de-teste.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Técnicas por nível</td>
-<td><code>18-tecnicas-de-teste-por-nivel.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Teste de sistema (Playwright)</td>
-<td><code>FRONT-PWA/E2E-SISTEMA.md</code> + <code>e2e-results</code></td>
-<td>✅ local</td>
-</tr>
-<tr>
-<td>Teste de mutação</td>
-<td><code>07-relatorio-mutacao.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Escore de mutação</td>
-<td><code>07-relatorio-mutacao.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Alteração proposital + regressão</td>
-<td><code>08-relatorio-regressao.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Quantos casos falharam / %</td>
-<td><code>08-relatorio-regressao.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Cobertura</td>
-<td><code>03-relatorio-cobertura.md</code> + <code>_evidencias/*-coverage.log</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Análise estática</td>
-<td><code>AVXAE.../ANALISE-ESTATICA.md</code>, <code>FRONT.../ANALISE-ESTATICA.md</code>, <code>MESSAGE.../ANALISE-ESTATICA.md</code></td>
-<td>✅ (PMD/ESLint/tsc)</td>
-</tr>
-<tr>
-<td>Pipeline CI/CD</td>
-<td><code>12-cicd.md</code> + <code>gh-runs-*.json</code></td>
-<td>⚠️ existe, remoto falhando</td>
-</tr>
-<tr>
-<td>Integrar testes às Actions</td>
-<td><code>.github/workflows/ci.yml</code></td>
-<td>✅ monólito versionado; front/chat commitados localmente (54d7140 / 5ab29b9) — ⚠️ branch não publicada</td>
-</tr>
-</tbody>
-</table>
-<h5>2.3 DevOps e governança</h5>
-<table>
-<thead>
-<tr>
-<th>Exigência</th>
-<th>Documento/evidência</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Pipeline em funcionamento</td>
-<td><code>12-cicd.md</code> (seção 8.1), <code>gh-runs-*.json</code></td>
-<td>⚠️ local ok, remoto failure</td>
-</tr>
-<tr>
-<td>Deploy final dos 3 serviços</td>
-<td><code>DEPLOY-TRES-SERVICOS.md</code></td>
-<td>⚠️ local, sem AWS</td>
-</tr>
-<tr>
-<td>Git Flow</td>
-<td>seção 3 deste documento</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Commits por integrante</td>
-<td>seção 4 deste documento</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Kanban exportado</td>
-<td>—</td>
-<td>❌ (board não versionado)</td>
-</tr>
-<tr>
-<td>Code review</td>
-<td>seção 5 deste documento</td>
-<td>⚠️ há PRs, sem reviews registradas</td>
-</tr>
-<tr>
-<td>Documento de visão</td>
-<td><code>VISAO-E-REQUISITOS.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Documento de requisitos</td>
-<td><code>VISAO-E-REQUISITOS.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Plano de gerenciamento do projeto</td>
-<td><code>PLANO-DE-GERENCIAMENTO-DE-PROJETO.md</code></td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Diário de bordo / decisões</td>
-<td><code>DIARIO-DE-BORDO.md</code></td>
-<td>✅</td>
-</tr>
-</tbody>
-</table>
-<h5>2.4 Status consolidado</h5>
-<p><strong>Atendido:</strong> todos os documentos nominais de qualidade, custos/riscos,
-visão/requisitos, análise estática, cobertura, mutação, regressão, E2E local,
-smoke e deploy local dos três serviços. As pendências estão reunidas na seção 8.</p>
-<hr />
-<h4>3. Governança e Git Flow</h4>
-<h5>3.1 Repositórios e branches</h5>
+<h4>1. Governança e Git Flow</h4>
+<h5>1.1 Repositórios e branches</h5>
 <table>
 <thead>
 <tr>
@@ -2009,7 +1533,7 @@ smoke e deploy local dos três serviços. As pendências estão reunidas na seç
 </tr>
 </tbody>
 </table>
-<h5>3.2 Fluxo adotado</h5>
+<h5>1.2 Fluxo adotado</h5>
 <pre><code>main        ●──────────────●──────────────●
              \            /              /
 develop       ●──●──●──●──●──●──●──●──●──●
@@ -2050,7 +1574,7 @@ fix/*             correções pontuais
 </table>
 <p>Todo merge entra por <strong>Pull Request</strong>. A branch <code>test/entrega-final</code> integra os
 testes, a carga, a observabilidade e o E2E.</p>
-<h5>3.3 Convenção de commits</h5>
+<h5>1.3 Convenção de commits</h5>
 <table>
 <thead>
 <tr>
@@ -2093,7 +1617,7 @@ testes, a carga, a observabilidade e o E2E.</p>
 </tbody>
 </table>
 <p>O histórico fica legível e rastreável por issue e por área.</p>
-<h5>3.4 Gates do pipeline</h5>
+<h5>1.4 Gates do pipeline</h5>
 <table>
 <thead>
 <tr>
@@ -2122,7 +1646,7 @@ testes, a carga, a observabilidade e o E2E.</p>
 </table>
 <p>Detalhes no documento 12 (<code>12-cicd.md</code>).</p>
 <hr />
-<h4>4. Contribuição por integrante</h4>
+<h4>2. Contribuição por integrante</h4>
 <p>Censo obtido com <code>git shortlog -sn --all</code> e <code>git log --name-only</code>, sobre 166
 commits dos três repositórios.</p>
 <table>
@@ -2194,8 +1718,8 @@ commits dos três repositórios.</p>
 <p><strong>Leitura:</strong> a contribuição é distribuída por domínio — Pablo no front/chat,
 Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
 em Pablo e a camada de testes em sessões assistidas; a concentração é tratada
-na seção 7.9.</p>
-<h5>4.1 Evidências por área</h5>
+na seção 5.9.</p>
+<h5>2.1 Evidências por área</h5>
 <table>
 <thead>
 <tr>
@@ -2263,8 +1787,8 @@ observabilidade. Ele representa <strong>sessões assistidas de qualidade</strong
 dessas atividades é sempre uma pessoa da equipe, nunca a ferramenta.</p>
 </blockquote>
 <hr />
-<h4>5. Pull Requests e code review</h4>
-<h5>5.1 Monólito</h5>
+<h4>3. Pull Requests e code review</h4>
+<h5>3.1 Monólito</h5>
 <p>A consulta <code>gh pr list --state all</code> retornou <strong>20 PRs</strong> recentes, todos
 <code>MERGED</code>. Exemplos:</p>
 <table>
@@ -2339,7 +1863,7 @@ dessas atividades é sempre uma pessoa da equipe, nunca a ferramenta.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.2 Chat e integrações</h5>
+<h5>3.2 Chat e integrações</h5>
 <table>
 <thead>
 <tr>
@@ -2362,10 +1886,10 @@ dessas atividades é sempre uma pessoa da equipe, nunca a ferramenta.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.3 Front</h5>
+<h5>3.3 Front</h5>
 <p>Nenhum PR retornado pela API (<code>gh pr list</code> vazio); o histórico é de commits
 diretos.</p>
-<h5>5.4 Leitura</h5>
+<h5>3.4 Leitura</h5>
 <ul>
 <li>O fluxo de <strong>Pull Request existe</strong> e foi usado no monólito e no chat.</li>
 <li><strong>Não há revisões formais registradas</strong> (<code>reviews: []</code> em todos os PRs).</li>
@@ -2374,8 +1898,8 @@ diretos.</p>
   <strong>parcialmente atendida</strong>: há PRs, mas não há aprovação/revisão registrada.</li>
 </ul>
 <hr />
-<h4>6. Kanban</h4>
-<h5>6.1 Colunas e critérios</h5>
+<h4>4. Kanban</h4>
+<h5>4.1 Colunas e critérios</h5>
 <p><strong>Ferramenta:</strong> GitHub Projects (board do repositório).</p>
 <table>
 <thead>
@@ -2409,7 +1933,7 @@ diretos.</p>
 </table>
 <p><strong>Campos do card:</strong> título, descrição, responsável, data de início, data de fim,
 progresso, labels (<code>feat</code>, <code>test</code>, <code>infra</code>, <code>bug</code>).</p>
-<h5>6.2 Board reconstruído</h5>
+<h5>4.2 Board reconstruído</h5>
 <p>O board do GitHub Projects <strong>não está exportado/versionado</strong> no repositório.
 Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
 atividades a partir dos commits e PRs. Ela <strong>não substitui</strong> o print do board
@@ -2486,10 +2010,10 @@ oficial; serve como registro auditável do que foi feito.</p>
 <p><strong>Pendência:</strong> anexar o export/print do GitHub Projects com as colunas,
 status, progresso, datas de início/fim e autor de cada card.</p>
 <hr />
-<h4>7. Matriz RACI por etapa</h4>
+<h4>5. Matriz RACI por etapa</h4>
 <p>Legenda: <strong>R</strong> = executa · <strong>A</strong> = aprova e responde (um por linha) ·
 <strong>C</strong> = consultado · <strong>I</strong> = informado.</p>
-<h5>7.1 Como a matriz foi construída</h5>
+<h5>5.1 Como a matriz foi construída</h5>
 <ol>
 <li><strong>Censo de commits</strong> por autor e por repositório (<code>git shortlog</code>, <code>git log --name-only</code>).</li>
 <li><strong>Classificação por área</strong> a partir dos caminhos alterados (módulos Maven, <code>src/</code> do chat, <code>src/app</code>/<code>src/features</code> do front, <code>test/</code>, <code>.github/</code>, <code>observability/</code>, <code>load-tests/</code>).</li>
@@ -2497,7 +2021,7 @@ status, progresso, datas de início/fim e autor de cada card.</p>
 <li><strong>Atribuição de papéis</strong> com base na autoria e na propriedade dos serviços.</li>
 <li><strong>Validação cruzada</strong> com os artefatos de teste produzidos na entrega final (documentos 01–13).</li>
 </ol>
-<h5>7.2 Papéis considerados</h5>
+<h5>5.2 Papéis considerados</h5>
 <table>
 <thead>
 <tr>
@@ -2539,7 +2063,7 @@ status, progresso, datas de início/fim e autor de cada card.</p>
 prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido
 pela equipe na versão de entrega.</p>
 </blockquote>
-<h5>7.3 Propriedade dos serviços</h5>
+<h5>5.3 Propriedade dos serviços</h5>
 <table>
 <thead>
 <tr>
@@ -2609,7 +2133,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.4 Etapa 0 — Iniciação e gestão contínua</h5>
+<h5>5.4 Etapa 0 — Iniciação e gestão contínua</h5>
 <table>
 <thead>
 <tr>
@@ -2672,7 +2196,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)</h5>
+<h5>5.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)</h5>
 <table>
 <thead>
 <tr>
@@ -2791,7 +2315,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.6 Etapa 2 — Desenvolvimento dos serviços</h5>
+<h5>5.6 Etapa 2 — Desenvolvimento dos serviços</h5>
 <table>
 <thead>
 <tr>
@@ -2870,7 +2394,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)</h5>
+<h5>5.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)</h5>
 <table>
 <thead>
 <tr>
@@ -3029,7 +2553,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.8 Etapa 4 — Apresentação final</h5>
+<h5>5.8 Etapa 4 — Apresentação final</h5>
 <table>
 <thead>
 <tr>
@@ -3084,7 +2608,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.9 Concentração de conhecimento (bus factor)</h5>
+<h5>5.9 Concentração de conhecimento (bus factor)</h5>
 <table>
 <thead>
 <tr>
@@ -3129,7 +2653,7 @@ testes</strong> continuam concentrados.</p>
 <li><strong>Rodízio</strong> na apresentação: cada integrante apresenta a área de outro.</li>
 <li><strong>Nomear formalmente</strong> o responsável de Gestão na coluna RACI.</li>
 </ol>
-<h5>7.10 Resumo por entregável</h5>
+<h5>5.10 Resumo por entregável</h5>
 <table>
 <thead>
 <tr>
@@ -3241,11 +2765,11 @@ testes</strong> continuam concentrados.</p>
 </tr>
 </tbody>
 </table>
-<h5>7.11 Log de decisões</h5>
+<h5>5.11 Log de decisões</h5>
 <p>O registro cronológico de decisões está no <strong>Diário de Bordo e Registro de
 Decisões</strong> (seção 2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.</p>
-<h4>8. Pendências e ações para a entrega</h4>
+<h4>6. Pendências e ações para a entrega</h4>
 <table>
 <thead>
 <tr>
@@ -3333,7 +2857,7 @@ responsabilidades, não o log.</p>
 </tbody>
 </table>
 <hr />
-<h4>9. Conclusão</h4>
+<h4>7. Conclusão</h4>
 <p>A documentação do Raiji cobre <strong>planejamento, arquitetura, execução,
 evidências, qualidade, gestão e operação</strong>, com os artefatos organizados em
 <code>qualidade/</code> (21 documentos), <code>evidencias/</code> (27 evidências) e nos modelos C4,
@@ -3342,7 +2866,7 @@ dados, sequência e requisitos funcionais.</p>
 domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
 comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
 deploy/rollback; os números ficam no documento 10.</p>
-<p>As pendências são <strong>conhecidas, localizadas e com plano de correção</strong> (seção 8) —
+<p>As pendências são <strong>conhecidas, localizadas e com plano de correção</strong> (seção 6) —
 condição adequada para a apresentação final. Os dois pontos de atenção são a
 <strong>concentração de conhecimento</strong> no front e na camada de testes, tratada com
 revisão cruzada e rodízio.</p>
@@ -3477,10 +3001,6 @@ revisão cruzada e rodízio.</p>
 <blockquote>
 <p>As evidências brutas (logs, HTML, JSON, XML) estão indexadas em <a href="planos de texte/../testes/README.md"><code>evidencias/README.md</code></a>.</p>
 </blockquote>
-<hr />
-<h4>Cobertura dos itens exigidos no enunciado</h4>
-<p>O mapeamento entre as exigências do enunciado e os arquivos entregues está no
-documento <strong>Entrega, Governança e Rastreabilidade</strong> (seções 1.1 e 1.2).</p>
 <hr />
 <h4>Números da entrega</h4>
 <p>Os indicadores consolidados — execuções, taxa de sucesso, cobertura, mutação,
@@ -10383,7 +9903,7 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 </ol>
 <hr />
 <h4>6. Riscos residuais</h4>
-<p>Os riscos e pendências do projeto estão consolidados no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 8).</p>
+<p>Os riscos e pendências do projeto estão consolidados no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
 <h4>7. Conclusão</h4>
 <p>O sistema está <strong>apto para a entrega final</strong>, com ressalvas controladas:</p>
 <ul>
@@ -10508,7 +10028,7 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 <h4>5. Pontos de atenção (transparência)</h4>
 <p>As pendências, incidentes e ações estão consolidados em dois lugares: o
 <strong>Relatório de Incidentes (documento 09)</strong> para causa e correção, e o documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 8) para a lista única de
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 6) para a lista única de
 pendências e responsáveis.</p>
 <h4>6. Por que isso importa para o negócio</h4>
 <ul>
@@ -10520,7 +10040,7 @@ pendências e responsáveis.</p>
 <hr />
 <h4>7. Próximos passos</h4>
 <p>As ações priorizadas estão na tabela única de pendências do documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 8).</p>
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
 <h4>8. Frase de encerramento</h4>
 <blockquote>
 <p>O Raiji entrega um sistema <strong>funcional, observável e testado</strong>, com uma estratégia de qualidade que não se limita a executar testes: mede a eficácia deles, prova a resiliência sob falha e explica o desempenho sob carga.</p>
@@ -11101,7 +10621,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.</p>
 <h4>8. Backlog priorizado (o que faria o projeto “produção-ready”)</h4>
 <p>As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
 Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 8).</p>
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
 <p>Este backlog complementa aquela lista com o que é específico da avaliação
 técnica:</p>
 <table>
@@ -11389,7 +10909,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 <hr />
 <h4>7. Revisão e retenção</h4>
 <p>As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 3).</p>
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 1).</p>
 <h5>7.1 Proteção de branch (recomendada)</h5>
 <table>
 <thead>

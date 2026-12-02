@@ -112,5 +112,5 @@ As lições consolidadas estão no documento 15 (seção 3), que reúne as dez l
 
 ## 5. Pendências e próximos passos
 
-A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (seção 8).
+A lista única de pendências e ações está no documento **Entrega, Governança e Rastreabilidade** (seção 6).
 

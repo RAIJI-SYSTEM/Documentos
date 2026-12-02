@@ -6,143 +6,14 @@
 `planos de texte/` e `Documentos-Servicos/`.
 **Branch de referência:** `test/entrega-final`
 
-Este documento reúne, sem repetições, o mapa da documentação da entrega, o
-checklist de exigências, a governança (Git Flow, Kanban, commits e code review),
-a matriz RACI e a lista única de pendências.
+Este documento reúne, sem repetições, a governança (Git Flow, Kanban, commits e
+code review), a matriz RACI e a lista única de pendências.
 
 ---
 
-## 1. Mapa da documentação
+## 1. Governança e Git Flow
 
-| Conjunto | Quantidade | Conteúdo |
-|---|---:|---|
-| `qualidade/` | **21 documentos** + índice | Plano, casos, cobertura, E2E, mensageria, carga, mutação, regressão, incidentes, resumos, CI/CD, custos, RACI, avaliação, visão/requisitos, técnicas, 1×N, gargalos, governança |
-| `evidencias/` | **27 arquivos** | Logs, HTML/JSON/XML de testes, mutação, E2E, DLQ, carga, CI |
-| `Modelo-C4/` | **38 `.drawio`** + análise | Arquitetura C4 (contexto, containers, componentes, código, dinâmicas, implantação) |
-| `Modelo-C4-Mermaid/` | HTML navegável | Mesmo modelo C4 em páginas HTML/Mermaid |
-| `Diagramas-Sequencia/` | **31 `.mmd`** + HTML | Sequências dos fluxos principais |
-| `Modelo-Dados/` | **4 `.mmd`** + HTML | ER PostgreSQL, MongoDB/Keycloak/S3 |
-| `projetos/` | **29 `.drawio`** | Modelo C4 completo + análise geral |
-| `projetos/07-casos-de-uso/` | **42 requisitos** | Diagramas PlantUML/Mermaid + catálogo |
-| `RELATORIO-TESTES.md` | 1 relatório | Primeira rodada de qualidade (cobertura, mensageria, escala, observabilidade) |
-
-### 1.1 Documentos exigidos no enunciado
-
-| # | Documento exigido | Arquivo | Status |
-|---|---|---|---|
-| 1 | Plano de Teste | `qualidade/01-plano-de-teste.md` | ✅ |
-| 2 | Relatório de Cobertura | `qualidade/03-relatorio-cobertura.md` | ✅ |
-| 3 | Relatório de Sistema/E2E | `qualidade/04-relatorio-e2e.md` | ✅ |
-| 4 | Mensageria/Resiliência | `qualidade/05-relatorio-mensageria-resiliencia.md` | ✅ |
-| 5 | Carga/Desempenho | `qualidade/06-relatorio-carga-escalabilidade.md` | ✅ |
-| 6 | Comparativo 1×N | `qualidade/19-comparativo-1xN.md` | ✅ novo |
-| 7 | Análise de Gargalos (Grafana) | `qualidade/20-analise-gargalos-grafana.md` | ✅ novo |
-| 8 | Teste de Mutação | `qualidade/07-relatorio-mutacao.md` | ✅ |
-| 9 | Regressão e Análise de Falhas | `qualidade/08-relatorio-regressao.md` | ✅ |
-| 10 | Relatório de Incidentes | `qualidade/09-relatorio-incidentes.md` | ✅ |
-| 11 | Resumo de Teste | `qualidade/10-resumo-de-teste.md` | ✅ |
-| 12 | Pipeline CI/CD | `qualidade/12-cicd.md` | ✅ |
-| 13 | Resumo Executivo | `qualidade/11-resumo-executivo.md` | ✅ |
-| 14 | Custos e Riscos | `qualidade/13-custos-e-riscos.md` | ✅ |
-| 15 | Casos de Teste | `qualidade/02-casos-de-teste.md` | ✅ |
-| 16 | Técnicas por Nível | `qualidade/18-tecnicas-de-teste-por-nivel.md` | ✅ novo |
-
-### 1.2 Documentos complementares
-
-| Documento | Arquivo | Status |
-|---|---|---|
-| Resultados parciais, lições e demonstração | `qualidade/15-resultados-parciais-licoes-demo.md` | ✅ |
-| Avaliação técnica do projeto | `qualidade/16-avaliacao-tecnica-do-projeto.md` | ✅ |
-| Visão, requisitos e arquitetura | `Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md` | ✅ |
-| Matriz RACI, governança e checklist | **este documento** | ✅ |
-| Relatório técnico da 1ª rodada | `RELATORIO-TESTES.md` | ✅ |
-| Índice da pasta qualidade | `qualidade/README.md` | ✅ |
-
-### 1.3 Evidências
-
-| Conjunto | Arquivo/pasta |
-|---|---|
-| Índice de evidências | `evidencias/README.md` |
-| Cobertura | `evidencias/cobertura/` |
-| E2E | `evidencias/e2e/` |
-| Java IT | `evidencias/java-it/` |
-| Mutação | `evidencias/mutacao-front/`, `evidencias/mutacao-chat/` |
-| Regressão | `evidencias/regressao/` |
-| Mensageria/DLQ | `evidencias/mensageria/` |
-| Carga | `evidencias/carga/` |
-| CI/CD | `evidencias/ci/` |
-
-### 1.4 Diagramas e modelos
-
-| Conjunto | Pasta |
-|---|---|
-| C4 (draw.io) | `Modelo-C4/` |
-| C4 navegável | `Modelo-C4-Mermaid/` |
-| Sequências | `Diagramas-Sequencia/` |
-| Modelo de dados | `Modelo-Dados/` |
-| Requisitos funcionais | `../projetos/07-casos-de-uso/` |
-
----
-
-## 2. Checklist da 2ª entrega
-
-Legenda: ✅ atendido · ⚠️ atendido com ressalva · ❌ não atendido/comprovado.
-
-### 2.1 Demonstração do sistema
-
-| Exigência | Documento/evidência | Status |
-|---|---|---|
-| Sistema em funcionamento | `DEPLOY-TRES-SERVICOS.md`, `smoke-test.log`, `docker-ps.txt` | ✅ local |
-| Apresentação em ambiente de produção | — | ❌ (execução local) |
-| Fluxos completos de utilização | `FRONT-PWA/E2E-SISTEMA.md`, `e2e-results.json` | ✅ local |
-| Métricas e resultados | `README.md`, docs 03–11, 19–20 | ✅ |
-| Validação das tecnologias | `VISAO-E-REQUISITOS.md`, C4, `16-avaliacao-tecnica` | ✅ |
-| Custos e riscos | `planos de texte/13-custos-e-riscos.md` | ✅ |
-
-### 2.2 Qualidade
-
-| Exigência | Documento/evidência | Status |
-|---|---|---|
-| Plano de Teste | `01-plano-de-teste.md` | ✅ |
-| Relatório de incidentes | `09-relatorio-incidentes.md` | ✅ |
-| Relatório de resumo de teste | `10-resumo-de-teste.md` | ✅ |
-| Técnicas por nível | `18-tecnicas-de-teste-por-nivel.md` | ✅ |
-| Teste de sistema (Playwright) | `FRONT-PWA/E2E-SISTEMA.md` + `e2e-results` | ✅ local |
-| Teste de mutação | `07-relatorio-mutacao.md` | ✅ |
-| Escore de mutação | `07-relatorio-mutacao.md` | ✅ |
-| Alteração proposital + regressão | `08-relatorio-regressao.md` | ✅ |
-| Quantos casos falharam / % | `08-relatorio-regressao.md` | ✅ |
-| Cobertura | `03-relatorio-cobertura.md` + `_evidencias/*-coverage.log` | ✅ |
-| Análise estática | `AVXAE.../ANALISE-ESTATICA.md`, `FRONT.../ANALISE-ESTATICA.md`, `MESSAGE.../ANALISE-ESTATICA.md` | ✅ (PMD/ESLint/tsc) |
-| Pipeline CI/CD | `12-cicd.md` + `gh-runs-*.json` | ⚠️ existe, remoto falhando |
-| Integrar testes às Actions | `.github/workflows/ci.yml` | ✅ monólito versionado; front/chat commitados localmente (54d7140 / 5ab29b9) — ⚠️ branch não publicada |
-
-### 2.3 DevOps e governança
-
-| Exigência | Documento/evidência | Status |
-|---|---|---|
-| Pipeline em funcionamento | `12-cicd.md` (seção 8.1), `gh-runs-*.json` | ⚠️ local ok, remoto failure |
-| Deploy final dos 3 serviços | `DEPLOY-TRES-SERVICOS.md` | ⚠️ local, sem AWS |
-| Git Flow | seção 3 deste documento | ✅ |
-| Commits por integrante | seção 4 deste documento | ✅ |
-| Kanban exportado | — | ❌ (board não versionado) |
-| Code review | seção 5 deste documento | ⚠️ há PRs, sem reviews registradas |
-| Documento de visão | `VISAO-E-REQUISITOS.md` | ✅ |
-| Documento de requisitos | `VISAO-E-REQUISITOS.md` | ✅ |
-| Plano de gerenciamento do projeto | `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | ✅ |
-| Diário de bordo / decisões | `DIARIO-DE-BORDO.md` | ✅ |
-
-### 2.4 Status consolidado
-
-**Atendido:** todos os documentos nominais de qualidade, custos/riscos,
-visão/requisitos, análise estática, cobertura, mutação, regressão, E2E local,
-smoke e deploy local dos três serviços. As pendências estão reunidas na seção 8.
-
----
-
-## 3. Governança e Git Flow
-
-### 3.1 Repositórios e branches
+### 1.1 Repositórios e branches
 
 | Repositório | Branch principal | Branch de integração | Branch de entrega |
 |---|---|---|---|
@@ -150,7 +21,7 @@ smoke e deploy local dos três serviços. As pendências estão reunidas na seç
 | `MESSAGE-SERVICE` | `main` | `develop` | `test/entrega-final` |
 | `FRONT-PWA` | `main` | `develop` | `test/entrega-final` |
 
-### 3.2 Fluxo adotado
+### 1.2 Fluxo adotado
 
 ```
 main        ●──────────────●──────────────●
@@ -173,7 +44,7 @@ fix/*             correções pontuais
 Todo merge entra por **Pull Request**. A branch `test/entrega-final` integra os
 testes, a carga, a observabilidade e o E2E.
 
-### 3.3 Convenção de commits
+### 1.3 Convenção de commits
 
 | Prefixo | Uso | Exemplo |
 |---|---|---|
@@ -186,7 +57,7 @@ testes, a carga, a observabilidade e o E2E.
 
 O histórico fica legível e rastreável por issue e por área.
 
-### 3.4 Gates do pipeline
+### 1.4 Gates do pipeline
 
 | Gate | Onde |
 |---|---|
@@ -199,7 +70,7 @@ Detalhes no documento 12 (`12-cicd.md`).
 
 ---
 
-## 4. Contribuição por integrante
+## 2. Contribuição por integrante
 
 Censo obtido com `git shortlog -sn --all` e `git log --name-only`, sobre 166
 commits dos três repositórios.
@@ -215,9 +86,9 @@ commits dos três repositórios.
 **Leitura:** a contribuição é distribuída por domínio — Pablo no front/chat,
 Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
 em Pablo e a camada de testes em sessões assistidas; a concentração é tratada
-na seção 7.9.
+na seção 5.9.
 
-### 4.1 Evidências por área
+### 2.1 Evidências por área
 
 | Área | Commits que comprovam | Autor(es) |
 |---|---|---|
@@ -238,9 +109,9 @@ na seção 7.9.
 
 ---
 
-## 5. Pull Requests e code review
+## 3. Pull Requests e code review
 
-### 5.1 Monólito
+### 3.1 Monólito
 
 A consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
 `MERGED`. Exemplos:
@@ -258,7 +129,7 @@ A consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
 | #73 | testes da API e regras | Alan | 0 |
 | #72 | API de solicitação e consulta | Alan | 0 |
 
-### 5.2 Chat e integrações
+### 3.2 Chat e integrações
 
 | Evidência | Onde |
 |---|---|
@@ -266,12 +137,12 @@ A consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
 | PRs de integração (chat/Kong, parte 2) | `AVXAE-CORE-MONOLITH` (commits de Pablo) |
 | Merge de `test/coverage-vitest-jacoco` em `test/entrega-final` | Monólito e chat (Fabricio) |
 
-### 5.3 Front
+### 3.3 Front
 
 Nenhum PR retornado pela API (`gh pr list` vazio); o histórico é de commits
 diretos.
 
-### 5.4 Leitura
+### 3.4 Leitura
 
 - O fluxo de **Pull Request existe** e foi usado no monólito e no chat.
 - **Não há revisões formais registradas** (`reviews: []` em todos os PRs).
@@ -281,9 +152,9 @@ diretos.
 
 ---
 
-## 6. Kanban
+## 4. Kanban
 
-### 6.1 Colunas e critérios
+### 4.1 Colunas e critérios
 
 **Ferramenta:** GitHub Projects (board do repositório).
 
@@ -298,7 +169,7 @@ diretos.
 **Campos do card:** título, descrição, responsável, data de início, data de fim,
 progresso, labels (`feat`, `test`, `infra`, `bug`).
 
-### 6.2 Board reconstruído
+### 4.2 Board reconstruído
 
 O board do GitHub Projects **não está exportado/versionado** no repositório.
 Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
@@ -321,12 +192,12 @@ status, progresso, datas de início/fim e autor de cada card.
 
 ---
 
-## 7. Matriz RACI por etapa
+## 5. Matriz RACI por etapa
 
 Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 **C** = consultado · **I** = informado.
 
-### 7.1 Como a matriz foi construída
+### 5.1 Como a matriz foi construída
 
 1. **Censo de commits** por autor e por repositório (`git shortlog`, `git log --name-only`).
 2. **Classificação por área** a partir dos caminhos alterados (módulos Maven, `src/` do chat, `src/app`/`src/features` do front, `test/`, `.github/`, `observability/`, `load-tests/`).
@@ -334,7 +205,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 4. **Atribuição de papéis** com base na autoria e na propriedade dos serviços.
 5. **Validação cruzada** com os artefatos de teste produzidos na entrega final (documentos 01–13).
 
-### 7.2 Papéis considerados
+### 5.2 Papéis considerados
 
 | Papel / coluna | Pessoa | Escopo principal |
 |---|---|---|
@@ -348,7 +219,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 > prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido
 > pela equipe na versão de entrega.
 
-### 7.3 Propriedade dos serviços
+### 5.3 Propriedade dos serviços
 
 | Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
 |---|---|---|---|---|
@@ -361,7 +232,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
 | Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
 
-### 7.4 Etapa 0 — Iniciação e gestão contínua
+### 5.4 Etapa 0 — Iniciação e gestão contínua
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -372,7 +243,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Gestão de riscos e plano de contingência | C | R | C | C | **A** |
 | Status semanal e comunicação | I | I | I | I | **A/R** |
 
-### 7.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
+### 5.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -390,7 +261,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Casos iniciais — chat/front | **A** | C | C | R | I |
 | Relatório de resultados parciais | I | **A** | C | R | I |
 
-### 7.6 Etapa 2 — Desenvolvimento dos serviços
+### 5.6 Etapa 2 — Desenvolvimento dos serviços
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -403,7 +274,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | CI/CD e deploy AWS | C | **A/R** | I | C | I |
 | Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
 
-### 7.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
+### 5.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -426,7 +297,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Resumo de teste | C | **A** | C | R | I |
 | Resumo executivo e custos/riscos | C | R | C | R | **A** |
 
-### 7.8 Etapa 4 — Apresentação final
+### 5.8 Etapa 4 — Apresentação final
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -436,7 +307,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Apresentar métricas e relatórios | C | R | C | R | **A** |
 | Arguição técnica | R | R | R | C | **A** |
 
-### 7.9 Concentração de conhecimento (bus factor)
+### 5.9 Concentração de conhecimento (bus factor)
 
 | Repositório | Distribuição dos commits | Risco |
 |---|---|---|
@@ -457,7 +328,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 4. **Rodízio** na apresentação: cada integrante apresenta a área de outro.
 5. **Nomear formalmente** o responsável de Gestão na coluna RACI.
 
-### 7.10 Resumo por entregável
+### 5.10 Resumo por entregável
 
 | Entregável | A | R principal | C | I |
 |---|---|---|---|---|
@@ -476,13 +347,13 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | RACI | Gestão | Fabricio | Pablo, Alan | Qualidade |
 | Apresentação | Gestão | Todos | — | — |
 
-### 7.11 Log de decisões
+### 5.11 Log de decisões
 
 O registro cronológico de decisões está no **Diário de Bordo e Registro de
 Decisões** (seção 2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.
 
-## 8. Pendências e ações para a entrega
+## 6. Pendências e ações para a entrega
 
 | Item | Situação | Ação |
 |---|---|---|
@@ -504,7 +375,7 @@ responsabilidades, não o log.
 
 ---
 
-## 9. Conclusão
+## 7. Conclusão
 
 A documentação do Raiji cobre **planejamento, arquitetura, execução,
 evidências, qualidade, gestão e operação**, com os artefatos organizados em
@@ -516,7 +387,7 @@ domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
 comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
 deploy/rollback; os números ficam no documento 10.
 
-As pendências são **conhecidas, localizadas e com plano de correção** (seção 8) —
+As pendências são **conhecidas, localizadas e com plano de correção** (seção 6) —
 condição adequada para a apresentação final. Os dois pontos de atenção são a
 **concentração de conhecimento** no front e na camada de testes, tratada com
 revisão cruzada e rodízio.

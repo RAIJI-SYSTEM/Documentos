@@ -42,7 +42,7 @@ Documentos-Consolidados/
 | Caminho | Conteúdo |
 |---|---|
 | `README.md` | Porta de entrada da documentação, números principais e reprodução rápida |
-| `ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` | **Resumo da documentação, checklist da entrega, governança e RACI** (mapa, números-chave e pendências) |
+| `ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` | **Governança, Git Flow, Kanban, code review, RACI e pendências** |
 | `RELATORIO-TESTES.md` | Relatório técnico da 1ª rodada de qualidade |
 | `qualidade/` | **21 documentos**: plano de teste, casos, cobertura, E2E, mensageria/resiliência, carga, mutação, regressão, incidentes, resumos, CI/CD, custos/riscos, RACI, avaliação técnica, visão/requisitos, técnicas por nível, comparativo 1×N, gargalos Grafana, governança/Git Flow/Kanban |
 | `evidencias/` | Logs e relatórios reais: cobertura (JSON/log), mutação (HTML/JSON), E2E (HTML/XML/JSON), Java IT, mensageria/DLQ, regressão, carga/escalabilidade, workflows de CI |
