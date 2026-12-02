@@ -4135,14 +4135,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<pre><code class="language-bash">cd MESSAGE-SERVICE/load-tests
-./run-messaging.sh deps
-./run-messaging.sh smoke     # 5 VUs, 20 s
-./run-messaging.sh load      # 30 VUs, 120 s
-</code></pre>
-<blockquote>
-<p>A suíte de carga mede <strong>vazão e latência</strong>; contrato, DLQ e retry são cobertos pelos testes Vitest (<code>user-events</code>, <code>ride-events</code>, <code>app</code>) e pelas evidências acima.</p>
-</blockquote>
 <hr />
 <h4>4. Testes de resiliência no código</h4>
 <table>
@@ -4214,58 +4206,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<h5>5.2 Runbook — DLQ</h5>
-<pre><code class="language-bash"># 1) inspecionar sem remover
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
-  -d '{&quot;count&quot;:10,&quot;ackmode&quot;:&quot;ack_requeue_true&quot;,&quot;encoding&quot;:&quot;auto&quot;}'
-
-# 2) drenar uma mensagem para triagem
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
-  -d '{&quot;count&quot;:1,&quot;ackmode&quot;:&quot;ack_requeue_false&quot;,&quot;encoding&quot;:&quot;auto&quot;}'
-
-# 3) corrigir o payload e republicar no exchange de origem
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/exchanges/%2F/raiji.users/publish \
-  -d '{&quot;properties&quot;:{},&quot;routing_key&quot;:&quot;user.created&quot;,
-       &quot;payload&quot;:&quot;{\&quot;type\&quot;:\&quot;user.created\&quot;,\&quot;userId\&quot;:\&quot;&lt;uuid&gt;\&quot;}&quot;,
-       &quot;payload_encoding&quot;:&quot;string&quot;}'
-
-# 4) confirmar que a DLQ zerou e o dado foi criado
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-</code></pre>
-<p><strong>Regra de ouro:</strong> nunca drenar a DLQ em massa sem antes identificar a causa; mensagens inválidas repetidas indicam contrato divergente entre produtor e consumidor.</p>
-<hr />
-<h4>6. Estado do runtime em 30/11/2026</h4>
-<ul>
-<li><code>raiji-chat</code></li>
-<li><code>raiji-chat-mongo</code></li>
-<li><code>raiji-rabbitmq</code></li>
-</ul>
-<p>O chat respondeu <code>{"status":"ok"}</code> em <code>/health</code> e registrou o consumo das filas
-<code>chat.user-events</code> e <code>chat.ride-events</code>. Nesta rodada o stack foi subido e o
-chat ficou saudável com Mongo/Rabbit; os cenários de falha anteriores não foram
-reexecutados — a evidência permanece a das seções 3 a 5.</p>
-<hr />
-<h4>7. Limitações</h4>
-<ol>
-<li><strong>Sem outbox</strong>: se o RabbitMQ cair entre o commit e o publish, o evento pode ser perdido (risco registrado no documento 13).</li>
-<li><strong>DLQ sem reprocessador automático</strong>: o reprocessamento é manual/operacional (runbook acima).</li>
-<li><strong>Métricas de fila</strong> vêm do exporter (5 s), não de instrumentação da aplicação.</li>
-<li><strong>Carga de mensageria em host único</strong>: mede vazão relativa, não capacidade de produção.</li>
-</ol>
-<hr />
-<h4>8. Conclusão</h4>
-<p>O comportamento esperado de um sistema distribuído está comprovado:</p>
-<ul>
-<li><strong>retenção</strong> quando o consumidor está fora;</li>
-<li><strong>DLQ</strong> para eventos inválidos;</li>
-<li><strong>retry</strong> para falhas transitórias;</li>
-<li><strong>reprocessamento</strong> manual seguro;</li>
-<li><strong>degradação graciosa</strong> sem broker.</li>
-</ul>
-<p>Isso atende aos critérios de saída da camada de integração/mensageria definidos no plano.</p>
 <hr />
 <p><a id="parte-5"></a></p>
 <h1>Parte V — Carga, desempenho e escalabilidade</h1>
@@ -4534,9 +4474,6 @@ reexecutados — a evidência permanece a das seções 3 a 5.</p>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Os números acima usam <code>/health</code> (caminho HTTP/Node). Rotas com Mongo/Rabbit tendem a saturar antes; a recomendação é repetir com <code>RAIJI_SCALE_PATH=/conversations</code>.</p>
-</blockquote>
 <hr />
 <h4>7. Correlação no Grafana e comparativo</h4>
 <p>A correlação de CPU, memória e latência nos painéis do Grafana está no
@@ -4559,29 +4496,10 @@ reexecutados — a evidência permanece a das seções 3 a 5.</p>
 <li>Adicionar smoke de carga no CI (poucos usuários, limite de p95).</li>
 </ol>
 <hr />
-<h4>10. Reprodução</h4>
-<pre><code class="language-bash"># observabilidade
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-# comparativo 1×N
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST=&quot;1 2 4&quot; USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-</code></pre>
-<hr />
 <p><a id="doc-12"></a></p>
 <h2>12. Comparativo de Escalabilidade 1 × N</h2>
 <h4>1. Objetivo</h4>
 <p>Medir o ganho de vazão ao passar de <strong>1 para N instâncias</strong> do chat e calcular a <strong>eficiência de escala</strong>:</p>
-<pre><code>eficiência = (RPS_N / N) / RPS_1
-</code></pre>
-<ul>
-<li><code>1,0</code> = escala linear;</li>
-<li><code>&lt; 1,0</code> = ganho sublinear (gargalo compartilhado ou gerador saturado).</li>
-</ul>
 <hr />
 <h4>2. Método</h4>
 <table>
@@ -4687,20 +4605,6 @@ mostram que a vazão estabiliza porque o <strong>gerador</strong> satura, não o
   falhas.</li>
 <li><strong>Recomendação:</strong> distribuir o Locust em outros hosts e repetir com rotas reais (<code>/conversations</code>) para medir a capacidade de produção.</li>
 </ul>
-<hr />
-<h4>6. Reprodução</h4>
-<pre><code class="language-bash">cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST=&quot;1 2 4&quot; USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-</code></pre>
-<blockquote>
-<p>Uma rodada por configuração, sem repetição estatística; números de um host único.</p>
-</blockquote>
 <hr />
 <p><a id="doc-13"></a></p>
 <h2>13. Análise de Gargalos com Grafana</h2>
@@ -4818,74 +4722,10 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 <li>Softirq baixo e memória estável → não é rede nem memória.</li>
 </ol>
 <hr />
-<h4>5. Evidência nos painéis</h4>
-<table>
-<thead>
-<tr>
-<th>Painel</th>
-<th>Série</th>
-<th>Comportamento</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Escalabilidade 1×N</td>
-<td><code>raiji_scale_rps</code></td>
-<td>Plano com N no experimento C</td>
-</tr>
-<tr>
-<td>Escalabilidade 1×N</td>
-<td><code>raiji_scale_p95_ms</code></td>
-<td>6 → 15 → 33 ms</td>
-</tr>
-<tr>
-<td>Gargalos</td>
-<td>CPU por container</td>
-<td>Réplicas &lt; 80%, host ~59%</td>
-</tr>
-<tr>
-<td>Gargalos</td>
-<td>Memória por container</td>
-<td>113–134 MB</td>
-</tr>
-<tr>
-<td>Visão geral</td>
-<td>Filas RabbitMQ</td>
-<td>Estáveis (o <code>/health</code> não usa broker)</td>
-</tr>
-<tr>
-<td>Visão geral</td>
-<td>Latência HTTP</td>
-<td>Acompanha o gerador, não o serviço</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>6. Conclusão técnica</h4>
-<ul>
-<li><strong>Gargalo identificado:</strong> ambiente de geração de carga (Locust em host único), não o microsserviço.</li>
-<li><strong>Capacidade observada:</strong> em carga moderada, 1 réplica = 321 req/s com 6,7% de CPU; 4 réplicas = 1.225 req/s com eficiência 0,95.</li>
-<li><strong>Ação recomendada:</strong> distribuir o Locust (workers em outros hosts) e repetir com rotas reais; em produção, usar HPA/KEDA com limites de p95/erro.</li>
-</ul>
-<hr />
-<h4>7. Limitações</h4>
-<ol>
-<li>Um host para gerador e serviço.</li>
-<li>Rota <code>/health</code> trivial (não inclui Mongo/Rabbit).</li>
-<li>Uma rodada por configuração.</li>
-<li>Métricas de container via Docker API (5 s), não instrumentação da aplicação.</li>
-</ol>
-<hr />
 <p><a id="doc-14"></a></p>
 <h2>14. Escalabilidade (1×N) — MESSAGE-SERVICE</h2>
 <p>Compara 1 × N réplicas do chat com a <strong>mesma carga por instância</strong>, gravando os
 resultados no Grafana (via <code>observability/exporter/results/scale.json</code>).</p>
-<pre><code class="language-bash">./run-scale.sh                 # N=1,2 · 40 usuários fixos
-N_LIST=&quot;1 2 4&quot; USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-  RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-  RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-  ./run-scale.sh
-</code></pre>
 <p>Variáveis:</p>
 <table>
 <thead>
@@ -4929,9 +4769,6 @@ N_LIST=&quot;1 2 4&quot; USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IP
 </tr>
 </tbody>
 </table>
-<p>Saídas: <code>reports/scale-n&lt;N&gt;-&lt;stamp&gt;_{stats,failures}.csv</code> e <code>.html</code>; a tabela de
-eficiência aparece no terminal e no dashboard <strong>Raiji · Escalabilidade 1×N</strong>.</p>
-<p>Método, resultados e gargalo medido: documento 06 (<code>planos de texte/06-relatorio-carga-escalabilidade.md</code>).</p>
 <hr />
 <p><a id="parte-6"></a></p>
 <h1>Parte VI — Mutação, regressão e incidentes</h1>
@@ -4988,10 +4825,8 @@ eficiência aparece no terminal e no dashboard <strong>Raiji · Escalabilidade 1
 </tr>
 </tbody>
 </table>
-<p>Arquivos: <a href="planos de texte/../../FRONT-PWA/stryker.conf.json"><code>FRONT-PWA/stryker.conf.json</code></a>, <a href="planos de texte/../../MESSAGE-SERVICE/stryker.conf.json"><code>MESSAGE-SERVICE/stryker.conf.json</code></a>.</p>
 <hr />
 <h4>3. Resultado — FRONT-PWA</h4>
-<p><strong>Escopo:</strong> <code>phone.ts</code>, <code>formatDate.ts</code>, <code>driverValidation.ts</code>, <code>attachments.ts</code>, <code>board.ts</code> (regras puras e validações usadas por várias telas).</p>
 <table>
 <thead>
 <tr>
@@ -5093,7 +4928,6 @@ eficiência aparece no terminal e no dashboard <strong>Raiji · Escalabilidade 1
 <p><strong>Leitura:</strong> a suíte é forte em serviços (<code>board</code> 93,75%) e fraca em <strong>fronteiras de validação</strong> (<code>attachments</code> 63,29%). O escore total de <strong>79,44%</strong> fica <strong>abaixo da meta de 80%</strong> por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.</p>
 <hr />
 <h4>4. Resultado — MESSAGE-SERVICE</h4>
-<p><strong>Escopo:</strong> <code>attachment-rules.ts</code>, <code>schemas.ts</code>, <code>storage.ts</code> (contrato de anexos e configuração S3).</p>
 <table>
 <thead>
 <tr>
@@ -5186,41 +5020,13 @@ eficiência aparece no terminal e no dashboard <strong>Raiji · Escalabilidade 1
 </tbody>
 </table>
 <p>O front ilustra bem por que mutação é necessária: <strong>98,5% de linha</strong> não impediu 72 mutantes de sobreviverem.</p>
-<h4>6. Como reproduzir</h4>
-<pre><code class="language-bash"># front
-cd FRONT-PWA
-npm ci --legacy-peer-deps
-npx stryker run
-
-# chat
-cd MESSAGE-SERVICE
-bun install --frozen-lockfile
-npx stryker run
-</code></pre>
-<hr />
-<h4>7. Conclusão</h4>
-<ul>
-<li><strong>Chat: 86,84%</strong> — acima da meta, com destaque para <code>attachment-rules</code> em 100%.</li>
-<li><strong>Front: 79,44%</strong> — ligeiramente abaixo da meta, com causa clara (fronteiras de validação e casos nulos).</li>
-<li>O escore é <strong>defensável</strong>: não é inflado por testes triviais, e os sobreviventes estão mapeados com ação concreta.</li>
-<li>Próximo ciclo: adicionar ~15 casos de valor-limite em <code>attachments</code>/<code>driverValidation</code> e repetir a medição para superar 85% no front.</li>
-</ul>
 <hr />
 <p><a id="doc-16"></a></p>
 <h2>16. Relatório de Regressão e Análise de Falhas</h2>
 <h4>1. Objetivo</h4>
 <p>Cumprir o exercício formal da disciplina: <strong>quebrar propositalmente uma funcionalidade</strong>, executar a suíte de regressão automatizada e reportar <strong>quantos casos falharam e qual o percentual</strong> em relação ao total.</p>
 <hr />
-<h4>2. Baseline (antes da quebra)</h4>
-<pre><code class="language-bash">cd MESSAGE-SERVICE
-bun run test
-</code></pre>
-<pre><code>Test Files  13 passed (13)
-     Tests  134 passed (134)
-</code></pre>
-<p>Suíte 100% verde, 134 testes em 13 arquivos.</p>
-<hr />
-<h4>3. Alteração proposital</h4>
+<h4>2. Alteração proposital</h4>
 <p><strong>Arquivo:</strong> <code>src/modules/messages/attachment-rules.ts</code>
 <strong>Funcionalidade:</strong> regras de anexo do chat (tamanho máximo e tipos permitidos).</p>
 <table>
@@ -5252,48 +5058,8 @@ bun run test
 </code></pre>
 <p>Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).</p>
 <hr />
-<h4>4. Execução da regressão</h4>
-<pre><code class="language-bash">bun run test
-</code></pre>
-<h5>4.1 Resultado</h5>
-<pre><code> Test Files  3 failed | 10 passed (13)
-      Tests  5 failed | 129 passed (134)
-</code></pre>
-<table>
-<thead>
-<tr>
-<th>Métrica</th>
-<th style="text-align: right;">Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Casos executados</td>
-<td style="text-align: right;">134</td>
-</tr>
-<tr>
-<td>Casos com falha</td>
-<td style="text-align: right;"><strong>5</strong></td>
-</tr>
-<tr>
-<td>Casos com sucesso</td>
-<td style="text-align: right;">129</td>
-</tr>
-<tr>
-<td><strong>Percentual de falha (casos)</strong></td>
-<td style="text-align: right;"><strong>3,73%</strong></td>
-</tr>
-<tr>
-<td>Arquivos com falha</td>
-<td style="text-align: right;"><strong>3 de 13</strong> = <strong>23,08%</strong></td>
-</tr>
-<tr>
-<td>Tempo</td>
-<td style="text-align: right;">~4 s</td>
-</tr>
-</tbody>
-</table>
-<h5>4.2 Casos que falharam</h5>
+<h4>3. Execução da regressão</h4>
+<h5>3.1 Casos que falharam</h5>
 <table>
 <thead>
 <tr>
@@ -5337,7 +5103,7 @@ bun run test
 </tbody>
 </table>
 <p><strong>Cobertura da falha:</strong> a quebra foi detectada em <strong>unitário e integração</strong>, em <strong>duas camadas</strong> e <strong>três arquivos</strong> — exatamente o comportamento esperado de uma suíte em pirâmide.</p>
-<h5>4.3 Saída real (trecho)</h5>
+<h5>3.2 Saída real (trecho)</h5>
 <pre><code>FAIL  test/unit/attachment-rules.test.ts &gt; recusa tipos perigosos ou desconhecidos
 AssertionError: expected 'image' to be null
 
@@ -5351,7 +5117,7 @@ FAIL  test/integration/message.service.test.ts &gt; recusa tipo não permitido
 FAIL  test/integration/message.service.test.ts &gt; recusa arquivo acima de 10 MB
 </code></pre>
 <hr />
-<h4>5. Reversão e confirmação</h4>
+<h4>4. Reversão e confirmação</h4>
 <pre><code class="language-bash">git checkout -- src/modules/messages/attachment-rules.ts
 bun run test
 </code></pre>
@@ -5360,14 +5126,14 @@ bun run test
 </code></pre>
 <p>A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamente pela alteração.</p>
 <hr />
-<h4>6. Análise</h4>
+<h4>5. Análise</h4>
 <ol>
 <li><strong>Detecção rápida:</strong> 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.</li>
 <li><strong>Diagnóstico preciso:</strong> as mensagens de falha indicam o limite e o tipo, não um erro genérico.</li>
 <li><strong>Cobertura em camadas:</strong> a regra é testada isolada (unitário) e no contrato HTTP (integração).</li>
 <li><strong>Ponto de melhoria:</strong> o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.</li>
 </ol>
-<h5>6.1 O que a regressão não pegou (e por quê)</h5>
+<h5>5.1 O que a regressão não pegou (e por quê)</h5>
 <table>
 <thead>
 <tr>
@@ -5411,7 +5177,7 @@ bun run test
 </table>
 <p><strong>Leitura:</strong> a suíte é forte na regra e no contrato, mas não substitui o E2E nem testes de persistência para esse fluxo. É exatamente o tipo de lacuna que a pirâmide distribui entre camadas.</p>
 <hr />
-<h4>7. Conclusão</h4>
+<h4>6. Conclusão</h4>
 <table>
 <thead>
 <tr>

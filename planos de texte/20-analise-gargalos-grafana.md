@@ -46,33 +46,3 @@ Acesso local: `http://localhost:3300` (admin/admin).
 2. As réplicas ficam em 68–73% de **um** core (Node é single-thread) → sobra ~30%.
 3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
 4. Softirq baixo e memória estável → não é rede nem memória.
-
----
-
-## 5. Evidência nos painéis
-
-| Painel | Série | Comportamento |
-|---|---|---|
-| Escalabilidade 1×N | `raiji_scale_rps` | Plano com N no experimento C |
-| Escalabilidade 1×N | `raiji_scale_p95_ms` | 6 → 15 → 33 ms |
-| Gargalos | CPU por container | Réplicas < 80%, host ~59% |
-| Gargalos | Memória por container | 113–134 MB |
-| Visão geral | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
-| Visão geral | Latência HTTP | Acompanha o gerador, não o serviço |
-
----
-
-## 6. Conclusão técnica
-
-- **Gargalo identificado:** ambiente de geração de carga (Locust em host único), não o microsserviço.
-- **Capacidade observada:** em carga moderada, 1 réplica = 321 req/s com 6,7% de CPU; 4 réplicas = 1.225 req/s com eficiência 0,95.
-- **Ação recomendada:** distribuir o Locust (workers em outros hosts) e repetir com rotas reais; em produção, usar HPA/KEDA com limites de p95/erro.
-
----
-
-## 7. Limitações
-
-1. Um host para gerador e serviço.
-2. Rota `/health` trivial (não inclui Mongo/Rabbit).
-3. Uma rodada por configuração.
-4. Métricas de container via Docker API (5 s), não instrumentação da aplicação.

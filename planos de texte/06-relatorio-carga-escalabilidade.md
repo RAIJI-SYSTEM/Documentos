@@ -89,7 +89,6 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 | O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
 | Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
 
-> Os números acima usam `/health` (caminho HTTP/Node). Rotas com Mongo/Rabbit tendem a saturar antes; a recomendação é repetir com `RAIJI_SCALE_PATH=/conversations`.
 
 ---
 
@@ -116,20 +115,3 @@ A correlação de CPU, memória e latência nos painéis do Grafana está no
 2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.
 3. Em produção, usar orquestrador (HPA/KEDA) com limites de p95/erro.
 4. Adicionar smoke de carga no CI (poucos usuários, limite de p95).
-
----
-
-## 10. Reprodução
-
-```bash
-# observabilidade
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-# comparativo 1×N
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```

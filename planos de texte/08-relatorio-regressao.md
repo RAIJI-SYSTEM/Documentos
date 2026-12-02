@@ -6,23 +6,7 @@ Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcion
 
 ---
 
-## 2. Baseline (antes da quebra)
-
-```bash
-cd MESSAGE-SERVICE
-bun run test
-```
-
-```
-Test Files  13 passed (13)
-     Tests  134 passed (134)
-```
-
-Suíte 100% verde, 134 testes em 13 arquivos.
-
----
-
-## 3. Alteração proposital
+## 2. Alteração proposital
 
 **Arquivo:** `src/modules/messages/attachment-rules.ts`
 **Funcionalidade:** regras de anexo do chat (tamanho máximo e tipos permitidos).
@@ -44,29 +28,9 @@ Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brec
 
 ---
 
-## 4. Execução da regressão
+## 3. Execução da regressão
 
-```bash
-bun run test
-```
-
-### 4.1 Resultado
-
-```
- Test Files  3 failed | 10 passed (13)
-      Tests  5 failed | 129 passed (134)
-```
-
-| Métrica | Valor |
-|---|---:|
-| Casos executados | 134 |
-| Casos com falha | **5** |
-| Casos com sucesso | 129 |
-| **Percentual de falha (casos)** | **3,73%** |
-| Arquivos com falha | **3 de 13** = **23,08%** |
-| Tempo | ~4 s |
-
-### 4.2 Casos que falharam
+### 3.1 Casos que falharam
 
 | # | Arquivo | Caso | O que detectou |
 |---|---|---|---|
@@ -78,7 +42,7 @@ bun run test
 
 **Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
 
-### 4.3 Saída real (trecho)
+### 3.2 Saída real (trecho)
 
 ```
 FAIL  test/unit/attachment-rules.test.ts > recusa tipos perigosos ou desconhecidos
@@ -96,7 +60,7 @@ FAIL  test/integration/message.service.test.ts > recusa arquivo acima de 10 MB
 
 ---
 
-## 5. Reversão e confirmação
+## 4. Reversão e confirmação
 
 ```bash
 git checkout -- src/modules/messages/attachment-rules.ts
@@ -112,14 +76,14 @@ A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamen
 
 ---
 
-## 6. Análise
+## 5. Análise
 
 1. **Detecção rápida:** 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.
 2. **Diagnóstico preciso:** as mensagens de falha indicam o limite e o tipo, não um erro genérico.
 3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no contrato HTTP (integração).
 4. **Ponto de melhoria:** o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.
 
-### 6.1 O que a regressão não pegou (e por quê)
+### 5.1 O que a regressão não pegou (e por quê)
 
 | Aspecto | Foi detectado? | Motivo |
 |---|---|---|
@@ -134,7 +98,7 @@ A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamen
 
 ---
 
-## 7. Conclusão
+## 6. Conclusão
 
 | Pergunta da disciplina | Resposta |
 |---|---|

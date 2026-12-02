@@ -1401,15 +1401,6 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 | Monólito (`AVXAE-CORE-MONOLITH/tests/load`) | 70 | 0 | publicação `ride.*`/`message.created` |
 | **Total** | **202** | **0** | — |
 
-```bash
-cd MESSAGE-SERVICE/load-tests
-./run-messaging.sh deps
-./run-messaging.sh smoke     # 5 VUs, 20 s
-./run-messaging.sh load      # 30 VUs, 120 s
-```
-
-> A suíte de carga mede **vazão e latência**; contrato, DLQ e retry são cobertos pelos testes Vitest (`user-events`, `ride-events`, `app`) e pelas evidências acima.
-
 ---
 
 #### 4. Testes de resiliência no código
@@ -1435,68 +1426,6 @@ cd MESSAGE-SERVICE/load-tests
 | Consumidores conectados | `rabbitmqctl list_consumers` | 0 em uma fila com tráfego |
 | Falhas de publicação | log do chat (`rabbitmq indisponível`) | qualquer ocorrência |
 | Latência do probe `raiji.chat` | Locust / Grafana | p95 > 500 ms |
-
-##### 5.2 Runbook — DLQ
-
-```bash
-# 1) inspecionar sem remover
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
-  -d '{"count":10,"ackmode":"ack_requeue_true","encoding":"auto"}'
-
-# 2) drenar uma mensagem para triagem
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/queues/%2F/chat.user-events.dlq/get \
-  -d '{"count":1,"ackmode":"ack_requeue_false","encoding":"auto"}'
-
-# 3) corrigir o payload e republicar no exchange de origem
-curl -u raiji:raiji123 -H 'Content-Type: application/json' \
-  -X POST http://localhost:15672/api/exchanges/%2F/raiji.users/publish \
-  -d '{"properties":{},"routing_key":"user.created",
-       "payload":"{\"type\":\"user.created\",\"userId\":\"<uuid>\"}",
-       "payload_encoding":"string"}'
-
-# 4) confirmar que a DLQ zerou e o dado foi criado
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-```
-
-**Regra de ouro:** nunca drenar a DLQ em massa sem antes identificar a causa; mensagens inválidas repetidas indicam contrato divergente entre produtor e consumidor.
-
----
-
-#### 6. Estado do runtime em 30/11/2026
-
-- `raiji-chat`
-- `raiji-chat-mongo`
-- `raiji-rabbitmq`
-
-O chat respondeu `{"status":"ok"}` em `/health` e registrou o consumo das filas
-`chat.user-events` e `chat.ride-events`. Nesta rodada o stack foi subido e o
-chat ficou saudável com Mongo/Rabbit; os cenários de falha anteriores não foram
-reexecutados — a evidência permanece a das seções 3 a 5.
-
----
-
-#### 7. Limitações
-
-1. **Sem outbox**: se o RabbitMQ cair entre o commit e o publish, o evento pode ser perdido (risco registrado no documento 13).
-2. **DLQ sem reprocessador automático**: o reprocessamento é manual/operacional (runbook acima).
-3. **Métricas de fila** vêm do exporter (5 s), não de instrumentação da aplicação.
-4. **Carga de mensageria em host único**: mede vazão relativa, não capacidade de produção.
-
----
-
-#### 8. Conclusão
-
-O comportamento esperado de um sistema distribuído está comprovado:
-
-- **retenção** quando o consumidor está fora;
-- **DLQ** para eventos inválidos;
-- **retry** para falhas transitórias;
-- **reprocessamento** manual seguro;
-- **degradação graciosa** sem broker.
-
-Isso atende aos critérios de saída da camada de integração/mensageria definidos no plano.
 
 ---
 
@@ -1597,7 +1526,6 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 | O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
 | Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
 
-> Os números acima usam `/health` (caminho HTTP/Node). Rotas com Mongo/Rabbit tendem a saturar antes; a recomendação é repetir com `RAIJI_SCALE_PATH=/conversations`.
 
 ---
 
@@ -1627,23 +1555,6 @@ A correlação de CPU, memória e latência nos painéis do Grafana está no
 
 ---
 
-#### 10. Reprodução
-
-```bash
-# observabilidade
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-# comparativo 1×N
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```
-
----
-
 <a id="doc-12"></a>
 
 ## 12. Comparativo de Escalabilidade 1 × N
@@ -1652,12 +1563,8 @@ RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/sca
 
 Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
 
-```
-eficiência = (RPS_N / N) / RPS_1
-```
 
-- `1,0` = escala linear;
-- `< 1,0` = ganho sublinear (gargalo compartilhado ou gerador saturado).
+
 
 ---
 
@@ -1705,23 +1612,6 @@ mostram que a vazão estabiliza porque o **gerador** satura, não o serviço.
 - **Não é gargalo do serviço:** sem saturação de rede, memória estável e sem
   falhas.
 - **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
-
----
-
-#### 6. Reprodução
-
-```bash
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```
-
-> Uma rodada por configuração, sem repetição estatística; números de um host único.
 
 ---
 
@@ -1778,50 +1668,12 @@ Acesso local: `http://localhost:3300` (admin/admin).
 
 ---
 
-#### 5. Evidência nos painéis
-
-| Painel | Série | Comportamento |
-|---|---|---|
-| Escalabilidade 1×N | `raiji_scale_rps` | Plano com N no experimento C |
-| Escalabilidade 1×N | `raiji_scale_p95_ms` | 6 → 15 → 33 ms |
-| Gargalos | CPU por container | Réplicas < 80%, host ~59% |
-| Gargalos | Memória por container | 113–134 MB |
-| Visão geral | Filas RabbitMQ | Estáveis (o `/health` não usa broker) |
-| Visão geral | Latência HTTP | Acompanha o gerador, não o serviço |
-
----
-
-#### 6. Conclusão técnica
-
-- **Gargalo identificado:** ambiente de geração de carga (Locust em host único), não o microsserviço.
-- **Capacidade observada:** em carga moderada, 1 réplica = 321 req/s com 6,7% de CPU; 4 réplicas = 1.225 req/s com eficiência 0,95.
-- **Ação recomendada:** distribuir o Locust (workers em outros hosts) e repetir com rotas reais; em produção, usar HPA/KEDA com limites de p95/erro.
-
----
-
-#### 7. Limitações
-
-1. Um host para gerador e serviço.
-2. Rota `/health` trivial (não inclui Mongo/Rabbit).
-3. Uma rodada por configuração.
-4. Métricas de container via Docker API (5 s), não instrumentação da aplicação.
-
----
-
 <a id="doc-14"></a>
 
 ## 14. Escalabilidade (1×N) — MESSAGE-SERVICE
 
 Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
 resultados no Grafana (via `observability/exporter/results/scale.json`).
-
-```bash
-./run-scale.sh                 # N=1,2 · 40 usuários fixos
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-  RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-  RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-  ./run-scale.sh
-```
 
 Variáveis:
 
@@ -1835,11 +1687,6 @@ Variáveis:
 | `RAIJI_SCALE_TOKEN/PATH` | rota autenticada (ex.: `/conversations?limit=50`) |
 | `START_INFRA=1` | sobe Mongo/Rabbit temporários na rede do compose |
 | `RAIJI_SCALE_RESULTS` | JSON lido pelo probe-exporter/Grafana |
-
-Saídas: `reports/scale-n<N>-<stamp>_{stats,failures}.csv` e `.html`; a tabela de
-eficiência aparece no terminal e no dashboard **Raiji · Escalabilidade 1×N**.
-
-Método, resultados e gargalo medido: documento 06 (`planos de texte/06-relatorio-carga-escalabilidade.md`).
 
 ---
 
@@ -1875,13 +1722,9 @@ Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total
 | Concorrência | 2 | 2 |
 | Relatórios | HTML + JSON | HTML + JSON |
 
-Arquivos: [`FRONT-PWA/stryker.conf.json`](planos de texte/../../FRONT-PWA/stryker.conf.json), [`MESSAGE-SERVICE/stryker.conf.json`](planos de texte/../../MESSAGE-SERVICE/stryker.conf.json).
-
 ---
 
 #### 3. Resultado — FRONT-PWA
-
-**Escopo:** `phone.ts`, `formatDate.ts`, `driverValidation.ts`, `attachments.ts`, `board.ts` (regras puras e validações usadas por várias telas).
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
@@ -1910,8 +1753,6 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 ---
 
 #### 4. Resultado — MESSAGE-SERVICE
-
-**Escopo:** `attachment-rules.ts`, `schemas.ts`, `storage.ts` (contrato de anexos e configuração S3).
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
@@ -1943,29 +1784,6 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
 
-#### 6. Como reproduzir
-
-```bash
-# front
-cd FRONT-PWA
-npm ci --legacy-peer-deps
-npx stryker run
-
-# chat
-cd MESSAGE-SERVICE
-bun install --frozen-lockfile
-npx stryker run
-```
-
----
-
-#### 7. Conclusão
-
-- **Chat: 86,84%** — acima da meta, com destaque para `attachment-rules` em 100%.
-- **Front: 79,44%** — ligeiramente abaixo da meta, com causa clara (fronteiras de validação e casos nulos).
-- O escore é **defensável**: não é inflado por testes triviais, e os sobreviventes estão mapeados com ação concreta.
-- Próximo ciclo: adicionar ~15 casos de valor-limite em `attachments`/`driverValidation` e repetir a medição para superar 85% no front.
-
 ---
 
 <a id="doc-16"></a>
@@ -1978,23 +1796,7 @@ Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcion
 
 ---
 
-#### 2. Baseline (antes da quebra)
-
-```bash
-cd MESSAGE-SERVICE
-bun run test
-```
-
-```
-Test Files  13 passed (13)
-     Tests  134 passed (134)
-```
-
-Suíte 100% verde, 134 testes em 13 arquivos.
-
----
-
-#### 3. Alteração proposital
+#### 2. Alteração proposital
 
 **Arquivo:** `src/modules/messages/attachment-rules.ts`
 **Funcionalidade:** regras de anexo do chat (tamanho máximo e tipos permitidos).
@@ -2016,29 +1818,9 @@ Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brec
 
 ---
 
-#### 4. Execução da regressão
+#### 3. Execução da regressão
 
-```bash
-bun run test
-```
-
-##### 4.1 Resultado
-
-```
- Test Files  3 failed | 10 passed (13)
-      Tests  5 failed | 129 passed (134)
-```
-
-| Métrica | Valor |
-|---|---:|
-| Casos executados | 134 |
-| Casos com falha | **5** |
-| Casos com sucesso | 129 |
-| **Percentual de falha (casos)** | **3,73%** |
-| Arquivos com falha | **3 de 13** = **23,08%** |
-| Tempo | ~4 s |
-
-##### 4.2 Casos que falharam
+##### 3.1 Casos que falharam
 
 | # | Arquivo | Caso | O que detectou |
 |---|---|---|---|
@@ -2050,7 +1832,7 @@ bun run test
 
 **Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
 
-##### 4.3 Saída real (trecho)
+##### 3.2 Saída real (trecho)
 
 ```
 FAIL  test/unit/attachment-rules.test.ts > recusa tipos perigosos ou desconhecidos
@@ -2068,7 +1850,7 @@ FAIL  test/integration/message.service.test.ts > recusa arquivo acima de 10 MB
 
 ---
 
-#### 5. Reversão e confirmação
+#### 4. Reversão e confirmação
 
 ```bash
 git checkout -- src/modules/messages/attachment-rules.ts
@@ -2084,14 +1866,14 @@ A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamen
 
 ---
 
-#### 6. Análise
+#### 5. Análise
 
 1. **Detecção rápida:** 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.
 2. **Diagnóstico preciso:** as mensagens de falha indicam o limite e o tipo, não um erro genérico.
 3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no contrato HTTP (integração).
 4. **Ponto de melhoria:** o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.
 
-##### 6.1 O que a regressão não pegou (e por quê)
+##### 5.1 O que a regressão não pegou (e por quê)
 
 | Aspecto | Foi detectado? | Motivo |
 |---|---|---|
@@ -2106,7 +1888,7 @@ A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamen
 
 ---
 
-#### 7. Conclusão
+#### 6. Conclusão
 
 | Pergunta da disciplina | Resposta |
 |---|---|

@@ -24,13 +24,9 @@ Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total
 | Concorrência | 2 | 2 |
 | Relatórios | HTML + JSON | HTML + JSON |
 
-Arquivos: [`FRONT-PWA/stryker.conf.json`](../../FRONT-PWA/stryker.conf.json), [`MESSAGE-SERVICE/stryker.conf.json`](../../MESSAGE-SERVICE/stryker.conf.json).
-
 ---
 
 ## 3. Resultado — FRONT-PWA
-
-**Escopo:** `phone.ts`, `formatDate.ts`, `driverValidation.ts`, `attachments.ts`, `board.ts` (regras puras e validações usadas por várias telas).
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
@@ -59,8 +55,6 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 ---
 
 ## 4. Resultado — MESSAGE-SERVICE
-
-**Escopo:** `attachment-rules.ts`, `schemas.ts`, `storage.ts` (contrato de anexos e configuração S3).
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
@@ -91,26 +85,3 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 | Chat | 89,88% | 86,84% | Boa correlação; regra de negócio com 100% |
 
 O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
-
-## 6. Como reproduzir
-
-```bash
-# front
-cd FRONT-PWA
-npm ci --legacy-peer-deps
-npx stryker run
-
-# chat
-cd MESSAGE-SERVICE
-bun install --frozen-lockfile
-npx stryker run
-```
-
----
-
-## 7. Conclusão
-
-- **Chat: 86,84%** — acima da meta, com destaque para `attachment-rules` em 100%.
-- **Front: 79,44%** — ligeiramente abaixo da meta, com causa clara (fronteiras de validação e casos nulos).
-- O escore é **defensável**: não é inflado por testes triviais, e os sobreviventes estão mapeados com ação concreta.
-- Próximo ciclo: adicionar ~15 casos de valor-limite em `attachments`/`driverValidation` e repetir a medição para superar 85% no front.

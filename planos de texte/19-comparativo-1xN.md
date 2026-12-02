@@ -4,12 +4,8 @@
 
 Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**:
 
-```
-eficiência = (RPS_N / N) / RPS_1
-```
 
-- `1,0` = escala linear;
-- `< 1,0` = ganho sublinear (gargalo compartilhado ou gerador saturado).
+
 
 ---
 
@@ -57,20 +53,3 @@ mostram que a vazão estabiliza porque o **gerador** satura, não o serviço.
 - **Não é gargalo do serviço:** sem saturação de rede, memória estável e sem
   falhas.
 - **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
-
----
-
-## 6. Reprodução
-
-```bash
-cd AVXAE-CORE-MONOLITH/observability
-docker compose -p raiji-observability -f docker-compose.observability.yml up -d --build
-
-cd ../../MESSAGE-SERVICE/load-tests
-N_LIST="1 2 4" USERS_PER_INSTANCE=100 SPAWN=400 HOLD=20 PROCS=8 USE_IPS=1 \
-RAIJI_SCALE_WAIT_MIN=0 RAIJI_SCALE_WAIT_MAX=0.005 START_INFRA=1 \
-RAIJI_SCALE_RESULTS=../../AVXAE-CORE-MONOLITH/observability/exporter/results/scale.json \
-./run-scale.sh
-```
-
-> Uma rodada por configuração, sem repetição estatística; números de um host único.
