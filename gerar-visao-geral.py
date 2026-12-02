@@ -365,6 +365,21 @@ def diagram_groups() -> list[tuple[str, list[Path]]]:
     return groups
 
 
+def strip_rules(text: str) -> str:
+    """Remove linhas horizontais (---) fora de blocos de código."""
+    out: list[str] = []
+    in_fence = False
+    for line in text.split("\n"):
+        if re.match(r"^\s*`{3,}", line):
+            in_fence = not in_fence
+            out.append(line)
+            continue
+        if not in_fence and line.strip() in ("---", "***", "___"):
+            continue
+        out.append(line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(out))
+
+
 def build_markdown() -> tuple[str, int, int]:
     parts = ordered_markdown()
     sections: list[str] = []
@@ -453,7 +468,9 @@ def build_markdown() -> tuple[str, int, int]:
 ---
 
 """
-    return header + "\n".join(sections), doc_no, diagram_total
+    md_text = header + "\n".join(sections)
+    md_text = strip_rules(md_text)
+    return md_text, doc_no, diagram_total
 
 
 def build_html(md_text: str) -> str:
@@ -490,7 +507,7 @@ def build_html(md_text: str) -> str:
   code {{ background:#eef3f8; padding:1px 4px; border-radius:4px; font-size:.9em; }}
   pre {{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; overflow:auto; }}
   pre.mermaid {{ background:#fff; text-align:center; }}
-  hr {{ border:0; border-top:1px solid var(--line); margin:1.6em 0; }}
+  hr {{ display:none; }}
   blockquote {{ border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }}
   a {{ color:var(--accent); }}
   img {{ max-width:100%; height:auto; }}

@@ -21,7 +21,7 @@
   code { background:#eef3f8; padding:1px 4px; border-radius:4px; font-size:.9em; }
   pre { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; overflow:auto; }
   pre.mermaid { background:#fff; text-align:center; }
-  hr { border:0; border-top:1px solid var(--line); margin:1.6em 0; }
+  hr { display:none; }
   blockquote { border-left:4px solid var(--accent); margin:1em 0; padding:.4em 1em; background:#eef6ff; color:#334; }
   a { color:var(--accent); }
   img { max-width:100%; height:auto; }
@@ -645,7 +645,6 @@
 </tr>
 </tbody>
 </table>
-<hr />
 <p><a id="parte-1"></a></p>
 <h1>Parte I — Visão, requisitos e arquitetura</h1>
 <p><a id="doc-1"></a></p>
@@ -654,7 +653,6 @@
 <p>Consolidar, em um único artefato, a visão do produto, os atores, os requisitos
 funcionais e não funcionais, as regras de negócio, a arquitetura e a
 rastreabilidade.</p>
-<hr />
 <h4>2. Visão do produto</h4>
 <p><strong>Problema:</strong> organizar caronas, encomendas e fretes em uma única plataforma,
 com pagamento, chat e gestão de motoristas, em contexto de mobilidade urbana.</p>
@@ -669,7 +667,6 @@ remetentes e empresas, com:</p>
 <li>identidade e papéis centralizados no Keycloak.</li>
 </ul>
 <p><strong>Público:</strong> passageiros, motoristas, empresas (PJ) e administradores.</p>
-<hr />
 <h4>3. Atores e requisitos funcionais</h4>
 <table>
 <thead>
@@ -757,7 +754,6 @@ remetentes e empresas, com:</p>
 <p>O detalhamento visual está em <code>Diagramas-Sequencia-Mermaid/</code> (31 sequências) e
 em <code>07-casos-de-uso/</code> (diagrama único com os 42 requisitos + versões por módulo +
 catálogo).</p>
-<hr />
 <h4>4. Requisitos funcionais</h4>
 <table>
 <thead>
@@ -902,7 +898,6 @@ catálogo).</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Regras de negócio</h4>
 <table>
 <thead>
@@ -1020,7 +1015,6 @@ catálogo).</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>6. Requisitos não funcionais</h4>
 <table>
 <thead>
@@ -1078,7 +1072,6 @@ catálogo).</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>7. Arquitetura (resumo)</h4>
 <pre class="mermaid">
 flowchart TB
@@ -1166,7 +1159,6 @@ flowchart TB
 </table>
 <p>Detalhes em <code>Modelo-C4/</code>, <code>Diagramas-Sequencia-Mermaid/</code> e
 <code>docs/ARQUITETURA.md</code>.</p>
-<hr />
 <p><a id="parte-2"></a></p>
 <h1>Parte II — Gestão do projeto e governança</h1>
 <p><a id="doc-2"></a></p>
@@ -1184,7 +1176,6 @@ de encontro semanal.</p>
 <p>A condução combinou <strong>planejamento macro</strong> (escopo, marcos e critérios de
 aceite) com <strong>execução iterativa em sprints de duas semanas</strong>, permitindo
 ajustar prioridades sem perder a data final.</p>
-<hr />
 <h4>2. Planejamento e acompanhamento</h4>
 <p>O trabalho foi organizado em <strong>backlog priorizado</strong> e acompanhado em <strong>Kanban no
 GitHub Projects</strong>, com colunas de backlog, a fazer, em andamento, em revisão e
@@ -1230,7 +1221,6 @@ datas.</p>
 <p>O progresso era medido por <strong>aderência aos marcos</strong>, <strong>throughput do Kanban</strong>,
 <strong>status do pipeline</strong>, <strong>riscos abertos</strong> e <strong>pendências de documentação</strong>.
 Desvios de prazo ou de escopo eram tratados na reunião semanal.</p>
-<hr />
 <h4>3. Execução e colaboração</h4>
 <p>A execução seguiu <strong>Git Flow</strong>:</p>
 <ul>
@@ -1249,7 +1239,6 @@ Actions para os gates de CI/CD, Docker Compose para padronizar ambientes e
 Mermaid/draw.io para manter a documentação técnica sincronizada.</p>
 <p>A documentação era atualizada a cada entrega, com decisões, evidências e
 pendências registradas no repositório.</p>
-<hr />
 <h4>4. Controle de qualidade</h4>
 <p>A qualidade foi tratada como <strong>gate de processo</strong>:</p>
 <ul>
@@ -1262,7 +1251,6 @@ pendências registradas no repositório.</p>
 <p>A <strong>Definition of Done</strong> exigia critérios de aceite atendidos, revisão feita,
 testes verdes e documentação atualizada. Quando um gate falhava, o merge ou o
 deploy era bloqueado até a correção.</p>
-<hr />
 <p><a id="doc-3"></a></p>
 <h2>3. Diário de Bordo e Registro de Decisões</h2>
 <h4>1. Linha do tempo</h4>
@@ -1320,7 +1308,6 @@ implementação (ver seção 2).</p>
 <li>Pendências registradas: CI remoto vermelho, deploy AWS não comprovado,
   Kanban não exportado, revisões formais ausentes.</li>
 </ul>
-<hr />
 <h4>2. Decisões efetivamente adotadas</h4>
 <table>
 <thead>
@@ -1423,7 +1410,6 @@ implementação (ver seção 2).</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Funcionalidades que ficaram fora do MVP</h4>
 <p>Aparecem no documento de visão antigo, mas <strong>não foram implementadas</strong>:</p>
 <ul>
@@ -1436,17 +1422,14 @@ implementação (ver seção 2).</p>
 <li>login com Google (depende de IdP externo);</li>
 <li>chat individual 1:1 (o chat atual é direto/grupo, sem a sala 1:1 por par).</li>
 </ul>
-<hr />
 <h4>4. Lições aprendidas</h4>
 <p>As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.</p>
 <h4>5. Pendências e próximos passos</h4>
 <p>As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13 (custos e riscos).</p>
-<hr />
 <p><a id="doc-4"></a></p>
 <h2>4. Entrega, Governança e Rastreabilidade</h2>
 <p>Este documento reúne, sem repetições, a governança (Git Flow, Kanban e commits)
 e a matriz RACI.</p>
-<hr />
 <h4>1. Governança e Git Flow</h4>
 <h5>1.1 Repositórios e branches</h5>
 <table>
@@ -1968,7 +1951,6 @@ commits dos três integrantes.</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <p><a id="parte-3"></a></p>
 <h1>Parte III — Planejamento de testes</h1>
 <p><a id="doc-5"></a></p>
@@ -1984,7 +1966,6 @@ commits dos três integrantes.</p>
 <li>automação no pipeline de CI/CD.</li>
 </ul>
 <p>O plano é <strong>executável e rastreável</strong>: cada critério aponta para um teste, um comando e uma evidência.</p>
-<hr />
 <h4>2. Sistema sob teste</h4>
 <h5>2.1 Arquitetura</h5>
 <pre class="mermaid">
@@ -2054,7 +2035,6 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Escopo</h4>
 <ol>
 <li><strong>Autenticação e autorização</strong> — login OIDC + PKCE, JWT, papéis (<code>PASSENGER</code>, <code>DRIVER</code>, <code>PF</code>, <code>PJ</code>, <code>admin</code>), isolamento entre usuários.</li>
@@ -2231,7 +2211,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Ferramentas e infraestrutura</h4>
 <h5>5.1 Stack por nível</h5>
 <table>
@@ -2456,7 +2435,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li><strong>Suspender</strong> se o ambiente estiver indisponível por mais de 30 min, se o Keycloak não responder ou se a massa de dados estiver corrompida.</li>
 <li><strong>Retomar</strong> após restaurar o ambiente, reexecutar o smoke e confirmar a massa.</li>
 </ul>
-<hr />
 <h4>7. Critério de conclusão do teste</h4>
 <p>O teste é considerado concluído quando:</p>
 <ol>
@@ -2465,8 +2443,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li>o escore de mutação estiver acima do mínimo;</li>
 <li>o pipeline de CI/CD estiver verde.</li>
 </ol>
-<hr />
-<hr />
 <p><a id="doc-6"></a></p>
 <h2>6. Casos de Teste</h2>
 <h4>1. Autenticação, identidade e perfil</h4>
@@ -2679,7 +2655,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>2. Caronas, reservas e pagamentos</h4>
 <table>
 <thead>
@@ -2876,7 +2851,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Entregas, mural e frete</h4>
 <table>
 <thead>
@@ -3003,7 +2977,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>4. Chat, mensagens e anexos</h4>
 <table>
 <thead>
@@ -3144,7 +3117,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Sistema / E2E (Playwright)</h4>
 <p>Executados em <strong>desktop (Chrome)</strong> e <strong>mobile (Pixel 7)</strong> — 13 cenários × 2 = 26 execuções.</p>
 <table>
@@ -3251,7 +3223,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>6. Casos de mensageria e resiliência</h4>
 <table>
 <thead>
@@ -3301,7 +3272,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>7. Casos de carga</h4>
 <table>
 <thead>
@@ -3345,7 +3315,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h5>7.1 Critérios de priorização</h5>
 <table>
 <thead>
@@ -3378,8 +3347,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
-<hr />
 <p><a id="doc-7"></a></p>
 <h2>7. Técnicas de Teste por Nível</h2>
 <h4>1. Unitário</h4>
@@ -3415,7 +3382,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </table>
 <p><strong>Critério de dados:</strong> menor conjunto que exercita a regra; valores de fronteira explícitos; nenhuma dependência de rede/banco.</p>
 <p><strong>Ferramentas:</strong> JUnit 5 + Mockito + AssertJ (Java), Vitest (TS).</p>
-<hr />
 <h4>2. Integração</h4>
 <table>
 <thead>
@@ -3453,7 +3419,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </table>
 <p><strong>Critério de dados:</strong> criar o agregado mínimo + um ator de outro tenant/usuário para provar isolamento; massa criada e destruída por execução.</p>
 <p><strong>Ferramentas:</strong> RestAssured + Testcontainers (Java), Fastify <code>inject</code> + MongoDB Memory Server (chat), MSW/fixtures (front).</p>
-<hr />
 <h4>3. Mensageria e resiliência</h4>
 <table>
 <thead>
@@ -3491,7 +3456,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </table>
 <p><strong>Critério de dados:</strong> payload válido, sem campo obrigatório, com tipo errado e reentrega; usar um <code>userId</code>/<code>rideId</code> que não colida com a massa.</p>
 <p><strong>Ferramentas:</strong> Locust + pika, RabbitMQ Management API, <code>rabbitmqctl</code>.</p>
-<hr />
 <h4>4. Sistema / E2E</h4>
 <table>
 <thead>
@@ -3525,7 +3489,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </table>
 <p><strong>Critério de dados:</strong> massa semeada estável; usuário <code>teste</code>; nenhum dado sensível real; <code>E2E_BASE_URL</code> parametrizável.</p>
 <p><strong>Ferramenta:</strong> Playwright.</p>
-<hr />
 <h4>5. Carga e desempenho</h4>
 <table>
 <thead>
@@ -3555,7 +3518,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </table>
 <p><strong>Critério de dados:</strong> massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.</p>
 <p><strong>Ferramenta:</strong> Locust (+ pika para AMQP).</p>
-<hr />
 <h4>6. Mutação e regressão</h4>
 <table>
 <thead>
@@ -3585,8 +3547,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </table>
 <p><strong>Critério de dados:</strong> código de regra pura (sem I/O) para mutação; quebra realista para regressão.</p>
 <p><strong>Ferramentas:</strong> StrykerJS, Vitest.</p>
-<hr />
-<hr />
 <p><a id="parte-4"></a></p>
 <h1>Parte IV — Execução, cobertura e sistema</h1>
 <p><a id="doc-8"></a></p>
@@ -3661,7 +3621,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>2. FRONT-PWA</h4>
 <h5>2.1 Resultado por camada</h5>
 <table>
@@ -3865,7 +3824,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Conclusão</h4>
 <ul>
 <li>A cobertura <strong>atende ou supera</strong> todos os limites definidos no plano.</li>
@@ -3873,12 +3831,10 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li>O chat tem boa cobertura de domínio; a camada de infraestrutura AMQP é coberta por testes de integração reais (mensageria), não por unitários.</li>
 <li><strong>Cobertura não é suficiência</strong>: o documento 07 (mutação) mostra onde a suíte executa linha sem detectar defeito.</li>
 </ul>
-<hr />
 <p><a id="doc-9"></a></p>
 <h2>9. Relatório de Testes de Sistema / E2E</h2>
 <h4>1. Objetivo</h4>
 <p>Demonstrar, no navegador, os fluxos críticos do Raiji <strong>do ponto de vista do usuário</strong>, contra o sistema completo (PWA + BFF + Kong + Keycloak + monólito + chat), em <strong>desktop e mobile</strong>.</p>
-<hr />
 <h4>2. Ambiente de execução</h4>
 <table>
 <thead>
@@ -3918,7 +3874,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. O que cada fluxo prova</h4>
 <ol>
 <li><strong>Autenticação real</strong> — o teste navega até o Keycloak, preenche usuário/senha, conclui o Authorization Code + PKCE e valida a sessão no BFF. Não há <em>mock</em> de login.</li>
@@ -3928,7 +3883,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li><strong>Regras de publicação</strong> — os botões de avanço só habilitam após a rota ser confirmada (origem/destino), impedindo chamadas inválidas à API.</li>
 <li><strong>Validação de dados</strong> — telefone incompleto é rejeitado com mensagem de negócio.</li>
 </ol>
-<hr />
 <h4>4. O que o E2E não cobre</h4>
 <table>
 <thead>
@@ -3971,10 +3925,8 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Conclusão</h4>
 <p>A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com <strong>26/26 execuções verdes</strong> em dois viewports e <strong>nenhum erro de console no smoke de navegação</strong>, o E2E cumpre o papel de <strong>topo enxuto da pirâmide</strong>: barato de rodar (~30 s), estável e integrado ao pipeline.</p>
-<hr />
 <p><a id="doc-10"></a></p>
 <h2>10. Relatório de Mensageria e Resiliência</h2>
 <h4>1. Arquitetura de eventos</h4>
@@ -4014,7 +3966,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p>Cada exchange tem um <strong>DLX fanout</strong> (<code>raiji.users.dlx</code>, <code>raiji.rides.dlx</code>) que roteia a mensagem rejeitada para a DLQ correspondente.</p>
-<hr />
 <h4>2. Política de tratamento de falhas (implementada)</h4>
 <p>Cada situação de falha tem um comportamento definido:</p>
 <table>
@@ -4053,7 +4004,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Testes automatizados de mensageria</h4>
 <p>A suíte <code>load-tests/messaging_locustfile.py</code> publica eventos reais e mede vazão/latência:</p>
 <table>
@@ -4113,7 +4063,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>4. Testes de resiliência no código</h4>
 <table>
 <thead>
@@ -4145,7 +4094,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Monitoramento</h4>
 <h5>5.1 O que monitorar</h5>
 <table>
@@ -4184,7 +4132,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <p><a id="parte-5"></a></p>
 <h1>Parte V — Carga, desempenho e escalabilidade</h1>
 <p><a id="doc-11"></a></p>
@@ -4196,7 +4143,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li><strong>Escalar horizontalmente</strong> (1 → N instâncias) aumenta a vazão de forma proporcional?</li>
 <li>Quando satura, <strong>qual recurso é o gargalo</strong> — e como o Grafana comprova?</li>
 </ol>
-<hr />
 <h4>2. Método</h4>
 <table>
 <thead>
@@ -4241,7 +4187,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p><strong>Eficiência de escala</strong> = <code>(RPS_N / N) / RPS_1</code>. Valor 1,0 = escala linear.</p>
-<hr />
 <h4>3. Experimento A — carga moderada (50 usuários por instância)</h4>
 <p>Espera de 50–200 ms entre requisições, 1 processo Locust.</p>
 <table>
@@ -4299,7 +4244,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p><strong>Leitura:</strong> escala praticamente linear, latência baixa e CPU por réplica abaixo de 8%. <strong>Não há gargalo neste regime.</strong></p>
-<hr />
 <h4>4. Experimento B — saturação com 1 processo Locust</h4>
 <p>Sem espera entre requisições (0–5 ms), 100 usuários por instância.</p>
 <table>
@@ -4353,7 +4297,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p><strong>Leitura:</strong> a vazão <strong>para de crescer</strong> (~2 mil req/s) e a latência <strong>dobra</strong> a cada aumento de carga, enquanto CPU do serviço e do host ficam baixas. O limitante é o <strong>gerador de carga</strong> (um processo Locust), não o microsserviço.</p>
-<hr />
 <h4>5. Experimento C — Locust distribuído (8 processos, IPs dos containers)</h4>
 <p>Mesma carga do B, com 8 workers e conexão direta no IP do container.</p>
 <table>
@@ -4411,7 +4354,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p>Host no pico: <strong>58,6% de CPU</strong> (~9 de 16 cores), softirq máximo <strong>2,3%</strong>.</p>
-<hr />
 <h4>6. Gargalo identificado</h4>
 <ol>
 <li><strong>A vazão não aumenta com N</strong> (12,4k → 11,3k) e o p95 sobe de 6 ms para 33 ms.</li>
@@ -4452,12 +4394,10 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>7. Correlação no Grafana e comparativo</h4>
 <p>A correlação de CPU, memória e latência nos painéis do Grafana está no
 <strong>documento 20</strong>. A tabela comparativa 1×N para a banca está no
 <strong>documento 19</strong>.</p>
-<hr />
 <h4>8. Limitações</h4>
 <ol>
 <li><strong>Um host</strong> para geradores e serviço: mede concorrência, não elasticidade real.</li>
@@ -4465,7 +4405,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li><strong>Uma rodada por configuração</strong>, sem repetição estatística.</li>
 <li><strong>Sem autoscaling</strong>: o comparativo é manual (docker compose com N réplicas).</li>
 </ol>
-<hr />
 <h4>9. Recomendações</h4>
 <ol>
 <li>Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.</li>
@@ -4473,12 +4412,10 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li>Em produção, usar orquestrador (HPA/KEDA) com limites de p95/erro.</li>
 <li>Adicionar smoke de carga no CI (poucos usuários, limite de p95).</li>
 </ol>
-<hr />
 <p><a id="doc-12"></a></p>
 <h2>12. Comparativo de Escalabilidade 1 × N</h2>
 <h4>1. Objetivo</h4>
 <p>Medir o ganho de vazão ao passar de <strong>1 para N instâncias</strong> do chat e calcular a <strong>eficiência de escala</strong>.</p>
-<hr />
 <h4>2. Método</h4>
 <table>
 <thead>
@@ -4518,7 +4455,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Experimento A — carga moderada (50 usuários/instância)</h4>
 <p>Espera de 50–200 ms, 1 processo Locust.</p>
 <table>
@@ -4568,12 +4504,10 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p><strong>Leitura:</strong> escala praticamente linear; latência baixa; CPU por réplica &lt; 8%.</p>
-<hr />
 <h4>4. Saturação e gerador distribuído</h4>
 <p>Os experimentos B (saturação com um gerador) e C (Locust distribuído em 8
 processos) estão no <strong>documento 06</strong>, que é o relatório completo de carga. Eles
 mostram que a vazão estabiliza porque o <strong>gerador</strong> satura, não o serviço.</p>
-<hr />
 <h4>5. Conclusão</h4>
 <ul>
 <li><strong>Carga moderada:</strong> 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.</li>
@@ -4583,12 +4517,10 @@ mostram que a vazão estabiliza porque o <strong>gerador</strong> satura, não o
   falhas.</li>
 <li><strong>Recomendação:</strong> distribuir o Locust em outros hosts e repetir com rotas reais (<code>/conversations</code>) para medir a capacidade de produção.</li>
 </ul>
-<hr />
 <p><a id="doc-13"></a></p>
 <h2>13. Análise de Gargalos com Grafana</h2>
 <h4>1. Objetivo</h4>
 <p>Correlacionar <strong>CPU, memória e latência</strong> durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.</p>
-<hr />
 <h4>2. Painéis utilizados</h4>
 <table>
 <thead>
@@ -4627,7 +4559,6 @@ mostram que a vazão estabiliza porque o <strong>gerador</strong> satura, não o
 </tbody>
 </table>
 <p>Acesso local: <code>http://localhost:3300</code> (admin/admin).</p>
-<hr />
 <h4>3. Coleta</h4>
 <ul>
 <li><strong>Locust</strong> → RPS/latência/falhas.</li>
@@ -4635,7 +4566,6 @@ mostram que a vazão estabiliza porque o <strong>gerador</strong> satura, não o
 <li><strong>node-exporter</strong> → CPU, RAM, disco, load, rede do host.</li>
 <li><strong>Prometheus</strong> → séries e regras de alerta.</li>
 </ul>
-<hr />
 <h4>4. Correlação no experimento C (8 geradores)</h4>
 <table>
 <thead>
@@ -4699,7 +4629,6 @@ mostram que a vazão estabiliza porque o <strong>gerador</strong> satura, não o
 <li>O host em 58,6% com 8 workers do Locust → o <strong>gerador</strong> ocupa ~8 cores.</li>
 <li>Softirq baixo e memória estável → não é rede nem memória.</li>
 </ol>
-<hr />
 <p><a id="doc-14"></a></p>
 <h2>14. Escalabilidade (1×N) — MESSAGE-SERVICE</h2>
 <p>Compara 1 × N réplicas do chat com a <strong>mesma carga por instância</strong>, gravando os
@@ -4747,7 +4676,6 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 </tr>
 </tbody>
 </table>
-<hr />
 <p><a id="parte-6"></a></p>
 <h1>Parte VI — Mutação, regressão e incidentes</h1>
 <p><a id="doc-15"></a></p>
@@ -4760,7 +4688,6 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 </ul>
 <p><strong>Escore de mutação</strong> = <code>mortos / (mortos + sobreviventes)</code>.</p>
 <p>Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total <code>282/355 = 79,44%</code>; escore coberto <code>282/354 = 79,66%</code>.</p>
-<hr />
 <h4>2. Configuração</h4>
 <table>
 <thead>
@@ -4803,7 +4730,6 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Resultado — FRONT-PWA</h4>
 <table>
 <thead>
@@ -4904,7 +4830,6 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 </tbody>
 </table>
 <p><strong>Leitura:</strong> a suíte é forte em serviços (<code>board</code> 93,75%) e fraca em <strong>fronteiras de validação</strong> (<code>attachments</code> 63,29%). O escore total de <strong>79,44%</strong> fica <strong>abaixo da meta de 80%</strong> por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.</p>
-<hr />
 <h4>4. Resultado — MESSAGE-SERVICE</h4>
 <table>
 <thead>
@@ -4971,7 +4896,6 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 </tbody>
 </table>
 <p><strong>Leitura:</strong> as regras de anexo (o ativo de segurança mais sensível do chat) têm <strong>100% de mutação</strong> — ótimo sinal. O ponto fraco é a <strong>configuração de storage</strong> (S3 opcional), que não tem teste de combinações.</p>
-<hr />
 <h4>5. Comparação com a cobertura</h4>
 <table>
 <thead>
@@ -4998,12 +4922,10 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 </tbody>
 </table>
 <p>O front ilustra bem por que mutação é necessária: <strong>98,5% de linha</strong> não impediu 72 mutantes de sobreviverem.</p>
-<hr />
 <p><a id="doc-16"></a></p>
 <h2>16. Relatório de Regressão e Análise de Falhas</h2>
 <h4>1. Objetivo</h4>
 <p>Cumprir o exercício formal da disciplina: <strong>quebrar propositalmente uma funcionalidade</strong>, executar a suíte de regressão automatizada e reportar <strong>quantos casos falharam e qual o percentual</strong> em relação ao total.</p>
-<hr />
 <h4>2. Alteração proposital</h4>
 <p><strong>Arquivo:</strong> <code>src/modules/messages/attachment-rules.ts</code>
 <strong>Funcionalidade:</strong> regras de anexo do chat (tamanho máximo e tipos permitidos).</p>
@@ -5035,7 +4957,6 @@ resultados no Grafana (via <code>observability/exporter/results/scale.json</code
 + const IMAGE_TYPES = [... &quot;image/heic&quot;, &quot;image/heif&quot;, &quot;image/svg+xml&quot;];
 </code></pre>
 <p>Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).</p>
-<hr />
 <h4>3. Execução da regressão</h4>
 <h5>3.1 Casos que falharam</h5>
 <table>
@@ -5094,7 +5015,6 @@ AssertionError: expected 200 to be 415
 FAIL  test/integration/message.service.test.ts &gt; recusa tipo não permitido
 FAIL  test/integration/message.service.test.ts &gt; recusa arquivo acima de 10 MB
 </code></pre>
-<hr />
 <h4>4. Reversão e confirmação</h4>
 <pre><code class="language-bash">git checkout -- src/modules/messages/attachment-rules.ts
 bun run test
@@ -5103,7 +5023,6 @@ bun run test
      Tests  134 passed (134)
 </code></pre>
 <p>A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamente pela alteração.</p>
-<hr />
 <h4>5. Análise</h4>
 <ol>
 <li><strong>Detecção rápida:</strong> 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.</li>
@@ -5154,7 +5073,6 @@ bun run test
 </tbody>
 </table>
 <p><strong>Leitura:</strong> a suíte é forte na regra e no contrato, mas não substitui o E2E nem testes de persistência para esse fluxo. É exatamente o tipo de lacuna que a pirâmide distribui entre camadas.</p>
-<hr />
 <h4>6. Conclusão</h4>
 <table>
 <thead>
@@ -5183,7 +5101,6 @@ bun run test
 </tbody>
 </table>
 <p>O experimento comprova que a suíte de regressão do chat é <strong>sensível a mudanças de regra de negócio</strong> e serve como gate confiável no pipeline.</p>
-<hr />
 <p><a id="doc-17"></a></p>
 <h2>17. Relatório de Incidentes</h2>
 <h4>1. Resumo</h4>
@@ -5236,7 +5153,6 @@ bun run test
 </tbody>
 </table>
 <p>Nenhum incidente crítico. O único risco alto é <strong>arquitetural</strong> (falta de outbox), aceito e documentado.</p>
-<hr />
 <h4>2. Matriz de severidade</h4>
 <table>
 <thead>
@@ -5270,7 +5186,6 @@ bun run test
 </tbody>
 </table>
 <p><strong>Distribuição:</strong> 0 crítica · 1 alta · 4 médias · 4 baixas.</p>
-<hr />
 <h4>3. Incidentes</h4>
 <h5>INC-01 — Teste de entrega falha por mock incompleto</h5>
 <table>
@@ -5299,7 +5214,6 @@ bun run test
 </tr>
 </tbody>
 </table>
-<hr />
 <h5>INC-02 — 12 ITs falham por stub de CNH desatualizado</h5>
 <table>
 <thead>
@@ -5360,7 +5274,6 @@ bun run test
 </tr>
 </tbody>
 </table>
-<hr />
 <h5>INC-03 — Conflito de peer dependency no front</h5>
 <table>
 <thead>
@@ -5392,7 +5305,6 @@ bun run test
 <p><strong>Impacto:</strong> qualquer pessoa ou pipeline que rode <code>npm ci</code> sem flag falha antes de testar.</p>
 <p><strong>Mitigação:</strong> CI e documentação usam <code>npm ci --legacy-peer-deps</code>. O lock foi atualizado com essa flag.</p>
 <p><strong>Ação definitiva:</strong> alinhar Vitest 5 + jest-dom 8 (ou fixar jest-dom 7) e remover a flag.</p>
-<hr />
 <h5>INC-04 — Stryker incompatível com TypeScript 7 no chat</h5>
 <table>
 <thead>
@@ -5424,7 +5336,6 @@ bun run test
 <p><strong>Impacto:</strong> apenas a ferramenta de mutação; runtime e testes não são afetados.</p>
 <p><strong>Mitigação:</strong> <code>typescript@5.9.3</code> fixado em <code>devDependencies</code> para a execução do Stryker (documentado no relatório 07).</p>
 <p><strong>Ação definitiva:</strong> acompanhar suporte do Stryker ao TS 7 e remover o pin.</p>
-<hr />
 <h5>INC-05 — IDs de casos de teste duplicados</h5>
 <table>
 <thead>
@@ -5455,7 +5366,6 @@ bun run test
 <p><strong>Descrição:</strong> <code>CT-019</code>, <code>CT-020</code>, <code>CT-021</code> e <code>CT-022</code> aparecem em arquivos diferentes (<code>PerfilUsuarioApiIT</code>, <code>AutorizacaoAdminApiIT</code>, <code>TratamentoErrosApiIT</code>) com significados distintos.</p>
 <p><strong>Impacto:</strong> relatórios e métricas por ID podem somar casos errados.</p>
 <p><strong>Ação corretiva:</strong> renumerar por domínio (<code>CT-AUTH-*</code>, <code>CT-PROFILE-*</code>, <code>CT-RIDE-*</code>) ou usar sufixo (<code>CT-019b</code>).</p>
-<hr />
 <h5>INC-06 — Modelo de usuário duplicado e sem cobertura</h5>
 <table>
 <thead>
@@ -5486,7 +5396,6 @@ bun run test
 <p><strong>Descrição:</strong> existem <code>src/models/user.model.ts</code> (0% de cobertura, não importado) e <code>src/modules/users/user.model.ts</code> (usado). O primeiro é código morto.</p>
 <p><strong>Impacto:</strong> confusão de manutenção e queda artificial da cobertura.</p>
 <p><strong>Ação corretiva:</strong> remover o arquivo não utilizado.</p>
-<hr />
 <h5>INC-07 — Front sem compose de produção versionado</h5>
 <table>
 <thead>
@@ -5517,7 +5426,6 @@ bun run test
 <p><strong>Descrição:</strong> o <code>docker-compose.yml</code> do monólito sobe Postgres, Keycloak, RabbitMQ, RustFS, Kong e app, mas <strong>não</strong> o chat nem o front. O front roda em container separado (<code>raiji-front</code>) iniciado manualmente; o chat tem Mongo próprio.</p>
 <p><strong>Impacto:</strong> o deploy AWS reproduz apenas o monólito; front/chat exigem passos manuais — risco de divergência entre ambientes.</p>
 <p><strong>Ação corretiva:</strong> versionar um compose completo (ou compose por serviço) e incluí-lo no pipeline de deploy.</p>
-<hr />
 <h5>INC-08 — Ausência de outbox (risco arquitetural)</h5>
 <table>
 <thead>
@@ -5549,7 +5457,6 @@ bun run test
 <p><strong>Impacto:</strong> inconsistência eventual entre serviços; grupos de carona ou usuários podem não ser criados.</p>
 <p><strong>Mitigação atual:</strong> DLQ, retry e reconexão cobrem falhas do consumidor, não a perda na publicação.</p>
 <p><strong>Ação recomendada:</strong> transactional outbox (tabela de eventos + relay) ou publicação idempotente com reconciliação periódica.</p>
-<hr />
 <h5>INC-09 — 2 ITs de estorno falham por fake de Stripe sem registro</h5>
 <table>
 <thead>
@@ -5581,7 +5488,6 @@ bun run test
 <p><strong>Impacto:</strong> o caminho de estorno automático não é validado ponta a ponta no IT; o comportamento é coberto por testes unitários de <code>RideRefundServiceTest</code>.</p>
 <p><strong>Causa provável:</strong> o fake/wiring de pagamento não está sendo injetado no cenário de cancelamento criado pelo teste (ou a chamada ocorre em outro bean).</p>
 <p><strong>Ação corretiva:</strong> revisar o <code>FakeStripe</code> e o ponto de injeção no <code>RidePaymentService</code>; garantir que a chamada de refund seja registrada antes da asserção.</p>
-<hr />
 <h4>4. Observações (não incidentes)</h4>
 <table>
 <thead>
@@ -5614,7 +5520,6 @@ bun run test
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Ações por prioridade</h4>
 <table>
 <thead>
@@ -5662,7 +5567,6 @@ bun run test
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>6. Lições dos incidentes</h4>
 <ol>
 <li><strong>Stub também é contrato.</strong> 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.</li>
@@ -5671,7 +5575,6 @@ bun run test
 <li><strong>O ambiente precisa ser tão versionado quanto o código.</strong> Compose incompleto e peer dependency quebram onboarding.</li>
 <li><strong>Risco arquitetural não se resolve com teste.</strong> Outbox é decisão de design, não caso de teste.</li>
 </ol>
-<hr />
 <p><a id="parte-7"></a></p>
 <h1>Parte VII — Resumos e avaliação</h1>
 <p><a id="doc-18"></a></p>
@@ -5728,7 +5631,6 @@ bun run test
 </tbody>
 </table>
 <p>Nenhum arquivo <code>.env</code> real foi versionado — apenas <code>.env.example</code>.</p>
-<hr />
 <h4>2. Contexto e problema</h4>
 <p>O Raiji é um sistema distribuído com três repositórios que conversam por HTTP (via Kong) e por eventos (RabbitMQ):</p>
 <ul>
@@ -5744,7 +5646,6 @@ bun run test
 <li>não havia <strong>prova de capacidade</strong> (1 × N) nem explicação objetiva de gargalos.</li>
 </ul>
 <p>O problema, portanto, não era apenas “faltar teste”: era <strong>faltar evidência</strong> de que o sistema funciona, escala e pode ser operado.</p>
-<hr />
 <h4>3. Objetivos</h4>
 <ol>
 <li>Garantir <strong>regressão zero</strong> nas regras críticas (autenticação, encomendas, pagamentos, chat, anexos).</li>
@@ -5754,7 +5655,6 @@ bun run test
 <li>Manter <strong>reprodutibilidade</strong> (containers, seeds, scripts e documentação).</li>
 <li><strong>Não alterar</strong> o código de produção — apenas adicionar testes, ferramentas e configuração.</li>
 </ol>
-<hr />
 <h4>4. Estratégia adotada</h4>
 <p>A pirâmide, as camadas e a justificativa da stack estão no <strong>Plano de Teste
 (documento 01, seções 4 e 5)</strong>. Esta seção registra apenas o que era específico da
@@ -5807,7 +5707,6 @@ block-beta
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Arquitetura e fluxos cobertos</h4>
 <pre class="mermaid">
 flowchart LR
@@ -5845,7 +5744,6 @@ flowchart LR
    - chat publica <code>message.created</code> → monólito envia push (FCM).</li>
 <li><strong>Operação</strong>: <code>probe-exporter</code> → Prometheus → Grafana → alertas.</li>
 </ol>
-<hr />
 <h4>6. Stack tecnológico — o que cada tecnologia é e o que faz no projeto</h4>
 <p>Esta seção separa duas coisas que costumam ser confundidas numa avaliação:</p>
 <ul>
@@ -6379,7 +6277,6 @@ flowchart LR
 </table>
 <h5>6.6 Princípio de menor intrusão</h5>
 <p>O <code>probe-exporter</code> foi criado justamente para <strong>não modificar</strong> os serviços: ele coleta de fora (<em>black-box</em>) e complementa o que já existia (<code>/actuator/health</code>, Management API do RabbitMQ, Admin API do Kong). Isso preserva o código de produção e mede o sistema como ele é — requisito explícito desta entrega.</p>
-<hr />
 <h4>7. O que foi implementado</h4>
 <h5>7.1 MESSAGE-SERVICE — 13 arquivos, 134 testes</h5>
 <table>
@@ -6583,7 +6480,6 @@ flowchart LR
 <li><strong>Coleta</strong>: 5 serviços (UP/latência/HTTP), 12 containers (CPU/mem%/restarts/OOM/throttling/PIDs/rede), PostgreSQL, MongoDB, Kong, RabbitMQ (por fila) e host (disco/load/rede).</li>
 <li><strong>Alertas</strong>: regras no Prometheus (visíveis em <code>/alerts</code> e no Grafana) para serviço fora do ar, latência, CPU/memória, filas/DLQ, bancos, disco, OOM/reinícios.</li>
 </ul>
-<hr />
 <h4>8. Matriz de rastreabilidade (risco → teste)</h4>
 <table>
 <thead>
@@ -6641,7 +6537,6 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>9. Análise crítica e limitações</h4>
 <ol>
 <li><strong>Ambiente único</strong> nos testes de carga: mede concorrência, não elasticidade real. Para capacidade de produção, distribuir geradores/múltiplos hosts.</li>
@@ -6651,7 +6546,6 @@ flowchart LR
 <li><strong>Métricas internas de banco</strong>: o exporter usa consultas pontuais; exporters dedicados dariam mais profundidade.</li>
 <li><strong>Cobertura não é suficiência</strong>: 90% de linha não garante todos os caminhos; a matriz de risco acima prioriza o que importa.</li>
 </ol>
-<hr />
 <h4>10. Impacto e próximos passos</h4>
 <p><strong>Impacto imediato</strong></p>
 <ul>
@@ -6668,7 +6562,6 @@ flowchart LR
 <li>Testes de contrato (Pact) entre BFF ↔ monólito ↔ chat.</li>
 <li>Testes de caos (Rabbit/Mongo indisponíveis) e autoscaling (K8s/KEDA).</li>
 </ol>
-<hr />
 <h4>11. Glossário</h4>
 <table>
 <thead>
@@ -6716,10 +6609,8 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>12. Conclusão</h4>
 <p>O conjunto implementado transforma qualidade em <strong>processo mensurável</strong>: os testes de cobertura protegem o domínio, os de mensageria protegem a integração assíncrona, os de escala respondem “aguenta quanto?”, e a observabilidade responde “o que está acontecendo agora?”. Tudo foi construído <strong>sem alterar o código de produção</strong>, com branches isoladas, resultados reproduzíveis e documentação — condição essencial para que professores possam avaliar e o time possa evoluir com segurança.</p>
-<hr />
 <p><a id="doc-19"></a></p>
 <h2>19. Relatório Resumo de Teste (Test Summary Report)</h2>
 <h4>1. Escopo executado</h4>
@@ -6764,7 +6655,6 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>2. Resultados</h4>
 <table>
 <thead>
@@ -6887,7 +6777,6 @@ flowchart LR
 </tbody>
 </table>
 <p>Nenhuma falha foi causada por defeito no código de produção.</p>
-<hr />
 <h4>3. Métricas de qualidade</h4>
 <table>
 <thead>
@@ -6955,7 +6844,6 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>4. Critérios de saída — verificação</h4>
 <table>
 <thead>
@@ -7003,7 +6891,6 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Desvios e justificativas</h4>
 <ol>
 <li><strong>1 teste unitário vermelho</strong> (INC-01) — defeito do teste, não do produto; correção de uma linha.</li>
@@ -7011,7 +6898,6 @@ flowchart LR
 <li><strong>E2E executado em ambiente local</strong>, não na URL AWS — a suíte é parametrizável e o workflow aceita <code>base_url</code>; a URL de produção não estava acessível na janela de execução.</li>
 <li><strong>Mutação do front em 79,44%</strong> — 0,56 p.p. abaixo da meta; causa mapeada (fronteiras de validação) com ações no documento 07.</li>
 </ol>
-<hr />
 <h4>6. Riscos residuais</h4>
 <p>Os riscos e pendências do projeto estão nos documentos 09 (incidentes) e 13 (custos e riscos).</p>
 <h4>7. Conclusão</h4>
@@ -7024,13 +6910,10 @@ flowchart LR
 <li><strong>Automação:</strong> pipeline cobre build, lint, testes, cobertura, E2E e mutação (manual).</li>
 </ul>
 <p><strong>Decisão:</strong> aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).</p>
-<hr />
-<hr />
 <p><a id="doc-20"></a></p>
 <h2>20. Resumo Executivo — Qualidade do Produto Raiji</h2>
 <h4>1. O que foi entregue</h4>
 <p>O Raiji é uma plataforma de <strong>caronas e entregas</strong> com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou <strong>quatro camadas</strong> de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.</p>
-<hr />
 <h4>2. Resultados em uma página</h4>
 <p>Os números consolidados — execuções, taxa de sucesso, cobertura, mutação, carga
 e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</strong>, fonte
@@ -7087,7 +6970,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>4. Principais conquistas técnicas</h4>
 <ol>
 <li><strong>Pirâmide real, não teórica</strong> — base larga de unitários, integração com Testcontainers e topo E2E enxuto e estável.</li>
@@ -7096,7 +6978,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 <li><strong>Capacidade medida</strong> — a curva 1×N mostra ganho quase linear em carga moderada e identifica corretamente o <strong>gargalo no gerador</strong>, não no serviço.</li>
 <li><strong>Mutação como bússola</strong> — o front executa quase toda a linha, mas a mutação revela defeitos de fronteira que a cobertura sozinha não mostra.</li>
 </ol>
-<hr />
 <h4>5. Pontos de atenção (transparência)</h4>
 <p>As pendências, incidentes e ações estão no <strong>Relatório de Incidentes
 (documento 09)</strong> e na <strong>análise de custos e riscos (documento 13)</strong>.</p>
@@ -7107,11 +6988,9 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 <li><strong>Operação:</strong> falhas de fila são visíveis e recuperáveis; o deploy tem smoke, guardian e rollback.</li>
 <li><strong>Confiança:</strong> a banca vê não só “passou”, mas <strong>o que passou, como, com qual margem e o que ainda falta</strong>.</li>
 </ul>
-<hr />
 <h4>7. Próximos passos</h4>
 <p>As ações priorizadas estão nos documentos 09 (incidentes) e 13
 (custos e riscos).</p>
-<hr />
 <p><a id="doc-21"></a></p>
 <h2>21. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração</h2>
 <h4>1. Evolução entre as entregas</h4>
@@ -7166,7 +7045,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>2. Resultados parciais por etapa</h4>
 <table>
 <thead>
@@ -7229,7 +7107,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 <li><strong>Concentração de conhecimento é risco.</strong> Front com bus factor 1 e testes concentrados em sessões assistidas exigem revisão cruzada.</li>
 <li><strong>Transparência fortalece a entrega.</strong> Registrar falhas conhecidas (INC-01/02) e metas não atingidas (mutação do front) é mais defensável do que esconder.</li>
 </ol>
-<hr />
 <h4>4. Roteiro de demonstração (20–25 min)</h4>
 <h5>4.1 Antes da apresentação — checklist</h5>
 <ul>
@@ -7355,7 +7232,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>6. Plano de contingência da demonstração</h4>
 <table>
 <thead>
@@ -7387,14 +7263,12 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>7. Conclusão</h4>
 <p>A entrega evoluiu de <strong>planejamento documental</strong> para <strong>execução medida</strong>, com
 evidências de resiliência e um pipeline que automatiza o ciclo. As lições
 aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
 foi aprendido e como defender o resultado. Os números consolidados ficam no
 documento 10.</p>
-<hr />
 <p><a id="doc-22"></a></p>
 <h2>22. Avaliação Técnica do Projeto</h2>
 <h4>1. Veredito geral</h4>
@@ -7449,7 +7323,6 @@ documento 10.</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>2. Arquitetura</h4>
 <h5>2.1 Pontos fortes</h5>
 <ul>
@@ -7498,7 +7371,6 @@ documento 10.</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Código e domínio</h4>
 <table>
 <thead>
@@ -7536,7 +7408,6 @@ documento 10.</p>
 </table>
 <p><strong>Qualidade observada:</strong> uso consistente de records/DTOs, validação declarativa (<code>@NotBlank</code>, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.</p>
 <p><strong>Dívidas técnicas:</strong> <code>src/models/user.model.ts</code> morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.</p>
-<hr />
 <h4>4. Segurança</h4>
 <table>
 <thead>
@@ -7593,7 +7464,6 @@ documento 10.</p>
 </tbody>
 </table>
 <p><strong>Recomendação prioritária:</strong> TLS + restringir SSH + Secrets Manager antes de qualquer exposição pública.</p>
-<hr />
 <h4>5. Testes e qualidade</h4>
 <p>A avaliação detalhada dos resultados de teste — execuções, cobertura, mutação,
 resiliência e carga — está no <strong>Relatório Resumo de Teste (documento 10)</strong>. Do
@@ -7613,7 +7483,6 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.</p>
 <li>Guardian a cada 10 min com rollback automático.</li>
 <li><strong>Falta:</strong> tracing distribuído (OpenTelemetry/Tempo), logs centralizados (Loki) e métricas JVM/HTTP nativas do monólito.</li>
 </ul>
-<hr />
 <h4>7. DevOps</h4>
 <table>
 <thead>
@@ -7661,7 +7530,6 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>8. Backlog priorizado (o que faria o projeto “produção-ready”)</h4>
 <p>As pendências correntes estão nos documentos 09 (incidentes) e 13 (custos e
 riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
@@ -7707,10 +7575,8 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>9. Conclusão</h4>
 <p>O Raiji é um projeto <strong>acima da média para o escopo acadêmico</strong>: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são <strong>conhecidas, localizadas e com correção de baixo esforço</strong> — o que torna o projeto não apenas demonstrável, mas <strong>evolutivo</strong>.</p>
-<hr />
 <p><a id="parte-8"></a></p>
 <h1>Parte VIII — CI/CD, infraestrutura e riscos</h1>
 <p><a id="doc-23"></a></p>
@@ -7766,7 +7632,6 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tbody>
 </table>
 <p><strong>Tempo médio de feedback:</strong> unitários por módulo (~1–2 min), <code>verify</code> (~5–8 min), front (~3–4 min), chat (~2 min).</p>
-<hr />
 <h4>2. CI — monólito (<code>AVXAE-CORE-MONOLITH/.github/workflows/ci.yml</code>)</h4>
 <p><strong>Disparo:</strong> todo Pull Request, push em <code>main</code>/<code>develop</code> e execução manual.</p>
 <table>
@@ -7797,7 +7662,6 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </table>
 <p><strong>Artefatos:</strong> relatórios <code>surefire</code> por módulo, <code>jacoco-report</code> (HTML/XML) e <code>test-reports</code> (surefire + failsafe), retidos por 7–14 dias.</p>
 <p><strong>Gate de cobertura:</strong> <code>raiji-app/pom.xml</code> define <code>coverage.minimum=0.80</code>; o build falha abaixo disso.</p>
-<hr />
 <h4>3. CD — deploy AWS</h4>
 <h5>3.1 Workflows</h5>
 <table>
@@ -7860,7 +7724,6 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 <li><strong>Secrets por environment:</strong> chave SSH, senha do banco, segredo do client admin, usuário/senha do smoke.</li>
 <li>Nenhum <code>.env</code> real é versionado — apenas <code>.env.example</code>.</li>
 </ul>
-<hr />
 <h4>4. CI — chat (<code>MESSAGE-SERVICE/.github/workflows/ci.yml</code>)</h4>
 <p>Adicionado nesta entrega:</p>
 <table>
@@ -7882,7 +7745,6 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tbody>
 </table>
 <p><strong>Disparo:</strong> PR, push em <code>main</code>/<code>develop</code>/<code>test/**</code> e manual.</p>
-<hr />
 <h4>5. CI — front (<code>FRONT-PWA/.github/workflows/ci.yml</code>)</h4>
 <p>Adicionado nesta entrega:</p>
 <table>
@@ -7908,7 +7770,6 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tbody>
 </table>
 <p><strong>Por que <code>--legacy-peer-deps</code>:</strong> ver INC-03 (conflito Vitest 4 × jest-dom 8).</p>
-<hr />
 <h4>6. Revisão e retenção</h4>
 <p>As branches, a convenção de commits e o fluxo de Pull Request estão no documento
 <strong>Entrega, Governança e Rastreabilidade</strong> (seção 1).</p>
@@ -7986,7 +7847,6 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>7. Evidências e validação</h4>
 <table>
 <thead>
@@ -8133,7 +7993,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tbody>
 </table>
 <p><strong>Conclusão:</strong> o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.</p>
-<hr />
 <h4>8. Melhorias recomendadas</h4>
 <ol>
 <li>Rodar o smoke de carga no CI (poucos usuários, limite de p95).</li>
@@ -8142,7 +8001,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <li>Incluir front/chat no deploy AWS (INC-07).</li>
 <li>Proteger <code>main</code>/<code>develop</code> exigindo o status <code>CI</code>.</li>
 </ol>
-<hr />
 <p><a id="doc-24"></a></p>
 <h2>24. Estimativa de Custos e Análise de Riscos</h2>
 <h4>1. Premissas</h4>
@@ -8153,7 +8011,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <li>GitHub Actions no plano gratuito (repositórios públicos ou franquia de minutos).</li>
 <li>Câmbio de referência: <strong>US$ 1 ≈ R$ 5,40</strong> (apenas para ordem de grandeza).</li>
 </ul>
-<hr />
 <h4>2. Estimativa mensal</h4>
 <h5>2.1 Cenário A — dois ambientes em instâncias separadas (recomendado para avaliação)</h5>
 <table>
@@ -8364,7 +8221,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<hr />
 <h5>2.5 Sensibilidade</h5>
 <table>
 <thead>
@@ -8421,7 +8277,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tbody>
 </table>
 <p><strong>Conclusão da sensibilidade:</strong> o custo é dominado por <strong>EC2 + IP + EBS</strong>; armazenamento e tráfego têm impacto marginal. O item que mais muda o orçamento é o tipo/número de instâncias e a adoção de ALB.</p>
-<hr />
 <h4>3. Custos de ferramentas</h4>
 <table>
 <thead>
@@ -8453,7 +8308,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>4. Análise de riscos</h4>
 <h5>4.1 Matriz</h5>
 <table>
@@ -8672,7 +8526,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>5. Plano de contingência</h4>
 <table>
 <thead>
@@ -8710,10 +8563,8 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>6. Conclusão</h4>
 <p>O custo do projeto é <strong>baixo para o valor entregue</strong>: ~<strong>US$ 39–43/mês</strong> para dois ambientes, ou ~<strong>US$ 117–128</strong> no período de três meses. Os riscos mais relevantes não são financeiros, e sim <strong>arquiteturais e operacionais</strong> (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.</p>
-<hr />
 <p><a id="doc-25"></a></p>
 <h2>25. Deploy dos três serviços — execução local</h2>
 <h4>1. Topologia executada</h4>
@@ -8859,7 +8710,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <p>O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
 contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
 está no documento 04.</p>
-<hr />
 <p><a id="parte-9"></a></p>
 <h1>Parte IX — Análise estática e qualidade de código</h1>
 <p><a id="doc-26"></a></p>
@@ -8903,7 +8753,6 @@ está no documento 04.</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>2. Violações encontradas</h4>
 <h5><code>raiji-rides</code> — 6</h5>
 <table>
@@ -8979,7 +8828,6 @@ está no documento 04.</p>
 </tr>
 </tbody>
 </table>
-<hr />
 <h4>3. Interpretação</h4>
 <ul>
 <li>Nenhuma violação é de <strong>segurança</strong> ou de <strong>correção funcional</strong>; são
@@ -8998,7 +8846,6 @@ está no documento 04.</p>
 <li>Publicar o relatório como artefato do CI.</li>
 <li>Corrigir as 10 violações atuais e definir <code>failOnViolation</code> para novas.</li>
 </ol>
-<hr />
 <p><a id="doc-27"></a></p>
 <h2>27. Análise Estática — FRONT-PWA</h2>
 <h4>1. Resultado</h4>
@@ -9062,7 +8909,6 @@ está no documento 04.</p>
 <li>Adicionar <code>npm run typecheck</code> (<code>tsc --noEmit</code>) explícito no CI.</li>
 <li>Opcional: adicionar <code>eslint-plugin-security</code> ou Sonar para análise extra.</li>
 </ol>
-<hr />
 <p><a id="doc-28"></a></p>
 <h2>28. Análise Estática — MESSAGE-SERVICE</h2>
 <h4>1. Resultado</h4>
@@ -9108,7 +8954,6 @@ trata apenas de typecheck e lint.</p>
 <li>Remover o arquivo morto <code>src/models/user.model.ts</code>.</li>
 <li>Manter <code>tsc --noEmit</code> como gate obrigatório.</li>
 </ol>
-<hr />
 <p><a id="parte-10"></a></p>
 <h1>Parte X — Resultados dos testes</h1>
 <p><a id="doc-29"></a></p>
@@ -9163,7 +9008,6 @@ trata apenas de typecheck e lint.</p>
 <li>front <code>http://localhost:3000</code> → <code>200</code></li>
 <li>chat <code>/health</code> → <code>{"status":"ok"}</code></li>
 </ul>
-<hr />
 <h4>2. Resultados consolidados</h4>
 <p>Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
 única: <strong>Relatório Resumo de Teste (documento 10)</strong>.</p>
@@ -9236,14 +9080,12 @@ Incidentes (documento 09)</strong> e no detalhe do documento 10 (seção 2.1).</
 </table>
 <p>Cobertura por arquivo: documento 03. Cenários E2E: documento 04. Mutação por
 arquivo: documento 07. Falhas: documento 09.</p>
-<hr />
 <h4>5. O que não foi reexecutado</h4>
 <ul>
 <li><strong>Carga 1×N</strong> — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em <code>testes/carga/</code> e <code>planos de texte/06</code>, <code>19</code> e <code>20</code>.</li>
 <li><strong>Regressão proposital</strong> — exercício que altera o código de propósito; evidência anterior em <code>planos de texte/08</code> e <code>testes/regressao/</code>.</li>
 <li><strong>Smoke de mensageria AMQP</strong> — foi iniciado, gerou 614 ações e 2 falhas no encerramento (<code>ride.synced</code> e <code>user.deleted</code>), mas o processo não finalizou normalmente; por isso <strong>não é contabilizado</strong> como suíte aprovada. Estatísticas em <code>MESSAGE-SERVICE/logs/messaging-smoke-stats.csv</code>.</li>
 </ul>
-<hr />
 <h4>6. Conclusão</h4>
 <ul>
 <li>As suítes funcionais dos três serviços executaram 893 vezes, com 877
@@ -9253,7 +9095,6 @@ arquivo: documento 07. Falhas: documento 09.</p>
 <li>Cobertura e mutação estão nos documentos 03 e 07.</li>
 <li>E2E, lint, build e typecheck passaram nesta rodada.</li>
 </ul>
-<hr />
 <p><a id="parte-11"></a></p>
 <h1>Parte XI — Diagramas</h1>
 <p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.</p>
@@ -9261,169 +9102,128 @@ arquivo: documento 07. Falhas: documento 09.</p>
 <p><a id="diag-c4-1"></a></p>
 <h3>C4-1. C4-Nivel-1-Contexto-Completo</h3>
 <p><img alt="C4-1 — C4-Nivel-1-Contexto-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-1.png" /></p>
-<hr />
 <p><a id="diag-c4-2"></a></p>
 <h3>C4-2. C4-Nivel-2-Containers-Completo</h3>
 <p><img alt="C4-2 — C4-Nivel-2-Containers-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-2.png" /></p>
-<hr />
 <p><a id="diag-c4-3"></a></p>
 <h3>C4-3. C4-Nivel-3-Componentes-Completo</h3>
 <p><img alt="C4-3 — C4-Nivel-3-Componentes-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-3.png" /></p>
-<hr />
 <p><a id="diag-c4-4"></a></p>
 <h3>C4-4. C4-Nivel-4-Codigo-Completo</h3>
 <p><img alt="C4-4 — C4-Nivel-4-Codigo-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-4.png" /></p>
-<hr />
 <p><a id="diag-c4-5"></a></p>
 <h3>C4-5. C4-Dinamicas-Completo</h3>
 <p><img alt="C4-5 — C4-Dinamicas-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-5.png" /></p>
-<hr />
 <p><a id="diag-c4-6"></a></p>
 <h3>C4-6. C4-Implantacao-Completo</h3>
 <p><img alt="C4-6 — C4-Implantacao-Completo" src="VISAO-GERAL-DIAGRAMAS/c4-6.png" /></p>
-<hr />
 <h2>Sequências (31)</h2>
 <p><a id="diag-seq-1"></a></p>
 <h3>SEQ-1. 01-Login-OIDC-PKCE</h3>
 <p><img alt="SEQ-1 — 01-Login-OIDC-PKCE" src="VISAO-GERAL-DIAGRAMAS/seq-1.png" /></p>
-<hr />
 <p><a id="diag-seq-2"></a></p>
 <h3>SEQ-2. 02-Publicacao-Busca-Carona</h3>
 <p><img alt="SEQ-2 — 02-Publicacao-Busca-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-2.png" /></p>
-<hr />
 <p><a id="diag-seq-3"></a></p>
 <h3>SEQ-3. 03-Reserva-Aceite-Pagamento</h3>
 <p><img alt="SEQ-3 — 03-Reserva-Aceite-Pagamento" src="VISAO-GERAL-DIAGRAMAS/seq-3.png" /></p>
-<hr />
 <p><a id="diag-seq-4"></a></p>
 <h3>SEQ-4. 04-Ciclo-Carona-Grupo-Chat-Push</h3>
 <p><img alt="SEQ-4 — 04-Ciclo-Carona-Grupo-Chat-Push" src="VISAO-GERAL-DIAGRAMAS/seq-4.png" /></p>
-<hr />
 <p><a id="diag-seq-5"></a></p>
 <h3>SEQ-5. 05-Encomenda-em-Carona</h3>
 <p><img alt="SEQ-5 — 05-Encomenda-em-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-5.png" /></p>
-<hr />
 <p><a id="diag-seq-6"></a></p>
 <h3>SEQ-6. 06-Mural-da-Regiao</h3>
 <p><img alt="SEQ-6 — 06-Mural-da-Regiao" src="VISAO-GERAL-DIAGRAMAS/seq-6.png" /></p>
-<hr />
 <p><a id="diag-seq-7"></a></p>
 <h3>SEQ-7. 07-Frete-Empresa</h3>
 <p><img alt="SEQ-7 — 07-Frete-Empresa" src="VISAO-GERAL-DIAGRAMAS/seq-7.png" /></p>
-<hr />
 <p><a id="diag-seq-8"></a></p>
 <h3>SEQ-8. 08-Chat-Anexos-S3-Push</h3>
 <p><img alt="SEQ-8 — 08-Chat-Anexos-S3-Push" src="VISAO-GERAL-DIAGRAMAS/seq-8.png" /></p>
-<hr />
 <p><a id="diag-seq-9"></a></p>
 <h3>SEQ-9. 09-CNH-Role-Driver</h3>
 <p><img alt="SEQ-9 — 09-CNH-Role-Driver" src="VISAO-GERAL-DIAGRAMAS/seq-9.png" /></p>
-<hr />
 <p><a id="diag-seq-10"></a></p>
 <h3>SEQ-10. 10-Empresa-CNPJ-Convite</h3>
 <p><img alt="SEQ-10 — 10-Empresa-CNPJ-Convite" src="VISAO-GERAL-DIAGRAMAS/seq-10.png" /></p>
-<hr />
 <p><a id="diag-seq-11"></a></p>
 <h3>SEQ-11. 11-Estorno</h3>
 <p><img alt="SEQ-11 — 11-Estorno" src="VISAO-GERAL-DIAGRAMAS/seq-11.png" /></p>
-<hr />
 <p><a id="diag-seq-12"></a></p>
 <h3>SEQ-12. 12-Repasse-Motorista</h3>
 <p><img alt="SEQ-12 — 12-Repasse-Motorista" src="VISAO-GERAL-DIAGRAMAS/seq-12.png" /></p>
-<hr />
 <p><a id="diag-seq-13"></a></p>
 <h3>SEQ-13. 13-Exclusao-Usuario</h3>
 <p><img alt="SEQ-13 — 13-Exclusao-Usuario" src="VISAO-GERAL-DIAGRAMAS/seq-13.png" /></p>
-<hr />
 <p><a id="diag-seq-14"></a></p>
 <h3>SEQ-14. 14-CI-CD-Deploy</h3>
 <p><img alt="SEQ-14 — 14-CI-CD-Deploy" src="VISAO-GERAL-DIAGRAMAS/seq-14.png" /></p>
-<hr />
 <p><a id="diag-seq-15"></a></p>
 <h3>SEQ-15. 15-Observabilidade</h3>
 <p><img alt="SEQ-15 — 15-Observabilidade" src="VISAO-GERAL-DIAGRAMAS/seq-15.png" /></p>
-<hr />
 <p><a id="diag-seq-16"></a></p>
 <h3>SEQ-16. 16-Cadastro-User-Created</h3>
 <p><img alt="SEQ-16 — 16-Cadastro-User-Created" src="VISAO-GERAL-DIAGRAMAS/seq-16.png" /></p>
-<hr />
 <p><a id="diag-seq-17"></a></p>
 <h3>SEQ-17. 17-Perfil-Tipo-Conta-Driver</h3>
 <p><img alt="SEQ-17 — 17-Perfil-Tipo-Conta-Driver" src="VISAO-GERAL-DIAGRAMAS/seq-17.png" /></p>
-<hr />
 <p><a id="diag-seq-18"></a></p>
 <h3>SEQ-18. 18-Veiculos-Codigo-Motorista</h3>
 <p><img alt="SEQ-18 — 18-Veiculos-Codigo-Motorista" src="VISAO-GERAL-DIAGRAMAS/seq-18.png" /></p>
-<hr />
 <p><a id="diag-seq-19"></a></p>
 <h3>SEQ-19. 19-Intencoes-Viagem</h3>
 <p><img alt="SEQ-19 — 19-Intencoes-Viagem" src="VISAO-GERAL-DIAGRAMAS/seq-19.png" /></p>
-<hr />
 <p><a id="diag-seq-20"></a></p>
 <h3>SEQ-20. 20-Gestao-Carona</h3>
 <p><img alt="SEQ-20 — 20-Gestao-Carona" src="VISAO-GERAL-DIAGRAMAS/seq-20.png" /></p>
-<hr />
 <p><a id="diag-seq-21"></a></p>
 <h3>SEQ-21. 21-Bagagem-Alteracao</h3>
 <p><img alt="SEQ-21 — 21-Bagagem-Alteracao" src="VISAO-GERAL-DIAGRAMAS/seq-21.png" /></p>
-<hr />
 <p><a id="diag-seq-22"></a></p>
 <h3>SEQ-22. 22-Encomendas-Leitura</h3>
 <p><img alt="SEQ-22 — 22-Encomendas-Leitura" src="VISAO-GERAL-DIAGRAMAS/seq-22.png" /></p>
-<hr />
 <p><a id="diag-seq-23"></a></p>
 <h3>SEQ-23. 23-Mural-Frete-Cancelamentos</h3>
 <p><img alt="SEQ-23 — 23-Mural-Frete-Cancelamentos" src="VISAO-GERAL-DIAGRAMAS/seq-23.png" /></p>
-<hr />
 <p><a id="diag-seq-24"></a></p>
 <h3>SEQ-24. 24-Notificacoes-Push</h3>
 <p><img alt="SEQ-24 — 24-Notificacoes-Push" src="VISAO-GERAL-DIAGRAMAS/seq-24.png" /></p>
-<hr />
 <p><a id="diag-seq-25"></a></p>
 <h3>SEQ-25. 25-Recompensas-Cupons</h3>
 <p><img alt="SEQ-25 — 25-Recompensas-Cupons" src="VISAO-GERAL-DIAGRAMAS/seq-25.png" /></p>
-<hr />
 <p><a id="diag-seq-26"></a></p>
 <h3>SEQ-26. 26-Chat-Gestao</h3>
 <p><img alt="SEQ-26 — 26-Chat-Gestao" src="VISAO-GERAL-DIAGRAMAS/seq-26.png" /></p>
-<hr />
 <p><a id="diag-seq-27"></a></p>
 <h3>SEQ-27. 27-Empresa-Membros</h3>
 <p><img alt="SEQ-27 — 27-Empresa-Membros" src="VISAO-GERAL-DIAGRAMAS/seq-27.png" /></p>
-<hr />
 <p><a id="diag-seq-28"></a></p>
 <h3>SEQ-28. 28-Scheduler-Startup</h3>
 <p><img alt="SEQ-28 — 28-Scheduler-Startup" src="VISAO-GERAL-DIAGRAMAS/seq-28.png" /></p>
-<hr />
 <p><a id="diag-seq-29"></a></p>
 <h3>SEQ-29. 29-RabbitMQ-DLQ-Reconexao</h3>
 <p><img alt="SEQ-29 — 29-RabbitMQ-DLQ-Reconexao" src="VISAO-GERAL-DIAGRAMAS/seq-29.png" /></p>
-<hr />
 <p><a id="diag-seq-30"></a></p>
 <h3>SEQ-30. 30-Sessao-Refresh-Logout</h3>
 <p><img alt="SEQ-30 — 30-Sessao-Refresh-Logout" src="VISAO-GERAL-DIAGRAMAS/seq-30.png" /></p>
-<hr />
 <p><a id="diag-seq-31"></a></p>
 <h3>SEQ-31. 31-Consultas-Caronas</h3>
 <p><img alt="SEQ-31 — 31-Consultas-Caronas" src="VISAO-GERAL-DIAGRAMAS/seq-31.png" /></p>
-<hr />
 <h2>Modelo de dados / ER (4)</h2>
 <p><a id="diag-er-1"></a></p>
 <h3>ER-1. modelo-er-completo</h3>
 <p><img alt="ER-1 — modelo-er-completo" src="VISAO-GERAL-DIAGRAMAS/er-1.png" /></p>
-<hr />
 <p><a id="diag-er-2"></a></p>
 <h3>ER-2. er-postgres-caronas-dinheiro</h3>
 <p><img alt="ER-2 — er-postgres-caronas-dinheiro" src="VISAO-GERAL-DIAGRAMAS/er-2.png" /></p>
-<hr />
 <p><a id="diag-er-3"></a></p>
 <h3>ER-3. er-postgres-empresas-entregas</h3>
 <p><img alt="ER-3 — er-postgres-empresas-entregas" src="VISAO-GERAL-DIAGRAMAS/er-3.png" /></p>
-<hr />
 <p><a id="diag-er-4"></a></p>
 <h3>ER-4. er-mongodb-keycloak-s3</h3>
 <p><img alt="ER-4 — er-mongodb-keycloak-s3" src="VISAO-GERAL-DIAGRAMAS/er-4.png" /></p>
-<hr />
 </main>
 <script>
 document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) => {
