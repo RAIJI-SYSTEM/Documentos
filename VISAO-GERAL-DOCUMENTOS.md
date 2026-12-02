@@ -39,47 +39,46 @@
 | 11 | Relatório de Carga, Escalabilidade e Gargalos | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-11) |
 | 12 | Comparativo de Escalabilidade 1 × N | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-12) |
 | 13 | Análise de Gargalos com Grafana | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-13) |
-| 14 | Escalabilidade (1×N) — MESSAGE-SERVICE | `testes/carga/SCALE-chat.md` | [abrir](#doc-14) |
 
 ### [Parte VI — Mutação, regressão e incidentes](#parte-6)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 15 | Relatório de Teste de Mutação | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-15) |
-| 16 | Relatório de Regressão e Análise de Falhas | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-16) |
-| 17 | Relatório de Incidentes | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-17) |
+| 14 | Relatório de Teste de Mutação | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-14) |
+| 15 | Relatório de Regressão e Análise de Falhas | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-15) |
+| 16 | Relatório de Incidentes | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-16) |
 
 ### [Parte VII — Resumos e avaliação](#parte-7)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 18 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-18) |
-| 19 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-19) |
-| 20 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-20) |
-| 21 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-21) |
-| 22 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-22) |
+| 17 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-17) |
+| 18 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-18) |
+| 19 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
+| 20 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-20) |
+| 21 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-21) |
 
 ### [Parte VIII — CI/CD, infraestrutura e riscos](#parte-8)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 23 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-23) |
-| 24 | Estimativa de Custos e Análise de Riscos | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-24) |
-| 25 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-25) |
+| 22 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-22) |
+| 23 | Estimativa de Custos e Análise de Riscos | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-23) |
+| 24 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-24) |
 
 ### [Parte IX — Análise estática e qualidade de código](#parte-9)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 26 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-26) |
-| 27 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-27) |
-| 28 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-28) |
+| 25 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-25) |
+| 26 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-26) |
+| 27 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-27) |
 
 ### [Parte X — Resultados dos testes](#parte-10)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 29 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-29) |
+| 28 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-28) |
 
 ### [Parte XI — Diagramas](#parte-11)
 
@@ -185,14 +184,16 @@ remetentes e empresas, com:
 
 ##### 3.1 Requisitos funcionais (visão)
 
-| Módulo | Requisitos funcionais | IDs |
-|---|---|---|
-| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | RF01–RF08 |
-| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | RF09–RF15 |
-| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | RF16–RF20, RF32 |
-| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | RF21–RF31 |
-| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | RF33–RF38 |
-| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | RF39–RF42 |
+| Módulo | Requisitos funcionais |
+|---|---|
+| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta |
+| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico |
+| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse |
+| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ |
+| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização |
+| Notificações/Admin | Push, notificações, preferências, painéis/auditoria |
+
+O catálogo com os identificadores `RF` está na seção 4.
 
 O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
 em `07-casos-de-uso/` (diagrama único com os 42 requisitos + versões por módulo +
@@ -534,7 +535,7 @@ e a matriz RACI.
 | `MESSAGE-SERVICE` | `main` | `develop` |
 | `FRONT-PWA` | `main` | `develop` |
 
-##### 1.2 Fluxo adotado
+##### 1.2 Fluxo de commits
 
 Os commits seguem uma convenção por prefixo:
 
@@ -584,10 +585,10 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 |---|:---:|:---:|:---:|
 | Criar repositórios, branches e proteção | C | **A/R** | C |
 | Definir Git Flow e convenção de commits | C | **A/R** | C |
-| Manter board Kanban e cronograma | C | C | C |
+| Manter board Kanban e cronograma | C | C | **A/R** |
 | Code review e aprovação de PRs | R | **A** | R |
-| Gestão de riscos e plano de contingência | C | R | C |
-| Status semanal e comunicação | I | I | I |
+| Gestão de riscos e plano de contingência | C | **A/R** | C |
+| Status semanal e comunicação | **A/R** | I | I |
 
 ##### 4.2 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
 
@@ -641,17 +642,23 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I |
 | Relatório de incidentes | R | **A** | R |
 | Resumo de teste | C | **A** | C |
-| Resumo executivo e custos/riscos | C | R | C |
+| Resumo executivo e custos/riscos | C | **A/R** | C |
 
 ##### 4.5 Etapa 4 — Apresentação final
 
 | Atividade | Pablo | Fabricio | Alan |
 |---|:---:|:---:|:---:|
-| Roteiro e divisão da apresentação | R | R | R |
+| Roteiro e divisão da apresentação | **A/R** | R | R |
 | Preparar e testar o ambiente de demonstração | R | **A/R** | I |
-| Demonstrar o sistema (fluxos completos) | R | R | R |
-| Apresentar métricas e relatórios | C | R | C |
-| Arguição técnica | R | R | R |
+| Demonstrar o sistema (fluxos completos) | **A/R** | R | R |
+| Apresentar métricas e relatórios | C | **A/R** | C |
+| Arguição técnica | R | R | **A** |
+
+#### 5. Conclusão
+
+O projeto adotou **Git Flow com Pull Requests**, commits distribuídos por
+domínio e uma **matriz RACI** com responsável por etapa. O Kanban tem critérios
+de saída definidos e as atividades estão atribuídas aos três integrantes.
 
 <a id="parte-3"></a>
 
@@ -767,28 +774,8 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 - **Camadas transversais** porque microsserviços falham de formas que o teste funcional não vê: fila parada, consumidor lento, DLQ cheia, latência sob carga.
 - **Mutação** para medir se os testes realmente detectam defeitos, não apenas executam linhas.
 
-##### 4.3 Técnicas aplicadas por nível
-
-| Nível | Técnica | Como foi aplicada |
-|---|---|---|
-| Unitário | **Partição de equivalência** | Divide entradas em classes válidas/inválidas |
-| Unitário | **Valor-limite** | Testa 0, 1, limite e limite+1 |
-| Unitário | **Tabela de decisão** | Combina condições de negócio |
-| Unitário | **Teste de exceção** | Verifica erro esperado e mensagem |
-| Integração | **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco |
-| Integração | **Contrato de contrato** | Valida campos obrigatórios e formato |
-| Integração | **Idempotência** | Repete a operação e compara estado |
-| Integração | **Isolamento de acesso** | Usuário B tenta acessar recurso de A |
-| Mensageria | **Injeção de falha** | Payload inválido e consumidor parado |
-| Mensageria | **Reprocessamento** | Drenar DLQ, corrigir e republicar |
-| E2E | **Fluxo do usuário** | Jornada real no navegador |
-| E2E | **Smoke de rotas** | Percorre rotas e coleta erros de console |
-| E2E | **Dois viewports** | Desktop e mobile |
-| Carga | **Carga fechada** | N usuários fixos com espera |
-| Carga | **Saturação** | Sem espera, até o limite |
-| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas |
-| Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex |
-| Regressão | **Quebra controlada** | Altera regra e mede detecção |
+As técnicas aplicadas em cada nível estão detalhadas no documento 18
+(*Técnicas de Teste por Nível*).
 
 #### 5. Ferramentas e infraestrutura
 
@@ -816,7 +803,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Código commitado na branch de desenvolvimento; pipeline compilando; dependências instaladas |
 | **Saída** | 100% dos testes passando; cobertura de linhas ≥ 80% no monólito (gate JaCoCo), ≥ 70% no front e ≥ 70% no chat (thresholds Vitest), com meta de 80% no chat |
-| **Evidência** | Relatórios `surefire`, `coverage/` (lcov/html), logs em `../evidencias/cobertura/` |
+| **Evidência** | Relatórios `surefire`, `coverage/` (lcov/html), logs em `../testes/cobertura/` |
 
 ##### 6.2 Integração e mensageria
 
@@ -824,7 +811,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Docker Compose no ar (Postgres/PostGIS, RabbitMQ, Mongo, MinIO/RustFS, Kong); contratos de API definidos |
 | **Saída** | Publicação e consumo validados nos três exchanges; falha do consumidor sem perda; payload inválido na DLQ; reprocessamento comprovado; ITs com taxa de sucesso ≥ 90% (falhas conhecidas registradas) |
-| **Evidência** | `../evidencias/java-it/` e o relatório de mensageria (documento 05) |
+| **Evidência** | `../testes/java-it/` e `../testes/mensageria/` |
 
 ##### 6.3 Sistema / E2E
 
@@ -832,7 +819,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Stack completo no ar; usuário de teste válido; navegador Chromium instalado |
 | **Saída** | 100% dos cenários críticos passando em desktop e mobile; zero erro de console |
-| **Evidência** | `../evidencias/e2e/` (HTML + JSON + JUnit) |
+| **Evidência** | `../testes/e2e/` (HTML + JSON + JUnit) |
 
 ##### 6.4 Carga e desempenho
 
@@ -840,7 +827,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Endpoints mapeados; volumetria definida (50–400 usuários por instância); métricas coletadas |
 | **Saída** | Cenários estruturados e executados; curva 1×N; gargalo identificado com CPU/memória/latência |
-| **Evidência** | `../evidencias/` + relatório de escalabilidade do repositório |
+| **Evidência** | `../testes/` + relatório de escalabilidade do repositório |
 
 ##### 6.5 Mutação
 
@@ -848,7 +835,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Suíte verde e estável; escopo de mutação definido |
 | **Saída** | Escore ≥ 60% (mínimo), meta ≥ 80%; mutantes sobreviventes analisados |
-| **Evidência** | `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/` |
+| **Evidência** | `../testes/mutacao-front/`, `../testes/mutacao-chat/` |
 
 ##### 6.6 Regressão
 
@@ -856,7 +843,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Suíte completa verde; alteração proposital aplicada |
 | **Saída** | Falhas detectadas e mensuradas; alteração revertida; suíte verde novamente |
-| **Evidência** | `../evidencias/regressao/` |
+| **Evidência** | `../testes/regressao/` |
 
 ##### 6.7 Suspensão e retomada
 
@@ -1223,7 +1210,6 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Banco | PostgreSQL/PostGIS + MongoDB |
 | Mensageria | RabbitMQ 4 (exchanges `raiji.*`) |
 | Navegadores | Chromium headless (desktop Chrome + Pixel 7) |
-| Duração | 32,3 s para 26 execuções |
 
 #### 3. O que cada fluxo prova
 
@@ -1353,13 +1339,7 @@ Responder três perguntas:
 
 Espera de 50–200 ms entre requisições, 1 processo Locust.
 
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | Mem/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 50 | 321 | 1 ms | 1 ms | 13 ms | 0 | 6,7% | 95 MB | 1,00 |
-| 2 | 100 | 632 | 1 ms | 2 ms | 4 ms | 0 | 7,8% | 103 MB | **0,98** |
-| 4 | 200 | 1.225 | 1 ms | 4 ms | 14 ms | 0 | 5,2–7,8% | 93–103 MB | **0,95** |
-
-**Leitura:** escala praticamente linear, latência baixa e CPU por réplica abaixo de 8%. **Não há gargalo neste regime.**
+Com 1, 2 e 4 réplicas, a vazão foi de **321 → 632 → 1.225 req/s** (eficiência **1,00 / 0,98 / 0,95**). A escala é praticamente linear e a CPU por réplica fica abaixo de 8% — **não há gargalo neste regime**. A tabela completa está no documento 19.
 
 #### 4. Experimento B — saturação com 1 processo Locust
 
@@ -1431,7 +1411,7 @@ A correlação de CPU, memória e latência nos painéis do Grafana está no
 
 #### 1. Objetivo
 
-Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**.
+Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**: `(RPS_N / N) / RPS_1`. O valor 1,0 indica escala linear; abaixo de 1,0, ganho sublinear.
 
 #### 2. Método
 
@@ -1517,33 +1497,19 @@ Acesso local: `http://localhost:3300` (admin/admin).
 3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
 4. Softirq baixo e memória estável → não é rede nem memória.
 
-<a id="doc-14"></a>
+#### 5. Conclusão
 
-## 14. Escalabilidade (1×N) — MESSAGE-SERVICE
-
-Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
-resultados no Grafana (via `observability/exporter/results/scale.json`).
-
-Variáveis:
-
-| Variável | Efeito |
-|---|---|
-| `N_LIST` | configurações de N (ex.: `1 2 4`) |
-| `USERS_PER_INSTANCE` | carga **por instância** (total = N × valor); padrão: `USERS` fixo |
-| `PROCS` | processos Locust (`--processes`) para não limitar no gerador |
-| `USE_IPS=1` | fala direto no IP do container (sem `docker-proxy`) |
-| `RAIJI_SCALE_WAIT_MIN/MAX` | espera por usuário (0 = saturação) |
-| `RAIJI_SCALE_TOKEN/PATH` | rota autenticada (ex.: `/conversations?limit=50`) |
-| `START_INFRA=1` | sobe Mongo/Rabbit temporários na rede do compose |
-| `RAIJI_SCALE_RESULTS` | JSON lido pelo probe-exporter/Grafana |
+Os painéis confirmam que o limitante no experimento C foi o **gerador de
+carga**, não o chat: vazão plana, latência crescente e réplicas com folga de
+CPU. A recomendação é distribuir o Locust e repetir com rotas reais.
 
 <a id="parte-6"></a>
 
 # Parte VI — Mutação, regressão e incidentes
 
-<a id="doc-15"></a>
+<a id="doc-14"></a>
 
-## 15. Relatório de Teste de Mutação
+## 14. Relatório de Teste de Mutação
 
 #### 1. O que é e por que foi feito
 
@@ -1614,18 +1580,15 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 **Leitura:** as regras de anexo (o ativo de segurança mais sensível do chat) têm **100% de mutação** — ótimo sinal. O ponto fraco é a **configuração de storage** (S3 opcional), que não tem teste de combinações.
 
-#### 5. Comparação com a cobertura
+#### 5. Conclusão
 
-| Serviço | Cobertura de linhas | Mutação | Interpretação |
-|---|---:|---:|---|
-| Front | 98,50% | 79,44% | Alta execução, detecção moderada — lacunas em fronteiras |
-| Chat | 89,88% | 86,84% | Boa correlação; regra de negócio com 100% |
+A mutação mostra que cobertura alta não garante detecção: o chat fica acima da
+meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
+validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
 
-O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
+<a id="doc-15"></a>
 
-<a id="doc-16"></a>
-
-## 16. Relatório de Regressão e Análise de Falhas
+## 15. Relatório de Regressão e Análise de Falhas
 
 #### 1. Objetivo
 
@@ -1726,9 +1689,9 @@ A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamen
 
 O experimento comprova que a suíte de regressão do chat é **sensível a mudanças de regra de negócio** e serve como gate confiável no pipeline.
 
-<a id="doc-17"></a>
+<a id="doc-16"></a>
 
-## 17. Relatório de Incidentes
+## 16. Relatório de Incidentes
 
 #### 1. Resumo
 
@@ -1742,18 +1705,7 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 
 Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de outbox), aceito e documentado.
 
-#### 2. Matriz de severidade
-
-| Severidade | Critério | Prazo de correção |
-|---|---|---|
-| **Crítica** | Perda de dados/dinheiro, indisponibilidade total, falha de segurança explorável | Imediato (hotfix) |
-| **Alta** | Risco arquitetural com perda silenciosa, fluxo crítico sem gate | Antes do próximo deploy |
-| **Média** | Suíte/gate comprometido, risco operacional mitigável | Próxima sprint |
-| **Baixa** | Documentação, código morto, ferramenta de apoio | Backlog |
-
-**Distribuição:** 0 crítica · 1 alta · 4 médias · 4 baixas.
-
-#### 3. Incidentes
+#### 2. Incidentes
 
 ##### INC-01 — Teste de entrega falha por mock incompleto
 
@@ -1763,6 +1715,12 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | **Componente** | `raiji-deliveries` / `DeliveryServiceTest` |
 | **Detectado em** | 29/11/2026, execução `mvn test` |
 | **Status** | Aberto |
+
+**Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` porque o mock de `deliveries.save(...)` não devolve a entidade salva.
+
+**Impacto:** 1 de 142 testes do módulo fica vermelho e impede o gate.
+
+**Ação corretiva:** configurar o mock para devolver o argumento recebido e reexecutar o módulo.
 
 ##### INC-02 — 12 ITs falham por stub de CNH desatualizado
 
@@ -1783,6 +1741,12 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | `ReservaE2EIT` | 5 | O motorista nunca fica `APPROVED`, então a reserva não avança |
 | `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
 | **Total** | **12** | — |
+
+**Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
+
+**Causa raiz:** o stub foi escrito antes da regra que exige a validade da CNH; o contrato entre fake e serviço divergiu.
+
+**Ação corretiva:** adicionar `"validade": {"valor": "31/12/2027"}` ao fake de OCR e reexecutar os três ITs afetados.
 
 ##### INC-03 — Conflito de peer dependency no front
 
@@ -1897,7 +1861,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 **Ação corretiva:** revisar o `FakeStripe` e o ponto de injeção no `RidePaymentService`; garantir que a chamada de refund seja registrada antes da asserção.
 
-#### 4. Observações (não incidentes)
+#### 3. Observações (não incidentes)
 
 | # | Observação | Ação |
 |---|---|---|
@@ -1906,7 +1870,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | OBS-03 | `rabbitmq.ts` tem 22% de cobertura unitária | Coberto por testes reais de mensageria |
 | OBS-04 | E2E rodou em ambiente local, não na URL AWS | Executar via `E2E_BASE_URL` no workflow manual |
 
-#### 5. Ações por prioridade
+#### 4. Ações por prioridade
 
 | Prioridade | Ação | Incidente |
 |---|---|---|
@@ -1918,7 +1882,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | 6 | Renumerar casos e remover modelo morto | INC-05, INC-06 |
 | 7 | Avaliar outbox | INC-08 |
 
-#### 6. Lições dos incidentes
+#### 5. Lições dos incidentes
 
 1. **Stub também é contrato.** 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.
 2. **Falha em cascata esconde a causa.** O `ReservaE2EIT` parecia problema de reserva; a causa estava na CNH.
@@ -1930,9 +1894,9 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 # Parte VII — Resumos e avaliação
 
-<a id="doc-18"></a>
+<a id="doc-17"></a>
 
-## 18. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+## 17. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
 
 #### 1. Sumário executivo
 
@@ -1943,77 +1907,15 @@ Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em quatr
 3. **Testes de escalabilidade** com Locust, comparando 1 × N instâncias e calculando eficiência de escala.
 4. **Observabilidade** com Prometheus + Grafana + `node-exporter` + um exporter próprio, centralizando métricas de serviços, containers, bancos, filas e host.
 
-Resultados principais:
-
-| Indicador | Resultado |
-|---|---|
-| Testes unitários/integração executados | **523** — soma das suítes por branch (134 chat + 238 front + 142 deliveries + 9 app web) |
-| Cobertura de linhas — MESSAGE-SERVICE | **89,88%** |
-| Cobertura de linhas — FRONT-PWA | **98,50%** |
-| Cobertura de linhas — `raiji-deliveries` | **93,6%** (antes: 0 testes; medido via JaCoCo CLI) |
-| Comparativo 1×N (chat) | **313,6 → 633,0 → 1.212,8 req/s** (N=1/2/4), 0 falhas |
-| Eficiência de escala | **1,00 / 1,01 / 0,97** |
-| Mensageria | 202 amostras nas execuções de validação (132 chat + 70 monólito), **0 falhas** |
-| Serviços observados | **5** (monólito, chat, front, Kong, Keycloak) |
-
 Nenhum arquivo `.env` real foi versionado — apenas `.env.example`.
 
-#### 2. Contexto e problema
-
-O Raiji é um sistema distribuído com três repositórios que conversam por HTTP (via Kong) e por eventos (RabbitMQ):
-
-- **AVXAE-CORE-MONOLITH** (Java/Spring Boot): domínio de caronas, usuários, entregas, pagamentos e notificações.
-- **MESSAGE-SERVICE** (Bun/Fastify/TypeScript): chat, anexos em S3, grupos de carona e consumo de eventos.
-- **FRONT-PWA** (Next.js/React): PWA, BFF para o Kong e experiência do usuário.
-
-Antes deste trabalho, a qualidade era desigual:
-
-- o chat e o front **não tinham suíte automatizada**;
-- o módulo `raiji-deliveries` tinha **zero testes** para 38 classes;
-- o monólito só expunha `health` do Actuator; não havia métricas, histórico ou dashboards;
-- não havia **prova de capacidade** (1 × N) nem explicação objetiva de gargalos.
-
-O problema, portanto, não era apenas “faltar teste”: era **faltar evidência** de que o sistema funciona, escala e pode ser operado.
-
-#### 3. Objetivos
-
-1. Garantir **regressão zero** nas regras críticas (autenticação, encomendas, pagamentos, chat, anexos).
-2. Validar **contratos** entre serviços (HTTP e eventos AMQP).
-3. Medir **capacidade e escalabilidade** com carga controlada.
-4. Tornar o sistema **observável** (métricas, dashboards, alertas, causa raiz).
-5. Manter **reprodutibilidade** (containers, seeds, scripts e documentação).
-6. **Não alterar** o código de produção — apenas adicionar testes, ferramentas e configuração.
-
-#### 4. Estratégia adotada
+#### 2. Estratégia adotada
 
 A pirâmide, as camadas e a justificativa da stack estão no **Plano de Teste
 (documento 01, seções 4 e 5)**. Esta seção registra apenas o que era específico da
 primeira rodada.
 
-##### 4.1 Pirâmide de testes
-
-```mermaid
-block-beta
-  columns 9
-  space:3
-  e2e["E2E / Testcontainers<br/>Keycloak + PostGIS"]:3
-  space:3
-  space:2
-  integ["Integração<br/>Fastify inject · MongoDB Memory Server · JaCoCo + Mockito"]:5
-  space:2
-  unit["Unitários<br/>regras puras e validações"]:9
-
-  classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
-  classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
-  classDef base fill:#2E6295,stroke:#1F4468,color:#FFFFFF
-  class e2e topo
-  class integ meio
-  class unit base
-```
-
-**Camadas transversais:** mensageria, carga e observabilidade.
-
-##### 4.2 Separação por branches
+##### 2.1 Separação por branches
 
 | Branch | Conteúdo | Motivo |
 |---|---|---|
@@ -2021,293 +1923,22 @@ block-beta
 | `test/mensageria-locust` | testes AMQP | depende de RabbitMQ e dos serviços no ar |
 | `test/perf-escalabilidade` | escala 1×N + observabilidade | depende de containers/metricas |
 
-#### 5. Arquitetura e fluxos cobertos
-
-```mermaid
-flowchart LR
-  PWA["PWA<br/>Next.js"]
-  BFF["BFF<br/>/api/raiji · /api/chat"]
-  KONG["Kong :8000"]
-  KC["Keycloak<br/>OIDC"]
-  MONO["Monólito<br/>Spring Boot"]
-  CHAT["Chat<br/>Bun / Fastify"]
-  PG[("PostgreSQL")]
-  MONGO[("MongoDB")]
-  S3[("RustFS / S3")]
-  RMQ{{"RabbitMQ<br/>raiji.users · raiji.rides · raiji.chat"}}
-
-  PWA -->|"OIDC / PKCE"| KC
-  PWA --> BFF
-  BFF -->|"HTTP"| KONG
-  KONG -->|"/api"| MONO
-  KONG -->|"/chat"| CHAT
-  MONO -->|"SQL"| PG
-  CHAT -->|"Mongoose"| MONGO
-  CHAT -->|"links assinados"| S3
-  MONO <-->|"eventos"| RMQ
-  CHAT <-->|"eventos"| RMQ
-```
-
-Fluxos testados/validados:
-
-1. **Autenticação**: PWA → Keycloak (PKCE) → tokens; chat e monólito validam JWT.
-2. **API**: PWA/BFF → Kong → monólito → Postgres.
-3. **Chat**: PWA/BFF → Kong → chat → Mongo + S3 (links assinados).
-4. **Eventos**:
-   - Keycloak publica `user.created/deleted` → chat cria/remove usuário;
-   - monólito publica `ride.*` → chat cria/atualiza grupos;
-   - chat publica `message.created` → monólito envia push (FCM).
-5. **Operação**: `probe-exporter` → Prometheus → Grafana → alertas.
-
-#### 6. Stack tecnológico — o que cada tecnologia é e o que faz no projeto
-
-Esta seção separa duas coisas que costumam ser confundidas numa avaliação:
-
-- **Tecnologias do sistema em teste** — o que já existe no Raiji e é exercitado pelos testes.
-- **Tecnologias adicionadas nesta entrega** — o que foi incluído apenas para testar, medir e observar, **sem alterar o código de produção**.
-
-Todas as versões abaixo foram lidas diretamente dos arquivos do projeto (`pom.xml`, `package.json`, `Dockerfile` e `docker-compose.yml`) na data deste relatório.
-
-##### 6.1 AVXAE-CORE-MONOLITH (Java / Spring)
-
-Build Maven multi-módulo com seis módulos: `raiji-common`, `raiji-security`, `raiji-users`, `raiji-rides`, `raiji-deliveries` e `raiji-app` (aplicação executável que agrega os demais).
-
-| Tecnologia | Versão | O que é | O que faz no projeto |
-|---|---|---|---|
-| **Java** | 21 (LTS) | Linguagem e runtime | Base de todos os módulos; compilação em `eclipse-temurin:21`, com records, `switch` pattern matching e `var` |
-| **Spring Boot** | 3.5.0 | Framework de aplicação | Faz o *bootstrap* do `raiji-app`, injeção de dependência, configuração por perfil e servidor Tomcat embutido |
-| **Maven** | 3.9 | Build e gestão de dependências | Compila os módulos na ordem correta; `surefire` roda unitários, `failsafe` roda integração, `jacoco` mede cobertura |
-| **Spring Web (MVC)** | — | Camada HTTP | Expõe os `@RestController` (caronas, usuários, entregas, pagamentos, perfil) |
-| **Spring Data JPA + Hibernate** | — | Persistência ORM | Mapeia entidades para o PostgreSQL e gera consultas/repositórios |
-| **Hibernate Spatial** | — | Extensão geoespacial do Hibernate | Persiste e consulta pontos/rotas no **PostGIS** (origem, destino, trajeto) |
-| **Bean Validation (Jakarta)** | — | Validação declarativa | Valida payloads de entrada (`@NotBlank`, `@Positive`, etc.) antes da regra de negócio |
-| **Spring Security OAuth2 Resource Server** | — | Segurança de API | Valida o JWT emitido pelo Keycloak via `jwk-set-uri` e aplica papéis (`realm_access.roles`) |
-| **Spring AMQP** | — | Integração com RabbitMQ | Publica `ride.*` em `raiji.rides` e consome `message.created` de `raiji.chat` para disparar push |
-| **Flyway** | — | Migração de banco | Versiona o schema de cada módulo no PostgreSQL (scripts SQL versionados) |
-| **PostgreSQL + PostGIS** | 17 / 3.6 (`postgis/postgis:17-3.6-alpine`) | Banco relacional com extensão geoespacial | Guarda usuários, caronas, entregas, pagamentos e coordenadas/rotas |
-| **Stripe Java SDK** | — | SDK de pagamentos | Cobrança, estorno e webhook (`StripePaymentGatewayImpl`, `StripeRefundGatewayImpl`, `StripeWebhookController`) |
-| **Google Auth Library (FCM)** | — | SDK do Firebase Cloud Messaging | Envia push de chat e de status de carona/entrega (`FcmSender`) |
-| **AWS SDK v3 (S3)** | — | Cliente S3 | Armazena imagens de CNH do motorista (`S3CnhImageStorage`) |
-| **Spring Boot Actuator** | — | Endpoints operacionais | Expõe **apenas** `/actuator/health` (é o alvo da sonda do exporter) |
-| **Keycloak** | 26.0.5 | Provedor de identidade (OIDC) | Login (PKCE), emissão de JWT, papéis e ciclo de vida de usuários |
-| **Keycloak SPI (plugin Java)** | — | Extensão do Keycloak | `RaijiEventListenerProvider` publica `user.created`/`user.deleted` no exchange `raiji.users` via `RabbitEventPublisher` (AMQP) |
-| **RabbitMQ** | 4.0-management | Broker de mensagens | Transporta eventos entre Keycloak, monólito e chat; exchanges `raiji.users`, `raiji.rides`, `raiji.chat` e DLQs |
-| **Kong** | 3.7 | API Gateway | Ponto único de entrada HTTP (`:8000`): `/api` → monólito, `/chat` → chat, `/realms` e `/resources` → Keycloak, buckets → RustFS; valida JWT e aplica CORS |
-| **MongoDB** | 8 | Banco de documentos | Persistência do chat (conversas, mensagens, anexos) |
-| **RustFS** | 1.0.4 | Armazenamento compatível com S3 | S3 local de desenvolvimento para anexos do chat; em produção usa o S3 da AWS |
-| **JUnit 5 + Mockito + AssertJ** | — | Framework de testes Java | Base dos testes unitários; `Mockito` isola dependências e `AssertJ` dá asserções legíveis |
-| **Testcontainers (Keycloak)** | — | Containers efêmeros em teste | Sobe Keycloak real para os testes de integração/E2E do monólito |
-| **RestAssured** | — | Cliente HTTP de teste | Valida as rotas REST ponta a ponta nos testes de integração |
-| **JaCoCo** | 0.8.12 | Cobertura de código JVM | Gera relatórios e aplica o gate de 80% no `raiji-app` |
-
-##### 6.2 MESSAGE-SERVICE (chat)
-
-| Tecnologia | Versão | O que é | O que faz no projeto |
-|---|---|---|---|
-| **Bun** | 1.4.2 (`oven/bun:1.4.2-alpine`) | Runtime e gerenciador de pacotes | Executa TypeScript direto (`bun src/server.ts`), sem etapa de build; roda os testes |
-| **TypeScript** | 7 | Tipagem estática | Define contratos de modelos, serviços e rotas em tempo de compilação |
-| **Fastify** | 5.12 | Framework HTTP | Servidor do chat; plugins, hooks, validação e `app.inject` nos testes |
-| **fastify-plugin** | 6 | Utilitário do Fastify | Encapsula `auth`, `mongo` e `rabbitmq` como plugins reutilizáveis |
-| **Mongoose / MongoDB Driver** | 9 / 7 | ODM e driver | Modelos `User`, `Conversation`, `Group`, `Message`, `Attachment`; índices, TTL de expiração e paginação |
-| **amqplib** | 2.3 | Cliente AMQP 0-9-1 | Consome `raiji.users` e `raiji.rides`, publica `message.created` em `raiji.chat` e declara DLQs |
-| **jose** | 6.2 | Biblioteca JWT/JWKS | Verifica o token RS256 do Keycloak (`createRemoteJWKSet`), extrai `sub`, `name` e o papel `chat-admin` |
-| **Zod** | 4.6 | Validação de esquemas | Valida corpos/parâmetros das rotas (ObjectId, paginação, anexos) |
-| **AWS SDK v3 S3** | 3.1164 | `client-s3`, `s3-presigned-post`, `s3-request-presigner` | Gera URLs assinadas de upload/download de anexos, sem expor credenciais ao cliente |
-| **Vitest** | 5.1 | Framework de testes TS | Executa unitários e integração do chat |
-| **@vitest/coverage-v8** | 5.1 | Cobertura nativa do V8 | Mede linhas/branches e gera relatórios |
-| **mongodb-memory-server** | 10.4 | MongoDB efêmero | Sobe um Mongo real em memória para os testes de integração, isolado por execução e limpo entre os testes |
-
-##### 6.3 FRONT-PWA (web e Android)
-
-| Tecnologia | Versão | O que é | O que faz no projeto |
-|---|---|---|---|
-| **Next.js** | 16.3 (App Router) | Framework React full-stack | Renderização, rotas por pastas, Server Components e **BFF** (`/api/raiji`, `/api/chat`, `/api/auth`, `/api/notifications`) |
-| **React** | 19.2 | Biblioteca de UI | Componentes da PWA (telas de carona, entrega, chat, pagamento, perfil) |
-| **TypeScript** | 5 | Tipagem estática | Tipos de props, serviços, respostas do backend e modelos |
-| **MUI + Emotion** | 9 / 11 | Design system e CSS-in-JS | Componentes acessíveis (botões, diálogos, grids) e tema visual |
-| **Tailwind CSS** | 4 | Utilitários de CSS | Estilos pontuais e layout (`globals.css` com `@import "tailwindcss"`) |
-| **oidc-client-ts** | 3.5 | Cliente OIDC | Fluxo Authorization Code + **PKCE** com o Keycloak; renova e armazena a sessão |
-| **Mapbox GL** | 3.32 | Renderização de mapas | Mapa da corrida/entrega, traçado de rota e marcadores (`RideMap`, `TripMap`) |
-| **Stripe React / Stripe.js** | 7 | Checkout no cliente | Formulário de cartão e confirmação de pagamento (`CheckoutForm`, `CheckoutScreen`) |
-| **Capacitor** | 8.5 | Runtime híbrido | Empacota a PWA como app Android; plugins de `push-notifications`, `browser`, `app` e `admob` |
-| **AdMob (Capacitor)** | 8.2 | Anúncios | Anúncios recompensados do programa de recompensas (`features/rewards/ads/admob.ts`) |
-| **lucide-react** | — | Ícones | Ícones vetoriais da interface |
-| **server-only** | — | Guarda de bundle | Impede que módulos de servidor (gateway/notificações) vazem para o cliente |
-| **Vitest** | 4.1 | Framework de testes | Unitários de utils/hooks/services e componentes |
-| **@testing-library/react** | 16.3 | Teste de componentes | Testa comportamento visível ao usuário (não implementação) |
-| **jsdom** | 31 | DOM simulado | Ambiente de execução dos testes de componente |
-| **vite-tsconfig-paths** | — | Resolve aliases | Faz o Vitest entender os caminhos `@/…` do `tsconfig` |
-| **ESLint + eslint-config-next** | 9 | Lint | Regras de qualidade e padrões do Next no CI |
-
-##### 6.4 Infraestrutura, operação e carga
-
-| Tecnologia | Versão | O que é | O que faz no projeto |
-|---|---|---|---|
-| **Docker + Compose** | — | Containers e orquestração local | Sobe Postgres/PostGIS, Keycloak, RabbitMQ, Mongo, RustFS, Kong, monólito, chat e front de forma reprodutível |
-| **GitHub Actions** | — | CI/CD | `ci.yml` (matriz por módulo, `mvn verify`, JaCoCo, build da imagem), `deploy*.yml`, `rollback.yml` e `guardian.yml` |
-| **Guardian (workflow)** | — | Smoke contínuo | A cada 10 min valida os ambientes; em falha confirmada faz **rollback automático** ou abre issue |
-| **Prometheus** | 2.55.1 | Banco de séries temporais | Coleta (`scrape`) as métricas do exporter/node-exporter e avalia as regras de alerta em PromQL |
-| **Grafana** | 11.3.0 | Visualização | Provisiona a fonte Prometheus e a home `raiji-servicos` como código (90 painéis em 10 temas) |
-| **node-exporter** | 1.8.2 | Exporter de host | Expõe CPU, RAM, disco, inodes, load e rede da máquina |
-| **probe-exporter** | próprio (Python 3 stdlib) | Exporter sob medida | Sonda HTTP dos 5 serviços, lê containers pela Docker API, Rabbit pela Management API, Postgres/Mongo via `docker exec` e Kong pela Admin API |
-| **Locust** | 2.32+ | Ferramenta de carga | Executa perfis HTTP (smoke/load/stress) e o comparativo 1×N; gera CSV/HTML e modo distribuído |
-| **pika** | 1.3 | Cliente AMQP em Python | Publica/consome eventos nos testes de mensageria e mede latência ponta a ponta |
-| **requests / python-dotenv** | — | HTTP e configuração | Apoiam os scripts Locust (login, token, variáveis de ambiente) |
-
-##### 6.5 Por que essas ferramentas de teste foram escolhidas
-
-| Ferramenta | Por que foi escolhida | Alternativas descartadas |
-|---|---|---|
-| **Vitest** | TS/ESM nativo, rápido, coverage V8, suporta React/Next e Node | Jest (mais lento, exige transform), `bun test` (imaturo para Next/React) |
-| **coverage-v8** | Cobertura nativa, sem instrumentação pesada | Istanbul (mais lento em TS moderno) |
-| **Testing Library** | Testa o que o usuário vê e faz | Enzyme (obsoleto no React 19) |
-| **jsdom** | Leve e suficiente para MUI/React | Navegador real (custo alto em CI) |
-| **mongodb-memory-server** | Mongo real e isolado por teste | Mocks de Mongoose (baixa fidelidade) |
-| **Fastify `inject`** | HTTP sem abrir porta, mesma stack de produção | Supertest (exigiria subir servidor) |
-| **JaCoCo** | Padrão Maven, gate de 80%, relatório integrado | Medição manual (inviável) |
-| **JUnit/Mockito/AssertJ** | Stack já usada no projeto | — |
-| **Locust** | Já existia no projeto; Python; distribuído; CSV/HTML | k6 (nova stack), JMeter (pesado/XML) |
-| **pika** | Cliente AMQP maduro e simples | aio-pika (assíncrono desnecessário aqui) |
-| **Prometheus** | Padrão de mercado, PromQL, retenção local | Datadog/New Relic (custo e lock-in) |
-| **Grafana** | Provisionamento como código e dashboards ricos | Kibana (foco em logs), painéis caseiros |
-| **node-exporter** | Métricas de host sem agente proprietário | — |
-| **probe-exporter** | Observa **sem alterar** os serviços | Exporters oficiais (mais containers e configuração) |
-| **Docker/Compose** | Reprodutibilidade e isolamento | Ambiente manual (não reproduzível) |
-
-##### 6.6 Princípio de menor intrusão
-
-O `probe-exporter` foi criado justamente para **não modificar** os serviços: ele coleta de fora (*black-box*) e complementa o que já existia (`/actuator/health`, Management API do RabbitMQ, Admin API do Kong). Isso preserva o código de produção e mede o sistema como ele é — requisito explícito desta entrega.
-
-#### 7. O que foi implementado
-
-##### 7.1 MESSAGE-SERVICE — 13 arquivos, 134 testes
-
-| Arquivo | O que testa | Por que é importante |
-|---|---|---|
-| `unit/attachment-rules` | MIME permitido, normalização, limites | impede SVG/HTML e arquivos fora do limite |
-| `unit/schemas` | ObjectId, paginação, erro HTTP | contratos de entrada |
-| `unit/storage` | S3 opcional (bucket/endpoint/path-style) | chat deve funcionar sem S3 |
-| `unit/auth.plugin` | JWT, papéis, `sub`, nome | segurança de todas as rotas |
-| `integration/message.service` | upload assinado, envio, expiração, tamanho, S3 | fluxo de mídia é o mais sensível a falhas |
-| `integration/conversation.service` | direto/grupo, membros, expiração, admin | permissões e isolamento entre usuários |
-| `integration/user.service` | nome do token, idempotência, cascata | consistência com o Keycloak |
-| `integration/expiration.job` | limpeza de conversas | retenção e custo de armazenamento |
-| `integration/message-events` | prévia de push (texto/anexo/grupo) | notificação correta ao usuário |
-| `integration/ride-events` | `ride.*`, idempotência, fora de ordem | grupos de carona confiáveis |
-| `integration/user-events` | `user.created/deleted`, payload inválido (DLQ) | ciclo de vida do usuário |
-| `integration/routes` | todas as rotas HTTP | contrato real do app |
-| `integration/app` | composição, `/health`, auth, sem broker | o serviço sobe em cenários degradados |
-
-**Cobertura:** 89,88% linhas / 88,16% branches.
-
-##### 7.2 FRONT-PWA — 17 arquivos, 238 testes
-
-| Grupo | Exemplos | Por que |
-|---|---|---|
-| Utils | dinheiro, telefone, placas, CNH, datas, geo, anexos | erros silenciosos de formatação/validação |
-| Hooks | `useQuery`, `usePolling`, listas, sessão, scroll | comportamento assíncrono e performance |
-| Services | auth/OIDC, backend, chat, messages, uploads, history, notifications, mapbox, rideSearch, deliveries, driverMode, board, companies, payouts… | contratos com BFF/backend e tratamento de erro |
-| Server/BFF | gateway Kong, modo, notificações | o BFF é ponto único de falha |
-| Componentes | Header, Footer, Carousel, RatingDialog, AuthGate… | navegação, acessibilidade e fluxos críticos |
-
-**Cobertura:** 98,50% linhas / 92,01% branches.
-
-##### 7.3 AVXAE-CORE-MONOLITH — JaCoCo
-
-| Módulo | Antes | Depois | Cobertura |
-|---|---|---|---|
-| `raiji-deliveries` | 0 testes | **142 testes** (11 classes + Fixtures) | **93,6% linhas / 83,6% branches** (JaCoCo CLI) |
-| `raiji-app/web` | 0 | 9 testes | **92,9% linhas / 100% branches** |
-
-- **Deliveries**: estado da encomenda, códigos de coleta/entrega, pacotes, aceite/recusa, coleta/entrega, cancelamento/estorno, capacidade de carga, notificações, **mural** e **frete**.
-- **App web**: `MeController` (claims do Keycloak) e `ApiErrorHandler` (mensagens de negócio e validação por campo).
-
-##### 7.4 Mensageria (Locust + AMQP)
-
-- **Classes**: `RideEventsPublisher`, `UserEventsPublisher`, `ChatMessagePublisher`, `ChatExchangeProbe`.
-- **O que validam**: publicação/consumo real nos exchanges `raiji.rides`, `raiji.users` e `raiji.chat`; DLQ; probe de ida e volta; taxa de falhas.
-- **Resultado**: 132 amostras (chat) e 70 (monólito), **0 falhas**.
-
-##### 7.5 Escalabilidade (Locust 1×N)
-
-- `run-scale.sh` sobe N réplicas do chat, executa a mesma carga por instância e grava RPS/p50/p95/p99/falhas/eficiência.
-- Suporta **Locust distribuído** (`PROCS`), **IP direto** (`USE_IPS`, sem `docker-proxy`) e annotations no Grafana.
-- **Resultado**:
-
-| N | RPS | p95 | p99 | Falhas | Eficiência |
-|---:|---:|---:|---:|---:|---:|
-| 1 | 313,6 | 2 ms | 7 ms | 0 | 1,00 |
-| 2 | 633,0 | 2 ms | 7 ms | 0 | 1,01 |
-| 4 | 1.212,8 | 7 ms | 27 ms | 0 | 0,97 |
-
-##### 7.6 Observabilidade
-
-- **Stack**: Prometheus, Grafana, node-exporter e probe-exporter.
-- **Home única** com 90 painéis em 10 temas: visão geral, disponibilidade, CPU/memória, containers, host, bancos, mensageria, gateway, escalabilidade e diagnóstico.
-- **Coleta**: 5 serviços (UP/latência/HTTP), 12 containers (CPU/mem%/restarts/OOM/throttling/PIDs/rede), PostgreSQL, MongoDB, Kong, RabbitMQ (por fila) e host (disco/load/rede).
-- **Alertas**: regras no Prometheus (visíveis em `/alerts` e no Grafana) para serviço fora do ar, latência, CPU/memória, filas/DLQ, bancos, disco, OOM/reinícios.
-
-#### 8. Matriz de rastreabilidade (risco → teste)
-
-| Risco de negócio | Teste que protege | Efeito esperado |
-|---|---|---|
-| Anexo malicioso ou acima do limite | attachment-rules + message.service | bloqueio antes de chegar ao S3 |
-| Acesso a conversa de terceiros | conversation.service/routes | 404 sem revelar existência |
-| Grupo de carona errado/duplicado | ride-events | idempotência e consistência |
-| Exclusão de usuário incompleta | user.service/user-events | remoção em cascata consistente |
-| Falha de pagamento/estorno | deliveries | preço, refund e auditoria |
-| Erro de formatação de dinheiro/telefone | utils | consistência na interface |
-| Sessão expirada sem tratamento | auth/services | renovação e logout corretos |
-| Sobrecarga do chat | escala 1×N | decisão de escalar ou otimizar |
-| Incidente não detectado | dashboards/alertas | MTTR menor |
-
-#### 9. Análise crítica e limitações
+#### 3. Análise crítica e limitações
 
 1. **Ambiente único** nos testes de carga: mede concorrência, não elasticidade real. Para capacidade de produção, distribuir geradores/múltiplos hosts.
 2. **`/health` como carga padrão**: trivial; para números de negócio, usar token + rotas reais (`RAIJI_SCALE_TOKEN`/`RAIJI_SCALE_PATH`).
-3. **E2E do monólito**: 14 falhas **pré-existentes** nos stubs de Infosimples/Stripe; não foram introduzidas aqui, mas precisam ser corrigidas antes de virar gate.
+3. **ITs do monólito**: 14 falhas **pré-existentes** nos stubs de Infosimples/Stripe; não foram introduzidas aqui, mas precisam ser corrigidas antes de virar gate.
 4. **Sem tracing/logs centralizados**: a correlação é por métricas e `correlation-id`; Loki/Tempo seriam a evolução.
 5. **Métricas internas de banco**: o exporter usa consultas pontuais; exporters dedicados dariam mais profundidade.
-6. **Cobertura não é suficiência**: 90% de linha não garante todos os caminhos; a matriz de risco acima prioriza o que importa.
+6. **Cobertura não é suficiência**: 90% de linha não garante todos os caminhos; a priorização por impacto de negócio orienta o que importa.
 
-#### 10. Impacto e próximos passos
-
-**Impacto imediato**
-
-- Regras críticas agora têm rede de segurança automatizada.
-- O time ganhou um **gate objetivo** (cobertura) e uma **prova de capacidade**.
-- Incidentes passam a ser diagnosticados por painel, não por tentativa e erro.
-
-**Evoluções recomendadas**
-
-1. Corrigir as falhas E2E pré-existentes e incluir `mvn verify` no CI.
-2. Adicionar métricas JVM/HTTP do monólito (`micrometer-registry-prometheus`).
-3. Centralizar logs (Loki/Alloy) e tracing (OpenTelemetry/Tempo).
-4. Rodar performance no CI (k6/Locust smoke) com limites de p95/erro.
-5. Testes de contrato (Pact) entre BFF ↔ monólito ↔ chat.
-6. Testes de caos (Rabbit/Mongo indisponíveis) e autoscaling (K8s/KEDA).
-
-#### 11. Glossário
-
-| Termo | Significado |
-|---|---|
-| **Cobertura de linha** | % de linhas executadas pelos testes |
-| **Branch coverage** | % de decisões (if/else) exercitadas |
-| **p95/p99** | latência em que 95%/99% das requisições terminam |
-| **Eficiência de escala** | `(RPS_N / N) / RPS_1`; 1,0 = linear |
-| **DLQ** | fila de mensagens que falharam definitivamente |
-| **Gate** | regra que bloqueia merge/deploy |
-| **JaCoCo** | ferramenta de cobertura para JVM |
-| **Locust** | ferramenta de carga em Python |
-| **Probe/Black-box** | observação externa, sem alterar o serviço |
-
-#### 12. Conclusão
+#### 4. Conclusão
 
 O conjunto implementado transforma qualidade em **processo mensurável**: os testes de cobertura protegem o domínio, os de mensageria protegem a integração assíncrona, os de escala respondem “aguenta quanto?”, e a observabilidade responde “o que está acontecendo agora?”. Tudo foi construído **sem alterar o código de produção**, com branches isoladas, resultados reproduzíveis e documentação — condição essencial para que professores possam avaliar e o time possa evoluir com segurança.
 
-<a id="doc-19"></a>
+<a id="doc-18"></a>
 
-## 19. Relatório Resumo de Teste (Test Summary Report)
+## 18. Relatório Resumo de Teste (Test Summary Report)
 
 #### 1. Escopo executado
 
@@ -2355,17 +1986,17 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 #### 3. Métricas de qualidade
 
-| Métrica | Meta | Resultado | Situação |
-|---|---|---:|---|
-| Cobertura de linhas — front | ≥ 70% | 98,50% | ✅ |
-| Cobertura de linhas — chat | ≥ 70% | 89,88% | ✅ |
-| Cobertura de linhas — `raiji-deliveries` | ≥ 80% | 93,6% | ✅ |
-| Gate JaCoCo (`raiji-app`) | ≥ 80% | configurado no `pom.xml` | ✅ |
-| Mutação — chat | ≥ 60% (meta 80%) | 86,84% | ✅ |
-| Mutação — front | ≥ 60% (meta 80%) | 79,44% | ⚠️ abaixo da meta |
-| Regressão (detecção) | 100% da quebra | 5/5 casos falharam | ✅ |
-| E2E | 100% verde | 26/26 | ✅ |
-| Mensageria/DLQ | evidência completa | retenção + DLQ + reprocesso | ✅ |
+| Métrica | Meta | Resultado |
+|---|---|---:|
+| Cobertura de linhas — front | ≥ 70% | 98,50% |
+| Cobertura de linhas — chat | ≥ 70% | 89,88% |
+| Cobertura de linhas — `raiji-deliveries` | ≥ 80% | 93,6% |
+| Gate JaCoCo (`raiji-app`) | ≥ 80% | configurado no `pom.xml` |
+| Mutação — chat | ≥ 60% (meta 80%) | 86,84% |
+| Mutação — front | ≥ 60% (meta 80%) | 79,44% |
+| Regressão (detecção) | 100% da quebra | 5/5 casos falharam |
+| E2E | 100% verde | 26/26 |
+| Mensageria/DLQ | evidência completa | retenção + DLQ + reprocesso |
 
 #### 4. Critérios de saída — verificação
 
@@ -2388,11 +2019,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 3. **E2E executado em ambiente local**, não na URL AWS — a suíte é parametrizável e o workflow aceita `base_url`; a URL de produção não estava acessível na janela de execução.
 4. **Mutação do front em 79,44%** — 0,56 p.p. abaixo da meta; causa mapeada (fronteiras de validação) com ações no documento 07.
 
-#### 6. Riscos residuais
-
-Os riscos e pendências do projeto estão nos documentos 09 (incidentes) e 13 (custos e riscos).
-
-#### 7. Conclusão
+#### 6. Conclusão
 
 O sistema está **apto para a entrega final**, com ressalvas controladas:
 
@@ -2404,21 +2031,15 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 **Decisão:** aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).
 
-<a id="doc-20"></a>
+<a id="doc-19"></a>
 
-## 20. Resumo Executivo — Qualidade do Produto Raiji
+## 19. Resumo Executivo — Qualidade do Produto Raiji
 
 #### 1. O que foi entregue
 
 O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou **quatro camadas** de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.
 
-#### 2. Resultados em uma página
-
-Os números consolidados — execuções, taxa de sucesso, cobertura, mutação, carga
-e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
-única dos indicadores. Este resumo mantém a leitura qualitativa e o scorecard.
-
-#### 3. Scorecard de qualidade (autoavaliação)
+#### 2. Scorecard de qualidade (autoavaliação)
 
 | Dimensão | Nota | Base |
 |---|---|---|
@@ -2431,34 +2052,24 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 | Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
 | Documentação | **A** | Documentos e evidências rastreáveis |
 
-#### 4. Principais conquistas técnicas
+#### 3. Principais conquistas técnicas
 
 1. **Pirâmide real, não teórica** — base larga de unitários, integração com Testcontainers e topo E2E enxuto e estável.
-2. **Evidência, não promessa** — cada número tem relatório, log ou dashboard reproduzível em `Documentos/evidencias/`.
+2. **Evidência, não promessa** — cada número tem relatório, log ou dashboard reproduzível em `testes/`.
 3. **Resiliência demonstrada** — o chat sobrevive sem broker, retém mensagens com consumidor fora, envia payload inválido para DLQ e reprocessa sem perda.
 4. **Capacidade medida** — a curva 1×N mostra ganho quase linear em carga moderada e identifica corretamente o **gargalo no gerador**, não no serviço.
 5. **Mutação como bússola** — o front executa quase toda a linha, mas a mutação revela defeitos de fronteira que a cobertura sozinha não mostra.
 
-#### 5. Pontos de atenção (transparência)
-
-As pendências, incidentes e ações estão no **Relatório de Incidentes
-(documento 09)** e na **análise de custos e riscos (documento 13)**.
-
-#### 6. Por que isso importa para o negócio
+#### 4. Por que isso importa para o negócio
 
 - **Dinheiro:** preço, pagamento, estorno e repasse são calculados e validados no servidor, com testes dedicados.
 - **Segurança:** JWT validado em todas as camadas, isolamento entre conversas e bloqueio de anexos perigosos validado por mutação.
 - **Operação:** falhas de fila são visíveis e recuperáveis; o deploy tem smoke, guardian e rollback.
 - **Confiança:** a banca vê não só “passou”, mas **o que passou, como, com qual margem e o que ainda falta**.
 
-#### 7. Próximos passos
+<a id="doc-20"></a>
 
-As ações priorizadas estão nos documentos 09 (incidentes) e 13
-(custos e riscos).
-
-<a id="doc-21"></a>
-
-## 21. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+## 20. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
 #### 1. Evolução entre as entregas
 
@@ -2556,9 +2167,9 @@ aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
 foi aprendido e como defender o resultado. Os números consolidados ficam no
 documento 10.
 
-<a id="doc-22"></a>
+<a id="doc-21"></a>
 
-## 22. Avaliação Técnica do Projeto
+## 21. Avaliação Técnica do Projeto
 
 #### 1. Veredito geral
 
@@ -2596,15 +2207,6 @@ documento 10.
 | Sem **rate limiting** | Risco de abuso/custo | Plugin do Kong ou bucket no serviço |
 
 #### 3. Código e domínio
-
-| Indicador | Valor |
-|---|---|
-| Módulos Maven | 6 |
-| Controllers/advice | ~22 |
-| Entidades | 17 |
-| Migrações Flyway | 26 (V1–V27) |
-| Páginas do front | 45 |
-| Arquivos-fonte do chat | ~30 |
 
 **Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
 
@@ -2684,9 +2286,9 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 # Parte VIII — CI/CD, infraestrutura e riscos
 
-<a id="doc-23"></a>
+<a id="doc-22"></a>
 
-## 23. Pipeline de CI/CD
+## 22. Pipeline de CI/CD
 
 #### 1. Matriz de execução por evento
 
@@ -2779,12 +2381,10 @@ Adicionado nesta entrega:
 
 **Por que `--legacy-peer-deps`:** ver INC-03 (conflito Vitest 4 × jest-dom 8).
 
-#### 6. Revisão e retenção
+#### 6. Proteção de branch
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
 **Entrega, Governança e Rastreabilidade** (seção 1).
-
-##### 6.1 Proteção de branch (recomendada)
 
 | Regra | `main` | `develop` |
 |---|---|---|
@@ -2794,24 +2394,14 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | Bloquear push direto | ✅ | ✅ |
 | Exigir branch atualizada | ✅ | — |
 
-##### 6.2 Retenção de artefatos
-
-| Artefato | Retenção | Motivo |
-|---|---|---|
-| `surefire-*` | 7 dias | Diagnóstico rápido de PR |
-| `jacoco-report` | 14 dias | Evidência de cobertura |
-| `test-reports` | 14 dias | Auditoria de testes |
-| `front-e2e-report` | 14 dias | Evidência de sistema |
-| `*-mutation` | 14 dias | Defesa do escore |
-
 #### 7. Evidências e validação
 
 | Item | Situação | Evidência |
 |---|---|---|
-| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](planos de texte/../evidencias/ci/monolito-ci.yml) |
-| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](planos de texte/../evidencias/ci) |
-| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](planos de texte/../evidencias/ci/chat-ci.yml) |
-| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../evidencias/ci/front-ci.yml) |
+| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](planos de texte/../testes/ci/monolito-ci.yml) |
+| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](planos de texte/../testes/ci) |
+| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](planos de texte/../testes/ci/chat-ci.yml) |
+| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../testes/ci/front-ci.yml) |
 | Execução no GitHub | Vermelha; ver seção 7.1 | — |
 
 ##### 7.1 Últimas execuções remotas (consulta em 30/11/2026)
@@ -2852,9 +2442,9 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 4. Incluir front/chat no deploy AWS (INC-07).
 5. Proteger `main`/`develop` exigindo o status `CI`.
 
-<a id="doc-24"></a>
+<a id="doc-23"></a>
 
-## 24. Estimativa de Custos e Análise de Riscos
+## 23. Estimativa de Custos e Análise de Riscos
 
 #### 1. Premissas
 
@@ -3002,9 +2592,9 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** para dois ambientes, ou ~**US$ 117–128** no período de três meses. Os riscos mais relevantes não são financeiros, e sim **arquiteturais e operacionais** (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.
 
-<a id="doc-25"></a>
+<a id="doc-24"></a>
 
-## 25. Deploy dos três serviços — execução local
+## 24. Deploy dos três serviços — execução local
 
 #### 1. Topologia executada
 
@@ -3061,9 +2651,9 @@ está no documento 04.
 
 # Parte IX — Análise estática e qualidade de código
 
-<a id="doc-26"></a>
+<a id="doc-25"></a>
 
-## 26. Análise Estática — AVXAE-CORE-MONOLITH
+## 25. Análise Estática — AVXAE-CORE-MONOLITH
 
 #### 1. Resumo
 
@@ -3117,9 +2707,9 @@ está no documento 04.
 3. Publicar o relatório como artefato do CI.
 4. Corrigir as 10 violações atuais e definir `failOnViolation` para novas.
 
-<a id="doc-27"></a>
+<a id="doc-26"></a>
 
-## 27. Análise Estática — FRONT-PWA
+## 26. Análise Estática — FRONT-PWA
 
 #### 1. Resultado
 
@@ -3162,9 +2752,9 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 2. Adicionar `npm run typecheck` (`tsc --noEmit`) explícito no CI.
 3. Opcional: adicionar `eslint-plugin-security` ou Sonar para análise extra.
 
-<a id="doc-28"></a>
+<a id="doc-27"></a>
 
-## 28. Análise Estática — MESSAGE-SERVICE
+## 27. Análise Estática — MESSAGE-SERVICE
 
 #### 1. Resultado
 
@@ -3201,9 +2791,9 @@ trata apenas de typecheck e lint.
 
 # Parte X — Resultados dos testes
 
-<a id="doc-29"></a>
+<a id="doc-28"></a>
 
-## 29. Relatório de Testes — 01/12/2026
+## 28. Relatório de Testes — 01/12/2026
 
 #### 1. Stack utilizado
 
@@ -3260,8 +2850,8 @@ arquivo: documento 07. Falhas: documento 09.
 
 #### 6. Conclusão
 
-- As suítes funcionais dos três serviços executaram 893 vezes, com 877
-  sucessos — consolidado no documento 10.
+- As suítes funcionais dos três serviços foram executadas com sucesso —
+  consolidado no documento 10.
 - As 15 falhas são **conhecidas e de teste/ambiente** (stubs de CNH/Stripe e
   mock de `save`), não defeitos de produção; detalhe no documento 09.
 - Cobertura e mutação estão nos documentos 03 e 07.

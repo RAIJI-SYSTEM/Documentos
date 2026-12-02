@@ -16,7 +16,6 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Banco | PostgreSQL/PostGIS + MongoDB |
 | Mensageria | RabbitMQ 4 (exchanges `raiji.*`) |
 | Navegadores | Chromium headless (desktop Chrome + Pixel 7) |
-| Duração | 32,3 s para 26 execuções |
 
 ---
 

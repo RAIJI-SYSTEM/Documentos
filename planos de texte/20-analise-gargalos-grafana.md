@@ -46,3 +46,9 @@ Acesso local: `http://localhost:3300` (admin/admin).
 2. As réplicas ficam em 68–73% de **um** core (Node é single-thread) → sobra ~30%.
 3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
 4. Softirq baixo e memória estável → não é rede nem memória.
+
+## 5. Conclusão
+
+Os painéis confirmam que o limitante no experimento C foi o **gerador de
+carga**, não o chat: vazão plana, latência crescente e réplicas com folga de
+CPU. A recomendação é distribuir o Locust e repetir com rotas reais.

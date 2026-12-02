@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**.
+Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**: `(RPS_N / N) / RPS_1`. O valor 1,0 indica escala linear; abaixo de 1,0, ganho sublinear.
 
 ---
 

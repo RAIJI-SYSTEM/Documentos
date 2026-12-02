@@ -41,15 +41,6 @@
 
 ## 3. Código e domínio
 
-| Indicador | Valor |
-|---|---|
-| Módulos Maven | 6 |
-| Controllers/advice | ~22 |
-| Entidades | 17 |
-| Migrações Flyway | 26 (V1–V27) |
-| Páginas do front | 45 |
-| Arquivos-fonte do chat | ~30 |
-
 **Qualidade observada:** uso consistente de records/DTOs, validação declarativa (`@NotBlank`, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.
 
 **Dívidas técnicas:** `src/models/user.model.ts` morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.

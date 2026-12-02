@@ -31,13 +31,7 @@ Responder três perguntas:
 
 Espera de 50–200 ms entre requisições, 1 processo Locust.
 
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | Mem/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 50 | 321 | 1 ms | 1 ms | 13 ms | 0 | 6,7% | 95 MB | 1,00 |
-| 2 | 100 | 632 | 1 ms | 2 ms | 4 ms | 0 | 7,8% | 103 MB | **0,98** |
-| 4 | 200 | 1.225 | 1 ms | 4 ms | 14 ms | 0 | 5,2–7,8% | 93–103 MB | **0,95** |
-
-**Leitura:** escala praticamente linear, latência baixa e CPU por réplica abaixo de 8%. **Não há gargalo neste regime.**
+Com 1, 2 e 4 réplicas, a vazão foi de **321 → 632 → 1.225 req/s** (eficiência **1,00 / 0,98 / 0,95**). A escala é praticamente linear e a CPU por réplica fica abaixo de 8% — **não há gargalo neste regime**. A tabela completa está no documento 19.
 
 ---
 

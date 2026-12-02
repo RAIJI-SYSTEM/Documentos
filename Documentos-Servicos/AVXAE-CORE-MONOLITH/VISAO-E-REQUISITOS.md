@@ -40,14 +40,16 @@ remetentes e empresas, com:
 
 ### 3.1 Requisitos funcionais (visão)
 
-| Módulo | Requisitos funcionais | IDs |
-|---|---|---|
-| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta | RF01–RF08 |
-| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico | RF09–RF15 |
-| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse | RF16–RF20, RF32 |
-| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ | RF21–RF31 |
-| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização | RF33–RF38 |
-| Notificações/Admin | Push, notificações, preferências, painéis/auditoria | RF39–RF42 |
+| Módulo | Requisitos funcionais |
+|---|---|
+| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta |
+| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico |
+| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse |
+| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ |
+| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização |
+| Notificações/Admin | Push, notificações, preferências, painéis/auditoria |
+
+O catálogo com os identificadores `RF` está na seção 4.
 
 O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
 em `07-casos-de-uso/` (diagrama único com os 42 requisitos + versões por módulo +

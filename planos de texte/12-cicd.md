@@ -101,12 +101,10 @@ Adicionado nesta entrega:
 
 ---
 
-## 6. Revisão e retenção
+## 6. Proteção de branch
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
 **Entrega, Governança e Rastreabilidade** (seção 1).
-
-### 6.1 Proteção de branch (recomendada)
 
 | Regra | `main` | `develop` |
 |---|---|---|
@@ -116,26 +114,14 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | Bloquear push direto | ✅ | ✅ |
 | Exigir branch atualizada | ✅ | — |
 
-### 6.2 Retenção de artefatos
-
-| Artefato | Retenção | Motivo |
-|---|---|---|
-| `surefire-*` | 7 dias | Diagnóstico rápido de PR |
-| `jacoco-report` | 14 dias | Evidência de cobertura |
-| `test-reports` | 14 dias | Auditoria de testes |
-| `front-e2e-report` | 14 dias | Evidência de sistema |
-| `*-mutation` | 14 dias | Defesa do escore |
-
----
-
 ## 7. Evidências e validação
 
 | Item | Situação | Evidência |
 |---|---|---|
-| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](../evidencias/ci/monolito-ci.yml) |
-| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../evidencias/ci/) |
-| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../evidencias/ci/chat-ci.yml) |
-| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../evidencias/ci/front-ci.yml) |
+| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](../testes/ci/monolito-ci.yml) |
+| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../testes/ci/) |
+| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../testes/ci/chat-ci.yml) |
+| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../testes/ci/front-ci.yml) |
 | Execução no GitHub | Vermelha; ver seção 7.1 | — |
 
 ### 7.1 Últimas execuções remotas (consulta em 30/11/2026)

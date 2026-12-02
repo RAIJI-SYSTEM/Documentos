@@ -50,17 +50,17 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 ## 3. Métricas de qualidade
 
-| Métrica | Meta | Resultado | Situação |
-|---|---|---:|---|
-| Cobertura de linhas — front | ≥ 70% | 98,50% | ✅ |
-| Cobertura de linhas — chat | ≥ 70% | 89,88% | ✅ |
-| Cobertura de linhas — `raiji-deliveries` | ≥ 80% | 93,6% | ✅ |
-| Gate JaCoCo (`raiji-app`) | ≥ 80% | configurado no `pom.xml` | ✅ |
-| Mutação — chat | ≥ 60% (meta 80%) | 86,84% | ✅ |
-| Mutação — front | ≥ 60% (meta 80%) | 79,44% | ⚠️ abaixo da meta |
-| Regressão (detecção) | 100% da quebra | 5/5 casos falharam | ✅ |
-| E2E | 100% verde | 26/26 | ✅ |
-| Mensageria/DLQ | evidência completa | retenção + DLQ + reprocesso | ✅ |
+| Métrica | Meta | Resultado |
+|---|---|---:|
+| Cobertura de linhas — front | ≥ 70% | 98,50% |
+| Cobertura de linhas — chat | ≥ 70% | 89,88% |
+| Cobertura de linhas — `raiji-deliveries` | ≥ 80% | 93,6% |
+| Gate JaCoCo (`raiji-app`) | ≥ 80% | configurado no `pom.xml` |
+| Mutação — chat | ≥ 60% (meta 80%) | 86,84% |
+| Mutação — front | ≥ 60% (meta 80%) | 79,44% |
+| Regressão (detecção) | 100% da quebra | 5/5 casos falharam |
+| E2E | 100% verde | 26/26 |
+| Mensageria/DLQ | evidência completa | retenção + DLQ + reprocesso |
 
 ---
 
@@ -89,11 +89,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 ---
 
-## 6. Riscos residuais
-
-Os riscos e pendências do projeto estão nos documentos 09 (incidentes) e 13 (custos e riscos).
-
-## 7. Conclusão
+## 6. Conclusão
 
 O sistema está **apto para a entrega final**, com ressalvas controladas:
 

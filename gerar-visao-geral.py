@@ -163,7 +163,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "planos de texte/06-relatorio-carga-escalabilidade.md",
             "planos de texte/19-comparativo-1xN.md",
             "planos de texte/20-analise-gargalos-grafana.md",
-            "testes/carga/SCALE-chat.md",
         ]),
         ("Parte VI — Mutação, regressão e incidentes", [
             "planos de texte/07-relatorio-mutacao.md",
@@ -239,6 +238,7 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "Diagramas-Sequencia-Mermaid/README.md",
         "Entidade relacionamento/README.md",
         "testes/README.md",
+        "testes/carga/SCALE-chat.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.

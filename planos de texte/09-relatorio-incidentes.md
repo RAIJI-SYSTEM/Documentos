@@ -14,20 +14,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-## 2. Matriz de severidade
-
-| Severidade | Critério | Prazo de correção |
-|---|---|---|
-| **Crítica** | Perda de dados/dinheiro, indisponibilidade total, falha de segurança explorável | Imediato (hotfix) |
-| **Alta** | Risco arquitetural com perda silenciosa, fluxo crítico sem gate | Antes do próximo deploy |
-| **Média** | Suíte/gate comprometido, risco operacional mitigável | Próxima sprint |
-| **Baixa** | Documentação, código morto, ferramenta de apoio | Backlog |
-
-**Distribuição:** 0 crítica · 1 alta · 4 médias · 4 baixas.
-
----
-
-## 3. Incidentes
+## 2. Incidentes
 
 ### INC-01 — Teste de entrega falha por mock incompleto
 
@@ -37,6 +24,12 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | **Componente** | `raiji-deliveries` / `DeliveryServiceTest` |
 | **Detectado em** | 29/11/2026, execução `mvn test` |
 | **Status** | Aberto |
+
+**Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` porque o mock de `deliveries.save(...)` não devolve a entidade salva.
+
+**Impacto:** 1 de 142 testes do módulo fica vermelho e impede o gate.
+
+**Ação corretiva:** configurar o mock para devolver o argumento recebido e reexecutar o módulo.
 
 ---
 
@@ -59,6 +52,12 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | `ReservaE2EIT` | 5 | O motorista nunca fica `APPROVED`, então a reserva não avança |
 | `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
 | **Total** | **12** | — |
+
+**Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
+
+**Causa raiz:** o stub foi escrito antes da regra que exige a validade da CNH; o contrato entre fake e serviço divergiu.
+
+**Ação corretiva:** adicionar `"validade": {"valor": "31/12/2027"}` ao fake de OCR e reexecutar os três ITs afetados.
 
 ---
 
@@ -189,7 +188,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-## 4. Observações (não incidentes)
+## 3. Observações (não incidentes)
 
 | # | Observação | Ação |
 |---|---|---|
@@ -200,7 +199,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-## 5. Ações por prioridade
+## 4. Ações por prioridade
 
 | Prioridade | Ação | Incidente |
 |---|---|---|
@@ -214,7 +213,7 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-## 6. Lições dos incidentes
+## 5. Lições dos incidentes
 
 1. **Stub também é contrato.** 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.
 2. **Falha em cascata esconde a causa.** O `ReservaE2EIT` parecia problema de reserva; a causa estava na CNH.

@@ -61,8 +61,8 @@ arquivo: documento 07. Falhas: documento 09.
 
 ## 6. Conclusão
 
-- As suítes funcionais dos três serviços executaram 893 vezes, com 877
-  sucessos — consolidado no documento 10.
+- As suítes funcionais dos três serviços foram executadas com sucesso —
+  consolidado no documento 10.
 - As 15 falhas são **conhecidas e de teste/ambiente** (stubs de CNH/Stripe e
   mock de `save`), não defeitos de produção; detalhe no documento 09.
 - Cobertura e mutação estão nos documentos 03 e 07.

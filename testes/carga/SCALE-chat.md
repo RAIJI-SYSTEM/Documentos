@@ -1,18 +1,10 @@
-# Escalabilidade (1×N) — MESSAGE-SERVICE
+# Escalabilidade (1×N) — MESSAGE-SERVICE (consolidado)
 
-Compara 1 × N réplicas do chat com a **mesma carga por instância**, gravando os
-resultados no Grafana (via `observability/exporter/results/scale.json`).
+Este documento foi incorporado ao **Relatório de Carga, Escalabilidade e
+Gargalos (documento 06)**, que reúne o método, os experimentos A/B/C e o
+gargalo identificado.
 
-Variáveis:
+**Documento canônico:**
+[`../../planos de texte/06-relatorio-carga-escalabilidade.md`](../../planos de texte/06-relatorio-carga-escalabilidade.md)
 
-| Variável | Efeito |
-|---|---|
-| `N_LIST` | configurações de N (ex.: `1 2 4`) |
-| `USERS_PER_INSTANCE` | carga **por instância** (total = N × valor); padrão: `USERS` fixo |
-| `PROCS` | processos Locust (`--processes`) para não limitar no gerador |
-| `USE_IPS=1` | fala direto no IP do container (sem `docker-proxy`) |
-| `RAIJI_SCALE_WAIT_MIN/MAX` | espera por usuário (0 = saturação) |
-| `RAIJI_SCALE_TOKEN/PATH` | rota autenticada (ex.: `/conversations?limit=50`) |
-| `START_INFRA=1` | sobe Mongo/Rabbit temporários na rede do compose |
-| `RAIJI_SCALE_RESULTS` | JSON lido pelo probe-exporter/Grafana |
-
+Este arquivo permanece apenas como ponte para preservar links antigos.

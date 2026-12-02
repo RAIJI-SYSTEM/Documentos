@@ -6,13 +6,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-## 2. Resultados em uma página
-
-Os números consolidados — execuções, taxa de sucesso, cobertura, mutação, carga
-e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
-única dos indicadores. Este resumo mantém a leitura qualitativa e o scorecard.
-
-## 3. Scorecard de qualidade (autoavaliação)
+## 2. Scorecard de qualidade (autoavaliação)
 
 | Dimensão | Nota | Base |
 |---|---|---|
@@ -27,22 +21,17 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 ---
 
-## 4. Principais conquistas técnicas
+## 3. Principais conquistas técnicas
 
 1. **Pirâmide real, não teórica** — base larga de unitários, integração com Testcontainers e topo E2E enxuto e estável.
-2. **Evidência, não promessa** — cada número tem relatório, log ou dashboard reproduzível em `Documentos/evidencias/`.
+2. **Evidência, não promessa** — cada número tem relatório, log ou dashboard reproduzível em `testes/`.
 3. **Resiliência demonstrada** — o chat sobrevive sem broker, retém mensagens com consumidor fora, envia payload inválido para DLQ e reprocessa sem perda.
 4. **Capacidade medida** — a curva 1×N mostra ganho quase linear em carga moderada e identifica corretamente o **gargalo no gerador**, não no serviço.
 5. **Mutação como bússola** — o front executa quase toda a linha, mas a mutação revela defeitos de fronteira que a cobertura sozinha não mostra.
 
 ---
 
-## 5. Pontos de atenção (transparência)
-
-As pendências, incidentes e ações estão no **Relatório de Incidentes
-(documento 09)** e na **análise de custos e riscos (documento 13)**.
-
-## 6. Por que isso importa para o negócio
+## 4. Por que isso importa para o negócio
 
 - **Dinheiro:** preço, pagamento, estorno e repasse são calculados e validados no servidor, com testes dedicados.
 - **Segurança:** JWT validado em todas as camadas, isolamento entre conversas e bloqueio de anexos perigosos validado por mutação.
@@ -50,8 +39,3 @@ As pendências, incidentes e ações estão no **Relatório de Incidentes
 - **Confiança:** a banca vê não só “passou”, mas **o que passou, como, com qual margem e o que ainda falta**.
 
 ---
-
-## 7. Próximos passos
-
-As ações priorizadas estão nos documentos 09 (incidentes) e 13
-(custos e riscos).

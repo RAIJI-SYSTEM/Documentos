@@ -77,11 +77,8 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 ---
 
-## 5. Comparação com a cobertura
+## 5. Conclusão
 
-| Serviço | Cobertura de linhas | Mutação | Interpretação |
-|---|---:|---:|---|
-| Front | 98,50% | 79,44% | Alta execução, detecção moderada — lacunas em fronteiras |
-| Chat | 89,88% | 86,84% | Boa correlação; regra de negócio com 100% |
-
-O front ilustra bem por que mutação é necessária: **98,5% de linha** não impediu 72 mutantes de sobreviverem.
+A mutação mostra que cobertura alta não garante detecção: o chat fica acima da
+meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
+validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.

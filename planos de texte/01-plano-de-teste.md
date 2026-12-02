@@ -110,30 +110,8 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 - **Camadas transversais** porque microsserviços falham de formas que o teste funcional não vê: fila parada, consumidor lento, DLQ cheia, latência sob carga.
 - **Mutação** para medir se os testes realmente detectam defeitos, não apenas executam linhas.
 
-### 4.3 Técnicas aplicadas por nível
-
-| Nível | Técnica | Como foi aplicada |
-|---|---|---|
-| Unitário | **Partição de equivalência** | Divide entradas em classes válidas/inválidas |
-| Unitário | **Valor-limite** | Testa 0, 1, limite e limite+1 |
-| Unitário | **Tabela de decisão** | Combina condições de negócio |
-| Unitário | **Teste de exceção** | Verifica erro esperado e mensagem |
-| Integração | **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco |
-| Integração | **Contrato de contrato** | Valida campos obrigatórios e formato |
-| Integração | **Idempotência** | Repete a operação e compara estado |
-| Integração | **Isolamento de acesso** | Usuário B tenta acessar recurso de A |
-| Mensageria | **Injeção de falha** | Payload inválido e consumidor parado |
-| Mensageria | **Reprocessamento** | Drenar DLQ, corrigir e republicar |
-| E2E | **Fluxo do usuário** | Jornada real no navegador |
-| E2E | **Smoke de rotas** | Percorre rotas e coleta erros de console |
-| E2E | **Dois viewports** | Desktop e mobile |
-| Carga | **Carga fechada** | N usuários fixos com espera |
-| Carga | **Saturação** | Sem espera, até o limite |
-| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas |
-| Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex |
-| Regressão | **Quebra controlada** | Altera regra e mede detecção |
-
----
+As técnicas aplicadas em cada nível estão detalhadas no documento 18
+(*Técnicas de Teste por Nível*).
 
 ## 5. Ferramentas e infraestrutura
 
@@ -161,7 +139,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Código commitado na branch de desenvolvimento; pipeline compilando; dependências instaladas |
 | **Saída** | 100% dos testes passando; cobertura de linhas ≥ 80% no monólito (gate JaCoCo), ≥ 70% no front e ≥ 70% no chat (thresholds Vitest), com meta de 80% no chat |
-| **Evidência** | Relatórios `surefire`, `coverage/` (lcov/html), logs em `../evidencias/cobertura/` |
+| **Evidência** | Relatórios `surefire`, `coverage/` (lcov/html), logs em `../testes/cobertura/` |
 
 ### 6.2 Integração e mensageria
 
@@ -169,7 +147,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Docker Compose no ar (Postgres/PostGIS, RabbitMQ, Mongo, MinIO/RustFS, Kong); contratos de API definidos |
 | **Saída** | Publicação e consumo validados nos três exchanges; falha do consumidor sem perda; payload inválido na DLQ; reprocessamento comprovado; ITs com taxa de sucesso ≥ 90% (falhas conhecidas registradas) |
-| **Evidência** | `../evidencias/java-it/` e o relatório de mensageria (documento 05) |
+| **Evidência** | `../testes/java-it/` e `../testes/mensageria/` |
 
 ### 6.3 Sistema / E2E
 
@@ -177,7 +155,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Stack completo no ar; usuário de teste válido; navegador Chromium instalado |
 | **Saída** | 100% dos cenários críticos passando em desktop e mobile; zero erro de console |
-| **Evidência** | `../evidencias/e2e/` (HTML + JSON + JUnit) |
+| **Evidência** | `../testes/e2e/` (HTML + JSON + JUnit) |
 
 ### 6.4 Carga e desempenho
 
@@ -185,7 +163,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Endpoints mapeados; volumetria definida (50–400 usuários por instância); métricas coletadas |
 | **Saída** | Cenários estruturados e executados; curva 1×N; gargalo identificado com CPU/memória/latência |
-| **Evidência** | `../evidencias/` + relatório de escalabilidade do repositório |
+| **Evidência** | `../testes/` + relatório de escalabilidade do repositório |
 
 ### 6.5 Mutação
 
@@ -193,7 +171,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Suíte verde e estável; escopo de mutação definido |
 | **Saída** | Escore ≥ 60% (mínimo), meta ≥ 80%; mutantes sobreviventes analisados |
-| **Evidência** | `../evidencias/mutacao-front/`, `../evidencias/mutacao-chat/` |
+| **Evidência** | `../testes/mutacao-front/`, `../testes/mutacao-chat/` |
 
 ### 6.6 Regressão
 
@@ -201,7 +179,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 |---|---|
 | **Entrada** | Suíte completa verde; alteração proposital aplicada |
 | **Saída** | Falhas detectadas e mensuradas; alteração revertida; suíte verde novamente |
-| **Evidência** | `../evidencias/regressao/` |
+| **Evidência** | `../testes/regressao/` |
 
 ### 6.7 Suspensão e retomada
 

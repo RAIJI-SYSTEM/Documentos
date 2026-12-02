@@ -15,7 +15,7 @@ e a matriz RACI.
 | `MESSAGE-SERVICE` | `main` | `develop` |
 | `FRONT-PWA` | `main` | `develop` |
 
-### 1.2 Fluxo adotado
+### 1.2 Fluxo de commits
 
 Os commits seguem uma convenção por prefixo:
 
@@ -65,10 +65,10 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 |---|:---:|:---:|:---:|
 | Criar repositórios, branches e proteção | C | **A/R** | C |
 | Definir Git Flow e convenção de commits | C | **A/R** | C |
-| Manter board Kanban e cronograma | C | C | C |
+| Manter board Kanban e cronograma | C | C | **A/R** |
 | Code review e aprovação de PRs | R | **A** | R |
-| Gestão de riscos e plano de contingência | C | R | C |
-| Status semanal e comunicação | I | I | I |
+| Gestão de riscos e plano de contingência | C | **A/R** | C |
+| Status semanal e comunicação | **A/R** | I | I |
 
 ### 4.2 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
 
@@ -122,14 +122,20 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I |
 | Relatório de incidentes | R | **A** | R |
 | Resumo de teste | C | **A** | C |
-| Resumo executivo e custos/riscos | C | R | C |
+| Resumo executivo e custos/riscos | C | **A/R** | C |
 
 ### 4.5 Etapa 4 — Apresentação final
 
 | Atividade | Pablo | Fabricio | Alan |
 |---|:---:|:---:|:---:|
-| Roteiro e divisão da apresentação | R | R | R |
+| Roteiro e divisão da apresentação | **A/R** | R | R |
 | Preparar e testar o ambiente de demonstração | R | **A/R** | I |
-| Demonstrar o sistema (fluxos completos) | R | R | R |
-| Apresentar métricas e relatórios | C | R | C |
-| Arguição técnica | R | R | R |
+| Demonstrar o sistema (fluxos completos) | **A/R** | R | R |
+| Apresentar métricas e relatórios | C | **A/R** | C |
+| Arguição técnica | R | R | **A** |
+
+## 5. Conclusão
+
+O projeto adotou **Git Flow com Pull Requests**, commits distribuídos por
+domínio e uma **matriz RACI** com responsável por etapa. O Kanban tem critérios
+de saída definidos e as atividades estão atribuídas aos três integrantes.
