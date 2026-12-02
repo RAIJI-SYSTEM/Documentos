@@ -31,10 +31,3 @@ Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos doc
 | `ci/` | `chat-ci.yml`, `front-ci.yml` | CI criado nesta entrega | Workflows novos |
 
 ---
-
-## Como reproduzir
-
-Os comandos de cada camada estão no **documento 03 (seção 5)**; os da carga, no
-**documento 06 (seção 10)**. Requisitos: Docker, Node 22, Bun 1.4, Java 21 e
-Maven 3.9; o stack completo sobe com `docker compose up -d` em
-`AVXAE-CORE-MONOLITH/`.
