@@ -9,7 +9,7 @@ evidência para a arguição.
 
 | Arquivo | Uso |
 |---|---|
-| `Raiji-Apresentacao.pptx` | Versão editável (16 slides, 16:9, com notas do apresentador) |
+| `Raiji-Apresentacao.pptx` | Versão editável (12 slides, 16:9, com notas do apresentador) |
 | `Raiji-Apresentacao.pdf` | Versão para projetar, com fontes embutidas |
 | `ROTEIRO-DE-APRESENTACAO.md` | Tempos, mensagens-chave, números e perguntas prováveis |
 | `gerar_apresentacao.py` | Script que gera o `.pptx` (python-pptx) |
@@ -30,11 +30,7 @@ está pronto. A parte técnica aparece apenas como consequência.
 9. Confiança
 10. O que já está funcionando
 11. Qualidade: o que foi testado
-12. Como o Raiji pode se sustentar
-13. Quem construiu o Raiji
-14. O que ainda precisa melhorar
-15. Próximos passos
-16. Conclusão / Obrigado
+12. Conclusão / Obrigado
 
 ## Regenerar
 

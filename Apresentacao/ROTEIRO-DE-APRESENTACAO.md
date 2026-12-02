@@ -1,8 +1,8 @@
 # Roteiro de apresentação — Raiji
 
-**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 16 slides, 16:9)
+**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 12 slides, 16:9)
 **Versão para projetar:** `Raiji-Apresentacao.pdf` (fontes embutidas)
-**Duração sugerida:** 20–23 min de apresentação + 5–8 min de arguição
+**Duração sugerida:** 17–19 min de apresentação + 5–8 min de arguição
 **Público:** banca avaliadora e gestão
 
 > **Versão simplificada:** o foco é a proposta e o produto, com o mínimo de
@@ -20,7 +20,7 @@
 | # | Slide | Tempo | Mensagem-chave | O que destacar |
 |---:|---|---:|---|---|
 | 1 | Capa | 0,5 min | Mobilidade e entregas no mesmo caminho | 4 públicos, 42 casos de uso, 893 testes |
-| 2 | Agenda | 0,5 min | Problema → proposta → produto → o que já funciona → negócio/equipe → próximos passos | Orientar sem ler todos os itens |
+| 2 | Agenda | 0,5 min | Problema → proposta → produto → o que já funciona → perguntas | Orientar sem ler todos os itens |
 | 3 | O problema | 2 min | Todo dia, muita coisa viaja sem organização | Assento vazio, carona informal, encomenda cara e carga sem controle |
 | 4 | A proposta | 2,5 min | Usar o caminho que já existe | Aproveitar a viagem, gerar renda e criar confiança |
 | 5 | Para quem | 2 min | Quatro necessidades, um produto | Passageiro, motorista, remetente e empresa; ganho de cada um |
@@ -30,13 +30,9 @@
 | 9 | Confiança | 1,5 min | Confiança não é promessa, é regra | Preço, lugar, entrega e privacidade |
 | 10 | O que já funciona | 1,5 min | Produto construído e conectado | Caronas, entregas, conversa e dinheiro |
 | 11 | Qualidade | 1,5 min | O que foi testado | 893 testes, 98,32%, 26/26 jornadas, 0 falhas de produto |
-| 12 | Negócio | 1,5 min | Como o Raiji pode se sustentar | Comissão, plano PJ, destaque e anúncios — hipóteses |
-| 13 | Equipe | 1 min | Quem construiu e em quanto tempo | Três frentes, gerência compartilhada, 166 commits |
-| 14 | O que falta | 1,5 min | Nada escondido | 15 testes, proteção, avisos e backup |
-| 15 | Próximos passos | 1 min | Para onde o Raiji vai | Agora, em seguida e depois |
-| 16 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando, passos definidos | Abrir para perguntas |
+| 12 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando, passos definidos | Abrir para perguntas |
 
-**Total:** ~22 min. Se precisar de 12 min, mantenha 3, 4, 6, 7, 9, 11 e 12 e conte
+**Total:** ~18 min. Se precisar de 10 min, mantenha 3, 4, 6, 7, 9 e 11 e conte
 o restante em uma frase.
 
 ---
@@ -101,5 +97,4 @@ o restante em uma frase.
 | Diferenciais e confiança | `17-visao...`, `VISAO-E-REQUISITOS.md`, documentos 02 e 18 |
 | O que já funciona | `DEPLOY-TRES-SERVICOS.md`, `E2E-SISTEMA.md`, documentos 03 e 04 |
 | Qualidade | documentos 03, 04 e 10, `Testes-2026-12-01/` |
-| Negócio e equipe | `13-custos-e-riscos.md`, `14-matriz-raci-por-etapa.md`, `21-governanca-gitflow-kanban.md` |
 | O que falta e próximos passos | `CHECKLIST-ENTREGA-FINAL.md`, documentos 09, 13 e 16 |
