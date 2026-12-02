@@ -5321,12 +5321,6 @@ bun run test
 </tr>
 </tbody>
 </table>
-<p><strong>Descrição:</strong> o teste <code>exigeCaronaQueLevaEncomendaEAceitaPedidos</code> falha com <code>NullPointerException</code> em <code>DeliveryService.java:102</code>, porque o mock de <code>deliveries.save(...)</code> não está configurado para devolver a entidade salva (<code>save</code> retorna <code>null</code>).</p>
-<p><strong>Evidência:</strong> <code>Tests run: 142, Failures: 1</code> em <a href="planos de texte/../evidencias/java-it/unitarias-deliveries.log"><code>evidencias/java-it/unitarias-deliveries.log</code></a>.</p>
-<p><strong>Impacto:</strong> nenhum no código de produção; 1 de 142 testes do módulo fica vermelho e impede o gate.</p>
-<p><strong>Causa raiz:</strong> teste escrito antes do retorno mockado; dependência de <code>save</code> sem <code>when(...).thenAnswer(...)</code>.</p>
-<p><strong>Ação corretiva:</strong> configurar <code>when(deliveries.save(any())).thenAnswer(inv -&gt; inv.getArgument(0))</code> e reexecutar o módulo.</p>
-<p><strong>Prazo:</strong> antes do merge final.</p>
 <hr />
 <h5>INC-02 — 12 ITs falham por stub de CNH desatualizado</h5>
 <table>
@@ -5388,11 +5382,6 @@ bun run test
 </tr>
 </tbody>
 </table>
-<p><strong>Evidência:</strong> <a href="planos de texte/../evidencias/java-it/it-full.log"><code>evidencias/java-it/it-full.log</code></a> (155 executados, 14 falhas).</p>
-<p><strong>Impacto:</strong> o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.</p>
-<p><strong>Causa raiz:</strong> o stub foi escrito antes da regra que passou a exigir validade lida na foto; o contrato fake × serviço divergiu.</p>
-<p><strong>Ação corretiva:</strong> adicionar <code>"validade": {"valor": "31/12/2027"}</code> ao bloco <code>campos</code> da resposta de OCR do fake e reexecutar <code>DriverVerificationApiIT</code>, <code>ReservaE2EIT</code> e <code>ApiCatalogIT</code>.</p>
-<p><strong>Prazo:</strong> antes do merge final.</p>
 <hr />
 <h5>INC-03 — Conflito de peer dependency no front</h5>
 <table>

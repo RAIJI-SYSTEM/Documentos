@@ -1943,18 +1943,6 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | **Detectado em** | 29/11/2026, execução `mvn test` |
 | **Status** | Aberto |
 
-**Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` em `DeliveryService.java:102`, porque o mock de `deliveries.save(...)` não está configurado para devolver a entidade salva (`save` retorna `null`).
-
-**Evidência:** `Tests run: 142, Failures: 1` em [`evidencias/java-it/unitarias-deliveries.log`](planos de texte/../evidencias/java-it/unitarias-deliveries.log).
-
-**Impacto:** nenhum no código de produção; 1 de 142 testes do módulo fica vermelho e impede o gate.
-
-**Causa raiz:** teste escrito antes do retorno mockado; dependência de `save` sem `when(...).thenAnswer(...)`.
-
-**Ação corretiva:** configurar `when(deliveries.save(any())).thenAnswer(inv -> inv.getArgument(0))` e reexecutar o módulo.
-
-**Prazo:** antes do merge final.
-
 ---
 
 ##### INC-02 — 12 ITs falham por stub de CNH desatualizado
@@ -1976,16 +1964,6 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 | `ReservaE2EIT` | 5 | O motorista nunca fica `APPROVED`, então a reserva não avança |
 | `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
 | **Total** | **12** | — |
-
-**Evidência:** [`evidencias/java-it/it-full.log`](planos de texte/../evidencias/java-it/it-full.log) (155 executados, 14 falhas).
-
-**Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
-
-**Causa raiz:** o stub foi escrito antes da regra que passou a exigir validade lida na foto; o contrato fake × serviço divergiu.
-
-**Ação corretiva:** adicionar `"validade": {"valor": "31/12/2027"}` ao bloco `campos` da resposta de OCR do fake e reexecutar `DriverVerificationApiIT`, `ReservaE2EIT` e `ApiCatalogIT`.
-
-**Prazo:** antes do merge final.
 
 ---
 
