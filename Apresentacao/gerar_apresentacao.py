@@ -947,6 +947,34 @@ notes(s, "Fechamento. O Raiji propõe usar o caminho que já existe para levar p
          "O produto já funciona em caronas, entregas, conversa e dinheiro; os próximos passos estão priorizados. Obrigado.")
 
 # ---------------------------------------------------------------- save
+def scale_body_text(prs, small=1.12, medium=1.05,
+                    small_max=10.5, medium_max=12.0):
+    """Aumenta textos pequenos/médios sem mexer em títulos e números grandes."""
+    def scale_run(run):
+        if run.font.size is None:
+            return
+        pt = run.font.size.pt
+        if pt <= small_max:
+            run.font.size = Pt(round(pt * small, 1))
+        elif pt <= medium_max:
+            run.font.size = Pt(round(pt * medium, 1))
+
+    for slide in prs.slides:
+        for sh in slide.shapes:
+            if sh.has_text_frame:
+                for p in sh.text_frame.paragraphs:
+                    for r in p.runs:
+                        scale_run(r)
+            if getattr(sh, "has_table", False) and sh.has_table:
+                for row in sh.table.rows:
+                    for cell in row.cells:
+                        for p in cell.text_frame.paragraphs:
+                            for r in p.runs:
+                                scale_run(r)
+
+
+scale_body_text(prs)
+
 prs.core_properties.title = "Raiji — Apresentação do Projeto Integrador"
 prs.core_properties.subject = "Mobilidade e entregas no mesmo caminho"
 prs.core_properties.author = "Alan David; Pablo Murilo; Fabricio Guilherme"
