@@ -1,17 +1,5 @@
 # Plano de Teste
 
-| Campo | Valor |
-|---|---|
-| **Projeto** | Raiji — plataforma de caronas e entregas |
-| **Disciplinas** | Teste de Software · Desenvolvimento de Sistemas · Gerenciamento de Projetos |
-| **Versão** | 2.0 (entrega final) |
-| **Data** | 29/11/2026 |
-| **Responsáveis** | Equipe Raiji (papéis definidos na seção 9) |
-| **Repositórios** | `AVXAE-CORE-MONOLITH`, `MESSAGE-SERVICE`, `FRONT-PWA` |
-| **Branch avaliada** | `test/entrega-final` |
-
----
-
 ## 1. Objetivo
 
 Definir **o que**, **como**, **quando** e **com quais critérios** a qualidade do Raiji é verificada, cobrindo:

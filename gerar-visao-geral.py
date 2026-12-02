@@ -150,7 +150,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md",
         ]),
         ("Parte III — Planejamento de testes", [
-            "planos de texte/README.md",
             "planos de texte/01-plano-de-teste.md",
             "planos de texte/02-casos-de-teste.md",
             "planos de texte/18-tecnicas-de-teste-por-nivel.md",
@@ -241,6 +240,7 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "Documentos-Servicos/AVXAE-CORE-MONOLITH/PIPELINE-CICD.md",
         "Documentos-Servicos/FRONT-PWA/PIPELINE-CICD.md",
         "Documentos-Servicos/MESSAGE-SERVICE/PIPELINE-CICD.md",
+        "planos de texte/README.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.
