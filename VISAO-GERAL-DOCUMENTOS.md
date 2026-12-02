@@ -736,12 +736,12 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 
 ##### 4.8 Concentração de conhecimento (bus factor)
 
-| Repositório | Distribuição dos commits | Risco |
-|---|---|---|
-| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% | 🔴 Bus factor 1 no front |
-| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% | 🟠 Dependência de Pablo |
-| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% | 🟢 Distribuído |
-| **Qualidade (testes/observabilidade)** | openCode assina **26 commits**; Alan e Fabricio também assinam testes das suas áreas | 🔴 Conhecimento de tooling não distribuído |
+| Repositório | Distribuição dos commits |
+|---|---|
+| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% |
+| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% |
+| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% |
+| **Qualidade (testes/observabilidade)** | openCode assina **26 commits**; Alan e Fabricio também assinam testes das suas áreas |
 
 #### 5. Conclusão
 
