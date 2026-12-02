@@ -3133,7 +3133,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Pré-condição</th>
 <th>Passos</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -3143,7 +3142,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Stack no ar</td>
 <td><code>GET /actuator/health</code></td>
 <td>200 + <code>status=UP</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-002</td>
@@ -3151,7 +3149,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Keycloak no ar</td>
 <td><code>GET /realms/raiji</code> e JWKS</td>
 <td>200 com metadados e chaves</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-003</td>
@@ -3159,7 +3156,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário <code>teste</code></td>
 <td><code>POST /token</code> com senha correta</td>
 <td>200 + <code>access_token</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-004</td>
@@ -3167,7 +3163,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário <code>teste</code></td>
 <td><code>POST /token</code> com senha errada</td>
 <td>401 + <code>invalid_grant</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-005</td>
@@ -3175,7 +3170,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>—</td>
 <td><code>GET /api/me</code> sem <code>Authorization</code></td>
 <td>401</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-006</td>
@@ -3183,7 +3177,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td>Alterar assinatura e chamar <code>/api/me</code></td>
 <td>401 (validação local via JWKS)</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-007</td>
@@ -3191,7 +3184,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td><code>GET /api/me</code></td>
 <td><code>sub</code>, e-mail e <code>realmRoles</code> corretos</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-008</td>
@@ -3199,7 +3191,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Admin configurado</td>
 <td><code>POST /admin/realms/raiji/users</code></td>
 <td>201 + <code>id</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-009</td>
@@ -3207,7 +3198,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário criado</td>
 <td><code>POST /token</code></td>
 <td>200 + token</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-010</td>
@@ -3215,7 +3205,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário recém-criado</td>
 <td><code>GET /api/users/me</code></td>
 <td>200, <code>profileConfigured=false</code>, passageiro</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-011</td>
@@ -3223,7 +3212,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário autenticado</td>
 <td><code>POST /api/users/me/profile</code></td>
 <td>200 + perfil configurado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-012</td>
@@ -3231,7 +3219,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Perfil definido</td>
 <td>Novo login + <code>GET /api/me</code></td>
 <td>Token contém <code>PASSENGER</code> e <code>PF</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-013</td>
@@ -3239,7 +3226,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sem CNH aprovada</td>
 <td><code>POST /profile</code> com <code>DRIVER</code></td>
 <td>409</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-014</td>
@@ -3247,7 +3233,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Após CT-013</td>
 <td><code>GET /api/me</code></td>
 <td>Continua apenas passageiro/PF</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-015</td>
@@ -3255,7 +3240,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Perfil PASSENGER/PF</td>
 <td>Repetir <code>POST /profile</code></td>
 <td>200, sem duplicação</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-016</td>
@@ -3263,7 +3247,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td>Enviar <code>"PIRATE"</code></td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-017</td>
@@ -3271,7 +3254,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td>Enviar <code>role=null</code></td>
 <td>400 (<code>@NotBlank</code>)</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-017b</td>
@@ -3279,7 +3261,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td>Enviar <code>userType="XX"</code></td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-018</td>
@@ -3287,7 +3268,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td><code>POST /profile</code> sem corpo</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-019</td>
@@ -3295,7 +3275,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário sem/com role</td>
 <td><code>GET /api/admin/ping</code></td>
 <td>403 sem role; 200 com role</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-019b</td>
@@ -3303,7 +3282,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Passageiro PF</td>
 <td><code>PUT /account-type</code></td>
 <td>200, troca só o tipo</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-020</td>
@@ -3311,7 +3289,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>—</td>
 <td><code>GET /api/admin/ping</code></td>
 <td>401</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-020b</td>
@@ -3319,7 +3296,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Passageiro</td>
 <td><code>PUT /account-type</code> inválido</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-021</td>
@@ -3327,7 +3303,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Passageiro</td>
 <td><code>DELETE /driver</code></td>
 <td>200, continua passageiro</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-021b</td>
@@ -3335,7 +3310,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td><code>GET /api/nao-existe</code></td>
 <td>404</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-022</td>
@@ -3343,7 +3317,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Passageiro</td>
 <td><code>POST /driver</code></td>
 <td>409</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-022b</td>
@@ -3351,7 +3324,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Token válido</td>
 <td><code>DELETE /api/users/me</code></td>
 <td>405</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-023</td>
@@ -3359,7 +3331,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Keycloak + API</td>
 <td>Cadastro → login → <code>/me</code> → perfil → novo login</td>
 <td>Todos os passos com sucesso e roles sincronizadas</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -3373,7 +3344,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Pré-condição</th>
 <th>Passos</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -3383,7 +3353,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista com veículo</td>
 <td><code>POST /api/rides</code></td>
 <td>201, <code>PLANNED</code>, <code>availableSeats=totalSeats</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-031</td>
@@ -3391,7 +3360,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista</td>
 <td><code>POST /api/rides</code> com preço zero</td>
 <td>201, <code>pricePerPassenger=null</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-032</td>
@@ -3399,7 +3367,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista</td>
 <td><code>POST /api/rides</code> com data passada</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-033</td>
@@ -3407,7 +3374,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista</td>
 <td>Data além do limite</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-034</td>
@@ -3415,7 +3381,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Veículo de 4 lugares</td>
 <td><code>totalSeats=5</code></td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-035</td>
@@ -3423,7 +3388,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista B</td>
 <td>Usar <code>vehicleId</code> de A</td>
 <td>403</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-036</td>
@@ -3431,7 +3395,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista</td>
 <td><code>type=CARGO</code> sem <code>cargoDetails</code></td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-037</td>
@@ -3439,7 +3402,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Carona publicada</td>
 <td><code>PATCH /price</code></td>
 <td>200 + preço atualizado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-038</td>
@@ -3447,7 +3409,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Motorista</td>
 <td>Payload incompleto</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-039</td>
@@ -3455,7 +3416,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>—</td>
 <td><code>GET /api/rides</code></td>
 <td>401</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-040</td>
@@ -3463,7 +3423,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Caronas publicadas</td>
 <td><code>GET /api/rides</code></td>
 <td>Paginação + só <code>PLANNED</code> com vagas</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-041</td>
@@ -3471,7 +3430,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa mista</td>
 <td><code>freeOnly=true</code></td>
 <td>Só caronas gratuitas</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-042</td>
@@ -3479,7 +3437,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa mista</td>
 <td><code>maxPrice=50</code></td>
 <td>Preço ≤ 50</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-043</td>
@@ -3487,7 +3444,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa mista</td>
 <td><code>minSeats=2</code></td>
 <td>≥ 2 vagas</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-044</td>
@@ -3495,7 +3451,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa mista</td>
 <td>Aplicar todos</td>
 <td>Critérios em AND</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-045</td>
@@ -3503,7 +3458,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa &gt; página</td>
 <td><code>page/size</code></td>
 <td><code>content</code>, <code>page</code>, <code>size</code>, <code>totalElements</code>, <code>totalPages</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-046</td>
@@ -3511,7 +3465,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa variada</td>
 <td>Busca sem ordenar</td>
 <td><code>departureDate ASC</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-047</td>
@@ -3519,7 +3472,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Massa com 0 vagas</td>
 <td>Busca</td>
 <td>Não aparece</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-RES-01</td>
@@ -3527,7 +3479,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Passageiro + carona</td>
 <td>Solicitar → motorista aceita</td>
 <td>Reserva <code>CONFIRMED</code>, vaga decrementada</td>
-<td>⚠️</td>
 </tr>
 <tr>
 <td>CT-RES-02</td>
@@ -3535,7 +3486,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Carona sem vagas</td>
 <td>Motorista aceita</td>
 <td>409, sem reserva</td>
-<td>⚠️</td>
 </tr>
 <tr>
 <td>CT-RES-03</td>
@@ -3543,7 +3493,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Carona <code>IN_PROGRESS</code></td>
 <td>Passageiro cancela</td>
 <td>409</td>
-<td>⚠️</td>
 </tr>
 <tr>
 <td>CT-RES-04</td>
@@ -3551,7 +3500,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Carona gratuita</td>
 <td>Cancelar reserva</td>
 <td>Sem chamada ao Stripe</td>
-<td>⚠️</td>
 </tr>
 <tr>
 <td>CT-RES-05</td>
@@ -3559,7 +3507,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Passageiro</td>
 <td>Solicitar sem bagagem</td>
 <td>Aceita normalmente</td>
-<td>⚠️</td>
 </tr>
 <tr>
 <td>CT-PAY-01</td>
@@ -3567,7 +3514,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Reserva + Stripe fake</td>
 <td>Webhook <code>payment_intent.succeeded</code></td>
 <td>Reserva paga, auditoria registrada</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-PAY-02</td>
@@ -3575,7 +3521,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Reserva paga</td>
 <td>Cancelar + estornar</td>
 <td>Estorno auditado e status atualizado</td>
-<td>⚠️</td>
 </tr>
 <tr>
 <td>CT-PAY-03</td>
@@ -3583,7 +3528,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Payload com preço do cliente</td>
 <td>Publicar/reservar</td>
 <td>Servidor ignora valor do cliente</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -3597,7 +3541,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Pré-condição</th>
 <th>Passos</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -3607,7 +3550,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Carona que leva encomenda</td>
 <td><code>POST</code> pedido</td>
 <td>Encomenda criada com códigos e motorista notificado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-02</td>
@@ -3615,7 +3557,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Carona com carga</td>
 <td>Motorista aceita</td>
 <td>Capacidade validada + remetente notificado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-03</td>
@@ -3623,7 +3564,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Encomenda aceita</td>
 <td>Informar código de coleta</td>
 <td>Status avança para <code>PICKED_UP</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-04</td>
@@ -3631,7 +3571,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Encomenda aceita</td>
 <td>Informar código inválido</td>
 <td>Erro e contador de tentativas incrementado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-05</td>
@@ -3639,7 +3578,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Encomenda coletada</td>
 <td>Informar palavra-chave correta</td>
 <td>Status <code>DELIVERED</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-06</td>
@@ -3647,7 +3585,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Código errado repetido</td>
 <td>Exceder tentativas</td>
 <td>Bloqueio após o limite</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-07</td>
@@ -3655,7 +3592,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Encomenda ativa</td>
 <td><code>POST /cancel</code></td>
 <td>Cancelada + motorista avisado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-08</td>
@@ -3663,7 +3599,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Encomenda ativa</td>
 <td><code>POST /cancel</code></td>
 <td>Cancelada + remetente avisado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-09</td>
@@ -3671,7 +3606,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>—</td>
 <td>Coletar/entregar id inválido</td>
 <td>404</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-10</td>
@@ -3679,7 +3613,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Encomenda de A</td>
 <td>Motorista B tenta operar</td>
 <td>403/404</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-11</td>
@@ -3687,7 +3620,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Trecho com rota</td>
 <td>Calcular frete</td>
 <td>Preço proporcional à distância</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-12</td>
@@ -3695,7 +3627,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sem rota calculada</td>
 <td>Calcular frete</td>
 <td>Falha explícita</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-13</td>
@@ -3703,7 +3634,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Posição válida</td>
 <td><code>GET /api/board/region</code></td>
 <td>Só pedidos da região e visíveis</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-14</td>
@@ -3711,7 +3641,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Pedido aberto</td>
 <td>Motorista oferta</td>
 <td>Oferta criada; duplicidade bloqueada</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-15</td>
@@ -3719,7 +3648,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Oferta pendente</td>
 <td>Dono aceita</td>
 <td>Reserva/encomenda confirmada</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-DEL-16</td>
@@ -3727,7 +3655,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Empresa inativa</td>
 <td>Publicar como empresa</td>
 <td>Bloqueado</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -3741,7 +3668,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Pré-condição</th>
 <th>Passos</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -3751,7 +3677,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Dois usuários</td>
 <td><code>POST /conversations/direct</code></td>
 <td>Uma única conversa entre os dois</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-02</td>
@@ -3759,7 +3684,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário A</td>
 <td><code>POST /conversations/direct</code> com A</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-03</td>
@@ -3767,7 +3691,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário com conversas</td>
 <td><code>GET /conversations</code></td>
 <td>Só as suas</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-04</td>
@@ -3775,7 +3698,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário B</td>
 <td><code>GET /conversations/:id</code> de A</td>
 <td>404 (não revela existência)</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-05</td>
@@ -3783,7 +3705,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Membro</td>
 <td><code>POST /read</code></td>
 <td>Contador zerado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-06</td>
@@ -3791,7 +3712,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Admin do grupo</td>
 <td><code>POST/DELETE members</code></td>
 <td>Permissões respeitadas</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-07</td>
@@ -3799,7 +3719,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Grupo criado por evento</td>
 <td>Alterar membros</td>
 <td>Bloqueado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-08</td>
@@ -3807,7 +3726,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Membro</td>
 <td><code>POST /messages</code></td>
 <td>Mensagem persistida + evento <code>message.created</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-09</td>
@@ -3815,7 +3733,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Membro</td>
 <td><code>POST /messages</code> sem texto/anexo</td>
 <td>400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-10</td>
@@ -3823,7 +3740,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Membro</td>
 <td><code>POST /attachments</code></td>
 <td>URL pré-assinada com validade</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-11</td>
@@ -3831,7 +3747,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Membro</td>
 <td>Enviar <code>image/svg+xml</code>/HTML</td>
 <td>415</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-12</td>
@@ -3839,7 +3754,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Membro</td>
 <td>Enviar arquivo maior</td>
 <td>413/400</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-13</td>
@@ -3847,7 +3761,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Conversa vencida</td>
 <td>Job de expiração</td>
 <td>Conversa removida e contagem retornada</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-14</td>
@@ -3855,7 +3768,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Exchange <code>raiji.users</code></td>
 <td>Publicar evento</td>
 <td>Usuário criado (idempotente)</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-15</td>
@@ -3863,7 +3775,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário existente</td>
 <td>Publicar evento</td>
 <td>Cascata remove grupos/conversas</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-16</td>
@@ -3871,7 +3782,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Exchange <code>raiji.users</code></td>
 <td>Publicar sem <code>userId</code></td>
 <td>Mensagem vai para a DLQ</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-17</td>
@@ -3879,7 +3789,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Grupo existente</td>
 <td>Publicar <code>ride.*</code> repetido</td>
 <td>Idempotência preservada</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-CHAT-18</td>
@@ -3887,7 +3796,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Broker fora</td>
 <td>Subir o chat</td>
 <td><code>/health</code> 200 e rotas protegidas funcionam</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -3902,7 +3810,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Pré-condição</th>
 <th>Passos</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -3912,7 +3819,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sem sessão</td>
 <td>Abrir <code>/perfil</code></td>
 <td>Redireciona para <code>/login</code></td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-02</td>
@@ -3920,7 +3826,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário <code>teste</code></td>
 <td>Login no Keycloak</td>
 <td>Retorna autenticado à homepage</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-03</td>
@@ -3928,7 +3833,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Usuário <code>teste</code></td>
 <td>Senha errada</td>
 <td>Erro exibido, sem sessão</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-04</td>
@@ -3936,7 +3840,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/mais</code> → “Sair da conta”</td>
 <td>Sessão encerrada, volta ao login</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-05</td>
@@ -3944,7 +3847,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td>9 rotas principais</td>
 <td>200, marcador visível, zero erro de console</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-06</td>
@@ -3952,7 +3854,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/buscar</code></td>
 <td>Abas região/código/cidades</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-07</td>
@@ -3960,7 +3861,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/perfil</code></td>
 <td>Nome, e-mail e telefone</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-08</td>
@@ -3968,7 +3868,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/notificacoes</code></td>
 <td>Estado vazio/lista + “marcar como lidas”</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-09</td>
@@ -3976,7 +3875,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Grupo existente</td>
 <td>Abrir grupo, digitar, enviar</td>
 <td>Mensagem aparece no log</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-10</td>
@@ -3984,7 +3882,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Grupo aberto</td>
 <td>Sem texto</td>
 <td>Botão de enviar ausente (modo áudio)</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-11</td>
@@ -3992,7 +3889,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/viagem/nova</code></td>
 <td>“Confirmar ponto de partida” desabilitado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-12</td>
@@ -4000,7 +3896,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/encomenda/nova</code></td>
 <td>“Confirmar local de coleta” desabilitado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-E2E-13</td>
@@ -4008,7 +3903,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Sessão ativa</td>
 <td><code>/perfil</code>, telefone “119”, salvar</td>
 <td>Mensagem “Informe o DDD e o número”</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -4021,7 +3915,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Cenário</th>
 <th>Passos</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -4030,42 +3923,36 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Ingestão de <code>user.*</code></td>
 <td>Publicar <code>user.created</code> válido</td>
 <td>Usuário criado no chat</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-MSG-02</td>
 <td>Ingestão de <code>ride.*</code></td>
 <td>Publicar <code>ride.synced</code></td>
 <td>Grupo de carona criado/atualizado</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-MSG-03</td>
 <td>Ida e volta no <code>raiji.chat</code></td>
 <td>Publicar e consumir <code>loadtest.probe</code></td>
 <td>Latência medida, sem perda</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-MSG-04</td>
 <td>Payload inválido → DLQ</td>
 <td>Publicar <code>user.created</code> sem <code>userId</code></td>
 <td><code>chat.user-events.dlq</code> +1</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-MSG-05</td>
 <td>Consumidor parado</td>
 <td>Parar o chat e publicar evento</td>
 <td>Fila retém a mensagem</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-MSG-06</td>
 <td>Reprocessamento</td>
 <td>Drenar DLQ, corrigir e republicar</td>
 <td>Usuário criado, DLQ zerada</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -4078,7 +3965,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <th>Cenário</th>
 <th>Parâmetros</th>
 <th>Resultado esperado</th>
-<th>Status</th>
 </tr>
 </thead>
 <tbody>
@@ -4087,35 +3973,30 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <td>Smoke</td>
 <td>5 usuários, 20 s</td>
 <td>0 falhas, p95 baixo</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-LOAD-02</td>
 <td>Carga moderada</td>
 <td>50 usuários/instância, 15–20 s</td>
 <td>Escala ~linear</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-LOAD-03</td>
 <td>Saturação</td>
 <td>100 usuários/instância, 0–5 ms de espera</td>
 <td>Identificar o limite</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-LOAD-04</td>
 <td>1×N</td>
 <td>N = 1, 2, 4</td>
 <td>RPS, p95/p99, eficiência</td>
-<td>✅</td>
 </tr>
 <tr>
 <td>CT-LOAD-05</td>
 <td>Gargalo</td>
 <td>Locust distribuído (8 processos)</td>
 <td>Identificar recurso saturado</td>
-<td>✅</td>
 </tr>
 </tbody>
 </table>
@@ -5223,28 +5104,11 @@ docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
 <p><strong>Regra de ouro:</strong> nunca drenar a DLQ em massa sem antes identificar a causa; mensagens inválidas repetidas indicam contrato divergente entre produtor e consumidor.</p>
 <hr />
 <h4>9. Estado do runtime em 30/11/2026</h4>
-<table>
-<thead>
-<tr>
-<th>Container</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>raiji-chat</code></td>
-<td><strong>Up (healthy)</strong></td>
-</tr>
-<tr>
-<td><code>raiji-chat-mongo</code></td>
-<td><strong>Up (healthy)</strong></td>
-</tr>
-<tr>
-<td><code>raiji-rabbitmq</code></td>
-<td><strong>Up (healthy)</strong></td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><code>raiji-chat</code></li>
+<li><code>raiji-chat-mongo</code></li>
+<li><code>raiji-rabbitmq</code></li>
+</ul>
 <p>O chat respondeu <code>{"status":"ok"}</code> em <code>/health</code> e registrou o consumo das filas
 <code>chat.user-events</code> e <code>chat.ride-events</code>. Nesta rodada o stack foi subido e o
 chat ficou saudável com Mongo/Rabbit; os cenários de falha anteriores não foram
