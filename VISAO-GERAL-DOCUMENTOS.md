@@ -52,33 +52,32 @@
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 17 | Relatório Técnico de Testes e Observabilidade | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-17) |
-| 18 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-18) |
-| 19 | Resumo Executivo de Qualidade | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
-| 20 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-20) |
-| 21 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-21) |
+| 17 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-17) |
+| 18 | Resumo Executivo de Qualidade | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-18) |
+| 19 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-19) |
+| 20 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-20) |
 
 ### [Parte VIII — CI/CD, infraestrutura e riscos](#parte-8)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 22 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-22) |
-| 23 | Estimativa de Custos e Análise de Riscos | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-23) |
-| 24 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-24) |
+| 21 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-21) |
+| 22 | Estimativa de Custos e Análise de Riscos | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-22) |
+| 23 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-23) |
 
 ### [Parte IX — Análise estática e qualidade de código](#parte-9)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 25 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-25) |
-| 26 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-26) |
-| 27 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-27) |
+| 24 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-24) |
+| 25 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-25) |
+| 26 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-26) |
 
 ### [Parte X — Resultados dos testes](#parte-10)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 28 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-28) |
+| 27 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-27) |
 
 ### [Parte XI — Diagramas](#parte-11)
 
@@ -171,7 +170,7 @@ remetentes e empresas, com:
 
 **Público:** passageiros, motoristas, empresas (PJ) e administradores.
 
-#### 3. Atores e requisitos funcionais
+#### 3. Atores
 
 | Ator | Principais responsabilidades |
 |---|---|
@@ -207,11 +206,6 @@ remetentes e empresas, com:
 | RF19 | Notificar e enviar push | Cria notificações no banco e envia push para o dispositivo do usuário. |
 | RF20 | Sincronizar grupos de carona com o chat | Mantém o grupo de chat alinhado ao motorista e aos passageiros confirmados. |
 | RF21 | Excluir usuário e cascatear no chat | Remove o usuário e propaga a exclusão para conversas, grupos e mídia. |
-
-##### 4.1 Requisitos complementares
-
-| ID | Requisito | O que faz no sistema |
-|---|---|---|
 | RF22 | Entrega no percurso da carona | Permite entregar uma encomenda no caminho de uma carona publicada. |
 | RF23 | Frete exclusivo de carga | Permite realizar um frete só de carga, sem passageiros. |
 | RF24 | Ciclo de status da encomenda | Acompanha a encomenda do pedido à entrega. |
@@ -533,6 +527,16 @@ Os commits seguem uma convenção por prefixo:
 | `chore` | Manutenção | `chore: atualiza bun.lock` |
 | `docs` | Documentação | `docs: plano de teste` |
 
+##### 1.3 Branches de qualidade
+
+As branches de qualidade separam pré-requisitos diferentes (banco em memória, Rabbit real e containers):
+
+| Branch | Conteúdo | Motivo |
+|---|---|---|
+| `test/coverage-vitest-jacoco` | testes de cobertura | permite rodar cobertura isolada, sem infraestrutura |
+| `test/mensageria-locust` | testes AMQP | depende de RabbitMQ e dos serviços no ar |
+| `test/perf-escalabilidade` | escala 1×N + observabilidade | depende de containers/metricas |
+
 #### 2. Contribuição por integrante
 
 Censo obtido com `git shortlog -sn --all` e `git log --name-only`, sobre 140
@@ -695,17 +699,6 @@ flowchart LR
   MONO -->|"foto CNH"| S3
 ```
 
-##### 2.2 Componentes e riscos principais
-
-| Componente | Responsabilidade | Risco se falhar |
-|---|---|---|
-| `FRONT-PWA` | Interface, BFF, sessão OIDC, mapa, checkout | Usuário não consegue entrar/publicar/pagar |
-| `AVXAE-CORE-MONOLITH` | Caronas, reservas, entregas, pagamentos, repasses | Preço errado, reserva perdida, dinheiro inconsistente |
-| `MESSAGE-SERVICE` | Conversas, grupos de carona, anexos | Vazamento de conversa, anexo malicioso, notificação errada |
-| Keycloak | Identidade, papéis, ciclo de usuário | Acesso indevido ou usuário órfão |
-| RabbitMQ | Eventos entre serviços | Grupo de carona não criado, push perdido |
-| PostgreSQL/MongoDB | Persistência | Perda de dados ou inconsistência entre serviços |
-
 #### 3. Escopo
 
 1. **Autenticação e autorização** — login OIDC + PKCE, JWT, papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`), isolamento entre usuários.
@@ -842,6 +835,8 @@ O teste é considerado concluído quando:
 ## 6. Casos de Teste
 
 #### 1. Autenticação, identidade e perfil
+
+Casos de autenticação, identidade e perfil:
 
 | ID | Descrição | Pré-condição | Passos | Resultado esperado |
 |---|---|---|---|---|
@@ -990,20 +985,17 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 | CT-LOAD-04 | 1×N | N = 1, 2, 4 | RPS, p95/p99, eficiência |
 | CT-LOAD-05 | Gargalo | Locust distribuído (8 processos) | Identificar recurso saturado |
 
-##### 7.1 Critérios de priorização
+#### 8. Conclusão
 
-| Criticidade | Critério | Exemplos |
-|---|---|---|
-| **P0** | Envolve dinheiro, identidade ou perda de dados | Pagamento, estorno, JWT, exclusão de usuário |
-| **P1** | Fluxo principal do usuário | Login, busca, reserva, encomenda, chat |
-| **P2** | Fluxo secundário ou recuperação | Cancelamento, expiração, notificações |
-| **P3** | Cosmético/administrativo | Layout, textos, painéis internos |
+Os casos cobrem autenticação, caronas, entregas, chat, E2E, mensageria e carga. A execução de referência está no documento 10 e as falhas conhecidas, no documento 09.
 
 <a id="doc-7"></a>
 
 ## 7. Técnicas de Teste por Nível
 
 #### 1. Unitário
+
+Técnicas aplicadas nos testes unitários:
 
 | Técnica | Como foi aplicada |
 |---|---|
@@ -1097,14 +1089,16 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 
 #### 1. Resumo
 
-| Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches | Funções |
-|---|---|---:|---:|---:|---:|---:|
-| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% | 94,68% |
-| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% | 90,55% |
-| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% | — |
-| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% | — |
-| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado¹ | — | — |
+Cobertura por serviço:
+
+| Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches |
+|---|---|---:|---:|---:|---:|
+| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% |
+| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% |
+| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% |
+| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% |
+| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — |
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado¹ | — |
 
 ¹ Os módulos não têm gate de cobertura próprio; a medição consolidada depende do `raiji-app` (gate de 80%).
 
@@ -1229,7 +1223,7 @@ O chat troca eventos com o Keycloak e o monólito em três exchanges:
 | `raiji.rides` | Monólito | Chat | `chat.ride-events` | `chat.ride-events.dlq` |
 | `raiji.chat` | Chat | Monólito | `monolith.chat-messages` | — |
 
-Cada exchange tem um **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que roteia a mensagem rejeitada para a DLQ correspondente.
+Os exchanges `raiji.users` e `raiji.rides` têm **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que roteia a mensagem rejeitada para a DLQ correspondente; o `raiji.chat` não tem DLQ.
 
 #### 2. Política de tratamento de falhas (implementada)
 
@@ -1369,20 +1363,14 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 | O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
 | Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
 
-#### 7. Correlação no Grafana e comparativo
-
-A correlação de CPU, memória e latência nos painéis do Grafana está no
-**documento 20**. A tabela comparativa 1×N para a banca está no
-**documento 19**.
-
-#### 8. Limitações
+#### 7. Limitações
 
 1. **Um host** para geradores e serviço: mede concorrência, não elasticidade real.
 2. **`/health` é trivial**: mede o caminho HTTP/Node, não o custo de Mongo/Rabbit. Para números de negócio, usar `RAIJI_SCALE_TOKEN` e `RAIJI_SCALE_PATH=/conversations`.
 3. **Uma rodada por configuração**, sem repetição estatística.
 4. **Sem autoscaling**: o comparativo é manual (docker compose com N réplicas).
 
-#### 9. Recomendações
+#### 8. Recomendações
 
 1. Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.
 2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.
@@ -1421,13 +1409,7 @@ Espera de 50–200 ms, 1 processo Locust.
 
 **Leitura:** escala praticamente linear; latência baixa; CPU por réplica < 8%.
 
-#### 4. Saturação e gerador distribuído
-
-Os experimentos B (saturação com um gerador) e C (Locust distribuído em 8
-processos) estão no **documento 06**, que é o relatório completo de carga. Eles
-mostram que a vazão estabiliza porque o **gerador** satura, não o serviço.
-
-#### 5. Conclusão
+#### 4. Conclusão
 
 - **Carga moderada:** 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.
 - **Saturação:** a vazão estabiliza porque o **gerador de carga** satura; as
@@ -1679,6 +1661,8 @@ O experimento comprova que a suíte de regressão do chat é **sensível a mudan
 
 #### 1. Resumo
 
+Distribuição dos incidentes por severidade e status:
+
 | Severidade | Abertos/Aceitos | Mitigados | Fechados | Total |
 |---|---:|---:|---:|---:|
 | Crítica | 0 | 0 | 0 | 0 |
@@ -1859,44 +1843,11 @@ outbox) e está aceito e documentado.
 
 <a id="doc-17"></a>
 
-## 17. Relatório Técnico de Testes e Observabilidade
-
-#### 1. Sumário executivo
-
-Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em camadas** — cobertura de código, mensageria, escalabilidade e observabilidade — sem alterar o código de produção.
-
-#### 2. Estratégia adotada
-
-A pirâmide, as camadas e a justificativa da stack estão no **Plano de Teste
-(documento 01, seções 4 e 5)**. Esta seção registra apenas o que era específico da
-primeira rodada.
-
-##### 2.1 Separação por branches
-
-| Branch | Conteúdo | Motivo |
-|---|---|---|
-| `test/coverage-vitest-jacoco` | testes de cobertura | permite rodar cobertura isolada, sem infraestrutura |
-| `test/mensageria-locust` | testes AMQP | depende de RabbitMQ e dos serviços no ar |
-| `test/perf-escalabilidade` | escala 1×N + observabilidade | depende de containers/metricas |
-
-#### 3. Análise crítica e limitações
-
-1. **Ambiente único** nos testes de carga: mede concorrência, não elasticidade real. Para capacidade de produção, distribuir geradores/múltiplos hosts.
-2. **`/health` como carga padrão**: trivial; para números de negócio, usar token + rotas reais (`RAIJI_SCALE_TOKEN`/`RAIJI_SCALE_PATH`).
-3. **ITs do monólito**: 14 falhas **pré-existentes** nos stubs de Infosimples/Stripe; não foram introduzidas aqui, mas precisam ser corrigidas antes de virar gate.
-4. **Sem tracing/logs centralizados**: a correlação é por métricas e `correlation-id`; Loki/Tempo seriam a evolução.
-5. **Métricas internas de banco**: o exporter usa consultas pontuais; exporters dedicados dariam mais profundidade.
-6. **Cobertura não é suficiência**: 90% de linha não garante todos os caminhos; a priorização por impacto de negócio orienta o que importa.
-
-#### 4. Conclusão
-
-O conjunto implementado transforma qualidade em **processo mensurável**: os testes de cobertura protegem o domínio, os de mensageria protegem a integração assíncrona, os de escala respondem “aguenta quanto?”, e a observabilidade responde “o que está acontecendo agora?”. Tudo foi construído **sem alterar o código de produção**, com branches isoladas, resultados reproduzíveis e documentação — condição essencial para que professores possam avaliar e o time possa evoluir com segurança.
-
-<a id="doc-18"></a>
-
-## 18. Relatório Resumo de Teste (Test Summary Report)
+## 17. Relatório Resumo de Teste (Test Summary Report)
 
 #### 1. Escopo executado
+
+Execuções por nível e serviço:
 
 | Nível | Serviço | Execuções |
 |---|---|---:|
@@ -1987,28 +1938,15 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 **Decisão:** aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).
 
-<a id="doc-19"></a>
+<a id="doc-18"></a>
 
-## 19. Resumo Executivo de Qualidade
+## 18. Resumo Executivo de Qualidade
 
 #### 1. O que foi entregue
 
 O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou **quatro camadas** de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.
 
-#### 2. Scorecard de qualidade (autoavaliação)
-
-| Dimensão | Nota | Base |
-|---|---|---|
-| Funcional | **A** | Execuções verdes acima de 98% |
-| Cobertura | **A** | Front, chat e deliveries acima da meta |
-| Mutação | **B** | Chat forte; front ligeiramente abaixo da meta |
-| Resiliência | **A** | DLQ, retenção e reprocessamento comprovados |
-| Desempenho | **B+** | Curva 1×N medida, com gerador em host único |
-| Automação | **A−** | CI/CD completo; E2E/mutação manuais |
-| Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
-| Documentação | **A** | Documentos e evidências rastreáveis |
-
-#### 3. Principais conquistas técnicas
+#### 2. Principais conquistas técnicas
 
 1. **Pirâmide real, não teórica** — base larga de unitários, integração com Testcontainers e topo E2E enxuto e estável.
 2. **Evidência, não promessa** — cada número tem relatório, log ou dashboard reproduzível em `testes/`.
@@ -2016,18 +1954,20 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 4. **Capacidade medida** — a curva 1×N mostra ganho quase linear em carga moderada e identifica corretamente o **gargalo no gerador**, não no serviço.
 5. **Mutação como bússola** — o front executa quase toda a linha, mas a mutação revela defeitos de fronteira que a cobertura sozinha não mostra.
 
-#### 4. Por que isso importa para o negócio
+#### 3. Por que isso importa para o negócio
 
 - **Dinheiro:** preço, pagamento, estorno e repasse são calculados e validados no servidor, com testes dedicados.
 - **Segurança:** JWT validado em todas as camadas, isolamento entre conversas e bloqueio de anexos perigosos validado por mutação.
 - **Operação:** falhas de fila são visíveis e recuperáveis; o deploy tem smoke, guardian e rollback.
 - **Confiança:** a banca vê não só “passou”, mas **o que passou, como, com qual margem e o que ainda falta**.
 
-<a id="doc-20"></a>
+<a id="doc-19"></a>
 
-## 20. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+## 19. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
 #### 1. Evolução entre as entregas
+
+O que mudou entre a 1ª e a 2ª entrega:
 
 | Dimensão | 1ª entrega (planejamento) | 2ª entrega (execução) |
 |---|---|---|
@@ -2112,11 +2052,13 @@ aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
 foi aprendido e como defender o resultado. Os números consolidados ficam no
 documento 10.
 
-<a id="doc-21"></a>
+<a id="doc-20"></a>
 
-## 21. Avaliação Técnica do Projeto
+## 20. Avaliação Técnica do Projeto
 
 #### 1. Veredito geral
+
+Notas por dimensão (0–5):
 
 | Dimensão | Nota (0–5) | Comentário |
 |---|---:|---|
@@ -2218,9 +2160,9 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 # Parte VIII — CI/CD, infraestrutura e riscos
 
-<a id="doc-22"></a>
+<a id="doc-21"></a>
 
-## 22. Pipeline de CI/CD
+## 21. Pipeline de CI/CD
 
 #### 1. Matriz de execução por evento
 
@@ -2337,22 +2279,6 @@ Adicionado nesta entrega:
 **Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
-##### 6.2 Log de validação local
-
-| Etapa do workflow | Comando | Resultado |
-|---|---|---|
-| Typecheck do chat | `bunx tsc --noEmit` | ✅ sem erros |
-| Testes do chat | `bun run coverage` | ✅ todos passam |
-| Lint do front | `npm run lint` | ✅ 0 erros (avisos) |
-| Testes do front | `npm run coverage` | ✅ todos passam |
-| Build do front | `npm run build` | ✅ sucesso |
-| E2E | `npx playwright test` | ✅ todos passam |
-| Mutação | `npx stryker run` | ✅ acima do mínimo |
-| Unitários Java | `mvn test` | ⚠️ 1 falha de teste (INC-01) |
-| ITs Java | `mvn verify -Dit.test='*IT'` | ⚠️ falhas de stub (INC-02/09) |
-
-**Conclusão:** o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.
-
 #### 7. Melhorias recomendadas
 
 1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).
@@ -2361,11 +2287,13 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 4. Incluir front/chat no deploy AWS (INC-07).
 5. Proteger `main`/`develop` exigindo o status `CI`.
 
-<a id="doc-23"></a>
+<a id="doc-22"></a>
 
-## 23. Estimativa de Custos e Análise de Riscos
+## 22. Estimativa de Custos e Análise de Riscos
 
 #### 1. Premissas
+
+Premissas da estimativa:
 
 - Região AWS `us-east-1`, preços de referência de 2026 (podem variar).
 - Dois ambientes: **dev** e **homolog**.
@@ -2475,17 +2403,8 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 1. **R-01 — perda de evento:** o maior risco arquitetural. Um usuário criado no Keycloak pode não existir no chat se o broker cair entre o commit e o publish. Mitigação definitiva: outbox.
 2. **R-02/R-06 — indisponibilidade e backup:** instância única e banco local. Para produção real, RDS + snapshot + multi-AZ.
 3. **R-03/R-04 — exposição:** HTTP puro e SSH aberto. Restringir security group e adicionar TLS.
-4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos 72 mutantes sobreviventes do front.
+4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos mutantes sobreviventes do front (documento 07).
 5. **R-12 — LGPD:** logs de aplicação podem conter e-mail/telefone. Mascarar e definir retenção.
-
-##### 3.3 Riscos aceitos
-
-| Risco | Justificativa |
-|---|---|
-| Sem HA | Ambiente de homologação acadêmico; custo inviável |
-| Sem RDS | Volume baixo; compose atende à demonstração |
-| Sem tracing distribuído | Métricas + correlation-id suficientes para o escopo |
-| Sem teste de penetração formal | Coberto por validações de segurança e code review |
 
 #### 4. Plano de contingência
 
@@ -2501,11 +2420,13 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** para dois ambientes, ou ~**US$ 117–128** no período de três meses. Os riscos mais relevantes não são financeiros, e sim **arquiteturais e operacionais** (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.
 
-<a id="doc-24"></a>
+<a id="doc-23"></a>
 
-## 24. Deploy dos três serviços — execução local
+## 23. Deploy dos três serviços — execução local
 
 #### 1. Topologia executada
+
+Serviços e portas usados na execução local:
 
 | Serviço | Como subiu | Endereço |
 |---|---|---|
@@ -2560,11 +2481,13 @@ está no documento 04.
 
 # Parte IX — Análise estática e qualidade de código
 
-<a id="doc-25"></a>
+<a id="doc-24"></a>
 
-## 25. Análise Estática — AVXAE-CORE-MONOLITH
+## 24. Análise Estática — AVXAE-CORE-MONOLITH
 
 #### 1. Resumo
+
+Violações por módulo:
 
 | Módulo | Violações |
 |---|---:|
@@ -2578,7 +2501,7 @@ está no documento 04.
 
 #### 2. Violações encontradas
 
-##### `raiji-rides` — 6
+##### 2.1 `raiji-rides` — 6
 
 | Regra | Arquivo:linha | Descrição |
 |---|---|---|
@@ -2589,7 +2512,7 @@ está no documento 04.
 | `UnusedFormalParameter` | `PayoutRepository.java:138` | Parâmetro `n` não utilizado |
 | `UnusedFormalParameter` | `CouponRepository.java:111` | Parâmetro `row` não utilizado |
 
-##### `raiji-deliveries` — 4
+##### 2.2 `raiji-deliveries` — 4
 
 | Regra | Arquivo:linha | Descrição |
 |---|---|---|
@@ -2616,11 +2539,13 @@ está no documento 04.
 3. Publicar o relatório como artefato do CI.
 4. Corrigir as 10 violações atuais e definir `failOnViolation` para novas.
 
-<a id="doc-26"></a>
+<a id="doc-25"></a>
 
-## 26. Análise Estática — FRONT-PWA
+## 25. Análise Estática — FRONT-PWA
 
 #### 1. Resultado
+
+Resultado do lint no front:
 
 | Métrica | Resultado |
 |---|---:|
@@ -2628,7 +2553,7 @@ está no documento 04.
 | Avisos | **25** |
 | Arquivos com avisos | testes de UI e serviços |
 
-##### Principais avisos
+##### 1.1 Principais avisos
 
 | Regra | Ocorrências | Exemplo |
 |---|---:|---|
@@ -2661,11 +2586,13 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 2. Adicionar `npm run typecheck` (`tsc --noEmit`) explícito no CI.
 3. Opcional: adicionar `eslint-plugin-security` ou Sonar para análise extra.
 
-<a id="doc-27"></a>
+<a id="doc-26"></a>
 
-## 27. Análise Estática — MESSAGE-SERVICE
+## 26. Análise Estática — MESSAGE-SERVICE
 
 #### 1. Resultado
+
+Resultado do typecheck no chat:
 
 | Verificação | Resultado |
 |---|---|
@@ -2676,12 +2603,7 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 O projeto **não possui ESLint configurado**; a análise estática disponível é o
 `tsc --noEmit`, executado no CI e nesta rodada.
 
-#### 2. Cobertura e mutação
-
-Cobertura e mutação do serviço estão nos documentos 03 e 07. Este documento
-trata apenas de typecheck e lint.
-
-#### 3. Interpretação
+#### 2. Interpretação
 
 - O typecheck está limpo, o que reduz risco de contrato de tipos entre rotas,
   modelos e eventos.
@@ -2690,7 +2612,7 @@ trata apenas de typecheck e lint.
 - O arquivo vazio `src/models/user.model.ts` é código morto e já está
   registrado como INC-06; o modelo efetivo é `src/modules/users/user.model.ts`.
 
-#### 4. Recomendação
+#### 3. Recomendação
 
 1. Adicionar ESLint + `@typescript-eslint` ao CI.
 2. Remover o arquivo morto `src/models/user.model.ts`.
@@ -2700,11 +2622,13 @@ trata apenas de typecheck e lint.
 
 # Parte X — Resultados dos testes
 
-<a id="doc-28"></a>
+<a id="doc-27"></a>
 
-## 28. Relatório de Testes — 01/12/2026
+## 27. Relatório de Testes — 01/12/2026
 
 #### 1. Stack utilizado
+
+Versões usadas nesta rodada:
 
 | Componente | Versão/estado |
 |---|---|
@@ -2725,8 +2649,6 @@ Smoke de infraestrutura:
 - chat `/health` → `{"status":"ok"}`
 
 #### 2. Detalhe por serviço
-
-Resultados e falhas estão nos documentos 10 e 09.
 
 | Serviço | Suíte | Execuções | Duração | Logs |
 |---|---|---:|---:|---|

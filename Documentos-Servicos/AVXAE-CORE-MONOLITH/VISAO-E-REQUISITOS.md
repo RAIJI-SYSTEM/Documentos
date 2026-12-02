@@ -27,7 +27,7 @@ remetentes e empresas, com:
 
 ---
 
-## 3. Atores e requisitos funcionais
+## 3. Atores
 
 | Ator | Principais responsabilidades |
 |---|---|
@@ -63,11 +63,6 @@ remetentes e empresas, com:
 | RF19 | Notificar e enviar push | Cria notificações no banco e envia push para o dispositivo do usuário. |
 | RF20 | Sincronizar grupos de carona com o chat | Mantém o grupo de chat alinhado ao motorista e aos passageiros confirmados. |
 | RF21 | Excluir usuário e cascatear no chat | Remove o usuário e propaga a exclusão para conversas, grupos e mídia. |
-
-### 4.1 Requisitos complementares
-
-| ID | Requisito | O que faz no sistema |
-|---|---|---|
 | RF22 | Entrega no percurso da carona | Permite entregar uma encomenda no caminho de uma carona publicada. |
 | RF23 | Frete exclusivo de carga | Permite realizar um frete só de carga, sem passageiros. |
 | RF24 | Ciclo de status da encomenda | Acompanha a encomenda do pedido à entrega. |

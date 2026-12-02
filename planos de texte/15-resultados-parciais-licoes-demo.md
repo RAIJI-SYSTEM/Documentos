@@ -2,6 +2,8 @@
 
 ## 1. Evolução entre as entregas
 
+O que mudou entre a 1ª e a 2ª entrega:
+
 | Dimensão | 1ª entrega (planejamento) | 2ª entrega (execução) |
 |---|---|---|
 | Escopo | Definição de escopo, pirâmide e critérios | Escopo executado e medido |

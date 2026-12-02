@@ -2,6 +2,8 @@
 
 ## 1. Veredito geral
 
+Notas por dimensão (0–5):
+
 | Dimensão | Nota (0–5) | Comentário |
 |---|---:|---|
 | Arquitetura | **4,0** | Serviços bem separados por responsabilidade; falta outbox e HA |

@@ -34,15 +34,7 @@ Espera de 50–200 ms, 1 processo Locust.
 
 ---
 
-## 4. Saturação e gerador distribuído
-
-Os experimentos B (saturação com um gerador) e C (Locust distribuído em 8
-processos) estão no **documento 06**, que é o relatório completo de carga. Eles
-mostram que a vazão estabiliza porque o **gerador** satura, não o serviço.
-
----
-
-## 5. Conclusão
+## 4. Conclusão
 
 - **Carga moderada:** 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.
 - **Saturação:** a vazão estabiliza porque o **gerador de carga** satura; as

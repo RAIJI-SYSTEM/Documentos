@@ -2,6 +2,8 @@
 
 ## 1. Escopo executado
 
+Execuções por nível e serviço:
+
 | Nível | Serviço | Execuções |
 |---|---|---:|
 | Unitário + integração | FRONT-PWA (Vitest) | 238 |

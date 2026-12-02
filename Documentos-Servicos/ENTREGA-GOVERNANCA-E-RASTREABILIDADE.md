@@ -28,6 +28,16 @@ Os commits seguem uma convenção por prefixo:
 | `chore` | Manutenção | `chore: atualiza bun.lock` |
 | `docs` | Documentação | `docs: plano de teste` |
 
+### 1.3 Branches de qualidade
+
+As branches de qualidade separam pré-requisitos diferentes (banco em memória, Rabbit real e containers):
+
+| Branch | Conteúdo | Motivo |
+|---|---|---|
+| `test/coverage-vitest-jacoco` | testes de cobertura | permite rodar cobertura isolada, sem infraestrutura |
+| `test/mensageria-locust` | testes AMQP | depende de RabbitMQ e dos serviços no ar |
+| `test/perf-escalabilidade` | escala 1×N + observabilidade | depende de containers/metricas |
+
 ## 2. Contribuição por integrante
 
 Censo obtido com `git shortlog -sn --all` e `git log --name-only`, sobre 140

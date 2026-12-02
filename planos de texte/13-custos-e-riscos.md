@@ -2,6 +2,8 @@
 
 ## 1. Premissas
 
+Premissas da estimativa:
+
 - Região AWS `us-east-1`, preços de referência de 2026 (podem variar).
 - Dois ambientes: **dev** e **homolog**.
 - Banco e broker rodam **em containers na própria EC2** (não há RDS/ElastiCache).
@@ -116,19 +118,8 @@
 1. **R-01 — perda de evento:** o maior risco arquitetural. Um usuário criado no Keycloak pode não existir no chat se o broker cair entre o commit e o publish. Mitigação definitiva: outbox.
 2. **R-02/R-06 — indisponibilidade e backup:** instância única e banco local. Para produção real, RDS + snapshot + multi-AZ.
 3. **R-03/R-04 — exposição:** HTTP puro e SSH aberto. Restringir security group e adicionar TLS.
-4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos 72 mutantes sobreviventes do front.
+4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos mutantes sobreviventes do front (documento 07).
 5. **R-12 — LGPD:** logs de aplicação podem conter e-mail/telefone. Mascarar e definir retenção.
-
-### 3.3 Riscos aceitos
-
-| Risco | Justificativa |
-|---|---|
-| Sem HA | Ambiente de homologação acadêmico; custo inviável |
-| Sem RDS | Volume baixo; compose atende à demonstração |
-| Sem tracing distribuído | Métricas + correlation-id suficientes para o escopo |
-| Sem teste de penetração formal | Coberto por validações de segurança e code review |
-
----
 
 ## 4. Plano de contingência
 

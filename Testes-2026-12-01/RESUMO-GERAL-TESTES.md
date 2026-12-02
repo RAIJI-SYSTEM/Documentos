@@ -2,6 +2,8 @@
 
 ## 1. Stack utilizado
 
+Versões usadas nesta rodada:
+
 | Componente | Versão/estado |
 |---|---|
 | Java | OpenJDK 21.0.13 |
@@ -23,8 +25,6 @@ Smoke de infraestrutura:
 ---
 
 ## 2. Detalhe por serviço
-
-Resultados e falhas estão nos documentos 10 e 09.
 
 | Serviço | Suíte | Execuções | Duração | Logs |
 |---|---|---:|---:|---|

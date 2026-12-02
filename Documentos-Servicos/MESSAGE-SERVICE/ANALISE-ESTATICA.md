@@ -2,6 +2,8 @@
 
 ## 1. Resultado
 
+Resultado do typecheck no chat:
+
 | Verificação | Resultado |
 |---|---|
 | Erros de tipo | **0** |
@@ -11,12 +13,7 @@
 O projeto **não possui ESLint configurado**; a análise estática disponível é o
 `tsc --noEmit`, executado no CI e nesta rodada.
 
-## 2. Cobertura e mutação
-
-Cobertura e mutação do serviço estão nos documentos 03 e 07. Este documento
-trata apenas de typecheck e lint.
-
-## 3. Interpretação
+## 2. Interpretação
 
 - O typecheck está limpo, o que reduz risco de contrato de tipos entre rotas,
   modelos e eventos.
@@ -25,7 +22,7 @@ trata apenas de typecheck e lint.
 - O arquivo vazio `src/models/user.model.ts` é código morto e já está
   registrado como INC-06; o modelo efetivo é `src/modules/users/user.model.ts`.
 
-## 4. Recomendação
+## 3. Recomendação
 
 1. Adicionar ESLint + `@typescript-eslint` ao CI.
 2. Remover o arquivo morto `src/models/user.model.ts`.

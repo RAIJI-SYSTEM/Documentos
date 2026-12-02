@@ -2,6 +2,8 @@
 
 ## 1. Resumo
 
+Violações por módulo:
+
 | Módulo | Violações |
 |---|---:|
 | `raiji-common` | 0 |
@@ -16,7 +18,7 @@
 
 ## 2. Violações encontradas
 
-### `raiji-rides` — 6
+### 2.1 `raiji-rides` — 6
 
 | Regra | Arquivo:linha | Descrição |
 |---|---|---|
@@ -27,7 +29,7 @@
 | `UnusedFormalParameter` | `PayoutRepository.java:138` | Parâmetro `n` não utilizado |
 | `UnusedFormalParameter` | `CouponRepository.java:111` | Parâmetro `row` não utilizado |
 
-### `raiji-deliveries` — 4
+### 2.2 `raiji-deliveries` — 4
 
 | Regra | Arquivo:linha | Descrição |
 |---|---|---|

@@ -10,7 +10,7 @@ O chat troca eventos com o Keycloak e o monólito em três exchanges:
 | `raiji.rides` | Monólito | Chat | `chat.ride-events` | `chat.ride-events.dlq` |
 | `raiji.chat` | Chat | Monólito | `monolith.chat-messages` | — |
 
-Cada exchange tem um **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que roteia a mensagem rejeitada para a DLQ correspondente.
+Os exchanges `raiji.users` e `raiji.rides` têm **DLX fanout** (`raiji.users.dlx`, `raiji.rides.dlx`) que roteia a mensagem rejeitada para a DLQ correspondente; o `raiji.chat` não tem DLQ.
 
 ---
 

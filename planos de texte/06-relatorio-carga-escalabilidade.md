@@ -85,15 +85,7 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 
 ---
 
-## 7. Correlação no Grafana e comparativo
-
-A correlação de CPU, memória e latência nos painéis do Grafana está no
-**documento 20**. A tabela comparativa 1×N para a banca está no
-**documento 19**.
-
----
-
-## 8. Limitações
+## 7. Limitações
 
 1. **Um host** para geradores e serviço: mede concorrência, não elasticidade real.
 2. **`/health` é trivial**: mede o caminho HTTP/Node, não o custo de Mongo/Rabbit. Para números de negócio, usar `RAIJI_SCALE_TOKEN` e `RAIJI_SCALE_PATH=/conversations`.
@@ -102,7 +94,7 @@ A correlação de CPU, memória e latência nos painéis do Grafana está no
 
 ---
 
-## 9. Recomendações
+## 8. Recomendações
 
 1. Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.
 2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.

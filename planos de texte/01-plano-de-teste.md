@@ -44,19 +44,6 @@ flowchart LR
   MONO -->|"foto CNH"| S3
 ```
 
-### 2.2 Componentes e riscos principais
-
-| Componente | Responsabilidade | Risco se falhar |
-|---|---|---|
-| `FRONT-PWA` | Interface, BFF, sessão OIDC, mapa, checkout | Usuário não consegue entrar/publicar/pagar |
-| `AVXAE-CORE-MONOLITH` | Caronas, reservas, entregas, pagamentos, repasses | Preço errado, reserva perdida, dinheiro inconsistente |
-| `MESSAGE-SERVICE` | Conversas, grupos de carona, anexos | Vazamento de conversa, anexo malicioso, notificação errada |
-| Keycloak | Identidade, papéis, ciclo de usuário | Acesso indevido ou usuário órfão |
-| RabbitMQ | Eventos entre serviços | Grupo de carona não criado, push perdido |
-| PostgreSQL/MongoDB | Persistência | Perda de dados ou inconsistência entre serviços |
-
----
-
 ## 3. Escopo
 
 1. **Autenticação e autorização** — login OIDC + PKCE, JWT, papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`), isolamento entre usuários.

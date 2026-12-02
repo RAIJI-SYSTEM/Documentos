@@ -2,6 +2,8 @@
 
 ## 1. Topologia executada
 
+Serviços e portas usados na execução local:
+
 | Serviço | Como subiu | Endereço |
 |---|---|---|
 | Monólito (`raiji-app`) | `docker compose up -d` | interno `:8080`, via Kong |

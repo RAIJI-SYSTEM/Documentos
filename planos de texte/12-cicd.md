@@ -125,24 +125,6 @@ Adicionado nesta entrega:
 **Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
-### 6.2 Log de validação local
-
-| Etapa do workflow | Comando | Resultado |
-|---|---|---|
-| Typecheck do chat | `bunx tsc --noEmit` | ✅ sem erros |
-| Testes do chat | `bun run coverage` | ✅ todos passam |
-| Lint do front | `npm run lint` | ✅ 0 erros (avisos) |
-| Testes do front | `npm run coverage` | ✅ todos passam |
-| Build do front | `npm run build` | ✅ sucesso |
-| E2E | `npx playwright test` | ✅ todos passam |
-| Mutação | `npx stryker run` | ✅ acima do mínimo |
-| Unitários Java | `mvn test` | ⚠️ 1 falha de teste (INC-01) |
-| ITs Java | `mvn verify -Dit.test='*IT'` | ⚠️ falhas de stub (INC-02/09) |
-
-**Conclusão:** o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.
-
----
-
 ## 7. Melhorias recomendadas
 
 1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).

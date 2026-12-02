@@ -2,6 +2,8 @@
 
 ## 1. Resumo
 
+Distribuição dos incidentes por severidade e status:
+
 | Severidade | Abertos/Aceitos | Mitigados | Fechados | Total |
 |---|---:|---:|---:|---:|
 | Crítica | 0 | 0 | 0 | 0 |

@@ -2,14 +2,16 @@
 
 ## 1. Resumo
 
-| Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches | Funções |
-|---|---|---:|---:|---:|---:|---:|
-| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% | 94,68% |
-| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% | 90,55% |
-| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% | — |
-| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% | — |
-| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado¹ | — | — |
+Cobertura por serviço:
+
+| Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches |
+|---|---|---:|---:|---:|---:|
+| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% |
+| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% |
+| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% |
+| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% |
+| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — |
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado¹ | — |
 
 ¹ Os módulos não têm gate de cobertura próprio; a medição consolidada depende do `raiji-app` (gate de 80%).
 

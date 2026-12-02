@@ -2,13 +2,15 @@
 
 ## 1. Resultado
 
+Resultado do lint no front:
+
 | Métrica | Resultado |
 |---|---:|
 | Erros | **0** |
 | Avisos | **25** |
 | Arquivos com avisos | testes de UI e serviços |
 
-### Principais avisos
+### 1.1 Principais avisos
 
 | Regra | Ocorrências | Exemplo |
 |---|---:|---|

@@ -2,6 +2,8 @@
 
 ## 1. Unitário
 
+Técnicas aplicadas nos testes unitários:
+
 | Técnica | Como foi aplicada |
 |---|---|
 | **Partição de equivalência** | Uma entrada representativa de cada classe válida/inválida |

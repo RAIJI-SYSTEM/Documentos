@@ -2,6 +2,8 @@
 
 ## 1. Autenticação, identidade e perfil
 
+Casos de autenticação, identidade e perfil:
+
 | ID | Descrição | Pré-condição | Passos | Resultado esperado |
 |---|---|---|---|---|
 | CT-001 | Health da API | Stack no ar | `GET /actuator/health` | 200 + `status=UP` |
@@ -163,13 +165,6 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 
 ---
 
-### 7.1 Critérios de priorização
+## 8. Conclusão
 
-| Criticidade | Critério | Exemplos |
-|---|---|---|
-| **P0** | Envolve dinheiro, identidade ou perda de dados | Pagamento, estorno, JWT, exclusão de usuário |
-| **P1** | Fluxo principal do usuário | Login, busca, reserva, encomenda, chat |
-| **P2** | Fluxo secundário ou recuperação | Cancelamento, expiração, notificações |
-| **P3** | Cosmético/administrativo | Layout, textos, painéis internos |
-
----
+Os casos cobrem autenticação, caronas, entregas, chat, E2E, mensageria e carga. A execução de referência está no documento 10 e as falhas conhecidas, no documento 09.

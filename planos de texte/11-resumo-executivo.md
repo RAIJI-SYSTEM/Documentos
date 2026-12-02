@@ -6,22 +6,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-## 2. Scorecard de qualidade (autoavaliação)
-
-| Dimensão | Nota | Base |
-|---|---|---|
-| Funcional | **A** | Execuções verdes acima de 98% |
-| Cobertura | **A** | Front, chat e deliveries acima da meta |
-| Mutação | **B** | Chat forte; front ligeiramente abaixo da meta |
-| Resiliência | **A** | DLQ, retenção e reprocessamento comprovados |
-| Desempenho | **B+** | Curva 1×N medida, com gerador em host único |
-| Automação | **A−** | CI/CD completo; E2E/mutação manuais |
-| Segurança | **B** | JWT/roles e anexos cobertos; falta TLS e outbox |
-| Documentação | **A** | Documentos e evidências rastreáveis |
-
----
-
-## 3. Principais conquistas técnicas
+## 2. Principais conquistas técnicas
 
 1. **Pirâmide real, não teórica** — base larga de unitários, integração com Testcontainers e topo E2E enxuto e estável.
 2. **Evidência, não promessa** — cada número tem relatório, log ou dashboard reproduzível em `testes/`.
@@ -31,7 +16,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 
 ---
 
-## 4. Por que isso importa para o negócio
+## 3. Por que isso importa para o negócio
 
 - **Dinheiro:** preço, pagamento, estorno e repasse são calculados e validados no servidor, com testes dedicados.
 - **Segurança:** JWT validado em todas as camadas, isolamento entre conversas e bloqueio de anexos perigosos validado por mutação.
