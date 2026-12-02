@@ -1,11 +1,5 @@
 # Entrega, Governança e Rastreabilidade
 
-**Data:** 30/11/2026
-**Base:** enunciado da 2ª entrega, histórico Git dos três repositórios
-(`--all`, 140 commits dos três integrantes), Pull Requests no GitHub e documentos produzidos em
-`planos de texte/` e `Documentos-Servicos/`.
-**Branch de referência:** `test/entrega-final`
-
 Este documento reúne, sem repetições, a governança (Git Flow, Kanban e commits)
 e a matriz RACI.
 
@@ -63,30 +57,7 @@ commits dos três integrantes.
 Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 **C** = consultado · **I** = informado.
 
-### 4.1 Papéis considerados
-
-| Papel / coluna | Pessoa | Escopo principal |
-|---|---|---|
-| **Pablo** | Pablo Murilo | Front/PWA, BFF, chat, integrações, pagamentos, board |
-| **Fabricio** | Fabricio S. | Monólito (rides/users), infraestrutura, CI/CD, deploy, carga, documentação |
-| **Alan** | Alan David | Entregas, fretes, mural, usuários/veículos, reservas e seus testes |
-| **Qualidade (assistida)** | openCode + revisor humano | Suítes de teste, cobertura, mutação, E2E, observabilidade |
-| **Gestão** | Papel de gestão do projeto | Kanban, prazos, riscos, comunicação, apresentação |
-
-### 4.2 Propriedade dos serviços
-
-| Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
-|---|---|---|---|---|
-| Monólito — segurança/usuários/veículos | Fabricio | Alan | Pablo | Gestão, Qualidade |
-| Monólito — caronas/reservas/pagamentos | Fabricio | Alan, Pablo | Alan | Gestão, Qualidade |
-| Monólito — entregas/fretes/mural | Alan | Fabricio | Pablo | Gestão, Qualidade |
-| Chat/mensageria | Pablo | Fabricio (carga), Qualidade (testes) | Alan | Gestão |
-| Front/BFF | Pablo | Fabricio (Docker/carga), Qualidade (testes) | Alan | Gestão |
-| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | Fabricio | Pablo | Alan | Gestão, Qualidade |
-| CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
-| Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
-
-### 4.3 Etapa 0 — Iniciação e gestão contínua
+### 4.1 Etapa 0 — Iniciação e gestão contínua
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -97,7 +68,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Gestão de riscos e plano de contingência | C | R | C | C | **A** |
 | Status semanal e comunicação | I | I | I | I | **A/R** |
 
-### 4.4 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
+### 4.2 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -115,7 +86,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Casos iniciais — chat/front | **A** | C | C | R | I |
 | Relatório de resultados parciais | I | **A** | C | R | I |
 
-### 4.5 Etapa 2 — Desenvolvimento dos serviços
+### 4.3 Etapa 2 — Desenvolvimento dos serviços
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -128,7 +99,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | CI/CD e deploy AWS | C | **A/R** | I | C | I |
 | Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
 
-### 4.6 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
+### 4.4 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -151,7 +122,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Resumo de teste | C | **A** | C | R | I |
 | Resumo executivo e custos/riscos | C | R | C | R | **A** |
 
-### 4.7 Etapa 4 — Apresentação final
+### 4.5 Etapa 4 — Apresentação final
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -161,7 +132,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Apresentar métricas e relatórios | C | R | C | R | **A** |
 | Arguição técnica | R | R | R | C | **A** |
 
-### 4.8 Concentração de conhecimento (bus factor)
+### 4.6 Concentração de conhecimento (bus factor)
 
 | Repositório | Distribuição dos commits |
 |---|---|
