@@ -76,18 +76,13 @@
 | 27 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-27) |
 | 28 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-28) |
 
-### [Parte X — Evidências e modelos](#parte-10)
-
-| # | Documento | Arquivo | Abrir |
-|---:|---|---|---|
-
-### [Parte XI — Resultados dos testes](#parte-11)
+### [Parte X — Resultados dos testes](#parte-10)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
 | 29 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-29) |
 
-### [Parte XII — Diagramas](#parte-12)
+### [Parte XI — Diagramas](#parte-11)
 
 Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
 
@@ -3520,11 +3515,7 @@ trata apenas de typecheck e lint.
 
 <a id="parte-10"></a>
 
-# Parte X — Evidências e modelos
-
-<a id="parte-11"></a>
-
-# Parte XI — Resultados dos testes
+# Parte X — Resultados dos testes
 
 <a id="doc-29"></a>
 
@@ -3602,9 +3593,9 @@ arquivo: documento 07. Falhas: documento 09.
 
 ---
 
-<a id="parte-12"></a>
+<a id="parte-11"></a>
 
-# Parte XII — Diagramas
+# Parte XI — Diagramas
 
 As imagens abaixo são a **renderização das fontes Mermaid**. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.
 
