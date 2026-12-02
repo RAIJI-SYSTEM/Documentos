@@ -18,8 +18,6 @@
 \* medição JaCoCo via CLI registrada no relatório da entrega anterior (`Documentos/RELATORIO-TESTES.md`); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
 \** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do `raiji-app` (gate de 80%).
 
-**Evidências:** [`evidencias/cobertura/front-vitest.log`](../evidencias/cobertura/front-vitest.log), [`evidencias/cobertura/chat-vitest.log`](../evidencias/cobertura/chat-vitest.log), `FRONT-PWA/coverage/`, `MESSAGE-SERVICE/coverage/`.
-
 ---
 
 ## 2. FRONT-PWA
@@ -46,25 +44,6 @@ npm run coverage        # vitest run --coverage
 ### 2.3 Thresholds
 
 O `vitest.config.ts` exige **70%** de linhas/statements/funções e **65%** de branches. O resultado supera todos com folga.
-
-### 2.4 Lacunas
-
-- `src/app` (rotas Next) e `src/features` (telas) ficam **fora da cobertura unitária** por decisão de projeto: são exercitados pelo E2E e pelos testes de carga.
-- Componentes com menor cobertura: `Carousel` (80,6%), `useIncrementalList` (69,2%), `useSession` (funções 50%).
-
-### 2.5 Arquivos com menor cobertura (front)
-
-| Arquivo | Linhas | Branches | Lacuna principal |
-|---|---:|---:|---|
-| `components/Carousel.tsx` | 80,6% | 64,3% | Navegação por teclado/swipe |
-| `hooks/useIncrementalList.ts` | 69,2% | 42,9% | Fim de lista e erro |
-| `hooks/useSession.ts` | 100% | 100% | Funções 50% (logout/refresh) |
-| `components/AdSlot.tsx` | 100% | 88,9% | Fallback sem anúncio |
-| `services/chat.ts` | 100% | 90% | Erros de rede |
-
-> Cobertura medida em 29/11/2026 com `@vitest/coverage-v8`; relatório completo em `FRONT-PWA/coverage/index.html`.
-
----
 
 ## 3. MESSAGE-SERVICE
 

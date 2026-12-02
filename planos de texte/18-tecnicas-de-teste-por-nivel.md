@@ -1,10 +1,5 @@
 # Técnicas de Teste por Nível
 
-**Documento:** 18 · **Data:** 30/11/2026
-**Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
-
----
-
 ## 1. Unitário
 
 | Técnica | Como foi aplicada | Exemplo real |

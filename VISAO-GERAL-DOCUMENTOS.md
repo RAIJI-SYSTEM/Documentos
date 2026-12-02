@@ -1171,8 +1171,6 @@ O teste é considerado concluído quando:
 | CT-PAY-02 | Estorno | Reserva paga | Cancelar + estornar | Estorno auditado e status atualizado | ⚠️ |
 | CT-PAY-03 | Preço calculado no servidor | Payload com preço do cliente | Publicar/reservar | Servidor ignora valor do cliente | ✅ |
 
-> ⚠️ Os casos `CT-RES-01..05` e `CT-PAY-02` falham no ambiente atual: os de reserva porque o fake de OCR não devolve a `validade` da CNH (INC-02); o de estorno porque o fake de Stripe não registra a chamada (INC-09).
-
 ---
 
 #### 3. Entregas, mural e frete
@@ -1270,20 +1268,7 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 
 ---
 
-##### 7.1 Casos planejados não automatizados
-
-| Caso | Motivo de não automatizar | Risco |
-|---|---|---|
-| Recuperação de senha (e-mail) | Depende de e-mail real | Baixo |
-| Exclusão de conta pelo usuário | Requer fluxo de confirmação e limpeza | Médio |
-| OCR real da CNH (Infosimples) | Custo e limite do gov.br | Médio |
-| Push iOS | Depende de APNs e dispositivo físico | Baixo |
-| AdMob SSV / recompensas | Depende de callback externo assinado | Baixo |
-| Repasse PIX real | Integração bancária externa | Alto |
-| Multiempresa (troca de contexto) | Massa complexa; coberto parcialmente | Médio |
-| Acessibilidade WCAG AA | Exige auditoria dedicada | Médio |
-
-##### 7.2 Critérios de priorização
+##### 7.1 Critérios de priorização
 
 | Criticidade | Critério | Exemplos |
 |---|---|---|
@@ -1292,54 +1277,13 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 | **P2** | Fluxo secundário ou recuperação | Cancelamento, expiração, notificações |
 | **P3** | Cosmético/administrativo | Layout, textos, painéis internos |
 
-A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em testes exploratórios.
-
 ---
-
-#### 8. Exemplo detalhado de caso de teste
-
-**CT-CHAT-11 — Bloquear anexo com tipo perigoso (SVG)**
-
-| Campo | Conteúdo |
-|---|---|
-| **ID** | CT-CHAT-11 |
-| **Título** | `POST /attachments` recusa tipo não permitido (415) |
-| **Requisito** | Segurança de mídia — impedir SVG/HTML com script |
-| **Prioridade** | Alta |
-| **Tipo** | Integração (HTTP) + unitário (regra) |
-| **Pré-condições** | Chat no ar; usuário autenticado; conversa existente da qual o usuário é membro; S3 configurado ou modo sem S3 |
-| **Dados de teste** | `contentType = image/svg+xml`, `fileName = "logo.svg"`, `size = 1024` |
-| **Passos** | 1. Autenticar e obter o token<br>2. Criar/abrir uma conversa<br>3. Enviar `POST /conversations/{id}/attachments` com o payload acima<br>4. Repetir com `image/png` (controle positivo)<br>5. Consultar a fila/DLQ e o banco |
-| **Resultado esperado** | Passo 3: HTTP **415** com mensagem de tipo não permitido; nenhum registro de anexo criado; passo 4: HTTP **200/201** com URL pré-assinada; nenhuma mensagem em DLQ |
-| **Resultado obtido** | ✅ 415 para SVG e 200 para PNG (suíte `routes.test.ts` e `attachment-rules.test.ts`) |
-| **Evidência** | `MESSAGE-SERVICE/test/integration/routes.test.ts` e `test/unit/attachment-rules.test.ts`; cobertura 100% do arquivo `attachment-rules.ts`; mutação 100% |
-| **Observações** | O teste também existe no front (`attachments.ts`) para feedback rápido antes do upload; a validação que vale é a do servidor |
-
----
-
-#### 9. Rastreabilidade dos casos
-
-| Origem | Onde está |
-|---|---|
-| Java (API/IT) | `AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/*IT.java` |
-| Java (unit) | `raiji-rides`, `raiji-users`, `raiji-deliveries` em `src/test` |
-| Chat | `MESSAGE-SERVICE/test/unit` e `test/integration` |
-| Front | `FRONT-PWA/test/unit` e `test/ui` |
-| E2E | `FRONT-PWA/e2e/tests` |
-| Mensageria/carga | `*/load-tests/` |
-
-> **Observação de consistência:** existem IDs `CT-019`, `CT-020`, `CT-021` e `CT-022` repetidos em arquivos diferentes (perfil × admin × erros). A automação está correta, mas a numeração precisa ser unificada na próxima revisão — registrado como INC-05.
 
 ---
 
 <a id="doc-7"></a>
 
 ## 7. Técnicas de Teste por Nível
-
-**Documento:** 18 · **Data:** 30/11/2026
-**Objetivo:** detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.
-
----
 
 #### 1. Unitário
 
@@ -1481,8 +1425,6 @@ A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em te
 \* medição JaCoCo via CLI registrada no relatório da entrega anterior (`Documentos/RELATORIO-TESTES.md`); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
 \** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do `raiji-app` (gate de 80%).
 
-**Evidências:** [`evidencias/cobertura/front-vitest.log`](planos de texte/../evidencias/cobertura/front-vitest.log), [`evidencias/cobertura/chat-vitest.log`](planos de texte/../evidencias/cobertura/chat-vitest.log), `FRONT-PWA/coverage/`, `MESSAGE-SERVICE/coverage/`.
-
 ---
 
 #### 2. FRONT-PWA
@@ -1509,25 +1451,6 @@ npm run coverage        # vitest run --coverage
 ##### 2.3 Thresholds
 
 O `vitest.config.ts` exige **70%** de linhas/statements/funções e **65%** de branches. O resultado supera todos com folga.
-
-##### 2.4 Lacunas
-
-- `src/app` (rotas Next) e `src/features` (telas) ficam **fora da cobertura unitária** por decisão de projeto: são exercitados pelo E2E e pelos testes de carga.
-- Componentes com menor cobertura: `Carousel` (80,6%), `useIncrementalList` (69,2%), `useSession` (funções 50%).
-
-##### 2.5 Arquivos com menor cobertura (front)
-
-| Arquivo | Linhas | Branches | Lacuna principal |
-|---|---:|---:|---|
-| `components/Carousel.tsx` | 80,6% | 64,3% | Navegação por teclado/swipe |
-| `hooks/useIncrementalList.ts` | 69,2% | 42,9% | Fim de lista e erro |
-| `hooks/useSession.ts` | 100% | 100% | Funções 50% (logout/refresh) |
-| `components/AdSlot.tsx` | 100% | 88,9% | Fallback sem anúncio |
-| `services/chat.ts` | 100% | 90% | Erros de rede |
-
-> Cobertura medida em 29/11/2026 com `@vitest/coverage-v8`; relatório completo em `FRONT-PWA/coverage/index.html`.
-
----
 
 #### 3. MESSAGE-SERVICE
 

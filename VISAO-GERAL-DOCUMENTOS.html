@@ -3599,9 +3599,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>⚠️ Os casos <code>CT-RES-01..05</code> e <code>CT-PAY-02</code> falham no ambiente atual: os de reserva porque o fake de OCR não devolve a <code>validade</code> da CNH (INC-02); o de estorno porque o fake de Stripe não registra a chamada (INC-09).</p>
-</blockquote>
 <hr />
 <h4>3. Entregas, mural e frete</h4>
 <table>
@@ -4135,59 +4132,7 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </tbody>
 </table>
 <hr />
-<h5>7.1 Casos planejados não automatizados</h5>
-<table>
-<thead>
-<tr>
-<th>Caso</th>
-<th>Motivo de não automatizar</th>
-<th>Risco</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Recuperação de senha (e-mail)</td>
-<td>Depende de e-mail real</td>
-<td>Baixo</td>
-</tr>
-<tr>
-<td>Exclusão de conta pelo usuário</td>
-<td>Requer fluxo de confirmação e limpeza</td>
-<td>Médio</td>
-</tr>
-<tr>
-<td>OCR real da CNH (Infosimples)</td>
-<td>Custo e limite do gov.br</td>
-<td>Médio</td>
-</tr>
-<tr>
-<td>Push iOS</td>
-<td>Depende de APNs e dispositivo físico</td>
-<td>Baixo</td>
-</tr>
-<tr>
-<td>AdMob SSV / recompensas</td>
-<td>Depende de callback externo assinado</td>
-<td>Baixo</td>
-</tr>
-<tr>
-<td>Repasse PIX real</td>
-<td>Integração bancária externa</td>
-<td>Alto</td>
-</tr>
-<tr>
-<td>Multiempresa (troca de contexto)</td>
-<td>Massa complexa; coberto parcialmente</td>
-<td>Médio</td>
-</tr>
-<tr>
-<td>Acessibilidade WCAG AA</td>
-<td>Exige auditoria dedicada</td>
-<td>Médio</td>
-</tr>
-</tbody>
-</table>
-<h5>7.2 Critérios de priorização</h5>
+<h5>7.1 Critérios de priorização</h5>
 <table>
 <thead>
 <tr>
@@ -4219,113 +4164,10 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </tr>
 </tbody>
 </table>
-<p>A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em testes exploratórios.</p>
 <hr />
-<h4>8. Exemplo detalhado de caso de teste</h4>
-<p><strong>CT-CHAT-11 — Bloquear anexo com tipo perigoso (SVG)</strong></p>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Conteúdo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>ID</strong></td>
-<td>CT-CHAT-11</td>
-</tr>
-<tr>
-<td><strong>Título</strong></td>
-<td><code>POST /attachments</code> recusa tipo não permitido (415)</td>
-</tr>
-<tr>
-<td><strong>Requisito</strong></td>
-<td>Segurança de mídia — impedir SVG/HTML com script</td>
-</tr>
-<tr>
-<td><strong>Prioridade</strong></td>
-<td>Alta</td>
-</tr>
-<tr>
-<td><strong>Tipo</strong></td>
-<td>Integração (HTTP) + unitário (regra)</td>
-</tr>
-<tr>
-<td><strong>Pré-condições</strong></td>
-<td>Chat no ar; usuário autenticado; conversa existente da qual o usuário é membro; S3 configurado ou modo sem S3</td>
-</tr>
-<tr>
-<td><strong>Dados de teste</strong></td>
-<td><code>contentType = image/svg+xml</code>, <code>fileName = "logo.svg"</code>, <code>size = 1024</code></td>
-</tr>
-<tr>
-<td><strong>Passos</strong></td>
-<td>1. Autenticar e obter o token<br>2. Criar/abrir uma conversa<br>3. Enviar <code>POST /conversations/{id}/attachments</code> com o payload acima<br>4. Repetir com <code>image/png</code> (controle positivo)<br>5. Consultar a fila/DLQ e o banco</td>
-</tr>
-<tr>
-<td><strong>Resultado esperado</strong></td>
-<td>Passo 3: HTTP <strong>415</strong> com mensagem de tipo não permitido; nenhum registro de anexo criado; passo 4: HTTP <strong>200/201</strong> com URL pré-assinada; nenhuma mensagem em DLQ</td>
-</tr>
-<tr>
-<td><strong>Resultado obtido</strong></td>
-<td>✅ 415 para SVG e 200 para PNG (suíte <code>routes.test.ts</code> e <code>attachment-rules.test.ts</code>)</td>
-</tr>
-<tr>
-<td><strong>Evidência</strong></td>
-<td><code>MESSAGE-SERVICE/test/integration/routes.test.ts</code> e <code>test/unit/attachment-rules.test.ts</code>; cobertura 100% do arquivo <code>attachment-rules.ts</code>; mutação 100%</td>
-</tr>
-<tr>
-<td><strong>Observações</strong></td>
-<td>O teste também existe no front (<code>attachments.ts</code>) para feedback rápido antes do upload; a validação que vale é a do servidor</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>9. Rastreabilidade dos casos</h4>
-<table>
-<thead>
-<tr>
-<th>Origem</th>
-<th>Onde está</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Java (API/IT)</td>
-<td><code>AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/*IT.java</code></td>
-</tr>
-<tr>
-<td>Java (unit)</td>
-<td><code>raiji-rides</code>, <code>raiji-users</code>, <code>raiji-deliveries</code> em <code>src/test</code></td>
-</tr>
-<tr>
-<td>Chat</td>
-<td><code>MESSAGE-SERVICE/test/unit</code> e <code>test/integration</code></td>
-</tr>
-<tr>
-<td>Front</td>
-<td><code>FRONT-PWA/test/unit</code> e <code>test/ui</code></td>
-</tr>
-<tr>
-<td>E2E</td>
-<td><code>FRONT-PWA/e2e/tests</code></td>
-</tr>
-<tr>
-<td>Mensageria/carga</td>
-<td><code>*/load-tests/</code></td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p><strong>Observação de consistência:</strong> existem IDs <code>CT-019</code>, <code>CT-020</code>, <code>CT-021</code> e <code>CT-022</code> repetidos em arquivos diferentes (perfil × admin × erros). A automação está correta, mas a numeração precisa ser unificada na próxima revisão — registrado como INC-05.</p>
-</blockquote>
 <hr />
 <p><a id="doc-7"></a></p>
 <h2>7. Técnicas de Teste por Nível</h2>
-<p><strong>Documento:</strong> 18 · <strong>Data:</strong> 30/11/2026
-<strong>Objetivo:</strong> detalhar as técnicas aplicadas em cada nível, os critérios de seleção dos dados e os exemplos reais do projeto.</p>
-<hr />
 <h4>1. Unitário</h4>
 <table>
 <thead>
@@ -4693,7 +4535,6 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 </table>
 <p>* medição JaCoCo via CLI registrada no relatório da entrega anterior (<code>Documentos/RELATORIO-TESTES.md</code>); a suíte foi reexecutada nesta entrega (142 testes, 1 falha — ver INC-01).
 ** os módulos não têm gate de cobertura próprio; a cobertura consolidada depende do <code>raiji-app</code> (gate de 80%).</p>
-<p><strong>Evidências:</strong> <a href="planos de texte/../evidencias/cobertura/front-vitest.log"><code>evidencias/cobertura/front-vitest.log</code></a>, <a href="planos de texte/../evidencias/cobertura/chat-vitest.log"><code>evidencias/cobertura/chat-vitest.log</code></a>, <code>FRONT-PWA/coverage/</code>, <code>MESSAGE-SERVICE/coverage/</code>.</p>
 <hr />
 <h4>2. FRONT-PWA</h4>
 <h5>2.1 Comando</h5>
@@ -4752,58 +4593,6 @@ npm run coverage        # vitest run --coverage
 </table>
 <h5>2.3 Thresholds</h5>
 <p>O <code>vitest.config.ts</code> exige <strong>70%</strong> de linhas/statements/funções e <strong>65%</strong> de branches. O resultado supera todos com folga.</p>
-<h5>2.4 Lacunas</h5>
-<ul>
-<li><code>src/app</code> (rotas Next) e <code>src/features</code> (telas) ficam <strong>fora da cobertura unitária</strong> por decisão de projeto: são exercitados pelo E2E e pelos testes de carga.</li>
-<li>Componentes com menor cobertura: <code>Carousel</code> (80,6%), <code>useIncrementalList</code> (69,2%), <code>useSession</code> (funções 50%).</li>
-</ul>
-<h5>2.5 Arquivos com menor cobertura (front)</h5>
-<table>
-<thead>
-<tr>
-<th>Arquivo</th>
-<th style="text-align: right;">Linhas</th>
-<th style="text-align: right;">Branches</th>
-<th>Lacuna principal</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>components/Carousel.tsx</code></td>
-<td style="text-align: right;">80,6%</td>
-<td style="text-align: right;">64,3%</td>
-<td>Navegação por teclado/swipe</td>
-</tr>
-<tr>
-<td><code>hooks/useIncrementalList.ts</code></td>
-<td style="text-align: right;">69,2%</td>
-<td style="text-align: right;">42,9%</td>
-<td>Fim de lista e erro</td>
-</tr>
-<tr>
-<td><code>hooks/useSession.ts</code></td>
-<td style="text-align: right;">100%</td>
-<td style="text-align: right;">100%</td>
-<td>Funções 50% (logout/refresh)</td>
-</tr>
-<tr>
-<td><code>components/AdSlot.tsx</code></td>
-<td style="text-align: right;">100%</td>
-<td style="text-align: right;">88,9%</td>
-<td>Fallback sem anúncio</td>
-</tr>
-<tr>
-<td><code>services/chat.ts</code></td>
-<td style="text-align: right;">100%</td>
-<td style="text-align: right;">90%</td>
-<td>Erros de rede</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>Cobertura medida em 29/11/2026 com <code>@vitest/coverage-v8</code>; relatório completo em <code>FRONT-PWA/coverage/index.html</code>.</p>
-</blockquote>
-<hr />
 <h4>3. MESSAGE-SERVICE</h4>
 <h5>3.1 Comando</h5>
 <pre><code class="language-bash">cd MESSAGE-SERVICE

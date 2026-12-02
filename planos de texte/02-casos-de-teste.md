@@ -82,8 +82,6 @@
 | CT-PAY-02 | Estorno | Reserva paga | Cancelar + estornar | Estorno auditado e status atualizado | ⚠️ |
 | CT-PAY-03 | Preço calculado no servidor | Payload com preço do cliente | Publicar/reservar | Servidor ignora valor do cliente | ✅ |
 
-> ⚠️ Os casos `CT-RES-01..05` e `CT-PAY-02` falham no ambiente atual: os de reserva porque o fake de OCR não devolve a `validade` da CNH (INC-02); o de estorno porque o fake de Stripe não registra a chamada (INC-09).
-
 ---
 
 ## 3. Entregas, mural e frete
@@ -181,20 +179,7 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 
 ---
 
-### 7.1 Casos planejados não automatizados
-
-| Caso | Motivo de não automatizar | Risco |
-|---|---|---|
-| Recuperação de senha (e-mail) | Depende de e-mail real | Baixo |
-| Exclusão de conta pelo usuário | Requer fluxo de confirmação e limpeza | Médio |
-| OCR real da CNH (Infosimples) | Custo e limite do gov.br | Médio |
-| Push iOS | Depende de APNs e dispositivo físico | Baixo |
-| AdMob SSV / recompensas | Depende de callback externo assinado | Baixo |
-| Repasse PIX real | Integração bancária externa | Alto |
-| Multiempresa (troca de contexto) | Massa complexa; coberto parcialmente | Médio |
-| Acessibilidade WCAG AA | Exige auditoria dedicada | Médio |
-
-### 7.2 Critérios de priorização
+### 7.1 Critérios de priorização
 
 | Criticidade | Critério | Exemplos |
 |---|---|---|
@@ -203,40 +188,4 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 | **P2** | Fluxo secundário ou recuperação | Cancelamento, expiração, notificações |
 | **P3** | Cosmético/administrativo | Layout, textos, painéis internos |
 
-A ordem de execução segue P0 → P1 → P2; P3 entra quando há tempo ou em testes exploratórios.
-
 ---
-
-## 8. Exemplo detalhado de caso de teste
-
-**CT-CHAT-11 — Bloquear anexo com tipo perigoso (SVG)**
-
-| Campo | Conteúdo |
-|---|---|
-| **ID** | CT-CHAT-11 |
-| **Título** | `POST /attachments` recusa tipo não permitido (415) |
-| **Requisito** | Segurança de mídia — impedir SVG/HTML com script |
-| **Prioridade** | Alta |
-| **Tipo** | Integração (HTTP) + unitário (regra) |
-| **Pré-condições** | Chat no ar; usuário autenticado; conversa existente da qual o usuário é membro; S3 configurado ou modo sem S3 |
-| **Dados de teste** | `contentType = image/svg+xml`, `fileName = "logo.svg"`, `size = 1024` |
-| **Passos** | 1. Autenticar e obter o token<br>2. Criar/abrir uma conversa<br>3. Enviar `POST /conversations/{id}/attachments` com o payload acima<br>4. Repetir com `image/png` (controle positivo)<br>5. Consultar a fila/DLQ e o banco |
-| **Resultado esperado** | Passo 3: HTTP **415** com mensagem de tipo não permitido; nenhum registro de anexo criado; passo 4: HTTP **200/201** com URL pré-assinada; nenhuma mensagem em DLQ |
-| **Resultado obtido** | ✅ 415 para SVG e 200 para PNG (suíte `routes.test.ts` e `attachment-rules.test.ts`) |
-| **Evidência** | `MESSAGE-SERVICE/test/integration/routes.test.ts` e `test/unit/attachment-rules.test.ts`; cobertura 100% do arquivo `attachment-rules.ts`; mutação 100% |
-| **Observações** | O teste também existe no front (`attachments.ts`) para feedback rápido antes do upload; a validação que vale é a do servidor |
-
----
-
-## 9. Rastreabilidade dos casos
-
-| Origem | Onde está |
-|---|---|
-| Java (API/IT) | `AVXAE-CORE-MONOLITH/raiji-app/src/test/java/com/raiji/it/*IT.java` |
-| Java (unit) | `raiji-rides`, `raiji-users`, `raiji-deliveries` em `src/test` |
-| Chat | `MESSAGE-SERVICE/test/unit` e `test/integration` |
-| Front | `FRONT-PWA/test/unit` e `test/ui` |
-| E2E | `FRONT-PWA/e2e/tests` |
-| Mensageria/carga | `*/load-tests/` |
-
-> **Observação de consistência:** existem IDs `CT-019`, `CT-020`, `CT-021` e `CT-022` repetidos em arquivos diferentes (perfil × admin × erros). A automação está correta, mas a numeração precisa ser unificada na próxima revisão — registrado como INC-05.
