@@ -362,18 +362,6 @@
 <td><code>Entidade relacionamento/README.md</code></td>
 <td><a href="#doc-30">abrir</a></td>
 </tr>
-<tr>
-<td style="text-align: right;">31</td>
-<td>Diagramas C4 completos (Mermaid JS)</td>
-<td><code>Diagramas-C4-Completos/README.md</code></td>
-<td><a href="#doc-31">abrir</a></td>
-</tr>
-<tr>
-<td style="text-align: right;">32</td>
-<td>Diagramas de sequência (Mermaid JS)</td>
-<td><code>Diagramas-Sequencia-Mermaid/README.md</code></td>
-<td><a href="#doc-32">abrir</a></td>
-</tr>
 </tbody>
 </table>
 <h3><a href="#parte-11">Parte XI — Resultados dos testes (01/12/2026)</a></h3>
@@ -388,10 +376,10 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">33</td>
+<td style="text-align: right;">31</td>
 <td>Relatório de Testes — 01/12/2026</td>
 <td><code>Testes-2026-12-01/RESUMO-GERAL-TESTES.md</code></td>
-<td><a href="#doc-33">abrir</a></td>
+<td><a href="#doc-31">abrir</a></td>
 </tr>
 </tbody>
 </table>
@@ -9034,32 +9022,7 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 <h1>Parte VIII — CI/CD, infraestrutura e riscos</h1>
 <p><a id="doc-23"></a></p>
 <h2>23. Pipeline de CI/CD</h2>
-<p><strong>Documento:</strong> 12 · <strong>Data:</strong> 29/11/2026 · <strong>Ferramentas:</strong> GitHub Actions, Docker, AWS (ECR + EC2)</p>
-<hr />
-<h4>1. Visão geral</h4>
-<pre><code>PR / push
-   │
-   ├─ AVXAE-CORE-MONOLITH ─┬─ detect-modules (matriz dinâmica)
-   │                       ├─ unit-tests (por módulo, paralelo)
-   │                       ├─ verify (mvn clean verify + JaCoCo ≥ 80%)
-   │                       └─ docker-image (build de verificação)
-   │
-   ├─ MESSAGE-SERVICE ─────┬─ typecheck (tsc --noEmit)
-   │                       ├─ tests + coverage (Vitest)
-   │                       └─ mutation (manual)
-   │
-   └─ FRONT-PWA ───────────┬─ lint (ESLint/Next)
-                           ├─ tests + coverage (Vitest)
-                           ├─ build (next build)
-                           ├─ e2e (manual, com base_url)
-                           └─ mutation (manual)
-
-merge em develop → deploy dev  → smoke (4 checks) → release
-merge em main    → deploy homolog → smoke → release
-guardian (cron */10) → smoke → rollback automático ou issue
-</code></pre>
-<hr />
-<h4>2. Matriz de execução por evento</h4>
+<h4>1. Matriz de execução por evento</h4>
 <table>
 <thead>
 <tr>
@@ -9110,7 +9073,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </table>
 <p><strong>Tempo médio de feedback:</strong> unitários por módulo (~1–2 min), <code>verify</code> (~5–8 min), front (~3–4 min), chat (~2 min).</p>
 <hr />
-<h4>3. CI — monólito (<code>AVXAE-CORE-MONOLITH/.github/workflows/ci.yml</code>)</h4>
+<h4>2. CI — monólito (<code>AVXAE-CORE-MONOLITH/.github/workflows/ci.yml</code>)</h4>
 <p><strong>Disparo:</strong> todo Pull Request, push em <code>main</code>/<code>develop</code> e execução manual.</p>
 <table>
 <thead>
@@ -9140,24 +9103,9 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </table>
 <p><strong>Artefatos:</strong> relatórios <code>surefire</code> por módulo, <code>jacoco-report</code> (HTML/XML) e <code>test-reports</code> (surefire + failsafe), retidos por 7–14 dias.</p>
 <p><strong>Gate de cobertura:</strong> <code>raiji-app/pom.xml</code> define <code>coverage.minimum=0.80</code>; o build falha abaixo disso.</p>
-<p><strong>Trecho do workflow:</strong></p>
-<pre><code class="language-yaml">verify:
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-java@v4
-      with: { distribution: temurin, java-version: &quot;21&quot;, cache: maven }
-    - run: mvn -B -ntp -T 1C clean verify
-    - uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: jacoco-report
-        path: &quot;**/target/site/jacoco*/&quot;
-        retention-days: 14
-</code></pre>
 <hr />
-<h4>4. CD — deploy AWS</h4>
-<h5>4.1 Workflows</h5>
+<h4>3. CD — deploy AWS</h4>
+<h5>3.1 Workflows</h5>
 <table>
 <thead>
 <tr>
@@ -9194,7 +9142,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </tr>
 </tbody>
 </table>
-<h5>4.2 Etapas do <code>deploy.yml</code></h5>
+<h5>3.2 Etapas do <code>deploy.yml</code></h5>
 <ol>
 <li><strong>config</strong> — lê <code>infra/aws/aws-config.env</code> (região, portas, tipo de instância).</li>
 <li><strong>build-push</strong> — build da imagem e push para o <strong>ECR</strong>, com tags <code>&lt;env&gt;-&lt;sha&gt;</code>, <code>&lt;env&gt;-current</code> e <code>&lt;env&gt;-previous</code>.</li>
@@ -9202,7 +9150,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 <li><strong>smoke</strong> — 4 checagens em paralelo: health, realm, token e <code>/api/me</code>.</li>
 <li><strong>release</strong> — só publica com tudo verde; imprime a URL no sumário.</li>
 </ol>
-<h5>4.3 Guardian</h5>
+<h5>3.3 Guardian</h5>
 <p>A cada 10 minutos, para cada ambiente:</p>
 <ol>
 <li>executa o smoke completo;</li>
@@ -9211,7 +9159,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 <li>se não houver histórico ou o rollback falhar, <strong>abre uma issue</strong> de alerta.</li>
 </ol>
 <p>O Guardian usa o mesmo <em>concurrency group</em> do deploy, então nunca concorre com um deploy em andamento.</p>
-<h5>4.4 Segredos e variáveis</h5>
+<h5>3.4 Segredos e variáveis</h5>
 <ul>
 <li><strong>Variables:</strong> <code>AWS_EC2_HOST_DEV</code>, <code>AWS_EC2_HOST_HOMOLOG</code>.</li>
 <li><strong>Secrets de repositório:</strong> <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>.</li>
@@ -9219,7 +9167,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 <li>Nenhum <code>.env</code> real é versionado — apenas <code>.env.example</code>.</li>
 </ul>
 <hr />
-<h4>5. CI — chat (<code>MESSAGE-SERVICE/.github/workflows/ci.yml</code>)</h4>
+<h4>4. CI — chat (<code>MESSAGE-SERVICE/.github/workflows/ci.yml</code>)</h4>
 <p>Adicionado nesta entrega:</p>
 <table>
 <thead>
@@ -9241,7 +9189,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </table>
 <p><strong>Disparo:</strong> PR, push em <code>main</code>/<code>develop</code>/<code>test/**</code> e manual.</p>
 <hr />
-<h4>6. CI — front (<code>FRONT-PWA/.github/workflows/ci.yml</code>)</h4>
+<h4>5. CI — front (<code>FRONT-PWA/.github/workflows/ci.yml</code>)</h4>
 <p>Adicionado nesta entrega:</p>
 <table>
 <thead>
@@ -9267,10 +9215,10 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </table>
 <p><strong>Por que <code>--legacy-peer-deps</code>:</strong> ver INC-03 (conflito Vitest 4 × jest-dom 8).</p>
 <hr />
-<h4>7. Revisão e retenção</h4>
+<h4>6. Revisão e retenção</h4>
 <p>As branches, a convenção de commits e o fluxo de Pull Request estão no documento
 <strong>Entrega, Governança e Rastreabilidade</strong> (seção 1).</p>
-<h5>7.1 Proteção de branch (recomendada)</h5>
+<h5>6.1 Proteção de branch (recomendada)</h5>
 <table>
 <thead>
 <tr>
@@ -9307,7 +9255,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </tr>
 </tbody>
 </table>
-<h5>7.2 Retenção de artefatos</h5>
+<h5>6.2 Retenção de artefatos</h5>
 <table>
 <thead>
 <tr>
@@ -9345,7 +9293,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </tbody>
 </table>
 <hr />
-<h4>8. Evidências e validação</h4>
+<h4>7. Evidências e validação</h4>
 <table>
 <thead>
 <tr>
@@ -9382,10 +9330,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>Os comandos que os workflows executam foram rodados localmente nesta entrega: <code>bun run coverage</code> (134 testes), <code>npm run coverage</code> (238), <code>npx playwright test</code> (26), <code>npx stryker run</code> (2 alvos) e <code>mvn test</code> (340).</p>
-</blockquote>
-<h5>8.1 Últimas execuções remotas (consulta em 30/11/2026)</h5>
+<h5>7.1 Últimas execuções remotas (consulta em 30/11/2026)</h5>
 <table>
 <thead>
 <tr>
@@ -9436,7 +9381,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 </table>
 <p><strong>Leitura:</strong> o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta rodada.</p>
-<h5>8.2 Log de validação local</h5>
+<h5>7.2 Log de validação local</h5>
 <table>
 <thead>
 <tr>
@@ -9495,7 +9440,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </table>
 <p><strong>Conclusão:</strong> o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.</p>
 <hr />
-<h4>9. Melhorias recomendadas</h4>
+<h4>8. Melhorias recomendadas</h4>
 <ol>
 <li>Rodar o smoke de carga no CI (poucos usuários, limite de p95).</li>
 <li>Publicar os relatórios de cobertura no PR (comentário automático).</li>
@@ -9506,8 +9451,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <hr />
 <p><a id="doc-24"></a></p>
 <h2>24. Estimativa de Custos e Análise de Riscos</h2>
-<p><strong>Documento:</strong> 13 · <strong>Data:</strong> 29/11/2026</p>
-<hr />
 <h4>1. Premissas</h4>
 <ul>
 <li>Região AWS <code>us-east-1</code>, preços de referência de 2026 (podem variar).</li>
@@ -9727,10 +9670,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>O custo é dominado por <strong>computação e IP</strong>, não por armazenamento. Desligar o ambiente dev fora do horário de aula reduz ~25% do total.</p>
-<p><strong>Free tier:</strong> a conta nova tem 750 h/mês de <code>t2.micro</code> por 12 meses, mas o stack (Keycloak + Spring Boot + Kong + Postgres + RabbitMQ) precisa de ~2 GB de RAM — por isso <code>t3.small</code>.</p>
-</blockquote>
 <hr />
 <h5>2.5 Sensibilidade</h5>
 <table>
@@ -10083,10 +10022,6 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <hr />
 <p><a id="doc-25"></a></p>
 <h2>25. Deploy dos três serviços — execução local</h2>
-<p><strong>Data:</strong> 30/11/2026
-<strong>Objetivo:</strong> registrar como os três serviços foram executados juntos e o que
-foi validado. <strong>Não é um deploy de produção.</strong></p>
-<hr />
 <h4>1. Topologia executada</h4>
 <table>
 <thead>
@@ -10242,17 +10177,6 @@ está no documento 04 (seção 9).</p>
 <h1>Parte IX — Análise estática e qualidade de código</h1>
 <p><a id="doc-26"></a></p>
 <h2>26. Análise Estática — AVXAE-CORE-MONOLITH</h2>
-<p><strong>Data:</strong> 30/11/2026
-<strong>Ferramenta:</strong> PMD 7.3.0 (plugin Maven <code>maven-pmd-plugin:3.25.0</code>)
-<strong>Comando:</strong></p>
-<pre><code class="language-bash">mvn -B -ntp org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd -DskipTests
-</code></pre>
-<p><strong>Resultado do build:</strong> <code>BUILD SUCCESS</code> (o PMD não está configurado como gate
-de falha; ele apenas gera o relatório).</p>
-<p><strong>Evidências:</strong> <a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-pmd.log"><code>../_evidencias/monolith-pmd.log</code></a>,
-<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-rides.xml"><code>pmd-rides.xml</code></a> e
-<a href="Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-deliveries.xml"><code>pmd-deliveries.xml</code></a>.</p>
-<hr />
 <h4>1. Resumo</h4>
 <table>
 <thead>
@@ -10390,13 +10314,6 @@ de falha; ele apenas gera o relatório).</p>
 <hr />
 <p><a id="doc-27"></a></p>
 <h2>27. Análise Estática — FRONT-PWA</h2>
-<p><strong>Data:</strong> 30/11/2026
-<strong>Ferramenta:</strong> ESLint 9 + <code>eslint-config-next</code> 16.3.8
-<strong>Comando:</strong></p>
-<pre><code class="language-bash">npm run lint
-</code></pre>
-<p><strong>Evidência:</strong> <a href="Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log"><code>../_evidencias/front-lint.log</code></a></p>
-<hr />
 <h4>1. Resultado</h4>
 <table>
 <thead>
@@ -10461,13 +10378,6 @@ de falha; ele apenas gera o relatório).</p>
 <hr />
 <p><a id="doc-28"></a></p>
 <h2>28. Análise Estática — MESSAGE-SERVICE</h2>
-<p><strong>Data:</strong> 30/11/2026
-<strong>Ferramenta:</strong> TypeScript 5.9.3 (<code>tsc --noEmit</code>)
-<strong>Comando:</strong></p>
-<pre><code class="language-bash">bunx tsc --noEmit
-</code></pre>
-<p><strong>Evidência:</strong> <a href="Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log"><code>../_evidencias/chat-tsc.log</code></a></p>
-<hr />
 <h4>1. Resultado</h4>
 <table>
 <thead>
@@ -10516,7 +10426,6 @@ trata apenas de typecheck e lint.</p>
 <h1>Parte X — Evidências e modelos</h1>
 <p><a id="doc-29"></a></p>
 <h2>29. Índice de Evidências</h2>
-<p><strong>Projeto:</strong> Raiji · <strong>Data:</strong> 29/11/2026</p>
 <p>Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos documentos de <code>../qualidade/</code>.</p>
 <table>
 <thead>
@@ -10679,7 +10588,6 @@ trata apenas de typecheck e lint.</p>
 <li><strong>PostgreSQL — Empresas, entregas, mural e frete</strong> — empresas, membros, CNH, encomendas, fretes, mural e ofertas;</li>
 <li><strong>MongoDB + Keycloak + S3</strong> — conversas, mensagens, anexos, identidade e objetos de mídia.</li>
 </ol>
-<p>📄 <strong>Arquivo principal:</strong> <a href="Entidade relacionamento/Modelo-ER-Completo.html"><code>Modelo-ER-Completo.html</code></a></p>
 <h4>Estado analisado</h4>
 <table>
 <thead>
@@ -10707,7 +10615,6 @@ trata apenas de typecheck e lint.</p>
 </tr>
 </tbody>
 </table>
-<p>Data da revisão: <strong>30/11/2026</strong>.</p>
 <h4>Cobertura</h4>
 <table>
 <thead>
@@ -10749,308 +10656,11 @@ trata apenas de typecheck e lint.</p>
 <li>Objetos S3 usados por anexos do chat e pela foto da CNH.</li>
 <li>Colunas de negócio nos detalhamentos por store.</li>
 </ul>
-<blockquote>
-<p>Tabelas que herdam <code>AuditableEntity</code> também têm <code>created_by</code>, <code>created_at</code>, <code>updated_by</code>, <code>updated_at</code>, <code>deleted_at</code> e <code>version</code>. Essas colunas foram omitidas dos detalhamentos para manter a leitura; as chaves e os campos de negócio estão completos.</p>
-</blockquote>
-<h4>Fontes Mermaid</h4>
-<ul>
-<li><a href="Entidade relacionamento/modelo-er-completo.mmd"><code>modelo-er-completo.mmd</code></a> — visão integrada;</li>
-<li><a href="Entidade relacionamento/er-postgres-caronas-dinheiro.mmd"><code>er-postgres-caronas-dinheiro.mmd</code></a>;</li>
-<li><a href="Entidade relacionamento/er-postgres-empresas-entregas.mmd"><code>er-postgres-empresas-entregas.mmd</code></a>;</li>
-<li><a href="Entidade relacionamento/er-mongodb-keycloak-s3.mmd"><code>er-mongodb-keycloak-s3.mmd</code></a>.</li>
-</ul>
-<h4>Como abrir</h4>
-<p>Abra <a href="Entidade relacionamento/Modelo-ER-Completo.html"><code>Modelo-ER-Completo.html</code></a> no navegador. O Mermaid JS vai embutido no arquivo.</p>
-<p>Use <strong>Ajustar</strong> para a visão geral e <strong>100%</strong> para ler as colunas com rolagem.</p>
-<h4>Regenerar</h4>
-<pre><code class="language-bash">python3 Documentos/Modelo-Dados/_fontes/gerar.py
-</code></pre>
-<hr />
-<p><a id="doc-31"></a></p>
-<h2>31. Diagramas C4 completos (Mermaid JS)</h2>
-<p>Pasta com <strong>apenas os diagramas C4 agregados</strong>, ou seja, os que reúnem todos os diagramas do mesmo nível/visão em uma única página. Os 38 diagramas individuais <strong>não</strong> foram copiados para cá.</p>
-<h4>Arquivo único com tudo</h4>
-<p>Abra <a href="Diagramas-C4-Completos/index.html"><code>index.html</code></a> no navegador. Ele reúne, em uma só página:</p>
-<ul>
-<li>Nível 1 — Contexto</li>
-<li>Nível 2 — Containers</li>
-<li>Nível 3 — Componentes</li>
-<li>Nível 4 — Código</li>
-<li>Dinâmicas</li>
-<li>Implantação</li>
-</ul>
-<p>O arquivo é autossuficiente (Mermaid embutido): não precisa de servidor nem de internet.</p>
-<h4>Fontes Mermaid (<code>.mmd</code>)</h4>
-<table>
-<thead>
-<tr>
-<th>Nível/visão</th>
-<th>Fonte <code>.mmd</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nível 1 — Contexto</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd"><code>C4-Nivel-1-Contexto-Completo.mmd</code></a></td>
-</tr>
-<tr>
-<td>Nível 2 — Containers</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd"><code>C4-Nivel-2-Containers-Completo.mmd</code></a></td>
-</tr>
-<tr>
-<td>Nível 3 — Componentes</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd"><code>C4-Nivel-3-Componentes-Completo.mmd</code></a></td>
-</tr>
-<tr>
-<td>Nível 4 — Código</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd"><code>C4-Nivel-4-Codigo-Completo.mmd</code></a></td>
-</tr>
-<tr>
-<td>Dinâmicas</td>
-<td><a href="Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd"><code>C4-Dinamicas-Completo.mmd</code></a></td>
-</tr>
-<tr>
-<td>Implantação</td>
-<td><a href="Diagramas-C4-Completos/C4-Implantacao-Completo.mmd"><code>C4-Implantacao-Completo.mmd</code></a></td>
-</tr>
-</tbody>
-</table>
-<p>Esses <code>.mmd</code> são exatamente os diagramas consolidados embutidos em
-<code>index.html</code> (um por nível/visão), extraídos para edição no Mermaid Live ou
-em qualquer ferramenta compatível.</p>
-<h4>Páginas completas por nível/visão</h4>
-<table>
-<thead>
-<tr>
-<th>Nível/visão</th>
-<th>Arquivo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Nível 1 — Contexto</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.html"><code>C4-Nivel-1-Contexto-Completo.html</code></a></td>
-</tr>
-<tr>
-<td>Nível 2 — Containers</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.html"><code>C4-Nivel-2-Containers-Completo.html</code></a></td>
-</tr>
-<tr>
-<td>Nível 3 — Componentes</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.html"><code>C4-Nivel-3-Componentes-Completo.html</code></a></td>
-</tr>
-<tr>
-<td>Nível 4 — Código</td>
-<td><a href="Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.html"><code>C4-Nivel-4-Codigo-Completo.html</code></a></td>
-</tr>
-<tr>
-<td>Dinâmicas</td>
-<td><a href="Diagramas-C4-Completos/C4-Dinamicas-Completo.html"><code>C4-Dinamicas-Completo.html</code></a></td>
-</tr>
-<tr>
-<td>Implantação</td>
-<td><a href="Diagramas-C4-Completos/C4-Implantacao-Completo.html"><code>C4-Implantacao-Completo.html</code></a></td>
-</tr>
-</tbody>
-</table>
-<p>As páginas individuais carregam o <code>mermaid.min.js</code> que está nesta mesma pasta, então funcionam offline.</p>
-<h4>Origem</h4>
-<p>Cópia de:</p>
-<ul>
-<li><code>01-Documentos/Modelo-C4-Mermaid/C4-Por-Nivel.html</code> → <code>index.html</code></li>
-<li><code>01-Documentos/Modelo-C4-Mermaid/por-nivel/C4-*-Completo.html</code></li>
-<li><code>01-Documentos/Modelo-C4-Mermaid/por-nivel/mermaid.min.js</code></li>
-<li>Os 6 <code>.mmd</code> foram extraídos dos blocos Mermaid de <code>C4-Por-Nivel.html</code></li>
-</ul>
-<p>O conteúdo dos diagramas é fiel ao original. Apenas os links de navegação
-(capítulos, diagramas individuais e fontes <code>.mmd</code>/<code>.drawio</code>) foram ajustados
-para apontar para a árvore original em <code>01-Documentos/</code>. Os arquivos originais
-não foram alterados.</p>
-<hr />
-<p><a id="doc-32"></a></p>
-<h2>32. Diagramas de sequência (Mermaid JS)</h2>
-<p>Pasta única, na raiz do projeto, com os <strong>31 diagramas de sequência</strong> em Mermaid (<code>.mmd</code>).</p>
-<h4>Como visualizar</h4>
-<ul>
-<li><strong>Todos de uma vez:</strong> abra <a href="Diagramas-Sequencia-Mermaid/index.html"><code>index.html</code></a> no navegador. É um arquivo autossuficiente (Mermaid embutido), não precisa de servidor nem de internet.</li>
-<li><strong>Individualmente:</strong> abra um <code>.mmd</code> no <a href="https://mermaid.live">Mermaid Live Editor</a>, no VS Code (extensão Markdown Preview Mermaid Support) ou em qualquer ferramenta compatível com Mermaid.</li>
-</ul>
-<h4>Índice</h4>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">#</th>
-<th>Arquivo</th>
-<th>Fluxo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">01</td>
-<td><a href="Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd"><code>01-Login-OIDC-PKCE.mmd</code></a></td>
-<td>Login OIDC + PKCE (web, Android, BFF, Kong, Keycloak, JWT)</td>
-</tr>
-<tr>
-<td style="text-align: right;">02</td>
-<td><a href="Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd"><code>02-Publicacao-Busca-Carona.mmd</code></a></td>
-<td>Publicação e busca de carona (Mapbox, PostGIS)</td>
-</tr>
-<tr>
-<td style="text-align: right;">03</td>
-<td><a href="Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd"><code>03-Reserva-Aceite-Pagamento.mmd</code></a></td>
-<td>Reserva, aceite, bagagem, capacidade, Stripe e push</td>
-</tr>
-<tr>
-<td style="text-align: right;">04</td>
-<td><a href="Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd"><code>04-Ciclo-Carona-Grupo-Chat-Push.mmd</code></a></td>
-<td>Ciclo da carona, <code>ride.synced</code>, grupo do chat e push</td>
-</tr>
-<tr>
-<td style="text-align: right;">05</td>
-<td><a href="Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd"><code>05-Encomenda-em-Carona.mmd</code></a></td>
-<td>Encomenda em carona: pedido, aceite, pagamento, coleta e entrega</td>
-</tr>
-<tr>
-<td style="text-align: right;">06</td>
-<td><a href="Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd"><code>06-Mural-da-Regiao.mmd</code></a></td>
-<td>Mural da região: pedido, ofertas e confirmação</td>
-</tr>
-<tr>
-<td style="text-align: right;">07</td>
-<td><a href="Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd"><code>07-Frete-Empresa.mmd</code></a></td>
-<td>Frete de empresa: direto/público, ofertas e viagem CARGO</td>
-</tr>
-<tr>
-<td style="text-align: right;">08</td>
-<td><a href="Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd"><code>08-Chat-Anexos-S3-Push.mmd</code></a></td>
-<td>Chat, upload em 3 passos no S3 e <code>message.created</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">09</td>
-<td><a href="Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd"><code>09-CNH-Role-Driver.mmd</code></a></td>
-<td>CNH, OCR/SENATRAN, role <code>DRIVER</code>, e-mail e Keycloak Admin</td>
-</tr>
-<tr>
-<td style="text-align: right;">10</td>
-<td><a href="Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd"><code>10-Empresa-CNPJ-Convite.mmd</code></a></td>
-<td>Empresa PJ, CNPJ, membros e convite</td>
-</tr>
-<tr>
-<td style="text-align: right;">11</td>
-<td><a href="Diagramas-Sequencia-Mermaid/11-Estorno.mmd"><code>11-Estorno.mmd</code></a></td>
-<td>Estorno após pagamento, auditoria e cupom</td>
-</tr>
-<tr>
-<td style="text-align: right;">12</td>
-<td><a href="Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd"><code>12-Repasse-Motorista.mmd</code></a></td>
-<td>Repasse ao motorista: saldo, Pix e notificação</td>
-</tr>
-<tr>
-<td style="text-align: right;">13</td>
-<td><a href="Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd"><code>13-Exclusao-Usuario.mmd</code></a></td>
-<td>Exclusão de usuário: Keycloak, RabbitMQ e cascata no chat</td>
-</tr>
-<tr>
-<td style="text-align: right;">14</td>
-<td><a href="Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd"><code>14-CI-CD-Deploy.mmd</code></a></td>
-<td>CI/CD, ECR, EC2, Kong, smoke e Guardian</td>
-</tr>
-<tr>
-<td style="text-align: right;">15</td>
-<td><a href="Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd"><code>15-Observabilidade.mmd</code></a></td>
-<td>Observabilidade: sondas, Prometheus, Grafana e alertas</td>
-</tr>
-<tr>
-<td style="text-align: right;">16</td>
-<td><a href="Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd"><code>16-Cadastro-User-Created.mmd</code></a></td>
-<td>Cadastro e <code>user.created</code> até o <code>ensureUser</code> no chat</td>
-</tr>
-<tr>
-<td style="text-align: right;">17</td>
-<td><a href="Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd"><code>17-Perfil-Tipo-Conta-Driver.mmd</code></a></td>
-<td>Perfil, PF/PJ, contato e entrada/saída de motorista</td>
-</tr>
-<tr>
-<td style="text-align: right;">18</td>
-<td><a href="Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd"><code>18-Veiculos-Codigo-Motorista.mmd</code></a></td>
-<td>Veículos e código do motorista</td>
-</tr>
-<tr>
-<td style="text-align: right;">19</td>
-<td><a href="Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd"><code>19-Intencoes-Viagem.mmd</code></a></td>
-<td>Intenções de viagem (passageiro/motorista, PostGIS)</td>
-</tr>
-<tr>
-<td style="text-align: right;">20</td>
-<td><a href="Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd"><code>20-Gestao-Carona.mmd</code></a></td>
-<td>Gestão da carona: preço, close-bookings, start, finish e accept-all</td>
-</tr>
-<tr>
-<td style="text-align: right;">21</td>
-<td><a href="Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd"><code>21-Bagagem-Alteracao.mmd</code></a></td>
-<td>Alteração, aprovação e recusa de bagagem</td>
-</tr>
-<tr>
-<td style="text-align: right;">22</td>
-<td><a href="Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd"><code>22-Encomendas-Leitura.mmd</code></a></td>
-<td>Encomendas: histórico, detalhe, <code>driving</code> e por carona</td>
-</tr>
-<tr>
-<td style="text-align: right;">23</td>
-<td><a href="Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd"><code>23-Mural-Frete-Cancelamentos.mmd</code></a></td>
-<td>Mural e frete: cancelamentos, recusa e retirada de oferta</td>
-</tr>
-<tr>
-<td style="text-align: right;">24</td>
-<td><a href="Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd"><code>24-Notificacoes-Push.mmd</code></a></td>
-<td>Notificações e push: caixa, não lidas, devices e FCM</td>
-</tr>
-<tr>
-<td style="text-align: right;">25</td>
-<td><a href="Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd"><code>25-Recompensas-Cupons.mmd</code></a></td>
-<td>Recompensas e cupons: boas-vindas, anúncio, SSV e restauração</td>
-</tr>
-<tr>
-<td style="text-align: right;">26</td>
-<td><a href="Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd"><code>26-Chat-Gestao.mmd</code></a></td>
-<td>Chat: lista, leitura, grupos, membros e <code>chat-admin</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">27</td>
-<td><a href="Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd"><code>27-Empresa-Membros.mmd</code></a></td>
-<td>Empresa: membros, convite, remoção, saída e OWNER</td>
-</tr>
-<tr>
-<td style="text-align: right;">28</td>
-<td><a href="Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd"><code>28-Scheduler-Startup.mmd</code></a></td>
-<td>Startup, Flyway e scheduler <code>PLANNED → IN_PROGRESS</code></td>
-</tr>
-<tr>
-<td style="text-align: right;">29</td>
-<td><a href="Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd"><code>29-RabbitMQ-DLQ-Reconexao.mmd</code></a></td>
-<td>RabbitMQ: falha temporária, DLQ e reconexão</td>
-</tr>
-<tr>
-<td style="text-align: right;">30</td>
-<td><a href="Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd"><code>30-Sessao-Refresh-Logout.mmd</code></a></td>
-<td>Sessão: refresh, logout e preferências do BFF</td>
-</tr>
-<tr>
-<td style="text-align: right;">31</td>
-<td><a href="Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd"><code>31-Consultas-Caronas.mmd</code></a></td>
-<td>Consultas e históricos de caronas</td>
-</tr>
-</tbody>
-</table>
-<h4>Origem</h4>
-<p>Cópia fiel das fontes em
-<code>Documentos-Consolidados/01-Documentos/Diagramas-Sequencia/sequencias/</code>.
-Os arquivos originais não foram alterados.</p>
 <hr />
 <p><a id="parte-11"></a></p>
 <h1>Parte XI — Resultados dos testes (01/12/2026)</h1>
-<p><a id="doc-33"></a></p>
-<h2>33. Relatório de Testes — 01/12/2026</h2>
+<p><a id="doc-31"></a></p>
+<h2>31. Relatório de Testes — 01/12/2026</h2>
 <p><strong>Projeto:</strong> Raiji — <code>FRONT-PWA</code>, <code>AVXAE-CORE-MONOLITH</code> e <code>MESSAGE-SERVICE</code>
 <strong>Data da execução:</strong> 01/12/2026
 <strong>Ambiente:</strong> local/homologação com Docker Compose

@@ -1,17 +1,5 @@
 # Análise Estática — MESSAGE-SERVICE
 
-**Data:** 30/11/2026
-**Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
-**Comando:**
-
-```bash
-bunx tsc --noEmit
-```
-
-**Evidência:** [`../_evidencias/chat-tsc.log`](../_evidencias/chat-tsc.log)
-
----
-
 ## 1. Resultado
 
 | Verificação | Resultado |

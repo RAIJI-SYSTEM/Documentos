@@ -1,11 +1,5 @@
 # Deploy dos três serviços — execução local
 
-**Data:** 30/11/2026
-**Objetivo:** registrar como os três serviços foram executados juntos e o que
-foi validado. **Não é um deploy de produção.**
-
----
-
 ## 1. Topologia executada
 
 | Serviço | Como subiu | Endereço |

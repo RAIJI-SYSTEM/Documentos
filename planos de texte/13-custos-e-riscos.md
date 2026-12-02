@@ -1,9 +1,5 @@
 # Estimativa de Custos e Análise de Riscos
 
-**Documento:** 13 · **Data:** 29/11/2026
-
----
-
 ## 1. Premissas
 
 - Região AWS `us-east-1`, preços de referência de 2026 (podem variar).
@@ -66,10 +62,6 @@
 | EBS (60 GB) | 4,80 | 11,3% |
 | ECR + transferência | 0,65 | 1,5% |
 | **Total** | **42,65** | **100%** |
-
-> O custo é dominado por **computação e IP**, não por armazenamento. Desligar o ambiente dev fora do horário de aula reduz ~25% do total.
-
-> **Free tier:** a conta nova tem 750 h/mês de `t2.micro` por 12 meses, mas o stack (Keycloak + Spring Boot + Kong + Postgres + RabbitMQ) precisa de ~2 GB de RAM — por isso `t3.small`.
 
 ---
 

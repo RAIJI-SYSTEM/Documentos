@@ -82,14 +82,12 @@
 |---:|---|---|---|
 | 29 | Índice de Evidências | `testes/README.md` | [abrir](#doc-29) |
 | 30 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-30) |
-| 31 | Diagramas C4 completos (Mermaid JS) | `Diagramas-C4-Completos/README.md` | [abrir](#doc-31) |
-| 32 | Diagramas de sequência (Mermaid JS) | `Diagramas-Sequencia-Mermaid/README.md` | [abrir](#doc-32) |
 
 ### [Parte XI — Resultados dos testes (01/12/2026)](#parte-11)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 33 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-33) |
+| 31 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-31) |
 
 ### [Parte XII — Diagramas (fontes Mermaid)](#parte-12)
 
@@ -3635,38 +3633,7 @@ O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura 
 
 ## 23. Pipeline de CI/CD
 
-**Documento:** 12 · **Data:** 29/11/2026 · **Ferramentas:** GitHub Actions, Docker, AWS (ECR + EC2)
-
----
-
-#### 1. Visão geral
-
-```
-PR / push
-   │
-   ├─ AVXAE-CORE-MONOLITH ─┬─ detect-modules (matriz dinâmica)
-   │                       ├─ unit-tests (por módulo, paralelo)
-   │                       ├─ verify (mvn clean verify + JaCoCo ≥ 80%)
-   │                       └─ docker-image (build de verificação)
-   │
-   ├─ MESSAGE-SERVICE ─────┬─ typecheck (tsc --noEmit)
-   │                       ├─ tests + coverage (Vitest)
-   │                       └─ mutation (manual)
-   │
-   └─ FRONT-PWA ───────────┬─ lint (ESLint/Next)
-                           ├─ tests + coverage (Vitest)
-                           ├─ build (next build)
-                           ├─ e2e (manual, com base_url)
-                           └─ mutation (manual)
-
-merge em develop → deploy dev  → smoke (4 checks) → release
-merge em main    → deploy homolog → smoke → release
-guardian (cron */10) → smoke → rollback automático ou issue
-```
-
----
-
-#### 2. Matriz de execução por evento
+#### 1. Matriz de execução por evento
 
 | Evento | Monólito | Chat | Front |
 |---|---|---|---|
@@ -3681,7 +3648,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 
 ---
 
-#### 3. CI — monólito (`AVXAE-CORE-MONOLITH/.github/workflows/ci.yml`)
+#### 2. CI — monólito (`AVXAE-CORE-MONOLITH/.github/workflows/ci.yml`)
 
 **Disparo:** todo Pull Request, push em `main`/`develop` e execução manual.
 
@@ -3696,29 +3663,11 @@ guardian (cron */10) → smoke → rollback automático ou issue
 
 **Gate de cobertura:** `raiji-app/pom.xml` define `coverage.minimum=0.80`; o build falha abaixo disso.
 
-**Trecho do workflow:**
-
-```yaml
-verify:
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-java@v4
-      with: { distribution: temurin, java-version: "21", cache: maven }
-    - run: mvn -B -ntp -T 1C clean verify
-    - uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: jacoco-report
-        path: "**/target/site/jacoco*/"
-        retention-days: 14
-```
-
 ---
 
-#### 4. CD — deploy AWS
+#### 3. CD — deploy AWS
 
-##### 4.1 Workflows
+##### 3.1 Workflows
 
 | Workflow | Gatilho | Função |
 |---|---|---|
@@ -3728,7 +3677,7 @@ verify:
 | `rollback.yml` | manual | Volta para a imagem `previous` |
 | `guardian.yml` | cron `*/10` + manual | Smoke contínuo, rollback automático ou issue |
 
-##### 4.2 Etapas do `deploy.yml`
+##### 3.2 Etapas do `deploy.yml`
 
 1. **config** — lê `infra/aws/aws-config.env` (região, portas, tipo de instância).
 2. **build-push** — build da imagem e push para o **ECR**, com tags `<env>-<sha>`, `<env>-current` e `<env>-previous`.
@@ -3736,7 +3685,7 @@ verify:
 4. **smoke** — 4 checagens em paralelo: health, realm, token e `/api/me`.
 5. **release** — só publica com tudo verde; imprime a URL no sumário.
 
-##### 4.3 Guardian
+##### 3.3 Guardian
 
 A cada 10 minutos, para cada ambiente:
 
@@ -3747,7 +3696,7 @@ A cada 10 minutos, para cada ambiente:
 
 O Guardian usa o mesmo *concurrency group* do deploy, então nunca concorre com um deploy em andamento.
 
-##### 4.4 Segredos e variáveis
+##### 3.4 Segredos e variáveis
 
 - **Variables:** `AWS_EC2_HOST_DEV`, `AWS_EC2_HOST_HOMOLOG`.
 - **Secrets de repositório:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
@@ -3756,7 +3705,7 @@ O Guardian usa o mesmo *concurrency group* do deploy, então nunca concorre com 
 
 ---
 
-#### 5. CI — chat (`MESSAGE-SERVICE/.github/workflows/ci.yml`)
+#### 4. CI — chat (`MESSAGE-SERVICE/.github/workflows/ci.yml`)
 
 Adicionado nesta entrega:
 
@@ -3769,7 +3718,7 @@ Adicionado nesta entrega:
 
 ---
 
-#### 6. CI — front (`FRONT-PWA/.github/workflows/ci.yml`)
+#### 5. CI — front (`FRONT-PWA/.github/workflows/ci.yml`)
 
 Adicionado nesta entrega:
 
@@ -3783,12 +3732,12 @@ Adicionado nesta entrega:
 
 ---
 
-#### 7. Revisão e retenção
+#### 6. Revisão e retenção
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
 **Entrega, Governança e Rastreabilidade** (seção 1).
 
-##### 7.1 Proteção de branch (recomendada)
+##### 6.1 Proteção de branch (recomendada)
 
 | Regra | `main` | `develop` |
 |---|---|---|
@@ -3798,7 +3747,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | Bloquear push direto | ✅ | ✅ |
 | Exigir branch atualizada | ✅ | — |
 
-##### 7.2 Retenção de artefatos
+##### 6.2 Retenção de artefatos
 
 | Artefato | Retenção | Motivo |
 |---|---|---|
@@ -3810,7 +3759,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 
 ---
 
-#### 8. Evidências e validação
+#### 7. Evidências e validação
 
 | Item | Situação | Evidência |
 |---|---|---|
@@ -3820,9 +3769,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../evidencias/ci/front-ci.yml) |
 | Execução no GitHub | Vermelha; ver seção 8.1 | — |
 
-> Os comandos que os workflows executam foram rodados localmente nesta entrega: `bun run coverage` (134 testes), `npm run coverage` (238), `npx playwright test` (26), `npx stryker run` (2 alvos) e `mvn test` (340).
-
-##### 8.1 Últimas execuções remotas (consulta em 30/11/2026)
+##### 7.1 Últimas execuções remotas (consulta em 30/11/2026)
 
 | Repositório | Workflow · branch | Conclusão | Data |
 |---|---|---|---|
@@ -3836,7 +3783,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 **Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
-##### 8.2 Log de validação local
+##### 7.2 Log de validação local
 
 | Etapa do workflow | Comando | Resultado |
 |---|---|---|
@@ -3854,7 +3801,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 ---
 
-#### 9. Melhorias recomendadas
+#### 8. Melhorias recomendadas
 
 1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).
 2. Publicar os relatórios de cobertura no PR (comentário automático).
@@ -3867,10 +3814,6 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 <a id="doc-24"></a>
 
 ## 24. Estimativa de Custos e Análise de Riscos
-
-**Documento:** 13 · **Data:** 29/11/2026
-
----
 
 #### 1. Premissas
 
@@ -3934,10 +3877,6 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 | EBS (60 GB) | 4,80 | 11,3% |
 | ECR + transferência | 0,65 | 1,5% |
 | **Total** | **42,65** | **100%** |
-
-> O custo é dominado por **computação e IP**, não por armazenamento. Desligar o ambiente dev fora do horário de aula reduz ~25% do total.
-
-> **Free tier:** a conta nova tem 750 h/mês de `t2.micro` por 12 meses, mas o stack (Keycloak + Spring Boot + Kong + Postgres + RabbitMQ) precisa de ~2 GB de RAM — por isso `t3.small`.
 
 ---
 
@@ -4040,12 +3979,6 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 
 ## 25. Deploy dos três serviços — execução local
 
-**Data:** 30/11/2026
-**Objetivo:** registrar como os três serviços foram executados juntos e o que
-foi validado. **Não é um deploy de produção.**
-
----
-
 #### 1. Topologia executada
 
 | Serviço | Como subiu | Endereço |
@@ -4118,23 +4051,6 @@ está no documento 04 (seção 9).
 
 ## 26. Análise Estática — AVXAE-CORE-MONOLITH
 
-**Data:** 30/11/2026
-**Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
-**Comando:**
-
-```bash
-mvn -B -ntp org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd -DskipTests
-```
-
-**Resultado do build:** `BUILD SUCCESS` (o PMD não está configurado como gate
-de falha; ele apenas gera o relatório).
-
-**Evidências:** [`../_evidencias/monolith-pmd.log`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/monolith-pmd.log),
-[`pmd-rides.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-rides.xml) e
-[`pmd-deliveries.xml`](Documentos-Servicos/AVXAE-CORE-MONOLITH/../_evidencias/pmd-deliveries.xml).
-
----
-
 #### 1. Resumo
 
 | Módulo | Violações |
@@ -4197,18 +4113,6 @@ de falha; ele apenas gera o relatório).
 
 ## 27. Análise Estática — FRONT-PWA
 
-**Data:** 30/11/2026
-**Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
-**Comando:**
-
-```bash
-npm run lint
-```
-
-**Evidência:** [`../_evidencias/front-lint.log`](Documentos-Servicos/FRONT-PWA/../_evidencias/front-lint.log)
-
----
-
 #### 1. Resultado
 
 | Métrica | Resultado |
@@ -4256,18 +4160,6 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 
 ## 28. Análise Estática — MESSAGE-SERVICE
 
-**Data:** 30/11/2026
-**Ferramenta:** TypeScript 5.9.3 (`tsc --noEmit`)
-**Comando:**
-
-```bash
-bunx tsc --noEmit
-```
-
-**Evidência:** [`../_evidencias/chat-tsc.log`](Documentos-Servicos/MESSAGE-SERVICE/../_evidencias/chat-tsc.log)
-
----
-
 #### 1. Resultado
 
 | Verificação | Resultado |
@@ -4308,8 +4200,6 @@ trata apenas de typecheck e lint.
 <a id="doc-29"></a>
 
 ## 29. Índice de Evidências
-
-**Projeto:** Raiji · **Data:** 29/11/2026
 
 Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos documentos de `../qualidade/`.
 
@@ -4354,8 +4244,6 @@ Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesm
 3. **PostgreSQL — Empresas, entregas, mural e frete** — empresas, membros, CNH, encomendas, fretes, mural e ofertas;
 4. **MongoDB + Keycloak + S3** — conversas, mensagens, anexos, identidade e objetos de mídia.
 
-📄 **Arquivo principal:** [`Modelo-ER-Completo.html`](Entidade relacionamento/Modelo-ER-Completo.html)
-
 #### Estado analisado
 
 | Repositório | Branch | Commit |
@@ -4363,8 +4251,6 @@ Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesm
 | `AVXAE-CORE-MONOLITH` | `test/entrega-final` | `1c6184d` |
 | `MESSAGE-SERVICE` | `test/entrega-final` | `46bd31c` |
 | `FRONT-PWA` | `test/entrega-final` | `d014128` |
-
-Data da revisão: **30/11/2026**.
 
 #### Cobertura
 
@@ -4386,154 +4272,15 @@ Data da revisão: **30/11/2026**.
 - Objetos S3 usados por anexos do chat e pela foto da CNH.
 - Colunas de negócio nos detalhamentos por store.
 
-> Tabelas que herdam `AuditableEntity` também têm `created_by`, `created_at`, `updated_by`, `updated_at`, `deleted_at` e `version`. Essas colunas foram omitidas dos detalhamentos para manter a leitura; as chaves e os campos de negócio estão completos.
-
-#### Fontes Mermaid
-
-- [`modelo-er-completo.mmd`](Entidade relacionamento/modelo-er-completo.mmd) — visão integrada;
-- [`er-postgres-caronas-dinheiro.mmd`](Entidade relacionamento/er-postgres-caronas-dinheiro.mmd);
-- [`er-postgres-empresas-entregas.mmd`](Entidade relacionamento/er-postgres-empresas-entregas.mmd);
-- [`er-mongodb-keycloak-s3.mmd`](Entidade relacionamento/er-mongodb-keycloak-s3.mmd).
-
-#### Como abrir
-
-Abra [`Modelo-ER-Completo.html`](Entidade relacionamento/Modelo-ER-Completo.html) no navegador. O Mermaid JS vai embutido no arquivo.
-
-Use **Ajustar** para a visão geral e **100%** para ler as colunas com rolagem.
-
-#### Regenerar
-
-```bash
-python3 Documentos/Modelo-Dados/_fontes/gerar.py
-```
-
----
-
-<a id="doc-31"></a>
-
-## 31. Diagramas C4 completos (Mermaid JS)
-
-Pasta com **apenas os diagramas C4 agregados**, ou seja, os que reúnem todos os diagramas do mesmo nível/visão em uma única página. Os 38 diagramas individuais **não** foram copiados para cá.
-
-#### Arquivo único com tudo
-
-Abra [`index.html`](Diagramas-C4-Completos/index.html) no navegador. Ele reúne, em uma só página:
-
-- Nível 1 — Contexto
-- Nível 2 — Containers
-- Nível 3 — Componentes
-- Nível 4 — Código
-- Dinâmicas
-- Implantação
-
-O arquivo é autossuficiente (Mermaid embutido): não precisa de servidor nem de internet.
-
-#### Fontes Mermaid (`.mmd`)
-
-| Nível/visão | Fonte `.mmd` |
-|---|---|
-| Nível 1 — Contexto | [`C4-Nivel-1-Contexto-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.mmd) |
-| Nível 2 — Containers | [`C4-Nivel-2-Containers-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.mmd) |
-| Nível 3 — Componentes | [`C4-Nivel-3-Componentes-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.mmd) |
-| Nível 4 — Código | [`C4-Nivel-4-Codigo-Completo.mmd`](Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.mmd) |
-| Dinâmicas | [`C4-Dinamicas-Completo.mmd`](Diagramas-C4-Completos/C4-Dinamicas-Completo.mmd) |
-| Implantação | [`C4-Implantacao-Completo.mmd`](Diagramas-C4-Completos/C4-Implantacao-Completo.mmd) |
-
-Esses `.mmd` são exatamente os diagramas consolidados embutidos em
-`index.html` (um por nível/visão), extraídos para edição no Mermaid Live ou
-em qualquer ferramenta compatível.
-
-#### Páginas completas por nível/visão
-
-| Nível/visão | Arquivo |
-|---|---|
-| Nível 1 — Contexto | [`C4-Nivel-1-Contexto-Completo.html`](Diagramas-C4-Completos/C4-Nivel-1-Contexto-Completo.html) |
-| Nível 2 — Containers | [`C4-Nivel-2-Containers-Completo.html`](Diagramas-C4-Completos/C4-Nivel-2-Containers-Completo.html) |
-| Nível 3 — Componentes | [`C4-Nivel-3-Componentes-Completo.html`](Diagramas-C4-Completos/C4-Nivel-3-Componentes-Completo.html) |
-| Nível 4 — Código | [`C4-Nivel-4-Codigo-Completo.html`](Diagramas-C4-Completos/C4-Nivel-4-Codigo-Completo.html) |
-| Dinâmicas | [`C4-Dinamicas-Completo.html`](Diagramas-C4-Completos/C4-Dinamicas-Completo.html) |
-| Implantação | [`C4-Implantacao-Completo.html`](Diagramas-C4-Completos/C4-Implantacao-Completo.html) |
-
-As páginas individuais carregam o `mermaid.min.js` que está nesta mesma pasta, então funcionam offline.
-
-#### Origem
-
-Cópia de:
-
-- `01-Documentos/Modelo-C4-Mermaid/C4-Por-Nivel.html` → `index.html`
-- `01-Documentos/Modelo-C4-Mermaid/por-nivel/C4-*-Completo.html`
-- `01-Documentos/Modelo-C4-Mermaid/por-nivel/mermaid.min.js`
-- Os 6 `.mmd` foram extraídos dos blocos Mermaid de `C4-Por-Nivel.html`
-
-O conteúdo dos diagramas é fiel ao original. Apenas os links de navegação
-(capítulos, diagramas individuais e fontes `.mmd`/`.drawio`) foram ajustados
-para apontar para a árvore original em `01-Documentos/`. Os arquivos originais
-não foram alterados.
-
----
-
-<a id="doc-32"></a>
-
-## 32. Diagramas de sequência (Mermaid JS)
-
-Pasta única, na raiz do projeto, com os **31 diagramas de sequência** em Mermaid (`.mmd`).
-
-#### Como visualizar
-
-- **Todos de uma vez:** abra [`index.html`](Diagramas-Sequencia-Mermaid/index.html) no navegador. É um arquivo autossuficiente (Mermaid embutido), não precisa de servidor nem de internet.
-- **Individualmente:** abra um `.mmd` no [Mermaid Live Editor](https://mermaid.live), no VS Code (extensão Markdown Preview Mermaid Support) ou em qualquer ferramenta compatível com Mermaid.
-
-#### Índice
-
-| # | Arquivo | Fluxo |
-|---:|---|---|
-| 01 | [`01-Login-OIDC-PKCE.mmd`](Diagramas-Sequencia-Mermaid/01-Login-OIDC-PKCE.mmd) | Login OIDC + PKCE (web, Android, BFF, Kong, Keycloak, JWT) |
-| 02 | [`02-Publicacao-Busca-Carona.mmd`](Diagramas-Sequencia-Mermaid/02-Publicacao-Busca-Carona.mmd) | Publicação e busca de carona (Mapbox, PostGIS) |
-| 03 | [`03-Reserva-Aceite-Pagamento.mmd`](Diagramas-Sequencia-Mermaid/03-Reserva-Aceite-Pagamento.mmd) | Reserva, aceite, bagagem, capacidade, Stripe e push |
-| 04 | [`04-Ciclo-Carona-Grupo-Chat-Push.mmd`](Diagramas-Sequencia-Mermaid/04-Ciclo-Carona-Grupo-Chat-Push.mmd) | Ciclo da carona, `ride.synced`, grupo do chat e push |
-| 05 | [`05-Encomenda-em-Carona.mmd`](Diagramas-Sequencia-Mermaid/05-Encomenda-em-Carona.mmd) | Encomenda em carona: pedido, aceite, pagamento, coleta e entrega |
-| 06 | [`06-Mural-da-Regiao.mmd`](Diagramas-Sequencia-Mermaid/06-Mural-da-Regiao.mmd) | Mural da região: pedido, ofertas e confirmação |
-| 07 | [`07-Frete-Empresa.mmd`](Diagramas-Sequencia-Mermaid/07-Frete-Empresa.mmd) | Frete de empresa: direto/público, ofertas e viagem CARGO |
-| 08 | [`08-Chat-Anexos-S3-Push.mmd`](Diagramas-Sequencia-Mermaid/08-Chat-Anexos-S3-Push.mmd) | Chat, upload em 3 passos no S3 e `message.created` |
-| 09 | [`09-CNH-Role-Driver.mmd`](Diagramas-Sequencia-Mermaid/09-CNH-Role-Driver.mmd) | CNH, OCR/SENATRAN, role `DRIVER`, e-mail e Keycloak Admin |
-| 10 | [`10-Empresa-CNPJ-Convite.mmd`](Diagramas-Sequencia-Mermaid/10-Empresa-CNPJ-Convite.mmd) | Empresa PJ, CNPJ, membros e convite |
-| 11 | [`11-Estorno.mmd`](Diagramas-Sequencia-Mermaid/11-Estorno.mmd) | Estorno após pagamento, auditoria e cupom |
-| 12 | [`12-Repasse-Motorista.mmd`](Diagramas-Sequencia-Mermaid/12-Repasse-Motorista.mmd) | Repasse ao motorista: saldo, Pix e notificação |
-| 13 | [`13-Exclusao-Usuario.mmd`](Diagramas-Sequencia-Mermaid/13-Exclusao-Usuario.mmd) | Exclusão de usuário: Keycloak, RabbitMQ e cascata no chat |
-| 14 | [`14-CI-CD-Deploy.mmd`](Diagramas-Sequencia-Mermaid/14-CI-CD-Deploy.mmd) | CI/CD, ECR, EC2, Kong, smoke e Guardian |
-| 15 | [`15-Observabilidade.mmd`](Diagramas-Sequencia-Mermaid/15-Observabilidade.mmd) | Observabilidade: sondas, Prometheus, Grafana e alertas |
-| 16 | [`16-Cadastro-User-Created.mmd`](Diagramas-Sequencia-Mermaid/16-Cadastro-User-Created.mmd) | Cadastro e `user.created` até o `ensureUser` no chat |
-| 17 | [`17-Perfil-Tipo-Conta-Driver.mmd`](Diagramas-Sequencia-Mermaid/17-Perfil-Tipo-Conta-Driver.mmd) | Perfil, PF/PJ, contato e entrada/saída de motorista |
-| 18 | [`18-Veiculos-Codigo-Motorista.mmd`](Diagramas-Sequencia-Mermaid/18-Veiculos-Codigo-Motorista.mmd) | Veículos e código do motorista |
-| 19 | [`19-Intencoes-Viagem.mmd`](Diagramas-Sequencia-Mermaid/19-Intencoes-Viagem.mmd) | Intenções de viagem (passageiro/motorista, PostGIS) |
-| 20 | [`20-Gestao-Carona.mmd`](Diagramas-Sequencia-Mermaid/20-Gestao-Carona.mmd) | Gestão da carona: preço, close-bookings, start, finish e accept-all |
-| 21 | [`21-Bagagem-Alteracao.mmd`](Diagramas-Sequencia-Mermaid/21-Bagagem-Alteracao.mmd) | Alteração, aprovação e recusa de bagagem |
-| 22 | [`22-Encomendas-Leitura.mmd`](Diagramas-Sequencia-Mermaid/22-Encomendas-Leitura.mmd) | Encomendas: histórico, detalhe, `driving` e por carona |
-| 23 | [`23-Mural-Frete-Cancelamentos.mmd`](Diagramas-Sequencia-Mermaid/23-Mural-Frete-Cancelamentos.mmd) | Mural e frete: cancelamentos, recusa e retirada de oferta |
-| 24 | [`24-Notificacoes-Push.mmd`](Diagramas-Sequencia-Mermaid/24-Notificacoes-Push.mmd) | Notificações e push: caixa, não lidas, devices e FCM |
-| 25 | [`25-Recompensas-Cupons.mmd`](Diagramas-Sequencia-Mermaid/25-Recompensas-Cupons.mmd) | Recompensas e cupons: boas-vindas, anúncio, SSV e restauração |
-| 26 | [`26-Chat-Gestao.mmd`](Diagramas-Sequencia-Mermaid/26-Chat-Gestao.mmd) | Chat: lista, leitura, grupos, membros e `chat-admin` |
-| 27 | [`27-Empresa-Membros.mmd`](Diagramas-Sequencia-Mermaid/27-Empresa-Membros.mmd) | Empresa: membros, convite, remoção, saída e OWNER |
-| 28 | [`28-Scheduler-Startup.mmd`](Diagramas-Sequencia-Mermaid/28-Scheduler-Startup.mmd) | Startup, Flyway e scheduler `PLANNED → IN_PROGRESS` |
-| 29 | [`29-RabbitMQ-DLQ-Reconexao.mmd`](Diagramas-Sequencia-Mermaid/29-RabbitMQ-DLQ-Reconexao.mmd) | RabbitMQ: falha temporária, DLQ e reconexão |
-| 30 | [`30-Sessao-Refresh-Logout.mmd`](Diagramas-Sequencia-Mermaid/30-Sessao-Refresh-Logout.mmd) | Sessão: refresh, logout e preferências do BFF |
-| 31 | [`31-Consultas-Caronas.mmd`](Diagramas-Sequencia-Mermaid/31-Consultas-Caronas.mmd) | Consultas e históricos de caronas |
-
-#### Origem
-
-Cópia fiel das fontes em
-`Documentos-Consolidados/01-Documentos/Diagramas-Sequencia/sequencias/`.
-Os arquivos originais não foram alterados.
-
 ---
 
 <a id="parte-11"></a>
 
 # Parte XI — Resultados dos testes (01/12/2026)
 
-<a id="doc-33"></a>
+<a id="doc-31"></a>
 
-## 33. Relatório de Testes — 01/12/2026
+## 31. Relatório de Testes — 01/12/2026
 
 **Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
 **Data da execução:** 01/12/2026

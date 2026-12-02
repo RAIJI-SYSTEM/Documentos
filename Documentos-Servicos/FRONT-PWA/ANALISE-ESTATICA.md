@@ -1,17 +1,5 @@
 # Análise Estática — FRONT-PWA
 
-**Data:** 30/11/2026
-**Ferramenta:** ESLint 9 + `eslint-config-next` 16.3.8
-**Comando:**
-
-```bash
-npm run lint
-```
-
-**Evidência:** [`../_evidencias/front-lint.log`](../_evidencias/front-lint.log)
-
----
-
 ## 1. Resultado
 
 | Métrica | Resultado |

@@ -1,37 +1,6 @@
 # Pipeline de CI/CD
 
-**Documento:** 12 · **Data:** 29/11/2026 · **Ferramentas:** GitHub Actions, Docker, AWS (ECR + EC2)
-
----
-
-## 1. Visão geral
-
-```
-PR / push
-   │
-   ├─ AVXAE-CORE-MONOLITH ─┬─ detect-modules (matriz dinâmica)
-   │                       ├─ unit-tests (por módulo, paralelo)
-   │                       ├─ verify (mvn clean verify + JaCoCo ≥ 80%)
-   │                       └─ docker-image (build de verificação)
-   │
-   ├─ MESSAGE-SERVICE ─────┬─ typecheck (tsc --noEmit)
-   │                       ├─ tests + coverage (Vitest)
-   │                       └─ mutation (manual)
-   │
-   └─ FRONT-PWA ───────────┬─ lint (ESLint/Next)
-                           ├─ tests + coverage (Vitest)
-                           ├─ build (next build)
-                           ├─ e2e (manual, com base_url)
-                           └─ mutation (manual)
-
-merge em develop → deploy dev  → smoke (4 checks) → release
-merge em main    → deploy homolog → smoke → release
-guardian (cron */10) → smoke → rollback automático ou issue
-```
-
----
-
-## 2. Matriz de execução por evento
+## 1. Matriz de execução por evento
 
 | Evento | Monólito | Chat | Front |
 |---|---|---|---|
@@ -46,7 +15,7 @@ guardian (cron */10) → smoke → rollback automático ou issue
 
 ---
 
-## 3. CI — monólito (`AVXAE-CORE-MONOLITH/.github/workflows/ci.yml`)
+## 2. CI — monólito (`AVXAE-CORE-MONOLITH/.github/workflows/ci.yml`)
 
 **Disparo:** todo Pull Request, push em `main`/`develop` e execução manual.
 
@@ -61,29 +30,11 @@ guardian (cron */10) → smoke → rollback automático ou issue
 
 **Gate de cobertura:** `raiji-app/pom.xml` define `coverage.minimum=0.80`; o build falha abaixo disso.
 
-**Trecho do workflow:**
-
-```yaml
-verify:
-  runs-on: ubuntu-latest
-  steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-java@v4
-      with: { distribution: temurin, java-version: "21", cache: maven }
-    - run: mvn -B -ntp -T 1C clean verify
-    - uses: actions/upload-artifact@v4
-      if: always()
-      with:
-        name: jacoco-report
-        path: "**/target/site/jacoco*/"
-        retention-days: 14
-```
-
 ---
 
-## 4. CD — deploy AWS
+## 3. CD — deploy AWS
 
-### 4.1 Workflows
+### 3.1 Workflows
 
 | Workflow | Gatilho | Função |
 |---|---|---|
@@ -93,7 +44,7 @@ verify:
 | `rollback.yml` | manual | Volta para a imagem `previous` |
 | `guardian.yml` | cron `*/10` + manual | Smoke contínuo, rollback automático ou issue |
 
-### 4.2 Etapas do `deploy.yml`
+### 3.2 Etapas do `deploy.yml`
 
 1. **config** — lê `infra/aws/aws-config.env` (região, portas, tipo de instância).
 2. **build-push** — build da imagem e push para o **ECR**, com tags `<env>-<sha>`, `<env>-current` e `<env>-previous`.
@@ -101,7 +52,7 @@ verify:
 4. **smoke** — 4 checagens em paralelo: health, realm, token e `/api/me`.
 5. **release** — só publica com tudo verde; imprime a URL no sumário.
 
-### 4.3 Guardian
+### 3.3 Guardian
 
 A cada 10 minutos, para cada ambiente:
 
@@ -112,7 +63,7 @@ A cada 10 minutos, para cada ambiente:
 
 O Guardian usa o mesmo *concurrency group* do deploy, então nunca concorre com um deploy em andamento.
 
-### 4.4 Segredos e variáveis
+### 3.4 Segredos e variáveis
 
 - **Variables:** `AWS_EC2_HOST_DEV`, `AWS_EC2_HOST_HOMOLOG`.
 - **Secrets de repositório:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
@@ -121,7 +72,7 @@ O Guardian usa o mesmo *concurrency group* do deploy, então nunca concorre com 
 
 ---
 
-## 5. CI — chat (`MESSAGE-SERVICE/.github/workflows/ci.yml`)
+## 4. CI — chat (`MESSAGE-SERVICE/.github/workflows/ci.yml`)
 
 Adicionado nesta entrega:
 
@@ -134,7 +85,7 @@ Adicionado nesta entrega:
 
 ---
 
-## 6. CI — front (`FRONT-PWA/.github/workflows/ci.yml`)
+## 5. CI — front (`FRONT-PWA/.github/workflows/ci.yml`)
 
 Adicionado nesta entrega:
 
@@ -148,12 +99,12 @@ Adicionado nesta entrega:
 
 ---
 
-## 7. Revisão e retenção
+## 6. Revisão e retenção
 
 As branches, a convenção de commits e o fluxo de Pull Request estão no documento
 **Entrega, Governança e Rastreabilidade** (seção 1).
 
-### 7.1 Proteção de branch (recomendada)
+### 6.1 Proteção de branch (recomendada)
 
 | Regra | `main` | `develop` |
 |---|---|---|
@@ -163,7 +114,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | Bloquear push direto | ✅ | ✅ |
 | Exigir branch atualizada | ✅ | — |
 
-### 7.2 Retenção de artefatos
+### 6.2 Retenção de artefatos
 
 | Artefato | Retenção | Motivo |
 |---|---|---|
@@ -175,7 +126,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 
 ---
 
-## 8. Evidências e validação
+## 7. Evidências e validação
 
 | Item | Situação | Evidência |
 |---|---|---|
@@ -185,9 +136,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../evidencias/ci/front-ci.yml) |
 | Execução no GitHub | Vermelha; ver seção 8.1 | — |
 
-> Os comandos que os workflows executam foram rodados localmente nesta entrega: `bun run coverage` (134 testes), `npm run coverage` (238), `npx playwright test` (26), `npx stryker run` (2 alvos) e `mvn test` (340).
-
-### 8.1 Últimas execuções remotas (consulta em 30/11/2026)
+### 7.1 Últimas execuções remotas (consulta em 30/11/2026)
 
 | Repositório | Workflow · branch | Conclusão | Data |
 |---|---|---|---|
@@ -201,7 +150,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 **Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
-### 8.2 Log de validação local
+### 7.2 Log de validação local
 
 | Etapa do workflow | Comando | Resultado |
 |---|---|---|
@@ -219,7 +168,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 ---
 
-## 9. Melhorias recomendadas
+## 8. Melhorias recomendadas
 
 1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).
 2. Publicar os relatórios de cobertura no PR (comentário automático).

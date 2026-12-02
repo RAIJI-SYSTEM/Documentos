@@ -1,22 +1,5 @@
 # Análise Estática — AVXAE-CORE-MONOLITH
 
-**Data:** 30/11/2026
-**Ferramenta:** PMD 7.3.0 (plugin Maven `maven-pmd-plugin:3.25.0`)
-**Comando:**
-
-```bash
-mvn -B -ntp org.apache.maven.plugins:maven-pmd-plugin:3.25.0:pmd -DskipTests
-```
-
-**Resultado do build:** `BUILD SUCCESS` (o PMD não está configurado como gate
-de falha; ele apenas gera o relatório).
-
-**Evidências:** [`../_evidencias/monolith-pmd.log`](../_evidencias/monolith-pmd.log),
-[`pmd-rides.xml`](../_evidencias/pmd-rides.xml) e
-[`pmd-deliveries.xml`](../_evidencias/pmd-deliveries.xml).
-
----
-
 ## 1. Resumo
 
 | Módulo | Violações |

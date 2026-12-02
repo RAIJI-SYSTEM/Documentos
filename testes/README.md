@@ -1,7 +1,5 @@
 # Índice de Evidências
 
-**Projeto:** Raiji · **Data:** 29/11/2026
-
 Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos documentos de `../qualidade/`.
 
 | Pasta | Arquivo | O que comprova | Como foi gerado |
