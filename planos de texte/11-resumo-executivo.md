@@ -46,10 +46,8 @@ e mensageria — estão no **Relatório Resumo de Teste (documento 10)**, fonte
 
 ## 5. Pontos de atenção (transparência)
 
-As pendências, incidentes e ações estão consolidados em dois lugares: o
-**Relatório de Incidentes (documento 09)** para causa e correção, e o documento
-**Entrega, Governança e Rastreabilidade** (seção 5) para a lista única de
-pendências e responsáveis.
+As pendências, incidentes e ações estão no **Relatório de Incidentes
+(documento 09)** e na **análise de custos e riscos (documento 13)**.
 
 
 ## 6. Por que isso importa para o negócio
@@ -63,8 +61,8 @@ pendências e responsáveis.
 
 ## 7. Próximos passos
 
-As ações priorizadas estão na tabela única de pendências do documento
-**Entrega, Governança e Rastreabilidade** (seção 5).
+As ações priorizadas estão nos documentos 09 (incidentes) e 13
+(custos e riscos).
 
 
 ## 8. Frase de encerramento

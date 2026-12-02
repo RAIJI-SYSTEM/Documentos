@@ -96,7 +96,7 @@ Nenhuma falha foi causada por defeito no código de produção.
 
 ## 6. Riscos residuais
 
-Os riscos e pendências do projeto estão consolidados no documento **Entrega, Governança e Rastreabilidade** (seção 5).
+Os riscos e pendências do projeto estão nos documentos 09 (incidentes) e 13 (custos e riscos).
 
 
 ## 7. Conclusão
