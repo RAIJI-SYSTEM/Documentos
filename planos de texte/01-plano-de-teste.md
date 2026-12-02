@@ -59,8 +59,6 @@ flowchart LR
 
 ## 3. Escopo
 
-### 3.1 Em escopo
-
 1. **Autenticação e autorização** — login OIDC + PKCE, JWT, papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`), isolamento entre usuários.
 2. **Regras de carona** — publicação, busca com filtros, reserva, aceite/recusa, cancelamento, capacidade, bagagem, status e scheduler.
 3. **Regras de entrega** — encomenda, mural, frete, códigos de coleta/entrega, tentativas, cancelamento e estorno.

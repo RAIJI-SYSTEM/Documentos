@@ -1992,46 +1992,6 @@ commits dos três integrantes.</p>
 </tr>
 </tbody>
 </table>
-<h5>4.6 Concentração de conhecimento (bus factor)</h5>
-<table>
-<thead>
-<tr>
-<th>Repositório</th>
-<th>Distribuição dos commits</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>FRONT-PWA</strong></td>
-<td>Pablo <strong>81,5%</strong> (22/27), Qualidade 11,1%, Fabricio 7,4%</td>
-</tr>
-<tr>
-<td><strong>MESSAGE-SERVICE</strong></td>
-<td>Pablo <strong>46,2%</strong> (6/13), Qualidade 38,5%, Fabricio 15,4%</td>
-</tr>
-<tr>
-<td><strong>AVXAE-CORE-MONOLITH</strong></td>
-<td>Alan <strong>43,7%</strong> (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9%</td>
-</tr>
-<tr>
-<td><strong>Qualidade (testes/observabilidade)</strong></td>
-<td>openCode assina <strong>26 commits</strong>; Alan e Fabricio também assinam testes das suas áreas</td>
-</tr>
-</tbody>
-</table>
-<h4>5. Conclusão</h4>
-<p>A documentação do Raiji cobre <strong>planejamento, arquitetura, execução,
-evidências, qualidade, gestão e operação</strong>, com os artefatos organizados em
-<code>qualidade/</code> (21 documentos), <code>evidencias/</code> (27 evidências) e nos modelos C4,
-dados, sequência e requisitos funcionais.</p>
-<p>A governança mostra <strong>Git Flow com Pull Requests</strong>, commits distribuídos por
-domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
-comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
-deploy/rollback; os números ficam no documento 10.</p>
-<p>As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13
-(custos e riscos) — condição adequada para a apresentação final. Os dois pontos
-de atenção são a <strong>concentração de conhecimento</strong> no front e na camada de
-testes.</p>
 <hr />
 <p><a id="parte-3"></a></p>
 <h1>Parte III — Planejamento de testes</h1>
@@ -2120,7 +2080,6 @@ flowchart LR
 </table>
 <hr />
 <h4>3. Escopo</h4>
-<h5>3.1 Em escopo</h5>
 <ol>
 <li><strong>Autenticação e autorização</strong> — login OIDC + PKCE, JWT, papéis (<code>PASSENGER</code>, <code>DRIVER</code>, <code>PF</code>, <code>PJ</code>, <code>admin</code>), isolamento entre usuários.</li>
 <li><strong>Regras de carona</strong> — publicação, busca com filtros, reserva, aceite/recusa, cancelamento, capacidade, bagagem, status e scheduler.</li>

@@ -695,32 +695,6 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Apresentar métricas e relatórios | C | R | C |
 | Arguição técnica | R | R | R |
 
-##### 4.6 Concentração de conhecimento (bus factor)
-
-| Repositório | Distribuição dos commits |
-|---|---|
-| **FRONT-PWA** | Pablo **81,5%** (22/27), Qualidade 11,1%, Fabricio 7,4% |
-| **MESSAGE-SERVICE** | Pablo **46,2%** (6/13), Qualidade 38,5%, Fabricio 15,4% |
-| **AVXAE-CORE-MONOLITH** | Alan **43,7%** (55/126), Fabricio 30,2%, Qualidade 14,3%, Pablo 11,9% |
-| **Qualidade (testes/observabilidade)** | openCode assina **26 commits**; Alan e Fabricio também assinam testes das suas áreas |
-
-#### 5. Conclusão
-
-A documentação do Raiji cobre **planejamento, arquitetura, execução,
-evidências, qualidade, gestão e operação**, com os artefatos organizados em
-`qualidade/` (21 documentos), `evidencias/` (27 evidências) e nos modelos C4,
-dados, sequência e requisitos funcionais.
-
-A governança mostra **Git Flow com Pull Requests**, commits distribuídos por
-domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
-comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
-deploy/rollback; os números ficam no documento 10.
-
-As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13
-(custos e riscos) — condição adequada para a apresentação final. Os dois pontos
-de atenção são a **concentração de conhecimento** no front e na camada de
-testes.
-
 ---
 
 <a id="parte-3"></a>
@@ -789,8 +763,6 @@ flowchart LR
 ---
 
 #### 3. Escopo
-
-##### 3.1 Em escopo
 
 1. **Autenticação e autorização** — login OIDC + PKCE, JWT, papéis (`PASSENGER`, `DRIVER`, `PF`, `PJ`, `admin`), isolamento entre usuários.
 2. **Regras de carona** — publicação, busca com filtros, reserva, aceite/recusa, cancelamento, capacidade, bagagem, status e scheduler.
