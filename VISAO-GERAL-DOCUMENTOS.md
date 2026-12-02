@@ -589,36 +589,13 @@ code review), a matriz RACI e a lista única de pendências.
 
 ##### 1.1 Repositórios e branches
 
-| Repositório | Branch principal | Branch de integração | Branch de entrega |
-|---|---|---|---|
-| `AVXAE-CORE-MONOLITH` | `main` | `develop` | `test/entrega-final` |
-| `MESSAGE-SERVICE` | `main` | `develop` | `test/entrega-final` |
-| `FRONT-PWA` | `main` | `develop` | `test/entrega-final` |
+| Repositório | Branch principal | Branch de integração |
+|---|---|---|
+| `AVXAE-CORE-MONOLITH` | `main` | `develop` |
+| `MESSAGE-SERVICE` | `main` | `develop` |
+| `FRONT-PWA` | `main` | `develop` |
 
-##### 1.2 Fluxo adotado
-
-```
-main        ●──────────────●──────────────●
-             \            /              /
-develop       ●──●──●──●──●──●──●──●──●──●
-                 \     /     \     /
-feature/*         ●───●       ●───●
-test/*            (cobertura, mensageria, performance, E2E)
-fix/*             correções pontuais
-```
-
-| Branch | Papel |
-|---|---|
-| `main` | Produção/homologação |
-| `develop` | Integração |
-| `feature/*` | Desenvolvimento por história/issue |
-| `test/*` | Qualidade (cobertura, mensageria, carga, E2E) |
-| `fix/*` | Correções pontuais |
-
-Todo merge entra por **Pull Request**. A branch `test/entrega-final` integra os
-testes, a carga, a observabilidade e o E2E.
-
-##### 1.3 Convenção de commits
+##### 1.2 Convenção de commits
 
 | Prefixo | Uso | Exemplo |
 |---|---|---|
@@ -631,7 +608,7 @@ testes, a carga, a observabilidade e o E2E.
 
 O histórico fica legível e rastreável por issue e por área.
 
-##### 1.4 Gates do pipeline
+##### 1.3 Gates do pipeline
 
 | Gate | Onde |
 |---|---|
