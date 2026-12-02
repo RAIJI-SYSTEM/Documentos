@@ -1,8 +1,8 @@
 # Roteiro de apresentação — Raiji
 
-**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 12 slides, 16:9)
+**Arquivo principal:** `Raiji-Apresentacao.pptx` (editável, 24 slides, 16:9)
 **Versão para projetar:** `Raiji-Apresentacao.pdf` (fontes embutidas)
-**Duração sugerida:** 17–19 min de apresentação + 5–8 min de arguição
+**Duração sugerida:** 18–20 min de narrativa + 7–9 min de anexo (opcional) + arguição
 **Público:** banca avaliadora e gestão
 
 > **Versão simplificada:** o foco é a proposta e o produto, com o mínimo de
@@ -19,7 +19,7 @@
 
 | # | Slide | Tempo | Mensagem-chave | O que destacar |
 |---:|---|---:|---|---|
-| 1 | Capa | 0,5 min | Mobilidade e entregas no mesmo caminho | 4 públicos, 42 casos de uso, 893 testes |
+| 1 | Capa | 0,5 min | Mobilidade e entregas no mesmo caminho | Equipe e proposta |
 | 2 | Agenda | 0,5 min | Problema → proposta → produto → o que já funciona → perguntas | Orientar sem ler todos os itens |
 | 3 | O problema | 2 min | Todo dia, muita coisa viaja sem organização | Assento vazio, carona informal, encomenda cara e carga sem controle |
 | 4 | A proposta | 2,5 min | Usar o caminho que já existe | Aproveitar a viagem, gerar renda e criar confiança |
@@ -30,10 +30,27 @@
 | 9 | Confiança | 1,5 min | Confiança não é promessa, é regra | Preço, lugar, entrega e privacidade |
 | 10 | O que já funciona | 1,5 min | Produto construído e conectado | Caronas, entregas, conversa e dinheiro |
 | 11 | Qualidade | 1,5 min | O que foi testado | 893 testes, 98,32%, 26/26 jornadas, 0 falhas de produto |
-| 12 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando, passos definidos | Abrir para perguntas |
+| 12–23 | Anexo técnico | 7–9 min | Diagramas e métricas para a arguição | C4, ER, 4 sequências, tabela de testes e leitura dos números |
+| 24 | Conclusão / Obrigado | 1 min | Proposta clara, produto funcionando | Abrir para perguntas |
 
-**Total:** ~18 min. Se precisar de 10 min, mantenha 3, 4, 6, 7, 9 e 11 e conte
-o restante em uma frase.
+**Total:** ~18 min de narrativa. O anexo (12–23) entra só se houver tempo ou se a banca pedir detalhe.
+
+### Anexo técnico (slides 12–23)
+
+| # | Slide | O que mostra |
+|---:|---|---|
+| 12 | C4 — Contexto | Atores e sistemas externos |
+| 13 | C4 — Containers | Clientes, Kong, BFF, monólito, chat e dados |
+| 14 | C4 — Componentes | Módulos do monólito, chat, BFF e listener |
+| 15 | C4 — Código | Agregados de carona, entrega e dinheiro |
+| 16 | ER — Caronas e dinheiro | Tabelas e relações do domínio principal |
+| 17 | ER — Chat e identidade | MongoDB, Keycloak e S3 |
+| 18 | Sequência — Login | OIDC + PKCE, token e validação |
+| 19 | Sequência — Reserva e pagamento | Reserva, aceite e Stripe |
+| 20 | Sequência — Encomenda | Coleta, palavra-chave e entrega |
+| 21 | Sequência — Chat e push | Anexos no S3, evento e FCM |
+| 22 | O que cada teste provou | Tipo, objetivo e resultado medido |
+| 23 | Como ler os números | Cobertura ≠ detecção, gargalo e 0 defeitos de produto |
 
 ---
 

@@ -13,6 +13,9 @@ from pptx.oxml.ns import qn
 from lxml import etree
 import os
 import itertools
+from PIL import Image as PILImage
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------- design system
 FONT = "Inter"
@@ -270,6 +273,41 @@ def style_chart(chart, label_size=10.5):
     chart.font.name = FONT
     chart.font.size = Pt(label_size)
     chart.font.color.rgb = INK
+
+
+def diagram_slide(kicker, title, subtitle, image_name, bullets, note=None,
+                  panel_title="O QUE O DIAGRAMA MOSTRA"):
+    s = new_slide(kicker, title, subtitle)
+    path = os.path.normpath(os.path.join(BASE_DIR, "assets", image_name))
+    iw, ih = PILImage.open(path).size
+    ar = iw / ih
+    ax, ay, aw, ah = 0.62, 1.78, 7.55, 4.85
+    if ar > aw / ah:
+        w = aw; h = aw / ar
+    else:
+        h = ah; w = ah * ar
+    if ar < 0.95:
+        x = 0.8
+        y = ay + (ah - h) / 2
+        px = x + w + 0.5
+        pw = 12.7 - px
+    elif ar < 1.25:
+        x = ax + (aw - w) / 2
+        y = ay + (ah - h) / 2
+        px = x + w + 0.4
+        pw = 12.7 - px
+    else:
+        x = ax + (aw - w) / 2
+        y = ay + (ah - h) / 2
+        px, pw = 8.45, 4.25
+    shape(s, MSO_SHAPE.ROUNDED_RECTANGLE, x - 0.07, y - 0.07, w + 0.14, h + 0.14,
+          fill=WHITE, line=BORDER, radius=0.02)
+    s.shapes.add_picture(path, Inches(x), Inches(y), Inches(w), Inches(h))
+    add_text(s, px, 1.82, pw, 0.25, panel_title, size=8.5, color=MUTED, bold=True)
+    add_bullets(s, px, 2.15, pw, 3.9, bullets, size=9.2, space_after=7)
+    if note:
+        add_text(s, px, 6.3, pw, 0.4, note, size=7.6, color=MUTED, italic=True)
+    return s
 
 
 # ================================================================ 01 · CAPA
@@ -617,7 +655,190 @@ notes(s, "893 testes, 98,32% de aprovação, 26 jornadas completas e zero defeit
          "ambiente ou de dados simulados. O importante não é o número bonito: é que as jornadas principais foram testadas "
          "como um usuário faria, no computador e no celular.")
 
-# ================================================================ 14 · CONCLUSÃO
+# ================================================================ 12 · C4 CONTEXTO
+diagram_slide(
+    "Anexo · C4", "C4 — Contexto: quem usa e com o que se conecta",
+    "A fronteira do sistema: quatro atores e os parceiros externos.",
+    "c4-1.png",
+    [
+        ("4 atores", " — passageiro, motorista, empresa PJ e administrador."),
+        ("Parceiros externos", " — Keycloak, Stripe, Mapbox, FCM, Resend, Infosimples, BrasilAPI e AdMob."),
+        ("Mídia", " — S3/RustFS guarda anexos do chat e documentos de CNH."),
+        ("Fronteira clara", " — toda a jornada passa pela plataforma; o resto é integração."),
+    ],
+    note="Diagrama completo: amplie no PDF.",
+)
+
+# ================================================================ 13 · C4 CONTAINERS
+diagram_slide(
+    "Anexo · C4", "C4 — Containers: a divisão em serviços",
+    "Clientes, entrada única, serviços e dados — cada um com seu papel.",
+    "c4-2.png",
+    [
+        ("Cliente", " — navegador/PWA e app Android falam com o BFF Next.js."),
+        ("Entrada única", " — Kong centraliza JWT, CORS e roteamento."),
+        ("Serviços", " — monólito Java em 6 módulos + chat em Bun/Fastify."),
+        ("Dados", " — PostgreSQL/PostGIS, MongoDB, RabbitMQ, S3 e Keycloak."),
+    ],
+    note="Diagrama completo: amplie no PDF ou no draw.io.",
+)
+
+# ================================================================ 14 · C4 COMPONENTES
+diagram_slide(
+    "Anexo · C4", "C4 — Componentes: os módulos por dentro",
+    "O que existe dentro do monólito, do chat e do BFF.",
+    "c4-3.png",
+    [
+        ("6 módulos Maven", " — app, common, security, users, rides e deliveries."),
+        ("Chat", " — rotas, serviços, repositórios e consumo de eventos."),
+        ("BFF e listener", " — interface do cliente e eventos do Keycloak."),
+        ("Testes por módulo", " — cada parte tem suíte e responsabilidade próprias."),
+    ],
+    note="Diagrama completo: amplie no PDF ou no draw.io.",
+)
+
+# ================================================================ 15 · C4 CÓDIGO
+diagram_slide(
+    "Anexo · C4", "C4 — Código: os agregados do domínio",
+    "Como as regras de carona, entrega e dinheiro se organizam.",
+    "c4-4.png",
+    [
+        ("Caronas", " — agregados de carona, reserva, bagagem e estados."),
+        ("Entregas", " — encomenda, mural, frete e códigos."),
+        ("Dinheiro", " — pagamento, cupom, estorno e repasse."),
+        ("Domínio rico", " — regras e transições modeladas antes da tela."),
+    ],
+)
+
+# ================================================================ 16 · ER CARONAS
+diagram_slide(
+    "Anexo · Dados", "ER — Caronas, reservas e dinheiro",
+    "As entidades que sustentam a jornada principal.",
+    "er-2.png",
+    [
+        ("22 tabelas", " no PostgreSQL, com PostGIS para geografia."),
+        ("RIDE, RIDE_PASSENGER e BAGGAGE", " — carona, assento e bagagem."),
+        ("PAYMENT, COUPON e DRIVER_PAYOUT", " — cobrança, desconto e repasse."),
+        ("Relações 1:N", " e chaves lógicas entre os módulos."),
+    ],
+    note="Modelo completo e ER de empresas/entregas no anexo de dados.",
+)
+
+# ================================================================ 17 · ER CHAT
+diagram_slide(
+    "Anexo · Dados", "ER — Chat, identidade e arquivos",
+    "Conversas no MongoDB, identidade no Keycloak e mídia no S3.",
+    "er-4.png",
+    [
+        ("6 coleções", " no MongoDB para conversas e mensagens."),
+        ("Conversa, membro, grupo, mensagem e anexo", " — o núcleo do chat."),
+        ("Keycloak", " — realm, usuário, papel e cliente."),
+        ("S3", " — objetos de mídia com expiração."),
+    ],
+    note="O ER de empresas/entregas está no modelo completo.",
+)
+
+# ================================================================ 18 · SEQ LOGIN
+diagram_slide(
+    "Anexo · Sequência", "Sequência — Login OIDC com PKCE",
+    "Como a identidade é delegada e validada sem expor a senha.",
+    "seq-1.png",
+    [
+        ("Navegador → Keycloak", " com Authorization Code + PKCE."),
+        ("Token JWT", " volta para o BFF e é validado pelo Kong."),
+        ("Sessão, refresh e logout", " sem expor a senha ao aplicativo."),
+        ("O que prova", " — identidade delegada e validada em todas as camadas."),
+    ],
+    panel_title="O QUE O FLUXO MOSTRA",
+)
+
+# ================================================================ 19 · SEQ RESERVA
+diagram_slide(
+    "Anexo · Sequência", "Sequência — Reserva, aceite e pagamento",
+    "O caminho do pedido até o dinheiro confirmado.",
+    "seq-3.png",
+    [
+        ("Passageiro", " solicita a reserva com bagagem e trecho."),
+        ("Motorista", " aceita ou recusa; a capacidade é conferida."),
+        ("Stripe", " cobra e confirma o pagamento."),
+        ("O que prova", " — reserva, aceite e dinheiro consistentes."),
+    ],
+    panel_title="O QUE O FLUXO MOSTRA",
+)
+
+# ================================================================ 20 · SEQ ENCOMENDA
+diagram_slide(
+    "Anexo · Sequência", "Sequência — Encomenda em carona",
+    "A carga que aproveita o trajeto de quem já vai.",
+    "seq-5.png",
+    [
+        ("Remetente", " cria a encomenda e define coleta e entrega."),
+        ("Motorista", " que já vai para o destino aceita no percurso."),
+        ("Coleta por código", " e entrega por palavra-chave."),
+        ("O que prova", " — carga vinculada à carona e confirmação dos dois lados."),
+    ],
+    panel_title="O QUE O FLUXO MOSTRA",
+)
+
+# ================================================================ 21 · SEQ CHAT
+diagram_slide(
+    "Anexo · Sequência", "Sequência — Chat, anexos e push",
+    "Como a conversa da carona nasce, trafega e notifica.",
+    "seq-8.png",
+    [
+        ("Grupo da carona", " é criado a partir do evento da reserva."),
+        ("Mensagem e anexo", " passam pelo S3; o evento vai ao RabbitMQ."),
+        ("Push via FCM", " avisa os participantes."),
+        ("O que prova", " — conversa isolada, mídia segura e notificação."),
+    ],
+    panel_title="O QUE O FLUXO MOSTRA",
+)
+
+# ================================================================ 22 · TESTES
+s = new_slide("Anexo · Qualidade", "O que cada tipo de teste provou",
+              "Sete frentes de verificação, com resultado medido — não só “passou”.")
+rows = [
+    ["Tipo de teste", "O que prova", "Resultado medido"],
+    ["Unitário", "Regras isoladas de domínio e serviços", "712 execuções · 238 front · 134 chat · 340 monólito"],
+    ["Integração", "Contratos reais com Postgres, Mongo, Rabbit e S3", "155 ITs · 140 passam (90,3%)"],
+    ["Sistema / E2E", "Jornada completa no navegador", "26/26 · desktop + mobile · 36 s"],
+    ["Mutação", "Qualidade dos testes, não só cobertura", "Front 79,44% · chat 86,84%"],
+    ["Regressão", "Detecta uma quebra proposital", "5/134 = 3,73% · reversão 134/134"],
+    ["Carga", "Escala e ponto de saturação", "321 → 632 → 1.225 req/s · eficiência 0,98/0,95"],
+    ["Mensageria", "Resiliência a falhas de fila", "Retenção, DLQ e reprocessamento comprovados"],
+]
+table(s, 0.62, 1.8, 12.09, [1.5, 4.7, 5.9], rows, row_h=0.53, font=9.2)
+add_text(s, 0.62, 6.28, 12.09, 0.4,
+         "Total: 893 execuções · 877 sucessos · 98,32% · 0 falhas de produto.   "
+         "Cobertura de linhas: front 98,5% · chat 89,9% · deliveries 93,6%.",
+         size=8.7, color=MUTED, align=PP_ALIGN.CENTER, line_spacing=1.3)
+
+# ================================================================ 23 · LEITURA
+s = new_slide("Anexo · Qualidade", "Como ler esses números",
+              "O que os testes provam — e o que eles não provam.")
+leituras = [
+    ("Cobertura não é detecção",
+     "98,5% de linhas no front, mas 79,4% de mutação. Os testes executam quase tudo e ainda deixam passar fronteiras.", TEAL),
+    ("O gargalo era o gerador",
+     "No pico, 12.390 req/s com 8 geradores; as réplicas ficaram em 68–73% de um core. O serviço não era o limite.", RGBColor(0x4C, 0x7F, 0xD9)),
+    ("0 defeitos de produto",
+     "As 15 falhas eram de ambiente ou de dados simulados. Todas registradas com causa e correção.", AMBER),
+]
+for i, (name, desc, accent) in enumerate(leituras):
+    x = 0.62 + i * 4.06
+    card(s, x, 1.85, 3.88, 3.3)
+    shape(s, MSO_SHAPE.RECTANGLE, x, 1.85, 3.88, 0.06, fill=accent, line=None)
+    add_text(s, x + 0.24, 2.08, 3.4, 0.55, name, size=13.5, color=NAVY, bold=True, line_spacing=1.1)
+    add_text(s, x + 0.24, 2.75, 3.4, 1.9, desc, size=9.7, color=MUTED, line_spacing=1.35)
+
+card(s, 0.62, 5.45, 12.09, 0.85, fill=NAVY, line=None)
+add_text(s, 0.9, 5.6, 11.6, 0.5,
+         "Resultado: 893 execuções · 877 sucessos · 98,32% de aprovação · 0 falhas de produto.",
+         size=11, color=WHITE, bold=True, align=PP_ALIGN.CENTER)
+notes(s, "A leitura dos números: cobertura não é detecção; o gargalo de carga era o gerador, não o chat; e nenhuma "
+         "das 15 falhas era defeito de produto. Os detalhes estão nos documentos 03 a 10.")
+
+# ================================================================ 24 · CONCLUSÃO
 s = prs.slides.add_slide(prs.slide_layouts[6])
 shape(s, MSO_SHAPE.RECTANGLE, 0, 0, W, H, fill=NAVY, line=None)
 shape(s, MSO_SHAPE.RECTANGLE, 0, 0, 0.12, H, fill=TEAL, line=None)
