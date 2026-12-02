@@ -241,7 +241,7 @@
 <tbody>
 <tr>
 <td style="text-align: right;">17</td>
-<td>Relatório Técnico de Testes e Observabilidade — Projeto Raiji</td>
+<td>Relatório Técnico de Testes e Observabilidade</td>
 <td><code>Documentos-Entrega/RELATORIO-TESTES.md</code></td>
 <td><a href="#doc-17">abrir</a></td>
 </tr>
@@ -253,7 +253,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">19</td>
-<td>Resumo Executivo — Qualidade do Produto Raiji</td>
+<td>Resumo Executivo de Qualidade</td>
 <td><code>planos de texte/11-resumo-executivo.md</code></td>
 <td><a href="#doc-19">abrir</a></td>
 </tr>
@@ -667,81 +667,35 @@ remetentes e empresas, com:</p>
 <tr>
 <th>Ator</th>
 <th>Principais responsabilidades</th>
-<th>Requisitos funcionais principais</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Visitante</strong></td>
 <td>Login, cadastro e recuperação de senha</td>
-<td>Login/cadastro, recuperar senha</td>
 </tr>
 <tr>
 <td><strong>Passageiro</strong></td>
 <td>Buscar/reservar carona, pagar, cancelar, avaliar e conversar</td>
-<td>Buscar carona, reservar, pagar, cancelar, avaliar, conversar</td>
 </tr>
 <tr>
 <td><strong>Motorista</strong></td>
 <td>Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse</td>
-<td>Cadastrar veículo/CNH, publicar, aceitar reservas, iniciar/finalizar, receber repasse</td>
 </tr>
 <tr>
 <td><strong>Remetente</strong></td>
 <td>Criar encomenda, publicar no mural, acompanhar e confirmar entrega</td>
-<td>Criar encomenda, publicar no mural, acompanhar, confirmar entrega</td>
 </tr>
 <tr>
 <td><strong>Empresa (PJ)</strong></td>
 <td>Publicar fretes, gerenciar membros e contratar entregas</td>
-<td>Publicar frete, gerenciar membros, contratar entregas</td>
 </tr>
 <tr>
 <td><strong>Administrador</strong></td>
 <td>Aprovar CNH, gerenciar repasses e consultar painéis/auditoria</td>
-<td>Aprovar CNH, gerenciar repasses, consultar painéis/auditoria</td>
 </tr>
 </tbody>
 </table>
-<h5>3.1 Requisitos funcionais (visão)</h5>
-<table>
-<thead>
-<tr>
-<th>Módulo</th>
-<th>Requisitos funcionais</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Conta e acesso</td>
-<td>Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta</td>
-</tr>
-<tr>
-<td>Caronas</td>
-<td>Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico</td>
-</tr>
-<tr>
-<td>Pagamento</td>
-<td>Pagar reserva/encomenda, cupom, estorno, repasse</td>
-</tr>
-<tr>
-<td>Entregas</td>
-<td>Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ</td>
-</tr>
-<tr>
-<td>Chat</td>
-<td>Abrir conversa, grupo, mensagem, anexo, leitura, sincronização</td>
-</tr>
-<tr>
-<td>Notificações/Admin</td>
-<td>Push, notificações, preferências, painéis/auditoria</td>
-</tr>
-</tbody>
-</table>
-<p>O catálogo com os identificadores <code>RF</code> está na seção 4.</p>
-<p>O detalhamento visual está em <code>Diagramas-Sequencia-Mermaid/</code> (31 sequências) e
-em <code>07-casos-de-uso/</code> (diagrama único com os 42 requisitos + versões por módulo +
-catálogo).</p>
 <h4>4. Requisitos funcionais</h4>
 <table>
 <thead>
@@ -870,17 +824,27 @@ catálogo).</p>
 </thead>
 <tbody>
 <tr>
-<td>RF22/RF23</td>
-<td>Entrega no percurso / frete exclusivo</td>
-<td>Permite entregar no caminho da carona ou realizar um frete só de carga.</td>
+<td>RF22</td>
+<td>Entrega no percurso da carona</td>
+<td>Permite entregar uma encomenda no caminho de uma carona publicada.</td>
 </tr>
 <tr>
-<td>RF25/RF30</td>
-<td>Ciclo e histórico de entregas</td>
-<td>Acompanha o status da encomenda e mantém o histórico das entregas realizadas.</td>
+<td>RF23</td>
+<td>Frete exclusivo de carga</td>
+<td>Permite realizar um frete só de carga, sem passageiros.</td>
 </tr>
 <tr>
-<td>RF34</td>
+<td>RF24</td>
+<td>Ciclo de status da encomenda</td>
+<td>Acompanha a encomenda do pedido à entrega.</td>
+</tr>
+<tr>
+<td>RF25</td>
+<td>Histórico de entregas</td>
+<td>Mantém o histórico das entregas realizadas.</td>
+</tr>
+<tr>
+<td>RF26</td>
 <td>Papéis no token (PASSENGER/DRIVER/PF/PJ)</td>
 <td>Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas.</td>
 </tr>
@@ -1411,7 +1375,7 @@ implementação (ver seção 2).</p>
 <li>chat individual 1:1 (o chat atual é direto/grupo, sem a sala 1:1 por par).</li>
 </ul>
 <h4>4. Lições aprendidas</h4>
-<p>As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.</p>
+<p>As lições consolidadas estão no documento 15 (seção 2), que reúne as dez lições do projeto.</p>
 <h4>5. Pendências e próximos passos</h4>
 <p>As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13 (custos e riscos).</p>
 <p><a id="doc-4"></a></p>
@@ -2041,37 +2005,6 @@ flowchart LR
 </ol>
 <h4>4. Estratégia e pirâmide de testes</h4>
 <h5>4.1 Proporção adotada</h5>
-<table>
-<thead>
-<tr>
-<th>Camada</th>
-<th style="text-align: right;">Quantidade</th>
-<th>Papel</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Unitários + integração de serviço</td>
-<td style="text-align: right;">712</td>
-<td>Regras puras, validações, contratos de API, permissões</td>
-</tr>
-<tr>
-<td>Integração de sistema (Testcontainers)</td>
-<td style="text-align: right;">Suíte de IT do <code>raiji-app</code></td>
-<td>Jornada com Postgres/PostGIS e Keycloak reais</td>
-</tr>
-<tr>
-<td>Sistema/E2E</td>
-<td style="text-align: right;">13 cenários (26 execuções)</td>
-<td>Jornada real no navegador (desktop + mobile)</td>
-</tr>
-<tr>
-<td>Transversais</td>
-<td style="text-align: right;">mensageria, carga, mutação, observabilidade</td>
-<td>Risco sistêmico e operacional</td>
-</tr>
-</tbody>
-</table>
 <pre class="mermaid">
 block-beta
   columns 9
@@ -2421,14 +2354,14 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 <tr>
 <td>CT-011</td>
-<td>Definir PASSENGER + PF (RN01/RF34)</td>
+<td>Definir PASSENGER + PF (RN01/RF26)</td>
 <td>Usuário autenticado</td>
 <td><code>POST /api/users/me/profile</code></td>
 <td>200 + perfil configurado</td>
 </tr>
 <tr>
 <td>CT-012</td>
-<td>Papéis no novo token (RF34)</td>
+<td>Papéis no novo token (RF26)</td>
 <td>Perfil definido</td>
 <td>Novo login + <code>GET /api/me</code></td>
 <td>Token contém <code>PASSENGER</code> e <code>PF</code></td>
@@ -2442,7 +2375,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 <tr>
 <td>CT-014</td>
-<td>409 não altera estado (RF34)</td>
+<td>409 não altera estado (RF26)</td>
 <td>Após CT-013</td>
 <td><code>GET /api/me</code></td>
 <td>Continua apenas passageiro/PF</td>
@@ -3507,12 +3440,13 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <td>JaCoCo (surefire)</td>
 <td style="text-align: right;">22 classes</td>
 <td style="text-align: right;"><strong>198</strong></td>
-<td style="text-align: right;">não consolidado</td>
+<td style="text-align: right;">não consolidado¹</td>
 <td style="text-align: right;">—</td>
 <td style="text-align: right;">—</td>
 </tr>
 </tbody>
 </table>
+<p>¹ Os módulos não têm gate de cobertura próprio; a medição consolidada depende do <code>raiji-app</code> (gate de 80%).</p>
 <h4>2. FRONT-PWA</h4>
 <h5>2.1 Resultado por camada</h5>
 <table>
@@ -3982,8 +3916,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<h4>5. Monitoramento</h4>
-<h5>5.1 O que monitorar</h5>
+<h4>5. O que monitorar</h4>
 <table>
 <thead>
 <tr>
@@ -4020,6 +3953,10 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
+<h4>6. Conclusão</h4>
+<p>Retenção, DLQ, retry e reprocessamento estão implementados e documentados. O
+ponto em aberto é o <strong>outbox</strong>, que evitaria a perda de evento entre o commit e
+o publish.</p>
 <p><a id="parte-5"></a></p>
 <h1>Parte V — Carga, desempenho e escalabilidade</h1>
 <p><a id="doc-11"></a></p>
@@ -4952,6 +4889,7 @@ bun run test
 </table>
 <p><strong>Descrição:</strong> o teste <code>exigeCaronaQueLevaEncomendaEAceitaPedidos</code> falha com <code>NullPointerException</code> porque o mock de <code>deliveries.save(...)</code> não devolve a entidade salva.</p>
 <p><strong>Impacto:</strong> 1 de 142 testes do módulo fica vermelho e impede o gate.</p>
+<p><strong>Causa raiz:</strong> o teste foi escrito antes do retorno mockado; o <code>save</code> é usado sem <code>when(...).thenAnswer(...)</code>.</p>
 <p><strong>Ação corretiva:</strong> configurar o mock para devolver o argumento recebido e reexecutar o módulo.</p>
 <h5>INC-02 — 12 ITs falham por stub de CNH desatualizado</h5>
 <table>
@@ -5230,106 +5168,16 @@ bun run test
 <p><strong>Impacto:</strong> o caminho de estorno automático não é validado ponta a ponta no IT; o comportamento é coberto por testes unitários de <code>RideRefundServiceTest</code>.</p>
 <p><strong>Causa provável:</strong> o fake/wiring de pagamento não está sendo injetado no cenário de cancelamento criado pelo teste (ou a chamada ocorre em outro bean).</p>
 <p><strong>Ação corretiva:</strong> revisar o <code>FakeStripe</code> e o ponto de injeção no <code>RidePaymentService</code>; garantir que a chamada de refund seja registrada antes da asserção.</p>
-<h4>3. Observações (não incidentes)</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Observação</th>
-<th>Ação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OBS-01</td>
-<td>Estatísticas do RabbitMQ têm atraso de ~5 s; contagens imediatas podem enganar</td>
-<td>Usar <code>rabbitmqctl list_queues</code> para evidência</td>
-</tr>
-<tr>
-<td>OBS-02</td>
-<td>Cobertura do front exclui <code>src/app</code>/<code>src/features</code> por decisão</td>
-<td>Coberto por E2E e carga</td>
-</tr>
-<tr>
-<td>OBS-03</td>
-<td><code>rabbitmq.ts</code> tem 22% de cobertura unitária</td>
-<td>Coberto por testes reais de mensageria</td>
-</tr>
-<tr>
-<td>OBS-04</td>
-<td>E2E rodou em ambiente local, não na URL AWS</td>
-<td>Executar via <code>E2E_BASE_URL</code> no workflow manual</td>
-</tr>
-</tbody>
-</table>
-<h4>4. Ações por prioridade</h4>
-<table>
-<thead>
-<tr>
-<th>Prioridade</th>
-<th>Ação</th>
-<th>Incidente</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Corrigir mock do <code>DeliveryServiceTest</code></td>
-<td>INC-01</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Adicionar <code>validade</code> ao fake de OCR (destrava 12 ITs)</td>
-<td>INC-02</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Revisar o fake de Stripe e o wiring de estorno</td>
-<td>INC-09</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Alinhar Vitest/jest-dom e remover <code>--legacy-peer-deps</code></td>
-<td>INC-03</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Compose completo de front/chat no deploy</td>
-<td>INC-07</td>
-</tr>
-<tr>
-<td>6</td>
-<td>Renumerar casos e remover modelo morto</td>
-<td>INC-05, INC-06</td>
-</tr>
-<tr>
-<td>7</td>
-<td>Avaliar outbox</td>
-<td>INC-08</td>
-</tr>
-</tbody>
-</table>
-<h4>5. Lições dos incidentes</h4>
-<ol>
-<li><strong>Stub também é contrato.</strong> 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.</li>
-<li><strong>Falha em cascata esconde a causa.</strong> O <code>ReservaE2EIT</code> parecia problema de reserva; a causa estava na CNH.</li>
-<li><strong>Ferramenta nova traz dependência nova.</strong> Stryker × TypeScript 7 exigiu pin de versão.</li>
-<li><strong>O ambiente precisa ser tão versionado quanto o código.</strong> Compose incompleto e peer dependency quebram onboarding.</li>
-<li><strong>Risco arquitetural não se resolve com teste.</strong> Outbox é decisão de design, não caso de teste.</li>
-</ol>
+<h4>3. Conclusão</h4>
+<p>Nenhum incidente crítico: as falhas abertas são de teste/ambiente e as
+correções estão priorizadas. O único risco alto é arquitetural (falta de
+outbox) e está aceito e documentado.</p>
 <p><a id="parte-7"></a></p>
 <h1>Parte VII — Resumos e avaliação</h1>
 <p><a id="doc-17"></a></p>
-<h2>17. Relatório Técnico de Testes e Observabilidade — Projeto Raiji</h2>
+<h2>17. Relatório Técnico de Testes e Observabilidade</h2>
 <h4>1. Sumário executivo</h4>
-<p>Este trabalho adicionou ao projeto Raiji uma <strong>estratégia de qualidade em quatro camadas</strong>, sem alterar o código de produção:</p>
-<ol>
-<li><strong>Cobertura de código</strong> com Vitest (TypeScript) e JaCoCo (Java), cobrindo regras de negócio, serviços, rotas, componentes e módulos que estavam sem testes.</li>
-<li><strong>Testes de mensageria</strong> com Locust + AMQP (<code>pika</code>), validando o contrato de eventos entre Keycloak, monólito e microsserviço de chat.</li>
-<li><strong>Testes de escalabilidade</strong> com Locust, comparando 1 × N instâncias e calculando eficiência de escala.</li>
-<li><strong>Observabilidade</strong> com Prometheus + Grafana + <code>node-exporter</code> + um exporter próprio, centralizando métricas de serviços, containers, bancos, filas e host.</li>
-</ol>
-<p>Nenhum arquivo <code>.env</code> real foi versionado — apenas <code>.env.example</code>.</p>
+<p>Este trabalho adicionou ao projeto Raiji uma <strong>estratégia de qualidade em camadas</strong> — cobertura de código, mensageria, escalabilidade e observabilidade — sem alterar o código de produção.</p>
 <h4>2. Estratégia adotada</h4>
 <p>A pirâmide, as camadas e a justificativa da stack estão no <strong>Plano de Teste
 (documento 01, seções 4 e 5)</strong>. Esta seção registra apenas o que era específico da
@@ -5660,7 +5508,7 @@ primeira rodada.</p>
 </ul>
 <p><strong>Decisão:</strong> aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).</p>
 <p><a id="doc-19"></a></p>
-<h2>19. Resumo Executivo — Qualidade do Produto Raiji</h2>
+<h2>19. Resumo Executivo de Qualidade</h2>
 <h4>1. O que foi entregue</h4>
 <p>O Raiji é uma plataforma de <strong>caronas e entregas</strong> com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou <strong>quatro camadas</strong> de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.</p>
 <h4>2. Scorecard de qualidade (autoavaliação)</h4>
@@ -5784,56 +5632,7 @@ primeira rodada.</p>
 </tr>
 </tbody>
 </table>
-<h4>2. Resultados parciais por etapa</h4>
-<table>
-<thead>
-<tr>
-<th>Etapa</th>
-<th>O que já estava pronto</th>
-<th>O que faltava</th>
-<th>Evidência</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Iniciação</td>
-<td>Repositórios, Git Flow, primeiros módulos</td>
-<td>Board formalizado, proteção de branch</td>
-<td>Commits de 05–15/10</td>
-</tr>
-<tr>
-<td>1ª entrega</td>
-<td>Arquitetura, requisitos, casos iniciais</td>
-<td>Execução e métricas</td>
-<td>Documentos 01 e 02</td>
-</tr>
-<tr>
-<td>Desenvolvimento</td>
-<td>Monólito, chat e front integrados</td>
-<td>Testes sistemáticos</td>
-<td>Commits de 10–23/11</td>
-</tr>
-<tr>
-<td>Qualidade</td>
-<td>Primeiras suítes (users, rides, deliveries)</td>
-<td>Cobertura do chat/front, E2E, mutação</td>
-<td><code>test/coverage-vitest-jacoco</code></td>
-</tr>
-<tr>
-<td>Carga</td>
-<td>Locust do monólito</td>
-<td>Comparativo 1×N e observabilidade</td>
-<td><code>test/perf-escalabilidade</code></td>
-</tr>
-<tr>
-<td>Entrega final</td>
-<td>Suítes verdes, E2E, mutação, DLQ</td>
-<td>Correções pontuais (INC-01/02)</td>
-<td>Documentos 03–10</td>
-</tr>
-</tbody>
-</table>
-<h4>3. Lições aprendidas</h4>
+<h4>2. Lições aprendidas</h4>
 <ol>
 <li><strong>Cobertura não é qualidade.</strong> O front executa quase toda a linha, mas a mutação revelou mutantes sobreviventes; a métrica mudou a priorização dos testes (doc. 07).</li>
 <li><strong>Teste de integração é obrigatório em arquitetura distribuída.</strong> O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.</li>
@@ -5846,8 +5645,8 @@ primeira rodada.</p>
 <li><strong>Concentração de conhecimento é risco.</strong> Front com bus factor 1 e testes concentrados em sessões assistidas exigem revisão cruzada.</li>
 <li><strong>Transparência fortalece a entrega.</strong> Registrar falhas conhecidas (INC-01/02) e metas não atingidas (mutação do front) é mais defensável do que esconder.</li>
 </ol>
-<h4>4. Roteiro de demonstração (20–25 min)</h4>
-<h5>4.1 Antes da apresentação — checklist</h5>
+<h4>3. Roteiro de demonstração (20–25 min)</h4>
+<h5>3.1 Antes da apresentação — checklist</h5>
 <ul>
 <li>[ ] <code>docker compose up -d</code> no monólito; chat, Mongo e front no ar</li>
 <li>[ ] <code>curl http://localhost:8000/actuator/health</code> → <code>UP</code></li>
@@ -5859,7 +5658,7 @@ primeira rodada.</p>
 <li>[ ] Terminal com comandos de DLQ prontos</li>
 <li>[ ] Plano B: prints/vídeos e relatórios HTML caso a rede falhe</li>
 </ul>
-<h5>4.2 Roteiro</h5>
+<h5>3.2 Roteiro</h5>
 <table>
 <thead>
 <tr>
@@ -5932,7 +5731,7 @@ primeira rodada.</p>
 </tr>
 </tbody>
 </table>
-<h4>5. Perguntas prováveis da banca (e respostas curtas)</h4>
+<h4>4. Perguntas prováveis da banca (e respostas curtas)</h4>
 <table>
 <thead>
 <tr>
@@ -5971,7 +5770,7 @@ primeira rodada.</p>
 </tr>
 </tbody>
 </table>
-<h4>6. Plano de contingência da demonstração</h4>
+<h4>5. Plano de contingência da demonstração</h4>
 <table>
 <thead>
 <tr>
@@ -6002,7 +5801,7 @@ primeira rodada.</p>
 </tr>
 </tbody>
 </table>
-<h4>7. Conclusão</h4>
+<h4>6. Conclusão</h4>
 <p>A entrega evoluiu de <strong>planejamento documental</strong> para <strong>execução medida</strong>, com
 evidências de resiliência e um pipeline que automatiza o ciclo. As lições
 aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
@@ -6235,52 +6034,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.</p>
 </tr>
 </tbody>
 </table>
-<h4>8. Backlog priorizado (o que faria o projeto “produção-ready”)</h4>
-<p>As pendências correntes estão nos documentos 09 (incidentes) e 13 (custos e
-riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
-<table>
-<thead>
-<tr>
-<th>Prioridade</th>
-<th>Ação</th>
-<th>Impacto</th>
-<th>Esforço</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>P0</td>
-<td>Backup automatizado (Postgres/Mongo)</td>
-<td>Continuidade</td>
-<td>Médio</td>
-</tr>
-<tr>
-<td>P1</td>
-<td>Rate limiting no Kong</td>
-<td>Abuso/custo</td>
-<td>Baixo</td>
-</tr>
-<tr>
-<td>P2</td>
-<td>Tracing + logs centralizados</td>
-<td>Diagnóstico</td>
-<td>Médio</td>
-</tr>
-<tr>
-<td>P2</td>
-<td>Testes de caos (Rabbit/Mongo fora)</td>
-<td>Resiliência</td>
-<td>Médio</td>
-</tr>
-<tr>
-<td>P3</td>
-<td>ADRs e runbooks formais</td>
-<td>Manutenção</td>
-<td>Baixo</td>
-</tr>
-</tbody>
-</table>
-<h4>9. Conclusão</h4>
+<h4>8. Conclusão</h4>
 <p>O Raiji é um projeto <strong>acima da média para o escopo acadêmico</strong>: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são <strong>conhecidas, localizadas e com correção de baixo esforço</strong> — o que torna o projeto não apenas demonstrável, mas <strong>evolutivo</strong>.</p>
 <p><a id="parte-8"></a></p>
 <h1>Parte VIII — CI/CD, infraestrutura e riscos</h1>
@@ -6475,46 +6229,7 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tbody>
 </table>
 <p><strong>Por que <code>--legacy-peer-deps</code>:</strong> ver INC-03 (conflito Vitest 4 × jest-dom 8).</p>
-<h4>6. Proteção de branch</h4>
-<p>As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 1).</p>
-<table>
-<thead>
-<tr>
-<th>Regra</th>
-<th><code>main</code></th>
-<th><code>develop</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Exigir PR</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Exigir status <code>CI</code> verde</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Exigir 1 aprovação</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Bloquear push direto</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Exigir branch atualizada</td>
-<td>✅</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<h4>7. Evidências e validação</h4>
+<h4>6. Evidências e validação</h4>
 <table>
 <thead>
 <tr>
@@ -6546,12 +6261,12 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </tr>
 <tr>
 <td>Execução no GitHub</td>
-<td>Vermelha; ver seção 7.1</td>
+<td>Vermelha; ver seção 6.1</td>
 <td>—</td>
 </tr>
 </tbody>
 </table>
-<h5>7.1 Últimas execuções remotas (consulta em 30/11/2026)</h5>
+<h5>6.1 Últimas execuções remotas (consulta em 30/11/2026)</h5>
 <table>
 <thead>
 <tr>
@@ -6602,7 +6317,7 @@ riscos). Este backlog reúne o que é específico da avaliação técnica:</p>
 </table>
 <p><strong>Leitura:</strong> o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta rodada.</p>
-<h5>7.2 Log de validação local</h5>
+<h5>6.2 Log de validação local</h5>
 <table>
 <thead>
 <tr>
@@ -6660,7 +6375,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tbody>
 </table>
 <p><strong>Conclusão:</strong> o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.</p>
-<h4>8. Melhorias recomendadas</h4>
+<h4>7. Melhorias recomendadas</h4>
 <ol>
 <li>Rodar o smoke de carga no CI (poucos usuários, limite de p95).</li>
 <li>Publicar os relatórios de cobertura no PR (comentário automático).</li>
@@ -6944,39 +6659,8 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tbody>
 </table>
 <p><strong>Conclusão da sensibilidade:</strong> o custo é dominado por <strong>EC2 + IP + EBS</strong>; armazenamento e tráfego têm impacto marginal. O item que mais muda o orçamento é o tipo/número de instâncias e a adoção de ALB.</p>
-<h4>3. Custos de ferramentas</h4>
-<table>
-<thead>
-<tr>
-<th>Ferramenta</th>
-<th>Custo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>GitHub Actions</td>
-<td>Gratuito (repositório público ou franquia)</td>
-</tr>
-<tr>
-<td>Playwright, Vitest, JUnit, JaCoCo, Stryker</td>
-<td>Open source</td>
-</tr>
-<tr>
-<td>Locust, Prometheus, Grafana</td>
-<td>Open source</td>
-</tr>
-<tr>
-<td>Keycloak, Kong, RabbitMQ, PostgreSQL, MongoDB</td>
-<td>Open source</td>
-</tr>
-<tr>
-<td>Stripe, Mapbox, FCM, Resend, Infosimples</td>
-<td>Planos gratuitos/limites; custo por uso em produção</td>
-</tr>
-</tbody>
-</table>
-<h4>4. Análise de riscos</h4>
-<h5>4.1 Matriz</h5>
+<h4>3. Análise de riscos</h4>
+<h5>3.1 Matriz</h5>
 <table>
 <thead>
 <tr>
@@ -7158,7 +6842,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<h5>4.2 Riscos priorizados (top 5)</h5>
+<h5>3.2 Riscos priorizados (top 5)</h5>
 <ol>
 <li><strong>R-01 — perda de evento:</strong> o maior risco arquitetural. Um usuário criado no Keycloak pode não existir no chat se o broker cair entre o commit e o publish. Mitigação definitiva: outbox.</li>
 <li><strong>R-02/R-06 — indisponibilidade e backup:</strong> instância única e banco local. Para produção real, RDS + snapshot + multi-AZ.</li>
@@ -7166,7 +6850,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <li><strong>R-11 — falsa segurança da cobertura:</strong> mitigado por mutação e revisão dos 72 mutantes sobreviventes do front.</li>
 <li><strong>R-12 — LGPD:</strong> logs de aplicação podem conter e-mail/telefone. Mascarar e definir retenção.</li>
 </ol>
-<h5>4.3 Riscos aceitos</h5>
+<h5>3.3 Riscos aceitos</h5>
 <table>
 <thead>
 <tr>
@@ -7193,7 +6877,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<h4>5. Plano de contingência</h4>
+<h4>4. Plano de contingência</h4>
 <table>
 <thead>
 <tr>
@@ -7230,7 +6914,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<h4>6. Conclusão</h4>
+<h4>5. Conclusão</h4>
 <p>O custo do projeto é <strong>baixo para o valor entregue</strong>: ~<strong>US$ 39–43/mês</strong> para dois ambientes, ou ~<strong>US$ 117–128</strong> no período de três meses. Os riscos mais relevantes não são financeiros, e sim <strong>arquiteturais e operacionais</strong> (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.</p>
 <p><a id="doc-24"></a></p>
 <h2>24. Deploy dos três serviços — execução local</h2>
@@ -7369,13 +7053,13 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 <tr>
 <td>Pipeline remoto verde</td>
-<td><strong>falhando</strong> (ver documento 12, seção 7.1)</td>
+<td><strong>falhando</strong> (ver documento 12, seção 6.1)</td>
 </tr>
 </tbody>
 </table>
 <h4>5. Para a apresentação</h4>
 <p>O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
-contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
+contingência) está no documento 15 (seções 3 e 5). A execução do E2E contra outra URL
 está no documento 04.</p>
 <p><a id="parte-9"></a></p>
 <h1>Parte IX — Análise estática e qualidade de código</h1>
@@ -7675,14 +7359,8 @@ trata apenas de typecheck e lint.</p>
 <li>front <code>http://localhost:3000</code> → <code>200</code></li>
 <li>chat <code>/health</code> → <code>{"status":"ok"}</code></li>
 </ul>
-<h4>2. Resultados consolidados</h4>
-<p>Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
-única: <strong>Relatório Resumo de Teste (documento 10)</strong>.</p>
-<p>Cobertura detalhada: documento 03. Mutação: documento 07.</p>
-<h4>3. Falhas encontradas</h4>
-<p>As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no <strong>Relatório de
-Incidentes (documento 09)</strong> e no detalhe do documento 10 (seção 2.1).</p>
-<h4>4. Detalhe por serviço</h4>
+<h4>2. Detalhe por serviço</h4>
+<p>Resultados e falhas estão nos documentos 10 e 09.</p>
 <table>
 <thead>
 <tr>
@@ -7747,13 +7425,13 @@ Incidentes (documento 09)</strong> e no detalhe do documento 10 (seção 2.1).</
 </table>
 <p>Cobertura por arquivo: documento 03. Cenários E2E: documento 04. Mutação por
 arquivo: documento 07. Falhas: documento 09.</p>
-<h4>5. O que não foi reexecutado</h4>
+<h4>3. O que não foi reexecutado</h4>
 <ul>
 <li><strong>Carga 1×N</strong> — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em <code>testes/carga/</code> e <code>planos de texte/06</code>, <code>19</code> e <code>20</code>.</li>
 <li><strong>Regressão proposital</strong> — exercício que altera o código de propósito; evidência anterior em <code>planos de texte/08</code> e <code>testes/regressao/</code>.</li>
 <li><strong>Smoke de mensageria AMQP</strong> — foi iniciado, gerou 614 ações e 2 falhas no encerramento (<code>ride.synced</code> e <code>user.deleted</code>), mas o processo não finalizou normalmente; por isso <strong>não é contabilizado</strong> como suíte aprovada. Estatísticas em <code>MESSAGE-SERVICE/logs/messaging-smoke-stats.csv</code>.</li>
 </ul>
-<h4>6. Conclusão</h4>
+<h4>4. Conclusão</h4>
 <ul>
 <li>As suítes funcionais dos três serviços foram executadas com sucesso —
   consolidado no documento 10.</li>

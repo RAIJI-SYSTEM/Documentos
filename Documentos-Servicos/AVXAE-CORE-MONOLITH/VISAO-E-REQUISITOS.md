@@ -29,33 +29,14 @@ remetentes e empresas, com:
 
 ## 3. Atores e requisitos funcionais
 
-| Ator | Principais responsabilidades | Requisitos funcionais principais |
-|---|---|---|
-| **Visitante** | Login, cadastro e recuperação de senha | Login/cadastro, recuperar senha |
-| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse | Cadastrar veículo/CNH, publicar, aceitar reservas, iniciar/finalizar, receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas | Publicar frete, gerenciar membros, contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria | Aprovar CNH, gerenciar repasses, consultar painéis/auditoria |
-
-### 3.1 Requisitos funcionais (visão)
-
-| Módulo | Requisitos funcionais |
+| Ator | Principais responsabilidades |
 |---|---|
-| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta |
-| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico |
-| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse |
-| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ |
-| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização |
-| Notificações/Admin | Push, notificações, preferências, painéis/auditoria |
-
-O catálogo com os identificadores `RF` está na seção 4.
-
-O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
-em `07-casos-de-uso/` (diagrama único com os 42 requisitos + versões por módulo +
-catálogo).
-
----
+| **Visitante** | Login, cadastro e recuperação de senha |
+| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar |
+| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse |
+| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega |
+| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas |
+| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria |
 
 ## 4. Requisitos funcionais
 
@@ -87,9 +68,11 @@ catálogo).
 
 | ID | Requisito | O que faz no sistema |
 |---|---|---|
-| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. |
-| RF25/RF30 | Ciclo e histórico de entregas | Acompanha o status da encomenda e mantém o histórico das entregas realizadas. |
-| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
+| RF22 | Entrega no percurso da carona | Permite entregar uma encomenda no caminho de uma carona publicada. |
+| RF23 | Frete exclusivo de carga | Permite realizar um frete só de carga, sem passageiros. |
+| RF24 | Ciclo de status da encomenda | Acompanha a encomenda do pedido à entrega. |
+| RF25 | Histórico de entregas | Mantém o histórico das entregas realizadas. |
+| RF26 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
 
 ---
 

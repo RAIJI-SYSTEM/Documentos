@@ -106,21 +106,6 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 ---
 
-## 8. Backlog priorizado (o que faria o projeto “produção-ready”)
-
-As pendências correntes estão nos documentos 09 (incidentes) e 13 (custos e
-riscos). Este backlog reúne o que é específico da avaliação técnica:
-
-| Prioridade | Ação | Impacto | Esforço |
-|---|---|---|---|
-| P0 | Backup automatizado (Postgres/Mongo) | Continuidade | Médio |
-| P1 | Rate limiting no Kong | Abuso/custo | Baixo |
-| P2 | Tracing + logs centralizados | Diagnóstico | Médio |
-| P2 | Testes de caos (Rabbit/Mongo fora) | Resiliência | Médio |
-| P3 | ADRs e runbooks formais | Manutenção | Baixo |
-
----
-
-## 9. Conclusão
+## 8. Conclusão
 
 O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são **conhecidas, localizadas e com correção de baixo esforço** — o que torna o projeto não apenas demonstrável, mas **evolutivo**.

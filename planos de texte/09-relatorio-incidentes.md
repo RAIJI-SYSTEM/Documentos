@@ -29,6 +29,8 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 **Impacto:** 1 de 142 testes do módulo fica vermelho e impede o gate.
 
+**Causa raiz:** o teste foi escrito antes do retorno mockado; o `save` é usado sem `when(...).thenAnswer(...)`.
+
 **Ação corretiva:** configurar o mock para devolver o argumento recebido e reexecutar o módulo.
 
 ---
@@ -188,35 +190,8 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-## 3. Observações (não incidentes)
+## 3. Conclusão
 
-| # | Observação | Ação |
-|---|---|---|
-| OBS-01 | Estatísticas do RabbitMQ têm atraso de ~5 s; contagens imediatas podem enganar | Usar `rabbitmqctl list_queues` para evidência |
-| OBS-02 | Cobertura do front exclui `src/app`/`src/features` por decisão | Coberto por E2E e carga |
-| OBS-03 | `rabbitmq.ts` tem 22% de cobertura unitária | Coberto por testes reais de mensageria |
-| OBS-04 | E2E rodou em ambiente local, não na URL AWS | Executar via `E2E_BASE_URL` no workflow manual |
-
----
-
-## 4. Ações por prioridade
-
-| Prioridade | Ação | Incidente |
-|---|---|---|
-| 1 | Corrigir mock do `DeliveryServiceTest` | INC-01 |
-| 2 | Adicionar `validade` ao fake de OCR (destrava 12 ITs) | INC-02 |
-| 3 | Revisar o fake de Stripe e o wiring de estorno | INC-09 |
-| 4 | Alinhar Vitest/jest-dom e remover `--legacy-peer-deps` | INC-03 |
-| 5 | Compose completo de front/chat no deploy | INC-07 |
-| 6 | Renumerar casos e remover modelo morto | INC-05, INC-06 |
-| 7 | Avaliar outbox | INC-08 |
-
----
-
-## 5. Lições dos incidentes
-
-1. **Stub também é contrato.** 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.
-2. **Falha em cascata esconde a causa.** O `ReservaE2EIT` parecia problema de reserva; a causa estava na CNH.
-3. **Ferramenta nova traz dependência nova.** Stryker × TypeScript 7 exigiu pin de versão.
-4. **O ambiente precisa ser tão versionado quanto o código.** Compose incompleto e peer dependency quebram onboarding.
-5. **Risco arquitetural não se resolve com teste.** Outbox é decisão de design, não caso de teste.
+Nenhum incidente crítico: as falhas abertas são de teste/ambiente e as
+correções estão priorizadas. O único risco alto é arquitetural (falta de
+outbox) e está aceito e documentado.

@@ -99,7 +99,7 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 ## 4. Lições aprendidas
 
-As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.
+As lições consolidadas estão no documento 15 (seção 2), que reúne as dez lições do projeto.
 
 ## 5. Pendências e próximos passos
 

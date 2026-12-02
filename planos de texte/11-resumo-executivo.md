@@ -1,4 +1,4 @@
-# Resumo Executivo — Qualidade do Produto Raiji
+# Resumo Executivo de Qualidade
 
 ## 1. O que foi entregue
 

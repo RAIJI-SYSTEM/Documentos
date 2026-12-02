@@ -101,20 +101,7 @@ Adicionado nesta entrega:
 
 ---
 
-## 6. Proteção de branch
-
-As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-**Entrega, Governança e Rastreabilidade** (seção 1).
-
-| Regra | `main` | `develop` |
-|---|---|---|
-| Exigir PR | ✅ | ✅ |
-| Exigir status `CI` verde | ✅ | ✅ |
-| Exigir 1 aprovação | ✅ | ✅ |
-| Bloquear push direto | ✅ | ✅ |
-| Exigir branch atualizada | ✅ | — |
-
-## 7. Evidências e validação
+## 6. Evidências e validação
 
 | Item | Situação | Evidência |
 |---|---|---|
@@ -122,9 +109,9 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../testes/ci/) |
 | `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../testes/ci/chat-ci.yml) |
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../testes/ci/front-ci.yml) |
-| Execução no GitHub | Vermelha; ver seção 7.1 | — |
+| Execução no GitHub | Vermelha; ver seção 6.1 | — |
 
-### 7.1 Últimas execuções remotas (consulta em 30/11/2026)
+### 6.1 Últimas execuções remotas (consulta em 30/11/2026)
 
 | Repositório | Workflow · branch | Conclusão | Data |
 |---|---|---|---|
@@ -138,7 +125,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 **Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
-### 7.2 Log de validação local
+### 6.2 Log de validação local
 
 | Etapa do workflow | Comando | Resultado |
 |---|---|---|
@@ -156,7 +143,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 ---
 
-## 8. Melhorias recomendadas
+## 7. Melhorias recomendadas
 
 1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).
 2. Publicar os relatórios de cobertura no PR (comentário automático).

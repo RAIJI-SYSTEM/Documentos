@@ -22,19 +22,9 @@ Smoke de infraestrutura:
 
 ---
 
-## 2. Resultados consolidados
+## 2. Detalhe por serviço
 
-Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
-única: **Relatório Resumo de Teste (documento 10)**.
-
-Cobertura detalhada: documento 03. Mutação: documento 07.
-
-## 3. Falhas encontradas
-
-As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
-Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
-
-## 4. Detalhe por serviço
+Resultados e falhas estão nos documentos 10 e 09.
 
 | Serviço | Suíte | Execuções | Duração | Logs |
 |---|---|---:|---:|---|
@@ -51,7 +41,7 @@ arquivo: documento 07. Falhas: documento 09.
 
 ---
 
-## 5. O que não foi reexecutado
+## 3. O que não foi reexecutado
 
 - **Carga 1×N** — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em `testes/carga/` e `planos de texte/06`, `19` e `20`.
 - **Regressão proposital** — exercício que altera o código de propósito; evidência anterior em `planos de texte/08` e `testes/regressao/`.
@@ -59,7 +49,7 @@ arquivo: documento 07. Falhas: documento 09.
 
 ---
 
-## 6. Conclusão
+## 4. Conclusão
 
 - As suítes funcionais dos três serviços foram executadas com sucesso —
   consolidado no documento 10.

@@ -14,10 +14,10 @@
 | CT-008 | Cadastro via Admin REST | Admin configurado | `POST /admin/realms/raiji/users` | 201 + `id` |
 | CT-009 | Primeiro login do cadastrado | Usuário criado | `POST /token` | 200 + token |
 | CT-010 | Primeiro acesso (RN20) | Usuário recém-criado | `GET /api/users/me` | 200, `profileConfigured=false`, passageiro |
-| CT-011 | Definir PASSENGER + PF (RN01/RF34) | Usuário autenticado | `POST /api/users/me/profile` | 200 + perfil configurado |
-| CT-012 | Papéis no novo token (RF34) | Perfil definido | Novo login + `GET /api/me` | Token contém `PASSENGER` e `PF` |
+| CT-011 | Definir PASSENGER + PF (RN01/RF26) | Usuário autenticado | `POST /api/users/me/profile` | 200 + perfil configurado |
+| CT-012 | Papéis no novo token (RF26) | Perfil definido | Novo login + `GET /api/me` | Token contém `PASSENGER` e `PF` |
 | CT-013 | DRIVER sem CNH | Sem CNH aprovada | `POST /profile` com `DRIVER` | 409 |
-| CT-014 | 409 não altera estado (RF34) | Após CT-013 | `GET /api/me` | Continua apenas passageiro/PF |
+| CT-014 | 409 não altera estado (RF26) | Após CT-013 | `GET /api/me` | Continua apenas passageiro/PF |
 | CT-015 | Perfil idempotente | Perfil PASSENGER/PF | Repetir `POST /profile` | 200, sem duplicação |
 | CT-016 | Papel inválido | Token válido | Enviar `"PIRATE"` | 400 |
 | CT-017 | Papel nulo | Token válido | Enviar `role=null` | 400 (`@NotBlank`) |

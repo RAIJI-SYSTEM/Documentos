@@ -1,15 +1,8 @@
-# Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+# Relatório Técnico de Testes e Observabilidade
 
 ## 1. Sumário executivo
 
-Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em quatro camadas**, sem alterar o código de produção:
-
-1. **Cobertura de código** com Vitest (TypeScript) e JaCoCo (Java), cobrindo regras de negócio, serviços, rotas, componentes e módulos que estavam sem testes.
-2. **Testes de mensageria** com Locust + AMQP (`pika`), validando o contrato de eventos entre Keycloak, monólito e microsserviço de chat.
-3. **Testes de escalabilidade** com Locust, comparando 1 × N instâncias e calculando eficiência de escala.
-4. **Observabilidade** com Prometheus + Grafana + `node-exporter` + um exporter próprio, centralizando métricas de serviços, containers, bancos, filas e host.
-
-Nenhum arquivo `.env` real foi versionado — apenas `.env.example`.
+Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em camadas** — cobertura de código, mensageria, escalabilidade e observabilidade — sem alterar o código de produção.
 
 ---
 

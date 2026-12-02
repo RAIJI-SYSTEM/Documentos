@@ -73,13 +73,6 @@ flowchart LR
 
 ### 4.1 Proporção adotada
 
-| Camada | Quantidade | Papel |
-|---|---:|---|
-| Unitários + integração de serviço | 712 | Regras puras, validações, contratos de API, permissões |
-| Integração de sistema (Testcontainers) | Suíte de IT do `raiji-app` | Jornada com Postgres/PostGIS e Keycloak reais |
-| Sistema/E2E | 13 cenários (26 execuções) | Jornada real no navegador (desktop + mobile) |
-| Transversais | mensageria, carga, mutação, observabilidade | Risco sistêmico e operacional |
-
 ```mermaid
 block-beta
   columns 9

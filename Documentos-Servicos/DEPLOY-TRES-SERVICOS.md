@@ -43,10 +43,10 @@
 | URL pública de produção/homologação | **não disponível** |
 | Front/chat no compose de deploy | **não versionado** |
 | HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver documento 12, seção 7.1) |
+| Pipeline remoto verde | **falhando** (ver documento 12, seção 6.1) |
 
 ## 5. Para a apresentação
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
-contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
+contingência) está no documento 15 (seções 3 e 5). A execução do E2E contra outra URL
 está no documento 04.

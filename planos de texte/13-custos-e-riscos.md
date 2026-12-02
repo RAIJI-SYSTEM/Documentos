@@ -81,21 +81,9 @@
 
 ---
 
-## 3. Custos de ferramentas
+## 3. Análise de riscos
 
-| Ferramenta | Custo |
-|---|---|
-| GitHub Actions | Gratuito (repositório público ou franquia) |
-| Playwright, Vitest, JUnit, JaCoCo, Stryker | Open source |
-| Locust, Prometheus, Grafana | Open source |
-| Keycloak, Kong, RabbitMQ, PostgreSQL, MongoDB | Open source |
-| Stripe, Mapbox, FCM, Resend, Infosimples | Planos gratuitos/limites; custo por uso em produção |
-
----
-
-## 4. Análise de riscos
-
-### 4.1 Matriz
+### 3.1 Matriz
 
 | ID | Risco | Prob. | Impacto | Exposição | Mitigação | Dono |
 |---|---|---|---|---|---|---|
@@ -123,7 +111,7 @@
 | **Prob. média** | — | R-08, R-10, R-14 | **R-01**, R-02, R-04, R-06, R-11, R-12 |
 | **Prob. baixa** | — | R-13 | — |
 
-### 4.2 Riscos priorizados (top 5)
+### 3.2 Riscos priorizados (top 5)
 
 1. **R-01 — perda de evento:** o maior risco arquitetural. Um usuário criado no Keycloak pode não existir no chat se o broker cair entre o commit e o publish. Mitigação definitiva: outbox.
 2. **R-02/R-06 — indisponibilidade e backup:** instância única e banco local. Para produção real, RDS + snapshot + multi-AZ.
@@ -131,7 +119,7 @@
 4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos 72 mutantes sobreviventes do front.
 5. **R-12 — LGPD:** logs de aplicação podem conter e-mail/telefone. Mascarar e definir retenção.
 
-### 4.3 Riscos aceitos
+### 3.3 Riscos aceitos
 
 | Risco | Justificativa |
 |---|---|
@@ -142,7 +130,7 @@
 
 ---
 
-## 5. Plano de contingência
+## 4. Plano de contingência
 
 | Evento | Ação imediata | Responsável |
 |---|---|---|
@@ -154,6 +142,6 @@
 
 ---
 
-## 6. Conclusão
+## 5. Conclusão
 
 O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** para dois ambientes, ou ~**US$ 117–128** no período de três meses. Os riscos mais relevantes não são financeiros, e sim **arquiteturais e operacionais** (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.

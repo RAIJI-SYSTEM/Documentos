@@ -15,18 +15,7 @@
 
 ---
 
-## 2. Resultados parciais por etapa
-
-| Etapa | O que já estava pronto | O que faltava | Evidência |
-|---|---|---|---|
-| Iniciação | Repositórios, Git Flow, primeiros módulos | Board formalizado, proteção de branch | Commits de 05–15/10 |
-| 1ª entrega | Arquitetura, requisitos, casos iniciais | Execução e métricas | Documentos 01 e 02 |
-| Desenvolvimento | Monólito, chat e front integrados | Testes sistemáticos | Commits de 10–23/11 |
-| Qualidade | Primeiras suítes (users, rides, deliveries) | Cobertura do chat/front, E2E, mutação | `test/coverage-vitest-jacoco` |
-| Carga | Locust do monólito | Comparativo 1×N e observabilidade | `test/perf-escalabilidade` |
-| Entrega final | Suítes verdes, E2E, mutação, DLQ | Correções pontuais (INC-01/02) | Documentos 03–10 |
-
-## 3. Lições aprendidas
+## 2. Lições aprendidas
 
 1. **Cobertura não é qualidade.** O front executa quase toda a linha, mas a mutação revelou mutantes sobreviventes; a métrica mudou a priorização dos testes (doc. 07).
 2. **Teste de integração é obrigatório em arquitetura distribuída.** O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.
@@ -41,9 +30,9 @@
 
 ---
 
-## 4. Roteiro de demonstração (20–25 min)
+## 3. Roteiro de demonstração (20–25 min)
 
-### 4.1 Antes da apresentação — checklist
+### 3.1 Antes da apresentação — checklist
 
 - [ ] `docker compose up -d` no monólito; chat, Mongo e front no ar
 - [ ] `curl http://localhost:8000/actuator/health` → `UP`
@@ -55,7 +44,7 @@
 - [ ] Terminal com comandos de DLQ prontos
 - [ ] Plano B: prints/vídeos e relatórios HTML caso a rede falhe
 
-### 4.2 Roteiro
+### 3.2 Roteiro
 
 | Tempo | Bloco | Quem | O que mostrar |
 |---:|---|---|---|
@@ -70,7 +59,7 @@
 | 3 min | CI/CD | Fabricio | Actions: CI, deploy, guardian, rollback |
 | 5 min | Arguição | Todos | Perguntas da banca |
 
-## 5. Perguntas prováveis da banca (e respostas curtas)
+## 4. Perguntas prováveis da banca (e respostas curtas)
 
 | Pergunta | Resposta |
 |---|---|
@@ -84,7 +73,7 @@
 
 ---
 
-## 6. Plano de contingência da demonstração
+## 5. Plano de contingência da demonstração
 
 | Falha | Ação |
 |---|---|
@@ -96,7 +85,7 @@
 
 ---
 
-## 7. Conclusão
+## 6. Conclusão
 
 A entrega evoluiu de **planejamento documental** para **execução medida**, com
 evidências de resiliência e um pipeline que automatiza o ciclo. As lições

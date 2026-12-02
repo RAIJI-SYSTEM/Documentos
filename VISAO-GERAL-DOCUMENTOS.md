@@ -52,9 +52,9 @@
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 17 | Relatório Técnico de Testes e Observabilidade — Projeto Raiji | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-17) |
+| 17 | Relatório Técnico de Testes e Observabilidade | `Documentos-Entrega/RELATORIO-TESTES.md` | [abrir](#doc-17) |
 | 18 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-18) |
-| 19 | Resumo Executivo — Qualidade do Produto Raiji | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
+| 19 | Resumo Executivo de Qualidade | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
 | 20 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-20) |
 | 21 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-21) |
 
@@ -173,31 +173,14 @@ remetentes e empresas, com:
 
 #### 3. Atores e requisitos funcionais
 
-| Ator | Principais responsabilidades | Requisitos funcionais principais |
-|---|---|---|
-| **Visitante** | Login, cadastro e recuperação de senha | Login/cadastro, recuperar senha |
-| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar | Buscar carona, reservar, pagar, cancelar, avaliar, conversar |
-| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse | Cadastrar veículo/CNH, publicar, aceitar reservas, iniciar/finalizar, receber repasse |
-| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega | Criar encomenda, publicar no mural, acompanhar, confirmar entrega |
-| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas | Publicar frete, gerenciar membros, contratar entregas |
-| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria | Aprovar CNH, gerenciar repasses, consultar painéis/auditoria |
-
-##### 3.1 Requisitos funcionais (visão)
-
-| Módulo | Requisitos funcionais |
+| Ator | Principais responsabilidades |
 |---|---|
-| Conta e acesso | Autenticar, cadastrar-se, completar perfil, veículo, CNH, contato, conta |
-| Caronas | Publicar, buscar, reservar, aceitar/recusar, cancelar, iniciar/finalizar, histórico |
-| Pagamento | Pagar reserva/encomenda, cupom, estorno, repasse |
-| Entregas | Criar encomenda, mural, frete, coleta/entrega, cancelar, empresa/CNPJ |
-| Chat | Abrir conversa, grupo, mensagem, anexo, leitura, sincronização |
-| Notificações/Admin | Push, notificações, preferências, painéis/auditoria |
-
-O catálogo com os identificadores `RF` está na seção 4.
-
-O detalhamento visual está em `Diagramas-Sequencia-Mermaid/` (31 sequências) e
-em `07-casos-de-uso/` (diagrama único com os 42 requisitos + versões por módulo +
-catálogo).
+| **Visitante** | Login, cadastro e recuperação de senha |
+| **Passageiro** | Buscar/reservar carona, pagar, cancelar, avaliar e conversar |
+| **Motorista** | Cadastrar veículo/CNH, publicar carona, aceitar reservas, iniciar/finalizar e receber repasse |
+| **Remetente** | Criar encomenda, publicar no mural, acompanhar e confirmar entrega |
+| **Empresa (PJ)** | Publicar fretes, gerenciar membros e contratar entregas |
+| **Administrador** | Aprovar CNH, gerenciar repasses e consultar painéis/auditoria |
 
 #### 4. Requisitos funcionais
 
@@ -229,9 +212,11 @@ catálogo).
 
 | ID | Requisito | O que faz no sistema |
 |---|---|---|
-| RF22/RF23 | Entrega no percurso / frete exclusivo | Permite entregar no caminho da carona ou realizar um frete só de carga. |
-| RF25/RF30 | Ciclo e histórico de entregas | Acompanha o status da encomenda e mantém o histórico das entregas realizadas. |
-| RF34 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
+| RF22 | Entrega no percurso da carona | Permite entregar uma encomenda no caminho de uma carona publicada. |
+| RF23 | Frete exclusivo de carga | Permite realizar um frete só de carga, sem passageiros. |
+| RF24 | Ciclo de status da encomenda | Acompanha a encomenda do pedido à entrega. |
+| RF25 | Histórico de entregas | Mantém o histórico das entregas realizadas. |
+| RF26 | Papéis no token (PASSENGER/DRIVER/PF/PJ) | Sincroniza o papel escolhido no Keycloak para liberar as funcionalidades corretas. |
 
 #### 5. Regras de negócio
 
@@ -512,7 +497,7 @@ Aparecem no documento de visão antigo, mas **não foram implementadas**:
 
 #### 4. Lições aprendidas
 
-As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.
+As lições consolidadas estão no documento 15 (seção 2), que reúne as dez lições do projeto.
 
 #### 5. Pendências e próximos passos
 
@@ -737,13 +722,6 @@ flowchart LR
 
 ##### 4.1 Proporção adotada
 
-| Camada | Quantidade | Papel |
-|---|---:|---|
-| Unitários + integração de serviço | 712 | Regras puras, validações, contratos de API, permissões |
-| Integração de sistema (Testcontainers) | Suíte de IT do `raiji-app` | Jornada com Postgres/PostGIS e Keycloak reais |
-| Sistema/E2E | 13 cenários (26 execuções) | Jornada real no navegador (desktop + mobile) |
-| Transversais | mensageria, carga, mutação, observabilidade | Risco sistêmico e operacional |
-
 ```mermaid
 block-beta
   columns 9
@@ -877,10 +855,10 @@ O teste é considerado concluído quando:
 | CT-008 | Cadastro via Admin REST | Admin configurado | `POST /admin/realms/raiji/users` | 201 + `id` |
 | CT-009 | Primeiro login do cadastrado | Usuário criado | `POST /token` | 200 + token |
 | CT-010 | Primeiro acesso (RN20) | Usuário recém-criado | `GET /api/users/me` | 200, `profileConfigured=false`, passageiro |
-| CT-011 | Definir PASSENGER + PF (RN01/RF34) | Usuário autenticado | `POST /api/users/me/profile` | 200 + perfil configurado |
-| CT-012 | Papéis no novo token (RF34) | Perfil definido | Novo login + `GET /api/me` | Token contém `PASSENGER` e `PF` |
+| CT-011 | Definir PASSENGER + PF (RN01/RF26) | Usuário autenticado | `POST /api/users/me/profile` | 200 + perfil configurado |
+| CT-012 | Papéis no novo token (RF26) | Perfil definido | Novo login + `GET /api/me` | Token contém `PASSENGER` e `PF` |
 | CT-013 | DRIVER sem CNH | Sem CNH aprovada | `POST /profile` com `DRIVER` | 409 |
-| CT-014 | 409 não altera estado (RF34) | Após CT-013 | `GET /api/me` | Continua apenas passageiro/PF |
+| CT-014 | 409 não altera estado (RF26) | Após CT-013 | `GET /api/me` | Continua apenas passageiro/PF |
 | CT-015 | Perfil idempotente | Perfil PASSENGER/PF | Repetir `POST /profile` | 200, sem duplicação |
 | CT-016 | Papel inválido | Token válido | Enviar `"PIRATE"` | 400 |
 | CT-017 | Papel nulo | Token válido | Enviar `role=null` | 400 (`@NotBlank`) |
@@ -1126,7 +1104,9 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 | **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% | — |
 | **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% | — |
 | **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado | — | — |
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado¹ | — | — |
+
+¹ Os módulos não têm gate de cobertura próprio; a medição consolidada depende do `raiji-app` (gate de 80%).
 
 #### 2. FRONT-PWA
 
@@ -1292,9 +1272,7 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 | `test/integration/message-events.test.ts` | Prévia de push correta por tipo de anexo |
 | `test/integration/expiration.job.test.ts` | Job não roda em paralelo e registra falhas |
 
-#### 5. Monitoramento
-
-##### 5.1 O que monitorar
+#### 5. O que monitorar
 
 | Métrica | Onde | Alerta sugerido |
 |---|---|---|
@@ -1303,6 +1281,12 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 | Consumidores conectados | `rabbitmqctl list_consumers` | 0 em uma fila com tráfego |
 | Falhas de publicação | log do chat (`rabbitmq indisponível`) | qualquer ocorrência |
 | Latência do probe `raiji.chat` | Locust / Grafana | p95 > 500 ms |
+
+#### 6. Conclusão
+
+Retenção, DLQ, retry e reprocessamento estão implementados e documentados. O
+ponto em aberto é o **outbox**, que evitaria a perda de evento entre o commit e
+o publish.
 
 <a id="parte-5"></a>
 
@@ -1720,6 +1704,8 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 **Impacto:** 1 de 142 testes do módulo fica vermelho e impede o gate.
 
+**Causa raiz:** o teste foi escrito antes do retorno mockado; o `save` é usado sem `when(...).thenAnswer(...)`.
+
 **Ação corretiva:** configurar o mock para devolver o argumento recebido e reexecutar o módulo.
 
 ##### INC-02 — 12 ITs falham por stub de CNH desatualizado
@@ -1861,34 +1847,11 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 **Ação corretiva:** revisar o `FakeStripe` e o ponto de injeção no `RidePaymentService`; garantir que a chamada de refund seja registrada antes da asserção.
 
-#### 3. Observações (não incidentes)
+#### 3. Conclusão
 
-| # | Observação | Ação |
-|---|---|---|
-| OBS-01 | Estatísticas do RabbitMQ têm atraso de ~5 s; contagens imediatas podem enganar | Usar `rabbitmqctl list_queues` para evidência |
-| OBS-02 | Cobertura do front exclui `src/app`/`src/features` por decisão | Coberto por E2E e carga |
-| OBS-03 | `rabbitmq.ts` tem 22% de cobertura unitária | Coberto por testes reais de mensageria |
-| OBS-04 | E2E rodou em ambiente local, não na URL AWS | Executar via `E2E_BASE_URL` no workflow manual |
-
-#### 4. Ações por prioridade
-
-| Prioridade | Ação | Incidente |
-|---|---|---|
-| 1 | Corrigir mock do `DeliveryServiceTest` | INC-01 |
-| 2 | Adicionar `validade` ao fake de OCR (destrava 12 ITs) | INC-02 |
-| 3 | Revisar o fake de Stripe e o wiring de estorno | INC-09 |
-| 4 | Alinhar Vitest/jest-dom e remover `--legacy-peer-deps` | INC-03 |
-| 5 | Compose completo de front/chat no deploy | INC-07 |
-| 6 | Renumerar casos e remover modelo morto | INC-05, INC-06 |
-| 7 | Avaliar outbox | INC-08 |
-
-#### 5. Lições dos incidentes
-
-1. **Stub também é contrato.** 12 das 15 falhas vieram de um fake desatualizado, não de código de produção.
-2. **Falha em cascata esconde a causa.** O `ReservaE2EIT` parecia problema de reserva; a causa estava na CNH.
-3. **Ferramenta nova traz dependência nova.** Stryker × TypeScript 7 exigiu pin de versão.
-4. **O ambiente precisa ser tão versionado quanto o código.** Compose incompleto e peer dependency quebram onboarding.
-5. **Risco arquitetural não se resolve com teste.** Outbox é decisão de design, não caso de teste.
+Nenhum incidente crítico: as falhas abertas são de teste/ambiente e as
+correções estão priorizadas. O único risco alto é arquitetural (falta de
+outbox) e está aceito e documentado.
 
 <a id="parte-7"></a>
 
@@ -1896,18 +1859,11 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 <a id="doc-17"></a>
 
-## 17. Relatório Técnico de Testes e Observabilidade — Projeto Raiji
+## 17. Relatório Técnico de Testes e Observabilidade
 
 #### 1. Sumário executivo
 
-Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em quatro camadas**, sem alterar o código de produção:
-
-1. **Cobertura de código** com Vitest (TypeScript) e JaCoCo (Java), cobrindo regras de negócio, serviços, rotas, componentes e módulos que estavam sem testes.
-2. **Testes de mensageria** com Locust + AMQP (`pika`), validando o contrato de eventos entre Keycloak, monólito e microsserviço de chat.
-3. **Testes de escalabilidade** com Locust, comparando 1 × N instâncias e calculando eficiência de escala.
-4. **Observabilidade** com Prometheus + Grafana + `node-exporter` + um exporter próprio, centralizando métricas de serviços, containers, bancos, filas e host.
-
-Nenhum arquivo `.env` real foi versionado — apenas `.env.example`.
+Este trabalho adicionou ao projeto Raiji uma **estratégia de qualidade em camadas** — cobertura de código, mensageria, escalabilidade e observabilidade — sem alterar o código de produção.
 
 #### 2. Estratégia adotada
 
@@ -2033,7 +1989,7 @@ O sistema está **apto para a entrega final**, com ressalvas controladas:
 
 <a id="doc-19"></a>
 
-## 19. Resumo Executivo — Qualidade do Produto Raiji
+## 19. Resumo Executivo de Qualidade
 
 #### 1. O que foi entregue
 
@@ -2084,18 +2040,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 | Qualidade avançada | Métricas previstas | Mutação e regressão medidas |
 | CI/CD | Pipeline inicial | Build, lint, testes, cobertura, deploy, guardian e rollback |
 
-#### 2. Resultados parciais por etapa
-
-| Etapa | O que já estava pronto | O que faltava | Evidência |
-|---|---|---|---|
-| Iniciação | Repositórios, Git Flow, primeiros módulos | Board formalizado, proteção de branch | Commits de 05–15/10 |
-| 1ª entrega | Arquitetura, requisitos, casos iniciais | Execução e métricas | Documentos 01 e 02 |
-| Desenvolvimento | Monólito, chat e front integrados | Testes sistemáticos | Commits de 10–23/11 |
-| Qualidade | Primeiras suítes (users, rides, deliveries) | Cobertura do chat/front, E2E, mutação | `test/coverage-vitest-jacoco` |
-| Carga | Locust do monólito | Comparativo 1×N e observabilidade | `test/perf-escalabilidade` |
-| Entrega final | Suítes verdes, E2E, mutação, DLQ | Correções pontuais (INC-01/02) | Documentos 03–10 |
-
-#### 3. Lições aprendidas
+#### 2. Lições aprendidas
 
 1. **Cobertura não é qualidade.** O front executa quase toda a linha, mas a mutação revelou mutantes sobreviventes; a métrica mudou a priorização dos testes (doc. 07).
 2. **Teste de integração é obrigatório em arquitetura distribuída.** O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.
@@ -2108,9 +2053,9 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 9. **Concentração de conhecimento é risco.** Front com bus factor 1 e testes concentrados em sessões assistidas exigem revisão cruzada.
 10. **Transparência fortalece a entrega.** Registrar falhas conhecidas (INC-01/02) e metas não atingidas (mutação do front) é mais defensável do que esconder.
 
-#### 4. Roteiro de demonstração (20–25 min)
+#### 3. Roteiro de demonstração (20–25 min)
 
-##### 4.1 Antes da apresentação — checklist
+##### 3.1 Antes da apresentação — checklist
 
 - [ ] `docker compose up -d` no monólito; chat, Mongo e front no ar
 - [ ] `curl http://localhost:8000/actuator/health` → `UP`
@@ -2122,7 +2067,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 - [ ] Terminal com comandos de DLQ prontos
 - [ ] Plano B: prints/vídeos e relatórios HTML caso a rede falhe
 
-##### 4.2 Roteiro
+##### 3.2 Roteiro
 
 | Tempo | Bloco | Quem | O que mostrar |
 |---:|---|---|---|
@@ -2137,7 +2082,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 | 3 min | CI/CD | Fabricio | Actions: CI, deploy, guardian, rollback |
 | 5 min | Arguição | Todos | Perguntas da banca |
 
-#### 5. Perguntas prováveis da banca (e respostas curtas)
+#### 4. Perguntas prováveis da banca (e respostas curtas)
 
 | Pergunta | Resposta |
 |---|---|
@@ -2149,7 +2094,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 | “Qual o custo?” | Ver a estimativa detalhada no documento 13 (dois ambientes e projeção de 3 meses). |
 | “O que vocês fariam diferente?” | Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front. |
 
-#### 6. Plano de contingência da demonstração
+#### 5. Plano de contingência da demonstração
 
 | Falha | Ação |
 |---|---|
@@ -2159,7 +2104,7 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 | Grafana fora | Mostrar prints e o relatório de escalabilidade |
 | Projetor sem áudio | Narrar; vídeos têm legenda/roteiro |
 
-#### 7. Conclusão
+#### 6. Conclusão
 
 A entrega evoluiu de **planejamento documental** para **execução medida**, com
 evidências de resiliência e um pipeline que automatiza o ciclo. As lições
@@ -2265,20 +2210,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 | Mutação no pipeline | ✅ manual |
 | Branch protection | ⚠️ recomendada, não confirmada |
 
-#### 8. Backlog priorizado (o que faria o projeto “produção-ready”)
-
-As pendências correntes estão nos documentos 09 (incidentes) e 13 (custos e
-riscos). Este backlog reúne o que é específico da avaliação técnica:
-
-| Prioridade | Ação | Impacto | Esforço |
-|---|---|---|---|
-| P0 | Backup automatizado (Postgres/Mongo) | Continuidade | Médio |
-| P1 | Rate limiting no Kong | Abuso/custo | Baixo |
-| P2 | Tracing + logs centralizados | Diagnóstico | Médio |
-| P2 | Testes de caos (Rabbit/Mongo fora) | Resiliência | Médio |
-| P3 | ADRs e runbooks formais | Manutenção | Baixo |
-
-#### 9. Conclusão
+#### 8. Conclusão
 
 O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são **conhecidas, localizadas e com correção de baixo esforço** — o que torna o projeto não apenas demonstrável, mas **evolutivo**.
 
@@ -2381,20 +2313,7 @@ Adicionado nesta entrega:
 
 **Por que `--legacy-peer-deps`:** ver INC-03 (conflito Vitest 4 × jest-dom 8).
 
-#### 6. Proteção de branch
-
-As branches, a convenção de commits e o fluxo de Pull Request estão no documento
-**Entrega, Governança e Rastreabilidade** (seção 1).
-
-| Regra | `main` | `develop` |
-|---|---|---|
-| Exigir PR | ✅ | ✅ |
-| Exigir status `CI` verde | ✅ | ✅ |
-| Exigir 1 aprovação | ✅ | ✅ |
-| Bloquear push direto | ✅ | ✅ |
-| Exigir branch atualizada | ✅ | — |
-
-#### 7. Evidências e validação
+#### 6. Evidências e validação
 
 | Item | Situação | Evidência |
 |---|---|---|
@@ -2402,9 +2321,9 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](planos de texte/../testes/ci) |
 | `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](planos de texte/../testes/ci/chat-ci.yml) |
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../testes/ci/front-ci.yml) |
-| Execução no GitHub | Vermelha; ver seção 7.1 | — |
+| Execução no GitHub | Vermelha; ver seção 6.1 | — |
 
-##### 7.1 Últimas execuções remotas (consulta em 30/11/2026)
+##### 6.1 Últimas execuções remotas (consulta em 30/11/2026)
 
 | Repositório | Workflow · branch | Conclusão | Data |
 |---|---|---|---|
@@ -2418,7 +2337,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 **Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
 vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
-##### 7.2 Log de validação local
+##### 6.2 Log de validação local
 
 | Etapa do workflow | Comando | Resultado |
 |---|---|---|
@@ -2434,7 +2353,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 **Conclusão:** o pipeline é executável de ponta a ponta; os dois ⚠️ são os incidentes INC-01/02/09, não falhas de configuração do workflow.
 
-#### 8. Melhorias recomendadas
+#### 7. Melhorias recomendadas
 
 1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).
 2. Publicar os relatórios de cobertura no PR (comentário automático).
@@ -2521,19 +2440,9 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 
 **Conclusão da sensibilidade:** o custo é dominado por **EC2 + IP + EBS**; armazenamento e tráfego têm impacto marginal. O item que mais muda o orçamento é o tipo/número de instâncias e a adoção de ALB.
 
-#### 3. Custos de ferramentas
+#### 3. Análise de riscos
 
-| Ferramenta | Custo |
-|---|---|
-| GitHub Actions | Gratuito (repositório público ou franquia) |
-| Playwright, Vitest, JUnit, JaCoCo, Stryker | Open source |
-| Locust, Prometheus, Grafana | Open source |
-| Keycloak, Kong, RabbitMQ, PostgreSQL, MongoDB | Open source |
-| Stripe, Mapbox, FCM, Resend, Infosimples | Planos gratuitos/limites; custo por uso em produção |
-
-#### 4. Análise de riscos
-
-##### 4.1 Matriz
+##### 3.1 Matriz
 
 | ID | Risco | Prob. | Impacto | Exposição | Mitigação | Dono |
 |---|---|---|---|---|---|---|
@@ -2561,7 +2470,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 | **Prob. média** | — | R-08, R-10, R-14 | **R-01**, R-02, R-04, R-06, R-11, R-12 |
 | **Prob. baixa** | — | R-13 | — |
 
-##### 4.2 Riscos priorizados (top 5)
+##### 3.2 Riscos priorizados (top 5)
 
 1. **R-01 — perda de evento:** o maior risco arquitetural. Um usuário criado no Keycloak pode não existir no chat se o broker cair entre o commit e o publish. Mitigação definitiva: outbox.
 2. **R-02/R-06 — indisponibilidade e backup:** instância única e banco local. Para produção real, RDS + snapshot + multi-AZ.
@@ -2569,7 +2478,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos 72 mutantes sobreviventes do front.
 5. **R-12 — LGPD:** logs de aplicação podem conter e-mail/telefone. Mascarar e definir retenção.
 
-##### 4.3 Riscos aceitos
+##### 3.3 Riscos aceitos
 
 | Risco | Justificativa |
 |---|---|
@@ -2578,7 +2487,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 | Sem tracing distribuído | Métricas + correlation-id suficientes para o escopo |
 | Sem teste de penetração formal | Coberto por validações de segurança e code review |
 
-#### 5. Plano de contingência
+#### 4. Plano de contingência
 
 | Evento | Ação imediata | Responsável |
 |---|---|---|
@@ -2588,7 +2497,7 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 | Custo acima do budget | Migrar para instância única / parar homolog | Gestão |
 | Credencial vazada | Rotacionar secrets e revogar tokens | Segurança |
 
-#### 6. Conclusão
+#### 5. Conclusão
 
 O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** para dois ambientes, ou ~**US$ 117–128** no período de três meses. Os riscos mais relevantes não são financeiros, e sim **arquiteturais e operacionais** (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.
 
@@ -2639,12 +2548,12 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 | URL pública de produção/homologação | **não disponível** |
 | Front/chat no compose de deploy | **não versionado** |
 | HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver documento 12, seção 7.1) |
+| Pipeline remoto verde | **falhando** (ver documento 12, seção 6.1) |
 
 #### 5. Para a apresentação
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
-contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
+contingência) está no documento 15 (seções 3 e 5). A execução do E2E contra outra URL
 está no documento 04.
 
 <a id="parte-9"></a>
@@ -2815,19 +2724,9 @@ Smoke de infraestrutura:
 - front `http://localhost:3000` → `200`
 - chat `/health` → `{"status":"ok"}`
 
-#### 2. Resultados consolidados
+#### 2. Detalhe por serviço
 
-Os números desta rodada são os mesmos do fechamento de 29/11 e estão na fonte
-única: **Relatório Resumo de Teste (documento 10)**.
-
-Cobertura detalhada: documento 03. Mutação: documento 07.
-
-#### 3. Falhas encontradas
-
-As 15 falhas (INC-01, INC-02 e INC-09) e suas causas estão no **Relatório de
-Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
-
-#### 4. Detalhe por serviço
+Resultados e falhas estão nos documentos 10 e 09.
 
 | Serviço | Suíte | Execuções | Duração | Logs |
 |---|---|---:|---:|---|
@@ -2842,13 +2741,13 @@ Incidentes (documento 09)** e no detalhe do documento 10 (seção 2.1).
 Cobertura por arquivo: documento 03. Cenários E2E: documento 04. Mutação por
 arquivo: documento 07. Falhas: documento 09.
 
-#### 5. O que não foi reexecutado
+#### 3. O que não foi reexecutado
 
 - **Carga 1×N** — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em `testes/carga/` e `planos de texte/06`, `19` e `20`.
 - **Regressão proposital** — exercício que altera o código de propósito; evidência anterior em `planos de texte/08` e `testes/regressao/`.
 - **Smoke de mensageria AMQP** — foi iniciado, gerou 614 ações e 2 falhas no encerramento (`ride.synced` e `user.deleted`), mas o processo não finalizou normalmente; por isso **não é contabilizado** como suíte aprovada. Estatísticas em `MESSAGE-SERVICE/logs/messaging-smoke-stats.csv`.
 
-#### 6. Conclusão
+#### 4. Conclusão
 
 - As suítes funcionais dos três serviços foram executadas com sucesso —
   consolidado no documento 10.
