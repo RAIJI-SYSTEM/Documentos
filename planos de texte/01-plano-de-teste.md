@@ -112,26 +112,26 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 
 ### 4.3 Técnicas aplicadas por nível
 
-| Nível | Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|---|
-| Unitário | **Partição de equivalência** | Divide entradas em classes válidas/inválidas | MIME de imagem, documento e áudio vs. SVG/HTML |
-| Unitário | **Valor-limite** | Testa 0, 1, limite e limite+1 | Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade |
-| Unitário | **Tabela de decisão** | Combina condições de negócio | `CnhDecision`: válida, vencida, suspensa, nome divergente, fonte indisponível |
-| Unitário | **Teste de exceção** | Verifica erro esperado e mensagem | `ZodError`, `ResponseStatusException`, 409/415 |
-| Integração | **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco | `POST /api/rides` → 201 + `PLANNED` + vaga criada |
-| Integração | **Contrato de contrato** | Valida campos obrigatórios e formato | `/api/me` com `sub`, `email`, `realmRoles` |
-| Integração | **Idempotência** | Repete a operação e compara estado | `user.created` repetido; `PUT /account-type` |
-| Integração | **Isolamento de acesso** | Usuário B tenta acessar recurso de A | Conversa de terceiro → 404; veículo de outro → 403 |
-| Mensageria | **Injeção de falha** | Payload inválido e consumidor parado | `user.created` sem `userId` → DLQ; chat parado → fila retém |
-| Mensageria | **Reprocessamento** | Drenar DLQ, corrigir e republicar | `e2e-reprocess-<ts>` criado, DLQ zerada |
-| E2E | **Fluxo do usuário** | Jornada real no navegador | Login OIDC → homepage → chat → mensagem |
-| E2E | **Smoke de rotas** | Percorre rotas e coleta erros de console | 9 rotas, 0 erro |
-| E2E | **Dois viewports** | Desktop e mobile | Chrome + Pixel 7 |
-| Carga | **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
-| Carga | **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
-| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | Resultado no documento 06 |
-| Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex | `>` → `>=`, remoção de `^`/`$` |
-| Regressão | **Quebra controlada** | Altera regra e mede detecção | Limite 10→20 MB + SVG permitido |
+| Nível | Técnica | Como foi aplicada |
+|---|---|---|
+| Unitário | **Partição de equivalência** | Divide entradas em classes válidas/inválidas |
+| Unitário | **Valor-limite** | Testa 0, 1, limite e limite+1 |
+| Unitário | **Tabela de decisão** | Combina condições de negócio |
+| Unitário | **Teste de exceção** | Verifica erro esperado e mensagem |
+| Integração | **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco |
+| Integração | **Contrato de contrato** | Valida campos obrigatórios e formato |
+| Integração | **Idempotência** | Repete a operação e compara estado |
+| Integração | **Isolamento de acesso** | Usuário B tenta acessar recurso de A |
+| Mensageria | **Injeção de falha** | Payload inválido e consumidor parado |
+| Mensageria | **Reprocessamento** | Drenar DLQ, corrigir e republicar |
+| E2E | **Fluxo do usuário** | Jornada real no navegador |
+| E2E | **Smoke de rotas** | Percorre rotas e coleta erros de console |
+| E2E | **Dois viewports** | Desktop e mobile |
+| Carga | **Carga fechada** | N usuários fixos com espera |
+| Carga | **Saturação** | Sem espera, até o limite |
+| Carga | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas |
+| Mutação | **Operadores Stryker** | Literal, condicional, aritmético, regex |
+| Regressão | **Quebra controlada** | Altera regra e mede detecção |
 
 ---
 
@@ -152,46 +152,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 | Observabilidade | Prometheus + Grafana + node-exporter + probe-exporter | 2.55 / 11.3 | `observability/` |
 | CI/CD | GitHub Actions | — | `.github/workflows/` |
 | Infra local | Docker Compose | — | `docker-compose.yml` |
-
-### 5.2 Ambientes
-
-| Ambiente | Uso | Como sobe |
-|---|---|---|
-| **Local** | Desenvolvimento e execução da suíte | `docker compose up -d` (Postgres, Keycloak, RabbitMQ, RustFS, Kong, app) + Mongo/chat + front |
-| **CI (GitHub Actions)** | Build, lint, testes, cobertura, imagem | Workflows `ci.yml` dos três repositórios |
-| **dev (AWS EC2)** | Deploy automático da `develop` | `deploy-dev.yml` → smoke → release |
-| **homolog (AWS EC2)** | Deploy da `main`, validação final | `deploy-homolog.yml` → smoke → release |
-| **Produção** | Demonstração da banca | URL do Kong (`http://<host>:<porta>`) |
-
-### 5.3 Dados de teste
-
-| Serviço | Estratégia | Exemplos |
-|---|---|---|
-| Chat | **MongoDB em memória** por execução (`mongodb-memory-server`), limpo entre testes | usuários `user-a/b`, ObjectIds fixos |
-| Front | **Fixtures + mocks de fetch**; nenhum dado real | sessão fake, respostas de API |
-| Monólito (unit) | **Objetos de domínio + Mockito** | carona `PLANNED`, encomenda `PAID` |
-| Monólito (IT) | **Testcontainers** com Postgres/PostGIS + Keycloak reais; usuários criados por teste | `e2e-<timestamp>` |
-| E2E | **Seed do ambiente** + usuário `teste/teste123` | grupo de carona, perfil, notificações |
-| Carga | **Seed de 50 passageiros + 20 motoristas** (`users.csv`) | massa sintética |
-| Mensageria | Payloads válidos e inválidos construídos no teste | `user.created` sem `userId` |
-
-**Critérios de seleção por técnica:**
-
-| Técnica | Critério para escolher os dados |
-|---|---|
-| Partição de equivalência | Uma entrada representativa de cada classe válida e inválida (ex.: cada MIME permitido + um proibido) |
-| Valor-limite | O valor imediatamente abaixo, no limite e acima (ex.: 9,9/10/10,1 MB; 4/4/5 assentos) |
-| Tabela de decisão | Uma combinação por regra de decisão, incluindo combinações impossíveis (ex.: CNH suspensa + nome divergente) |
-| Exceção | Entrada nula, vazia, tipo errado e formato inválido (UUID, ObjectId, data) |
-| Integração | Dados mínimos para criar o agregado + um ator de outro tenant/usuário para provar isolamento |
-| Mensageria | Payload válido, payload sem campo obrigatório, payload com tipo errado e reentrega |
-| E2E | Massa semeada estável; um usuário de teste; nenhum dado sensível real |
-| Carga | Massa sintética dimensionada (50 passageiros + 20 motoristas) e requisições idempotentes ou descartáveis |
-| Mutação | Código de regra pura (sem I/O), para que o mutante seja morto por asserção e não por timeout |
-
-**Princípios:** cada caso usa o **menor conjunto de dados** que exercita a regra; dados sensíveis nunca são versionados (apenas `.env.example`); a massa de IT é criada e destruída por execução; o E2E usa seed idempotente.
-
----
 
 ## 6. Critérios de entrada e saída
 
@@ -247,13 +207,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 
 - **Suspender** se o ambiente estiver indisponível por mais de 30 min, se o Keycloak não responder ou se a massa de dados estiver corrompida.
 - **Retomar** após restaurar o ambiente, reexecutar o smoke e confirmar a massa.
-
-### 6.8 Escopo executado nesta entrega
-
-O plano define as camadas e os critérios; os resultados da execução estão no
-**Relatório Resumo de Teste (documento 10)**, com o detalhe por suíte nos
-documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação) e
-08 (regressão).
 
 ---
 

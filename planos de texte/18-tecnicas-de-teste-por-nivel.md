@@ -2,13 +2,13 @@
 
 ## 1. Unitário
 
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Partição de equivalência** | Uma entrada representativa de cada classe válida/inválida | MIME de imagem, documento e áudio vs. SVG/HTML (`attachment-rules`) |
-| **Valor-limite** | Abaixo, no limite e acima | Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade (`CapacityLockApiIT`) |
-| **Tabela de decisão** | Uma combinação por regra | `CnhDecision`: válida, vencida, suspensa, nome divergente, fonte indisponível |
-| **Teste de exceção** | Entrada nula, vazia, tipo errado, formato inválido | `ZodError`, `ResponseStatusException`, 409/415 |
-| **Teste de estado** | Transições válidas e inválidas | Carona `PLANNED → IN_PROGRESS → FINISHED`; encomenda `PAID → PICKED_UP → DELIVERED` |
+| Técnica | Como foi aplicada |
+|---|---|
+| **Partição de equivalência** | Uma entrada representativa de cada classe válida/inválida |
+| **Valor-limite** | Abaixo, no limite e acima |
+| **Tabela de decisão** | Uma combinação por regra |
+| **Teste de exceção** | Entrada nula, vazia, tipo errado, formato inválido |
+| **Teste de estado** | Transições válidas e inválidas |
 
 **Critério de dados:** menor conjunto que exercita a regra; valores de fronteira explícitos; nenhuma dependência de rede/banco.
 
@@ -18,14 +18,14 @@
 
 ## 2. Integração
 
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco | `POST /api/rides` → 201 + `PLANNED` + vaga criada |
-| **Contrato de resposta** | Campos obrigatórios e formato | `/api/me` com `sub`, `email`, `realmRoles` |
-| **Idempotência** | Repetir a operação e comparar estado | `user.created` repetido; `PUT /account-type` |
-| **Isolamento de acesso** | Usuário B tenta acessar recurso de A | Conversa de terceiro → 404; veículo de outro → 403 |
-| **Estado do banco** | Asserção no repositório após a chamada | Reserva criada, vaga decrementada, auditoria registrada |
-| **Testcontainers** | Infra real e efêmera | PostgreSQL/PostGIS + Keycloak reais (`raiji-app`) |
+| Técnica | Como foi aplicada |
+|---|---|
+| **Caixa-preta sobre API** | Entrada → status + corpo + efeito no banco |
+| **Contrato de resposta** | Campos obrigatórios e formato |
+| **Idempotência** | Repetir a operação e comparar estado |
+| **Isolamento de acesso** | Usuário B tenta acessar recurso de A |
+| **Estado do banco** | Asserção no repositório após a chamada |
+| **Testcontainers** | Infra real e efêmera |
 
 **Critério de dados:** criar o agregado mínimo + um ator de outro tenant/usuário para provar isolamento; massa criada e destruída por execução.
 
@@ -35,14 +35,14 @@
 
 ## 3. Mensageria e resiliência
 
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Injeção de payload inválido** | JSON malformado ou campo obrigatório ausente | `user.created` sem `userId` → DLQ |
-| **Indisponibilidade do consumidor** | Parar o chat e publicar evento | Fila retém a mensagem; ao religar, processa |
-| **Reentrega / retry** | Falha transitória (Mongo fora) | `nack(requeue=true)` após 5 s |
-| **DLQ** | Evento inválido vai para `<fila>.dlq` | `chat.user-events.dlq` |
-| **Reprocessamento** | Drenar DLQ, corrigir e republicar | Usuário criado, DLQ zerada |
-| **Idempotência de evento** | Repetir o mesmo evento | `user.created` e `ride.*` idempotentes |
+| Técnica | Como foi aplicada |
+|---|---|
+| **Injeção de payload inválido** | JSON malformado ou campo obrigatório ausente |
+| **Indisponibilidade do consumidor** | Parar o chat e publicar evento |
+| **Reentrega / retry** | Falha transitória (Mongo fora) |
+| **DLQ** | Evento inválido vai para `<fila>.dlq` |
+| **Reprocessamento** | Drenar DLQ, corrigir e republicar |
+| **Idempotência de evento** | Repetir o mesmo evento |
 
 **Critério de dados:** payload válido, sem campo obrigatório, com tipo errado e reentrega; usar um `userId`/`rideId` que não colida com a massa.
 
@@ -52,13 +52,13 @@
 
 ## 4. Sistema / E2E
 
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Fluxo do usuário** | Jornada real no navegador | Login OIDC → homepage → chat → mensagem |
-| **Smoke de rotas** | Percorrer rotas e coletar erros de console | 9 rotas, 0 erro |
-| **Dois viewports** | Desktop + mobile | Chrome + Pixel 7 |
-| **Validação de formulário** | Submeter sem dados e verificar bloqueio | Nova viagem/encomenda sem rota |
-| **Sessão e autorização** | Acessar rota protegida sem/login | `/perfil` → `/login`; logout limpa sessão |
+| Técnica | Como foi aplicada |
+|---|---|
+| **Fluxo do usuário** | Jornada real no navegador |
+| **Smoke de rotas** | Percorrer rotas e coletar erros de console |
+| **Dois viewports** | Desktop + mobile |
+| **Validação de formulário** | Submeter sem dados e verificar bloqueio |
+| **Sessão e autorização** | Acessar rota protegida sem/login |
 
 **Critério de dados:** massa semeada estável; usuário `teste`; nenhum dado sensível real; `E2E_BASE_URL` parametrizável.
 
@@ -68,12 +68,12 @@
 
 ## 5. Carga e desempenho
 
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Carga fechada** | N usuários fixos com espera | 50 usuários/instância, 50–200 ms |
-| **Saturação** | Sem espera, até o limite | 100 usuários/instância, 0–5 ms |
-| **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas | Resultado no documento 06 |
-| **Locust distribuído** | 8 processos para vencer o gerador | 12.390 → 11.470 → 11.283 req/s |
+| Técnica | Como foi aplicada |
+|---|---|
+| **Carga fechada** | N usuários fixos com espera |
+| **Saturação** | Sem espera, até o limite |
+| **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas |
+| **Locust distribuído** | 8 processos para vencer o gerador |
 
 **Critério de dados:** massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.
 
@@ -83,12 +83,12 @@
 
 ## 6. Mutação e regressão
 
-| Técnica | Como foi aplicada | Exemplo real |
-|---|---|---|
-| **Mutação** | Operadores de literal, condicional, aritmético e regex | `>` → `>=`, remoção de `^`/`$` |
-| **Escore** | `mortos / (mortos + sobreviventes)` | Resultado no documento 07 |
-| **Quebra controlada** | Alterar regra e medir detecção | Limite 10 → 20 MB + SVG permitido |
-| **Regressão** | Rodar suíte completa e medir falhas | Resultado no documento 08 |
+| Técnica | Como foi aplicada |
+|---|---|
+| **Mutação** | Operadores de literal, condicional, aritmético e regex |
+| **Escore** | `mortos / (mortos + sobreviventes)` |
+| **Quebra controlada** | Alterar regra e medir detecção |
+| **Regressão** | Rodar suíte completa e medir falhas |
 
 **Critério de dados:** código de regra pura (sem I/O) para mutação; quebra realista para regressão.
 

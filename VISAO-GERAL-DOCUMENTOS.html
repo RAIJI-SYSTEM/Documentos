@@ -2160,7 +2160,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <th>Nível</th>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
@@ -2168,109 +2167,91 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <td>Unitário</td>
 <td><strong>Partição de equivalência</strong></td>
 <td>Divide entradas em classes válidas/inválidas</td>
-<td>MIME de imagem, documento e áudio vs. SVG/HTML</td>
 </tr>
 <tr>
 <td>Unitário</td>
 <td><strong>Valor-limite</strong></td>
 <td>Testa 0, 1, limite e limite+1</td>
-<td>Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade</td>
 </tr>
 <tr>
 <td>Unitário</td>
 <td><strong>Tabela de decisão</strong></td>
 <td>Combina condições de negócio</td>
-<td><code>CnhDecision</code>: válida, vencida, suspensa, nome divergente, fonte indisponível</td>
 </tr>
 <tr>
 <td>Unitário</td>
 <td><strong>Teste de exceção</strong></td>
 <td>Verifica erro esperado e mensagem</td>
-<td><code>ZodError</code>, <code>ResponseStatusException</code>, 409/415</td>
 </tr>
 <tr>
 <td>Integração</td>
 <td><strong>Caixa-preta sobre API</strong></td>
 <td>Entrada → status + corpo + efeito no banco</td>
-<td><code>POST /api/rides</code> → 201 + <code>PLANNED</code> + vaga criada</td>
 </tr>
 <tr>
 <td>Integração</td>
 <td><strong>Contrato de contrato</strong></td>
 <td>Valida campos obrigatórios e formato</td>
-<td><code>/api/me</code> com <code>sub</code>, <code>email</code>, <code>realmRoles</code></td>
 </tr>
 <tr>
 <td>Integração</td>
 <td><strong>Idempotência</strong></td>
 <td>Repete a operação e compara estado</td>
-<td><code>user.created</code> repetido; <code>PUT /account-type</code></td>
 </tr>
 <tr>
 <td>Integração</td>
 <td><strong>Isolamento de acesso</strong></td>
 <td>Usuário B tenta acessar recurso de A</td>
-<td>Conversa de terceiro → 404; veículo de outro → 403</td>
 </tr>
 <tr>
 <td>Mensageria</td>
 <td><strong>Injeção de falha</strong></td>
 <td>Payload inválido e consumidor parado</td>
-<td><code>user.created</code> sem <code>userId</code> → DLQ; chat parado → fila retém</td>
 </tr>
 <tr>
 <td>Mensageria</td>
 <td><strong>Reprocessamento</strong></td>
 <td>Drenar DLQ, corrigir e republicar</td>
-<td><code>e2e-reprocess-&lt;ts&gt;</code> criado, DLQ zerada</td>
 </tr>
 <tr>
 <td>E2E</td>
 <td><strong>Fluxo do usuário</strong></td>
 <td>Jornada real no navegador</td>
-<td>Login OIDC → homepage → chat → mensagem</td>
 </tr>
 <tr>
 <td>E2E</td>
 <td><strong>Smoke de rotas</strong></td>
 <td>Percorre rotas e coleta erros de console</td>
-<td>9 rotas, 0 erro</td>
 </tr>
 <tr>
 <td>E2E</td>
 <td><strong>Dois viewports</strong></td>
 <td>Desktop e mobile</td>
-<td>Chrome + Pixel 7</td>
 </tr>
 <tr>
 <td>Carga</td>
 <td><strong>Carga fechada</strong></td>
 <td>N usuários fixos com espera</td>
-<td>50 usuários/instância, 50–200 ms</td>
 </tr>
 <tr>
 <td>Carga</td>
 <td><strong>Saturação</strong></td>
 <td>Sem espera, até o limite</td>
-<td>100 usuários/instância, 0–5 ms</td>
 </tr>
 <tr>
 <td>Carga</td>
 <td><strong>Comparação 1×N</strong></td>
 <td>Mesma carga com 1, 2 e 4 réplicas</td>
-<td>Resultado no documento 06</td>
 </tr>
 <tr>
 <td>Mutação</td>
 <td><strong>Operadores Stryker</strong></td>
 <td>Literal, condicional, aritmético, regex</td>
-<td><code>&gt;</code> → <code>&gt;=</code>, remoção de <code>^</code>/<code>$</code></td>
 </tr>
 <tr>
 <td>Regressão</td>
 <td><strong>Quebra controlada</strong></td>
 <td>Altera regra e mede detecção</td>
-<td>Limite 10→20 MB + SVG permitido</td>
 </tr>
 </tbody>
 </table>
@@ -2355,139 +2336,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<h5>5.2 Ambientes</h5>
-<table>
-<thead>
-<tr>
-<th>Ambiente</th>
-<th>Uso</th>
-<th>Como sobe</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Local</strong></td>
-<td>Desenvolvimento e execução da suíte</td>
-<td><code>docker compose up -d</code> (Postgres, Keycloak, RabbitMQ, RustFS, Kong, app) + Mongo/chat + front</td>
-</tr>
-<tr>
-<td><strong>CI (GitHub Actions)</strong></td>
-<td>Build, lint, testes, cobertura, imagem</td>
-<td>Workflows <code>ci.yml</code> dos três repositórios</td>
-</tr>
-<tr>
-<td><strong>dev (AWS EC2)</strong></td>
-<td>Deploy automático da <code>develop</code></td>
-<td><code>deploy-dev.yml</code> → smoke → release</td>
-</tr>
-<tr>
-<td><strong>homolog (AWS EC2)</strong></td>
-<td>Deploy da <code>main</code>, validação final</td>
-<td><code>deploy-homolog.yml</code> → smoke → release</td>
-</tr>
-<tr>
-<td><strong>Produção</strong></td>
-<td>Demonstração da banca</td>
-<td>URL do Kong (<code>http://&lt;host&gt;:&lt;porta&gt;</code>)</td>
-</tr>
-</tbody>
-</table>
-<h5>5.3 Dados de teste</h5>
-<table>
-<thead>
-<tr>
-<th>Serviço</th>
-<th>Estratégia</th>
-<th>Exemplos</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Chat</td>
-<td><strong>MongoDB em memória</strong> por execução (<code>mongodb-memory-server</code>), limpo entre testes</td>
-<td>usuários <code>user-a/b</code>, ObjectIds fixos</td>
-</tr>
-<tr>
-<td>Front</td>
-<td><strong>Fixtures + mocks de fetch</strong>; nenhum dado real</td>
-<td>sessão fake, respostas de API</td>
-</tr>
-<tr>
-<td>Monólito (unit)</td>
-<td><strong>Objetos de domínio + Mockito</strong></td>
-<td>carona <code>PLANNED</code>, encomenda <code>PAID</code></td>
-</tr>
-<tr>
-<td>Monólito (IT)</td>
-<td><strong>Testcontainers</strong> com Postgres/PostGIS + Keycloak reais; usuários criados por teste</td>
-<td><code>e2e-&lt;timestamp&gt;</code></td>
-</tr>
-<tr>
-<td>E2E</td>
-<td><strong>Seed do ambiente</strong> + usuário <code>teste/teste123</code></td>
-<td>grupo de carona, perfil, notificações</td>
-</tr>
-<tr>
-<td>Carga</td>
-<td><strong>Seed de 50 passageiros + 20 motoristas</strong> (<code>users.csv</code>)</td>
-<td>massa sintética</td>
-</tr>
-<tr>
-<td>Mensageria</td>
-<td>Payloads válidos e inválidos construídos no teste</td>
-<td><code>user.created</code> sem <code>userId</code></td>
-</tr>
-</tbody>
-</table>
-<p><strong>Critérios de seleção por técnica:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Técnica</th>
-<th>Critério para escolher os dados</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Partição de equivalência</td>
-<td>Uma entrada representativa de cada classe válida e inválida (ex.: cada MIME permitido + um proibido)</td>
-</tr>
-<tr>
-<td>Valor-limite</td>
-<td>O valor imediatamente abaixo, no limite e acima (ex.: 9,9/10/10,1 MB; 4/4/5 assentos)</td>
-</tr>
-<tr>
-<td>Tabela de decisão</td>
-<td>Uma combinação por regra de decisão, incluindo combinações impossíveis (ex.: CNH suspensa + nome divergente)</td>
-</tr>
-<tr>
-<td>Exceção</td>
-<td>Entrada nula, vazia, tipo errado e formato inválido (UUID, ObjectId, data)</td>
-</tr>
-<tr>
-<td>Integração</td>
-<td>Dados mínimos para criar o agregado + um ator de outro tenant/usuário para provar isolamento</td>
-</tr>
-<tr>
-<td>Mensageria</td>
-<td>Payload válido, payload sem campo obrigatório, payload com tipo errado e reentrega</td>
-</tr>
-<tr>
-<td>E2E</td>
-<td>Massa semeada estável; um usuário de teste; nenhum dado sensível real</td>
-</tr>
-<tr>
-<td>Carga</td>
-<td>Massa sintética dimensionada (50 passageiros + 20 motoristas) e requisições idempotentes ou descartáveis</td>
-</tr>
-<tr>
-<td>Mutação</td>
-<td>Código de regra pura (sem I/O), para que o mutante seja morto por asserção e não por timeout</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Princípios:</strong> cada caso usa o <strong>menor conjunto de dados</strong> que exercita a regra; dados sensíveis nunca são versionados (apenas <code>.env.example</code>); a massa de IT é criada e destruída por execução; o E2E usa seed idempotente.</p>
-<hr />
 <h4>6. Critérios de entrada e saída</h4>
 <h5>6.1 Testes unitários</h5>
 <table>
@@ -2632,11 +2480,6 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <li><strong>Suspender</strong> se o ambiente estiver indisponível por mais de 30 min, se o Keycloak não responder ou se a massa de dados estiver corrompida.</li>
 <li><strong>Retomar</strong> após restaurar o ambiente, reexecutar o smoke e confirmar a massa.</li>
 </ul>
-<h5>6.8 Escopo executado nesta entrega</h5>
-<p>O plano define as camadas e os critérios; os resultados da execução estão no
-<strong>Relatório Resumo de Teste (documento 10)</strong>, com o detalhe por suíte nos
-documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação) e
-08 (regressão).</p>
 <hr />
 <h4>7. Critério de conclusão do teste</h4>
 <p>O teste é considerado concluído quando:</p>
@@ -3774,34 +3617,28 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Partição de equivalência</strong></td>
 <td>Uma entrada representativa de cada classe válida/inválida</td>
-<td>MIME de imagem, documento e áudio vs. SVG/HTML (<code>attachment-rules</code>)</td>
 </tr>
 <tr>
 <td><strong>Valor-limite</strong></td>
 <td>Abaixo, no limite e acima</td>
-<td>Anexo de 9,9 / 10 / 10,1 MB; assentos = capacidade (<code>CapacityLockApiIT</code>)</td>
 </tr>
 <tr>
 <td><strong>Tabela de decisão</strong></td>
 <td>Uma combinação por regra</td>
-<td><code>CnhDecision</code>: válida, vencida, suspensa, nome divergente, fonte indisponível</td>
 </tr>
 <tr>
 <td><strong>Teste de exceção</strong></td>
 <td>Entrada nula, vazia, tipo errado, formato inválido</td>
-<td><code>ZodError</code>, <code>ResponseStatusException</code>, 409/415</td>
 </tr>
 <tr>
 <td><strong>Teste de estado</strong></td>
 <td>Transições válidas e inválidas</td>
-<td>Carona <code>PLANNED → IN_PROGRESS → FINISHED</code>; encomenda <code>PAID → PICKED_UP → DELIVERED</code></td>
 </tr>
 </tbody>
 </table>
@@ -3814,39 +3651,32 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Caixa-preta sobre API</strong></td>
 <td>Entrada → status + corpo + efeito no banco</td>
-<td><code>POST /api/rides</code> → 201 + <code>PLANNED</code> + vaga criada</td>
 </tr>
 <tr>
 <td><strong>Contrato de resposta</strong></td>
 <td>Campos obrigatórios e formato</td>
-<td><code>/api/me</code> com <code>sub</code>, <code>email</code>, <code>realmRoles</code></td>
 </tr>
 <tr>
 <td><strong>Idempotência</strong></td>
 <td>Repetir a operação e comparar estado</td>
-<td><code>user.created</code> repetido; <code>PUT /account-type</code></td>
 </tr>
 <tr>
 <td><strong>Isolamento de acesso</strong></td>
 <td>Usuário B tenta acessar recurso de A</td>
-<td>Conversa de terceiro → 404; veículo de outro → 403</td>
 </tr>
 <tr>
 <td><strong>Estado do banco</strong></td>
 <td>Asserção no repositório após a chamada</td>
-<td>Reserva criada, vaga decrementada, auditoria registrada</td>
 </tr>
 <tr>
 <td><strong>Testcontainers</strong></td>
 <td>Infra real e efêmera</td>
-<td>PostgreSQL/PostGIS + Keycloak reais (<code>raiji-app</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -3859,39 +3689,32 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Injeção de payload inválido</strong></td>
 <td>JSON malformado ou campo obrigatório ausente</td>
-<td><code>user.created</code> sem <code>userId</code> → DLQ</td>
 </tr>
 <tr>
 <td><strong>Indisponibilidade do consumidor</strong></td>
 <td>Parar o chat e publicar evento</td>
-<td>Fila retém a mensagem; ao religar, processa</td>
 </tr>
 <tr>
 <td><strong>Reentrega / retry</strong></td>
 <td>Falha transitória (Mongo fora)</td>
-<td><code>nack(requeue=true)</code> após 5 s</td>
 </tr>
 <tr>
 <td><strong>DLQ</strong></td>
 <td>Evento inválido vai para <code>&lt;fila&gt;.dlq</code></td>
-<td><code>chat.user-events.dlq</code></td>
 </tr>
 <tr>
 <td><strong>Reprocessamento</strong></td>
 <td>Drenar DLQ, corrigir e republicar</td>
-<td>Usuário criado, DLQ zerada</td>
 </tr>
 <tr>
 <td><strong>Idempotência de evento</strong></td>
 <td>Repetir o mesmo evento</td>
-<td><code>user.created</code> e <code>ride.*</code> idempotentes</td>
 </tr>
 </tbody>
 </table>
@@ -3904,34 +3727,28 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Fluxo do usuário</strong></td>
 <td>Jornada real no navegador</td>
-<td>Login OIDC → homepage → chat → mensagem</td>
 </tr>
 <tr>
 <td><strong>Smoke de rotas</strong></td>
 <td>Percorrer rotas e coletar erros de console</td>
-<td>9 rotas, 0 erro</td>
 </tr>
 <tr>
 <td><strong>Dois viewports</strong></td>
 <td>Desktop + mobile</td>
-<td>Chrome + Pixel 7</td>
 </tr>
 <tr>
 <td><strong>Validação de formulário</strong></td>
 <td>Submeter sem dados e verificar bloqueio</td>
-<td>Nova viagem/encomenda sem rota</td>
 </tr>
 <tr>
 <td><strong>Sessão e autorização</strong></td>
 <td>Acessar rota protegida sem/login</td>
-<td><code>/perfil</code> → <code>/login</code>; logout limpa sessão</td>
 </tr>
 </tbody>
 </table>
@@ -3944,29 +3761,24 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Carga fechada</strong></td>
 <td>N usuários fixos com espera</td>
-<td>50 usuários/instância, 50–200 ms</td>
 </tr>
 <tr>
 <td><strong>Saturação</strong></td>
 <td>Sem espera, até o limite</td>
-<td>100 usuários/instância, 0–5 ms</td>
 </tr>
 <tr>
 <td><strong>Comparação 1×N</strong></td>
 <td>Mesma carga com 1, 2 e 4 réplicas</td>
-<td>Resultado no documento 06</td>
 </tr>
 <tr>
 <td><strong>Locust distribuído</strong></td>
 <td>8 processos para vencer o gerador</td>
-<td>12.390 → 11.470 → 11.283 req/s</td>
 </tr>
 </tbody>
 </table>
@@ -3979,29 +3791,24 @@ documentos 03 (cobertura), 04 (E2E), 05 (mensageria), 06 (carga), 07 (mutação)
 <tr>
 <th>Técnica</th>
 <th>Como foi aplicada</th>
-<th>Exemplo real</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><strong>Mutação</strong></td>
 <td>Operadores de literal, condicional, aritmético e regex</td>
-<td><code>&gt;</code> → <code>&gt;=</code>, remoção de <code>^</code>/<code>$</code></td>
 </tr>
 <tr>
 <td><strong>Escore</strong></td>
 <td><code>mortos / (mortos + sobreviventes)</code></td>
-<td>Resultado no documento 07</td>
 </tr>
 <tr>
 <td><strong>Quebra controlada</strong></td>
 <td>Alterar regra e medir detecção</td>
-<td>Limite 10 → 20 MB + SVG permitido</td>
 </tr>
 <tr>
 <td><strong>Regressão</strong></td>
 <td>Rodar suíte completa e medir falhas</td>
-<td>Resultado no documento 08</td>
 </tr>
 </tbody>
 </table>
