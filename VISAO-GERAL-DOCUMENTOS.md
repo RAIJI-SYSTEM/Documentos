@@ -80,16 +80,14 @@
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 29 | Índice de Evidências | `testes/README.md` | [abrir](#doc-29) |
-| 30 | Modelo de dados — ER completo | `Entidade relacionamento/README.md` | [abrir](#doc-30) |
 
-### [Parte XI — Resultados dos testes (01/12/2026)](#parte-11)
+### [Parte XI — Resultados dos testes](#parte-11)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 31 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-31) |
+| 29 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-29) |
 
-### [Parte XII — Diagramas (fontes Mermaid)](#parte-12)
+### [Parte XII — Diagramas](#parte-12)
 
 Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
 
@@ -2785,22 +2783,6 @@ As ações priorizadas estão nos documentos 09 (incidentes) e 13
 | 3 min | CI/CD | Fabricio | Actions: CI, deploy, guardian, rollback |
 | 5 min | Arguição | Todos | Perguntas da banca |
 
-##### 4.3 Demonstração de qualidade (sugestão de comandos)
-
-```bash
-# E2E de um cenário (30 s)
-cd FRONT-PWA/e2e
-npx playwright test tests/01-auth.spec.ts --project=desktop-chromium
-
-# Mutação (relatório já gerado)
-xdg-open ../reports/mutation/front/index.html
-
-# DLQ (mostrar fila e reprocessar)
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-```
-
----
-
 #### 5. Perguntas prováveis da banca (e respostas curtas)
 
 | Pergunta | Resposta |
@@ -3347,18 +3329,7 @@ O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** par
 | MongoDB | Compose (profile chat) | interno `:27017` |
 | Front (`raiji-front`) | container já em execução | `http://localhost:3000` |
 
-#### 2. Comandos usados
-
-```bash
-cd AVXAE-CORE-MONOLITH
-docker compose up -d
-docker compose --profile chat up -d mongo chat
-```
-
-O front estava no container `raiji-front`, publicado em `0.0.0.0:3000`.
-O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
-
-#### 3. Verificações
+#### 2. Verificações
 
 | Verificação | Resultado |
 |---|---|
@@ -3371,7 +3342,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | E2E Playwright | **26/26 PASS** |
 | Front | 200 |
 
-#### 4. O que está comprovado
+#### 3. O que está comprovado
 
 - Os três serviços conversam entre si: front → BFF → Kong → monólito/chat.
 - O Keycloak emite token e o Kong valida o JWT.
@@ -3379,7 +3350,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 - O fluxo de login OIDC funciona no navegador (E2E).
 - O monólito responde às rotas de negócio cobertas pelo E2E e pelo smoke.
 
-#### 5. O que não está comprovado
+#### 4. O que não está comprovado
 
 | Item | Situação |
 |---|---|
@@ -3389,7 +3360,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | HTTPS/TLS | **não configurado** |
 | Pipeline remoto verde | **falhando** (ver documento 12, seção 7.1) |
 
-#### 6. Para a apresentação
+#### 5. Para a apresentação
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
 contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
@@ -3551,97 +3522,13 @@ trata apenas de typecheck e lint.
 
 # Parte X — Evidências e modelos
 
-<a id="doc-29"></a>
-
-## 29. Índice de Evidências
-
-Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos documentos de `../qualidade/`.
-
-| Pasta | Arquivo | O que comprova | Como foi gerado |
-|---|---|---|---|
-| `cobertura/` | `front-vitest.log` | Suíte e cobertura do front (resultado no doc. 03) | `cd FRONT-PWA && npx vitest run --coverage` |
-| `cobertura/` | `chat-vitest.log` | Suíte e cobertura do chat (resultado no doc. 03) | `cd MESSAGE-SERVICE && bun run coverage` |
-| `cobertura/` | `front-coverage-summary.json` | Cobertura por arquivo (formato JSON) | `@vitest/coverage-v8` |
-| `cobertura/` | `chat-coverage-summary.json` | Cobertura por arquivo (formato JSON) | `@vitest/coverage-v8` |
-| `cobertura/` | `front-lint.log` | ESLint sem erros (25 avisos) | `npm run lint` |
-| `cobertura/` | `front-build.log` | Build de produção do Next concluído | `npm run build` |
-| `e2e/` | `index.html` | Relatório navegável dos cenários E2E | `npx playwright test` |
-| `e2e/` | `results.json` | Estatísticas da execução (expected/unexpected/flaky) | Reporter JSON |
-| `e2e/` | `results.xml` | Resultado em JUnit XML para CI | Reporter JUnit |
-| `java-it/` | `unitarias-deliveries.log` | Unitários de `raiji-deliveries` | `mvn -pl raiji-deliveries -am test` |
-| `java-it/` | `it-keycloak.log` | Amostra de ITs com Testcontainers (1 passa, 5 falham) | `mvn verify -Dit.test=JornadaCompletaE2EIT,ReservaE2EIT` |
-| `java-it/` | `it-full.log` | Execução completa dos ITs (resultado no doc. 03) | `mvn verify -Dit.test='*IT'` |
-| `mutacao-front/` | `mutation.json` | Escore e mutantes sobreviventes do front (doc. 07) | `npx stryker run` |
-| `mutacao-front/` | `index.html` | Relatório HTML navegável | Stryker HTML reporter |
-| `mutacao-chat/` | `mutation.json` | Escore e mutantes sobreviventes do chat (doc. 07) | `npx stryker run` |
-| `mutacao-chat/` | `index.html` | Relatório HTML navegável | Stryker HTML reporter |
-| `regressao/` | `regressao-chat.log` | Falhas detectadas após quebra proposital (doc. 08) | `bun run test` com código alterado |
-| `regressao/` | `regressao-chat-revert.log` | Suíte verde após reverter a alteração | `bun run test` |
-| `mensageria/` | `dlq-e-retencao.md` | Retenção, DLQ e reprocessamento com comandos e saídas | RabbitMQ Management API + `rabbitmqctl` |
-| `carga/` | `SCALE-chat.md` | Metodologia e resultados do comparativo 1×N | Relatório da suíte Locust |
-| `carga/` | `RELATORIO-ESCALABILIDADE.md` | Ponte para os documentos 06 e 20 (relatório completo e análise no Grafana) | — |
-| `ci/` | `monolito-ci.yml`, `monolito-deploy.yml`, `monolito-guardian.yml` | Pipeline, deploy, guardian e rollback | Workflows do repositório |
-| `ci/` | `chat-ci.yml`, `front-ci.yml` | CI criado nesta entrega | Workflows novos |
-
----
-
----
-
-<a id="doc-30"></a>
-
-## 30. Modelo de dados — ER completo
-
-Modelo entidade-relacional do estado atual do sistema, com **4 visões** no mesmo documento:
-
-1. **Visão integrada** — todas as entidades e relações, com chaves e vínculos entre stores;
-2. **PostgreSQL — Caronas e dinheiro** — colunas de veículos, caronas, reservas, bagagem, intenções, notificações, repasses, cupons e push;
-3. **PostgreSQL — Empresas, entregas, mural e frete** — empresas, membros, CNH, encomendas, fretes, mural e ofertas;
-4. **MongoDB + Keycloak + S3** — conversas, mensagens, anexos, identidade e objetos de mídia.
-
-#### Estado analisado
-
-| Repositório | Branch | Commit |
-|---|---|---|
-| `AVXAE-CORE-MONOLITH` | `test/entrega-final` | `1c6184d` |
-| `MESSAGE-SERVICE` | `test/entrega-final` | `46bd31c` |
-| `FRONT-PWA` | `test/entrega-final` | `d014128` |
-
-#### Cobertura
-
-| Store | Entidades |
-|---|---|
-| PostgreSQL/PostGIS | 22 tabelas de negócio |
-| MongoDB | 7 coleções do chat |
-| Keycloak | 5 entidades conceituais de identidade |
-| S3/RustFS | `S3_OBJECT` conceitual |
-| Lógica | `APP_USER`, ponte para o `sub` do Keycloak |
-
-#### O que o modelo mostra
-
-- Chaves primárias (`PK`), estrangeiras (`FK`) e únicas (`UK`).
-- Relações físicas do PostgreSQL.
-- Relações por `ObjectId`, `keycloakId` e `sub` entre stores.
-- Roles e usuários do Keycloak.
-- Referências lógicas, marcadas como **lógico**.
-- Objetos S3 usados por anexos do chat e pela foto da CNH.
-- Colunas de negócio nos detalhamentos por store.
-
----
-
 <a id="parte-11"></a>
 
-# Parte XI — Resultados dos testes (01/12/2026)
+# Parte XI — Resultados dos testes
 
-<a id="doc-31"></a>
+<a id="doc-29"></a>
 
-## 31. Relatório de Testes — 01/12/2026
-
-**Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
-**Data da execução:** 01/12/2026
-**Ambiente:** local/homologação com Docker Compose
-**Pasta de evidências:** `Testes-2026-12-01/`
-
----
+## 29. Relatório de Testes — 01/12/2026
 
 #### 1. Stack utilizado
 
@@ -3717,7 +3604,7 @@ arquivo: documento 07. Falhas: documento 09.
 
 <a id="parte-12"></a>
 
-# Parte XII — Diagramas (fontes Mermaid)
+# Parte XII — Diagramas
 
 As imagens abaixo são a **renderização das fontes Mermaid**. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.
 

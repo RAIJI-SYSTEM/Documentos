@@ -351,20 +351,14 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">29</td>
-<td>Índice de Evidências</td>
-<td><code>testes/README.md</code></td>
-<td><a href="#doc-29">abrir</a></td>
-</tr>
-<tr>
-<td style="text-align: right;">30</td>
-<td>Modelo de dados — ER completo</td>
-<td><code>Entidade relacionamento/README.md</code></td>
-<td><a href="#doc-30">abrir</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<h3><a href="#parte-11">Parte XI — Resultados dos testes (01/12/2026)</a></h3>
+<h3><a href="#parte-11">Parte XI — Resultados dos testes</a></h3>
 <table>
 <thead>
 <tr>
@@ -376,14 +370,14 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">31</td>
+<td style="text-align: right;">29</td>
 <td>Relatório de Testes — 01/12/2026</td>
 <td><code>Testes-2026-12-01/RESUMO-GERAL-TESTES.md</code></td>
-<td><a href="#doc-31">abrir</a></td>
+<td><a href="#doc-29">abrir</a></td>
 </tr>
 </tbody>
 </table>
-<h3><a href="#parte-12">Parte XII — Diagramas (fontes Mermaid)</a></h3>
+<h3><a href="#parte-12">Parte XII — Diagramas</a></h3>
 <p>Os diagramas estão separados por tipo: <strong>C4</strong>, <strong>sequências</strong> e <strong>modelo de dados/ER</strong>.</p>
 <h4>C4 completos (6)</h4>
 <table>
@@ -7338,18 +7332,6 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 </tr>
 </tbody>
 </table>
-<h5>4.3 Demonstração de qualidade (sugestão de comandos)</h5>
-<pre><code class="language-bash"># E2E de um cenário (30 s)
-cd FRONT-PWA/e2e
-npx playwright test tests/01-auth.spec.ts --project=desktop-chromium
-
-# Mutação (relatório já gerado)
-xdg-open ../reports/mutation/front/index.html
-
-# DLQ (mostrar fila e reprocessar)
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-</code></pre>
-<hr />
 <h4>5. Perguntas prováveis da banca (e respostas curtas)</h4>
 <table>
 <thead>
@@ -8806,14 +8788,7 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tr>
 </tbody>
 </table>
-<h4>2. Comandos usados</h4>
-<pre><code class="language-bash">cd AVXAE-CORE-MONOLITH
-docker compose up -d
-docker compose --profile chat up -d mongo chat
-</code></pre>
-<p>O front estava no container <code>raiji-front</code>, publicado em <code>0.0.0.0:3000</code>.
-O repositório tem <code>Dockerfile</code>, mas <strong>não tem compose de front versionado</strong>.</p>
-<h4>3. Verificações</h4>
+<h4>2. Verificações</h4>
 <table>
 <thead>
 <tr>
@@ -8856,7 +8831,7 @@ O repositório tem <code>Dockerfile</code>, mas <strong>não tem compose de fron
 </tr>
 </tbody>
 </table>
-<h4>4. O que está comprovado</h4>
+<h4>3. O que está comprovado</h4>
 <ul>
 <li>Os três serviços conversam entre si: front → BFF → Kong → monólito/chat.</li>
 <li>O Keycloak emite token e o Kong valida o JWT.</li>
@@ -8864,7 +8839,7 @@ O repositório tem <code>Dockerfile</code>, mas <strong>não tem compose de fron
 <li>O fluxo de login OIDC funciona no navegador (E2E).</li>
 <li>O monólito responde às rotas de negócio cobertas pelo E2E e pelo smoke.</li>
 </ul>
-<h4>5. O que não está comprovado</h4>
+<h4>4. O que não está comprovado</h4>
 <table>
 <thead>
 <tr>
@@ -8895,7 +8870,7 @@ O repositório tem <code>Dockerfile</code>, mas <strong>não tem compose de fron
 </tr>
 </tbody>
 </table>
-<h4>6. Para a apresentação</h4>
+<h4>5. Para a apresentação</h4>
 <p>O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
 contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL
 está no documento 04 (seção 9).</p>
@@ -9151,248 +9126,10 @@ trata apenas de typecheck e lint.</p>
 <hr />
 <p><a id="parte-10"></a></p>
 <h1>Parte X — Evidências e modelos</h1>
-<p><a id="doc-29"></a></p>
-<h2>29. Índice de Evidências</h2>
-<p>Cada arquivo abaixo foi gerado por uma execução real e é referenciado nos documentos de <code>../qualidade/</code>.</p>
-<table>
-<thead>
-<tr>
-<th>Pasta</th>
-<th>Arquivo</th>
-<th>O que comprova</th>
-<th>Como foi gerado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>cobertura/</code></td>
-<td><code>front-vitest.log</code></td>
-<td>Suíte e cobertura do front (resultado no doc. 03)</td>
-<td><code>cd FRONT-PWA &amp;&amp; npx vitest run --coverage</code></td>
-</tr>
-<tr>
-<td><code>cobertura/</code></td>
-<td><code>chat-vitest.log</code></td>
-<td>Suíte e cobertura do chat (resultado no doc. 03)</td>
-<td><code>cd MESSAGE-SERVICE &amp;&amp; bun run coverage</code></td>
-</tr>
-<tr>
-<td><code>cobertura/</code></td>
-<td><code>front-coverage-summary.json</code></td>
-<td>Cobertura por arquivo (formato JSON)</td>
-<td><code>@vitest/coverage-v8</code></td>
-</tr>
-<tr>
-<td><code>cobertura/</code></td>
-<td><code>chat-coverage-summary.json</code></td>
-<td>Cobertura por arquivo (formato JSON)</td>
-<td><code>@vitest/coverage-v8</code></td>
-</tr>
-<tr>
-<td><code>cobertura/</code></td>
-<td><code>front-lint.log</code></td>
-<td>ESLint sem erros (25 avisos)</td>
-<td><code>npm run lint</code></td>
-</tr>
-<tr>
-<td><code>cobertura/</code></td>
-<td><code>front-build.log</code></td>
-<td>Build de produção do Next concluído</td>
-<td><code>npm run build</code></td>
-</tr>
-<tr>
-<td><code>e2e/</code></td>
-<td><code>index.html</code></td>
-<td>Relatório navegável dos cenários E2E</td>
-<td><code>npx playwright test</code></td>
-</tr>
-<tr>
-<td><code>e2e/</code></td>
-<td><code>results.json</code></td>
-<td>Estatísticas da execução (expected/unexpected/flaky)</td>
-<td>Reporter JSON</td>
-</tr>
-<tr>
-<td><code>e2e/</code></td>
-<td><code>results.xml</code></td>
-<td>Resultado em JUnit XML para CI</td>
-<td>Reporter JUnit</td>
-</tr>
-<tr>
-<td><code>java-it/</code></td>
-<td><code>unitarias-deliveries.log</code></td>
-<td>Unitários de <code>raiji-deliveries</code></td>
-<td><code>mvn -pl raiji-deliveries -am test</code></td>
-</tr>
-<tr>
-<td><code>java-it/</code></td>
-<td><code>it-keycloak.log</code></td>
-<td>Amostra de ITs com Testcontainers (1 passa, 5 falham)</td>
-<td><code>mvn verify -Dit.test=JornadaCompletaE2EIT,ReservaE2EIT</code></td>
-</tr>
-<tr>
-<td><code>java-it/</code></td>
-<td><code>it-full.log</code></td>
-<td>Execução completa dos ITs (resultado no doc. 03)</td>
-<td><code>mvn verify -Dit.test='*IT'</code></td>
-</tr>
-<tr>
-<td><code>mutacao-front/</code></td>
-<td><code>mutation.json</code></td>
-<td>Escore e mutantes sobreviventes do front (doc. 07)</td>
-<td><code>npx stryker run</code></td>
-</tr>
-<tr>
-<td><code>mutacao-front/</code></td>
-<td><code>index.html</code></td>
-<td>Relatório HTML navegável</td>
-<td>Stryker HTML reporter</td>
-</tr>
-<tr>
-<td><code>mutacao-chat/</code></td>
-<td><code>mutation.json</code></td>
-<td>Escore e mutantes sobreviventes do chat (doc. 07)</td>
-<td><code>npx stryker run</code></td>
-</tr>
-<tr>
-<td><code>mutacao-chat/</code></td>
-<td><code>index.html</code></td>
-<td>Relatório HTML navegável</td>
-<td>Stryker HTML reporter</td>
-</tr>
-<tr>
-<td><code>regressao/</code></td>
-<td><code>regressao-chat.log</code></td>
-<td>Falhas detectadas após quebra proposital (doc. 08)</td>
-<td><code>bun run test</code> com código alterado</td>
-</tr>
-<tr>
-<td><code>regressao/</code></td>
-<td><code>regressao-chat-revert.log</code></td>
-<td>Suíte verde após reverter a alteração</td>
-<td><code>bun run test</code></td>
-</tr>
-<tr>
-<td><code>mensageria/</code></td>
-<td><code>dlq-e-retencao.md</code></td>
-<td>Retenção, DLQ e reprocessamento com comandos e saídas</td>
-<td>RabbitMQ Management API + <code>rabbitmqctl</code></td>
-</tr>
-<tr>
-<td><code>carga/</code></td>
-<td><code>SCALE-chat.md</code></td>
-<td>Metodologia e resultados do comparativo 1×N</td>
-<td>Relatório da suíte Locust</td>
-</tr>
-<tr>
-<td><code>carga/</code></td>
-<td><code>RELATORIO-ESCALABILIDADE.md</code></td>
-<td>Ponte para os documentos 06 e 20 (relatório completo e análise no Grafana)</td>
-<td>—</td>
-</tr>
-<tr>
-<td><code>ci/</code></td>
-<td><code>monolito-ci.yml</code>, <code>monolito-deploy.yml</code>, <code>monolito-guardian.yml</code></td>
-<td>Pipeline, deploy, guardian e rollback</td>
-<td>Workflows do repositório</td>
-</tr>
-<tr>
-<td><code>ci/</code></td>
-<td><code>chat-ci.yml</code>, <code>front-ci.yml</code></td>
-<td>CI criado nesta entrega</td>
-<td>Workflows novos</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<hr />
-<p><a id="doc-30"></a></p>
-<h2>30. Modelo de dados — ER completo</h2>
-<p>Modelo entidade-relacional do estado atual do sistema, com <strong>4 visões</strong> no mesmo documento:</p>
-<ol>
-<li><strong>Visão integrada</strong> — todas as entidades e relações, com chaves e vínculos entre stores;</li>
-<li><strong>PostgreSQL — Caronas e dinheiro</strong> — colunas de veículos, caronas, reservas, bagagem, intenções, notificações, repasses, cupons e push;</li>
-<li><strong>PostgreSQL — Empresas, entregas, mural e frete</strong> — empresas, membros, CNH, encomendas, fretes, mural e ofertas;</li>
-<li><strong>MongoDB + Keycloak + S3</strong> — conversas, mensagens, anexos, identidade e objetos de mídia.</li>
-</ol>
-<h4>Estado analisado</h4>
-<table>
-<thead>
-<tr>
-<th>Repositório</th>
-<th>Branch</th>
-<th>Commit</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>AVXAE-CORE-MONOLITH</code></td>
-<td><code>test/entrega-final</code></td>
-<td><code>1c6184d</code></td>
-</tr>
-<tr>
-<td><code>MESSAGE-SERVICE</code></td>
-<td><code>test/entrega-final</code></td>
-<td><code>46bd31c</code></td>
-</tr>
-<tr>
-<td><code>FRONT-PWA</code></td>
-<td><code>test/entrega-final</code></td>
-<td><code>d014128</code></td>
-</tr>
-</tbody>
-</table>
-<h4>Cobertura</h4>
-<table>
-<thead>
-<tr>
-<th>Store</th>
-<th>Entidades</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>PostgreSQL/PostGIS</td>
-<td>22 tabelas de negócio</td>
-</tr>
-<tr>
-<td>MongoDB</td>
-<td>7 coleções do chat</td>
-</tr>
-<tr>
-<td>Keycloak</td>
-<td>5 entidades conceituais de identidade</td>
-</tr>
-<tr>
-<td>S3/RustFS</td>
-<td><code>S3_OBJECT</code> conceitual</td>
-</tr>
-<tr>
-<td>Lógica</td>
-<td><code>APP_USER</code>, ponte para o <code>sub</code> do Keycloak</td>
-</tr>
-</tbody>
-</table>
-<h4>O que o modelo mostra</h4>
-<ul>
-<li>Chaves primárias (<code>PK</code>), estrangeiras (<code>FK</code>) e únicas (<code>UK</code>).</li>
-<li>Relações físicas do PostgreSQL.</li>
-<li>Relações por <code>ObjectId</code>, <code>keycloakId</code> e <code>sub</code> entre stores.</li>
-<li>Roles e usuários do Keycloak.</li>
-<li>Referências lógicas, marcadas como <strong>lógico</strong>.</li>
-<li>Objetos S3 usados por anexos do chat e pela foto da CNH.</li>
-<li>Colunas de negócio nos detalhamentos por store.</li>
-</ul>
-<hr />
 <p><a id="parte-11"></a></p>
-<h1>Parte XI — Resultados dos testes (01/12/2026)</h1>
-<p><a id="doc-31"></a></p>
-<h2>31. Relatório de Testes — 01/12/2026</h2>
-<p><strong>Projeto:</strong> Raiji — <code>FRONT-PWA</code>, <code>AVXAE-CORE-MONOLITH</code> e <code>MESSAGE-SERVICE</code>
-<strong>Data da execução:</strong> 01/12/2026
-<strong>Ambiente:</strong> local/homologação com Docker Compose
-<strong>Pasta de evidências:</strong> <code>Testes-2026-12-01/</code></p>
-<hr />
+<h1>Parte XI — Resultados dos testes</h1>
+<p><a id="doc-29"></a></p>
+<h2>29. Relatório de Testes — 01/12/2026</h2>
 <h4>1. Stack utilizado</h4>
 <table>
 <thead>
@@ -9535,7 +9272,7 @@ arquivo: documento 07. Falhas: documento 09.</p>
 </ul>
 <hr />
 <p><a id="parte-12"></a></p>
-<h1>Parte XII — Diagramas (fontes Mermaid)</h1>
+<h1>Parte XII — Diagramas</h1>
 <p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.</p>
 <h2>C4 completos (6)</h2>
 <p><a id="diag-c4-1"></a></p>

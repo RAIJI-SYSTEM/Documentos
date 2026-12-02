@@ -14,18 +14,7 @@
 | MongoDB | Compose (profile chat) | interno `:27017` |
 | Front (`raiji-front`) | container já em execução | `http://localhost:3000` |
 
-## 2. Comandos usados
-
-```bash
-cd AVXAE-CORE-MONOLITH
-docker compose up -d
-docker compose --profile chat up -d mongo chat
-```
-
-O front estava no container `raiji-front`, publicado em `0.0.0.0:3000`.
-O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
-
-## 3. Verificações
+## 2. Verificações
 
 | Verificação | Resultado |
 |---|---|
@@ -38,7 +27,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | E2E Playwright | **26/26 PASS** |
 | Front | 200 |
 
-## 4. O que está comprovado
+## 3. O que está comprovado
 
 - Os três serviços conversam entre si: front → BFF → Kong → monólito/chat.
 - O Keycloak emite token e o Kong valida o JWT.
@@ -46,7 +35,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 - O fluxo de login OIDC funciona no navegador (E2E).
 - O monólito responde às rotas de negócio cobertas pelo E2E e pelo smoke.
 
-## 5. O que não está comprovado
+## 4. O que não está comprovado
 
 | Item | Situação |
 |---|---|
@@ -56,7 +45,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | HTTPS/TLS | **não configurado** |
 | Pipeline remoto verde | **falhando** (ver documento 12, seção 7.1) |
 
-## 6. Para a apresentação
+## 5. Para a apresentação
 
 O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
 contingência) está no documento 15 (seção 4). A execução do E2E contra outra URL

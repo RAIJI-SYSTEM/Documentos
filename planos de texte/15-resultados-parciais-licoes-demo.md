@@ -70,22 +70,6 @@
 | 3 min | CI/CD | Fabricio | Actions: CI, deploy, guardian, rollback |
 | 5 min | Arguição | Todos | Perguntas da banca |
 
-### 4.3 Demonstração de qualidade (sugestão de comandos)
-
-```bash
-# E2E de um cenário (30 s)
-cd FRONT-PWA/e2e
-npx playwright test tests/01-auth.spec.ts --project=desktop-chromium
-
-# Mutação (relatório já gerado)
-xdg-open ../reports/mutation/front/index.html
-
-# DLQ (mostrar fila e reprocessar)
-docker exec raiji-rabbitmq rabbitmqctl list_queues name messages
-```
-
----
-
 ## 5. Perguntas prováveis da banca (e respostas curtas)
 
 | Pergunta | Resposta |

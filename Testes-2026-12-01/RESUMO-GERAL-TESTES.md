@@ -1,12 +1,5 @@
 # Relatório de Testes — 01/12/2026
 
-**Projeto:** Raiji — `FRONT-PWA`, `AVXAE-CORE-MONOLITH` e `MESSAGE-SERVICE`
-**Data da execução:** 01/12/2026
-**Ambiente:** local/homologação com Docker Compose
-**Pasta de evidências:** `Testes-2026-12-01/`
-
----
-
 ## 1. Stack utilizado
 
 | Componente | Versão/estado |

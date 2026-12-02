@@ -188,10 +188,8 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md",
         ]),
         ("Parte X — Evidências e modelos", [
-            "testes/README.md",
-            "Entidade relacionamento/README.md",
         ]),
-        ("Parte XI — Resultados dos testes (01/12/2026)", [
+        ("Parte XI — Resultados dos testes", [
             "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
         ]),
     ]
@@ -241,6 +239,8 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         "planos de texte/README.md",
         "Diagramas-C4-Completos/README.md",
         "Diagramas-Sequencia-Mermaid/README.md",
+        "Entidade relacionamento/README.md",
+        "testes/README.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.
@@ -396,14 +396,14 @@ def build_markdown() -> tuple[str, int, int]:
     part_no = len(parts) + 1
     part_anchor = f"parte-{part_no}"
     sections.append(
-        f'<a id="{part_anchor}"></a>\n\n# Parte XII — Diagramas (fontes Mermaid)\n'
+        f'<a id="{part_anchor}"></a>\n\n# Parte XII — Diagramas\n'
     )
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
         "Cada diagrama tem controles de zoom de 10 em 10% e pode ser "
         "arrastado para mover a visualização.\n"
     )
-    index.append(f"\n### [Parte XII — Diagramas (fontes Mermaid)](#{part_anchor})\n")
+    index.append(f"\n### [Parte XII — Diagramas](#{part_anchor})\n")
     index.append(
         "Os diagramas estão separados por tipo: **C4**, **sequências** e "
         "**modelo de dados/ER**.\n"
