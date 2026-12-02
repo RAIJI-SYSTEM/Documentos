@@ -64,19 +64,26 @@ primeira rodada.
 
 ### 4.1 Pirâmide de testes
 
+```mermaid
+block-beta
+  columns 9
+  space:3
+  e2e["E2E / Testcontainers<br/>Keycloak + PostGIS"]:3
+  space:3
+  space:2
+  integ["Integração<br/>Fastify inject · MongoDB Memory Server · JaCoCo + Mockito"]:5
+  space:2
+  unit["Unitários<br/>regras puras e validações"]:9
+
+  classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
+  classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
+  classDef base fill:#2E6295,stroke:#1F4468,color:#FFFFFF
+  class e2e topo
+  class integ meio
+  class unit base
 ```
-                 ┌──────────────────────────┐
-                 │  E2E / Testcontainers    │  (já existente; executado)
-                 │  Keycloak + PostGIS      │
-                 ├──────────────────────────┤
-                 │  Integração              │  rotas + banco em memória
-                 │  (Fastify inject /      │  MongoDB Memory Server
-                 │   JaCoCo + Mockito)      │
-                 ├──────────────────────────┤
-                 │  Unitários               │  regras puras, validações
-                 └──────────────────────────┘
-        + Camadas transversais: mensageria, carga, observabilidade
-```
+
+**Camadas transversais:** mensageria, carga e observabilidade.
 
 ### 4.2 Separação por branches
 
