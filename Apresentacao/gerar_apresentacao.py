@@ -291,18 +291,11 @@ add_text(s, 0.95, 3.98, 7.9, 1.0,
          "com preço justo e confiança de ponta a ponta.",
          size=13, color=RGBColor(0xA9, 0xBC, 0xCB), line_spacing=1.4)
 
-stats = [("4", "públicos conectados"), ("42", "casos de uso"),
-         ("893", "testes realizados"), ("98,32%", "de aprovação")]
-x0 = 0.95
-for i, (v, l) in enumerate(stats):
-    cx = x0 + i * 2.28
-    shape(s, MSO_SHAPE.RECTANGLE, cx, 5.55, 0.035, 0.82, fill=TEAL, line=None)
-    add_text(s, cx + 0.16, 5.52, 1.95, 0.45, v, size=25, color=WHITE, bold=True)
-    add_text(s, cx + 0.16, 5.98, 1.95, 0.4, l, size=9, color=RGBColor(0x9B, 0xAF, 0xBF))
-
-add_text(s, 0.95, 6.85, 8.0, 0.3, "Alan David  ·  Pablo Murilo  ·  Fabricio Guilherme",
-         size=10.5, color=RGBColor(0xDA, 0xE6, 0xEE), bold=True)
-add_text(s, 9.3, 6.85, 3.4, 0.3, "Entrega final · 30/11/2026", size=10,
+shape(s, MSO_SHAPE.RECTANGLE, 0.97, 5.45, 1.1, 0.05, fill=TEAL, line=None)
+add_text(s, 0.95, 5.6, 4.0, 0.25, "EQUIPE", size=9, color=TEAL, bold=True)
+add_text(s, 0.95, 5.85, 11.2, 0.5, "Alan David  ·  Pablo Murilo  ·  Fabricio Guilherme",
+         size=22, color=WHITE, bold=True)
+add_text(s, 9.3, 6.45, 3.4, 0.3, "Entrega final · 30/11/2026", size=11,
          color=RGBColor(0x9B, 0xAF, 0xBF), align=PP_ALIGN.RIGHT)
 notes(s, "Abertura. O Raiji parte de uma ideia simples: o carro já vai. Se ele leva pessoas e também encomendas, "
          "o trajeto rende mais para todo mundo. Quatro públicos, 42 casos de uso e 893 testes depois, a proposta "
