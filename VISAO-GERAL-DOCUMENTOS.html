@@ -1489,7 +1489,7 @@ implementação (ver seção 2).</p>
 <h4>4. Lições aprendidas</h4>
 <p>As lições consolidadas estão no documento 15 (seção 3), que reúne as dez lições do projeto.</p>
 <h4>5. Pendências e próximos passos</h4>
-<p>A lista única de pendências e ações está no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
+<p>A lista única de pendências e ações está no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 5).</p>
 <hr />
 <p><a id="doc-4"></a></p>
 <h2>4. Entrega, Governança e Rastreabilidade</h2>
@@ -1650,190 +1650,8 @@ commits dos três integrantes.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Leitura:</strong> a contribuição é distribuída por domínio — Pablo no front/chat,
-Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
-em Pablo; a concentração é tratada na seção 5.9.</p>
-<h5>2.1 Evidências por área</h5>
-<table>
-<thead>
-<tr>
-<th>Área</th>
-<th>Commits que comprovam</th>
-<th>Autor(es)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Monólito — caronas/reservas/pagamentos</td>
-<td><code>feat(rides): API de publicação de caronas</code> (21/10), <code>feat(S2-02..S2-06)</code> (01–03/11), <code>feat(payment)</code> (20/11)</td>
-<td>Fabricio, Alan, Pablo</td>
-</tr>
-<tr>
-<td>Monólito — entregas/fretes</td>
-<td><code>feat(entregas): ...</code> (15–22/11), <code>test(entregas)</code> (18–22/11)</td>
-<td>Alan</td>
-</tr>
-<tr>
-<td>Monólito — usuários/veículos</td>
-<td><code>feat(users): ...</code> (31/10–01/11), <code>Concluindo os 70% de testes no raiji-users</code> (20/10)</td>
-<td>Alan</td>
-</tr>
-<tr>
-<td>Chat</td>
-<td><code>initial models</code> (06/11), <code>integração com o monolito</code> (13/11), <code>grupo da carona/push</code> (22/11)</td>
-<td>Pablo</td>
-</tr>
-<tr>
-<td>Front/BFF</td>
-<td><code>making login page</code> (09/10), <code>integração com o backend</code> (13/11), <code>board functionality</code> (23/11)</td>
-<td>Pablo</td>
-</tr>
-<tr>
-<td>Infra (Kong/Keycloak/Rabbit/S3)</td>
-<td><code>implementando kong</code> (15/10), <code>adding keycloath dependencies</code> (09/11), <code>modifiying s3</code> (10/11)</td>
-<td>Fabricio, Pablo</td>
-</tr>
-<tr>
-<td>CI/CD e deploy</td>
-<td><code>feat(S1-03): pipeline CI/CD + deploy AWS</code> (01/11), <code>ci(cd): ...</code> (22/11)</td>
-<td>Fabricio</td>
-</tr>
-<tr>
-<td>Testes e cobertura</td>
-<td><code>test: suite Vitest com cobertura</code> (25/11), <code>test: cobertura JaCoCo</code> (25/11)</td>
-<td>openCode</td>
-</tr>
-<tr>
-<td>Carga e observabilidade</td>
-<td><code>test(load): Locust</code> (25/11), <code>feat(observabilidade): Prometheus+Grafana</code> (25/11)</td>
-<td>Fabricio, openCode</td>
-</tr>
-<tr>
-<td>E2E de reservas (backend)</td>
-<td><code>test(e2e): cobre fluxo de reservas</code> (04/11)</td>
-<td>Fabricio</td>
-</tr>
-</tbody>
-</table>
-<blockquote>
-<p>O agente <code>openCode</code> assina commits de testes, cobertura, mutação, E2E e
-observabilidade. Ele representa <strong>sessões assistidas de qualidade</strong>; o <strong>A</strong>
-dessas atividades é sempre uma pessoa da equipe, nunca a ferramenta.</p>
-</blockquote>
-<hr />
-<h4>3. Pull Requests e code review</h4>
-<h5>3.1 Monólito</h5>
-<p>A consulta <code>gh pr list --state all</code> retornou <strong>20 PRs</strong> recentes, todos
-<code>MERGED</code>. Exemplos:</p>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">PR</th>
-<th>Título</th>
-<th>Autor</th>
-<th style="text-align: right;">Reviews</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">#81</td>
-<td>testes e documentação de entregas</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#80</td>
-<td>histórico e acompanhamento de entregas</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#79</td>
-<td>ciclo de confirmação de entregas</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#78</td>
-<td>estrutura de confirmação</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#77</td>
-<td>testes e relatório de cobertura</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#76</td>
-<td>endpoints de aceite/recusa</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#75</td>
-<td>aceite e recusa de encomendas</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#74</td>
-<td>estrutura de aceite e frete</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#73</td>
-<td>testes da API e regras</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr>
-<td style="text-align: right;">#72</td>
-<td>API de solicitação e consulta</td>
-<td>Alan</td>
-<td style="text-align: right;">0</td>
-</tr>
-</tbody>
-</table>
-<h5>3.2 Chat e integrações</h5>
-<table>
-<thead>
-<tr>
-<th>Evidência</th>
-<th>Onde</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>PR #2 — estrutura inicial do chat</td>
-<td><code>MESSAGE-SERVICE</code></td>
-</tr>
-<tr>
-<td>PRs de integração (chat/Kong, parte 2)</td>
-<td><code>AVXAE-CORE-MONOLITH</code> (commits de Pablo)</td>
-</tr>
-<tr>
-<td>Merge de <code>test/coverage-vitest-jacoco</code> em <code>test/entrega-final</code></td>
-<td>Monólito e chat (Fabricio)</td>
-</tr>
-</tbody>
-</table>
-<h5>3.3 Front</h5>
-<p>Nenhum PR retornado pela API (<code>gh pr list</code> vazio); o histórico é de commits
-diretos.</p>
-<h5>3.4 Leitura</h5>
-<ul>
-<li>O fluxo de <strong>Pull Request existe</strong> e foi usado no monólito e no chat.</li>
-<li><strong>Não há revisões formais registradas</strong> (<code>reviews: []</code> em todos os PRs).</li>
-<li>O front não tem PRs registrados.</li>
-<li>A exigência de “code review para compartilhar conhecimento” está
-  <strong>parcialmente atendida</strong>: há PRs, mas não há aprovação/revisão registrada.</li>
-</ul>
-<hr />
-<h4>4. Kanban</h4>
-<h5>4.1 Colunas e critérios</h5>
+<h4>3. Kanban</h4>
+<h5>3.1 Colunas e critérios</h5>
 <p><strong>Ferramenta:</strong> GitHub Projects (board do repositório).</p>
 <table>
 <thead>
@@ -1867,7 +1685,7 @@ diretos.</p>
 </table>
 <p><strong>Campos do card:</strong> título, descrição, responsável, data de início, data de fim,
 progresso, labels (<code>feat</code>, <code>test</code>, <code>infra</code>, <code>bug</code>).</p>
-<h5>4.2 Board reconstruído</h5>
+<h5>3.2 Board reconstruído</h5>
 <p>O board do GitHub Projects <strong>não está exportado/versionado</strong> no repositório.
 Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
 atividades a partir dos commits e PRs. Ela <strong>não substitui</strong> o print do board
@@ -1944,10 +1762,10 @@ oficial; serve como registro auditável do que foi feito.</p>
 <p><strong>Pendência:</strong> anexar o export/print do GitHub Projects com as colunas,
 status, progresso, datas de início/fim e autor de cada card.</p>
 <hr />
-<h4>5. Matriz RACI por etapa</h4>
+<h4>4. Matriz RACI por etapa</h4>
 <p>Legenda: <strong>R</strong> = executa · <strong>A</strong> = aprova e responde (um por linha) ·
 <strong>C</strong> = consultado · <strong>I</strong> = informado.</p>
-<h5>5.1 Como a matriz foi construída</h5>
+<h5>4.1 Como a matriz foi construída</h5>
 <ol>
 <li><strong>Censo de commits</strong> por autor e por repositório (<code>git shortlog</code>, <code>git log --name-only</code>).</li>
 <li><strong>Classificação por área</strong> a partir dos caminhos alterados (módulos Maven, <code>src/</code> do chat, <code>src/app</code>/<code>src/features</code> do front, <code>test/</code>, <code>.github/</code>, <code>observability/</code>, <code>load-tests/</code>).</li>
@@ -1955,7 +1773,7 @@ status, progresso, datas de início/fim e autor de cada card.</p>
 <li><strong>Atribuição de papéis</strong> com base na autoria e na propriedade dos serviços.</li>
 <li><strong>Validação cruzada</strong> com os artefatos de teste produzidos na entrega final (documentos 01–13).</li>
 </ol>
-<h5>5.2 Papéis considerados</h5>
+<h5>4.2 Papéis considerados</h5>
 <table>
 <thead>
 <tr>
@@ -1997,7 +1815,7 @@ status, progresso, datas de início/fim e autor de cada card.</p>
 prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido
 pela equipe na versão de entrega.</p>
 </blockquote>
-<h5>5.3 Propriedade dos serviços</h5>
+<h5>4.3 Propriedade dos serviços</h5>
 <table>
 <thead>
 <tr>
@@ -2067,7 +1885,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.4 Etapa 0 — Iniciação e gestão contínua</h5>
+<h5>4.4 Etapa 0 — Iniciação e gestão contínua</h5>
 <table>
 <thead>
 <tr>
@@ -2130,7 +1948,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)</h5>
+<h5>4.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)</h5>
 <table>
 <thead>
 <tr>
@@ -2249,7 +2067,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.6 Etapa 2 — Desenvolvimento dos serviços</h5>
+<h5>4.6 Etapa 2 — Desenvolvimento dos serviços</h5>
 <table>
 <thead>
 <tr>
@@ -2328,7 +2146,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)</h5>
+<h5>4.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)</h5>
 <table>
 <thead>
 <tr>
@@ -2487,7 +2305,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.8 Etapa 4 — Apresentação final</h5>
+<h5>4.8 Etapa 4 — Apresentação final</h5>
 <table>
 <thead>
 <tr>
@@ -2542,7 +2360,7 @@ pela equipe na versão de entrega.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.9 Concentração de conhecimento (bus factor)</h5>
+<h5>4.9 Concentração de conhecimento (bus factor)</h5>
 <table>
 <thead>
 <tr>
@@ -2587,7 +2405,7 @@ testes</strong> continuam concentrados.</p>
 <li><strong>Rodízio</strong> na apresentação: cada integrante apresenta a área de outro.</li>
 <li><strong>Nomear formalmente</strong> o responsável de Gestão na coluna RACI.</li>
 </ol>
-<h5>5.10 Resumo por entregável</h5>
+<h5>4.10 Resumo por entregável</h5>
 <table>
 <thead>
 <tr>
@@ -2699,11 +2517,11 @@ testes</strong> continuam concentrados.</p>
 </tr>
 </tbody>
 </table>
-<h5>5.11 Log de decisões</h5>
+<h5>4.11 Log de decisões</h5>
 <p>O registro cronológico de decisões está no <strong>Diário de Bordo e Registro de
 Decisões</strong> (seção 2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.</p>
-<h4>6. Pendências e ações para a entrega</h4>
+<h4>5. Pendências e ações para a entrega</h4>
 <table>
 <thead>
 <tr>
@@ -2791,7 +2609,7 @@ responsabilidades, não o log.</p>
 </tbody>
 </table>
 <hr />
-<h4>7. Conclusão</h4>
+<h4>6. Conclusão</h4>
 <p>A documentação do Raiji cobre <strong>planejamento, arquitetura, execução,
 evidências, qualidade, gestão e operação</strong>, com os artefatos organizados em
 <code>qualidade/</code> (21 documentos), <code>evidencias/</code> (27 evidências) e nos modelos C4,
@@ -2800,7 +2618,7 @@ dados, sequência e requisitos funcionais.</p>
 domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
 comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
 deploy/rollback; os números ficam no documento 10.</p>
-<p>As pendências são <strong>conhecidas, localizadas e com plano de correção</strong> (seção 6) —
+<p>As pendências são <strong>conhecidas, localizadas e com plano de correção</strong> (seção 5) —
 condição adequada para a apresentação final. Os dois pontos de atenção são a
 <strong>concentração de conhecimento</strong> no front e na camada de testes, tratada com
 revisão cruzada e rodízio.</p>
@@ -9837,7 +9655,7 @@ docker compose -p raiji-observability -f docker-compose.observability.yml up -d 
 </ol>
 <hr />
 <h4>6. Riscos residuais</h4>
-<p>Os riscos e pendências do projeto estão consolidados no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
+<p>Os riscos e pendências do projeto estão consolidados no documento <strong>Entrega, Governança e Rastreabilidade</strong> (seção 5).</p>
 <h4>7. Conclusão</h4>
 <p>O sistema está <strong>apto para a entrega final</strong>, com ressalvas controladas:</p>
 <ul>
@@ -9962,7 +9780,7 @@ e mensageria — estão no <strong>Relatório Resumo de Teste (documento 10)</st
 <h4>5. Pontos de atenção (transparência)</h4>
 <p>As pendências, incidentes e ações estão consolidados em dois lugares: o
 <strong>Relatório de Incidentes (documento 09)</strong> para causa e correção, e o documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 6) para a lista única de
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 5) para a lista única de
 pendências e responsáveis.</p>
 <h4>6. Por que isso importa para o negócio</h4>
 <ul>
@@ -9974,7 +9792,7 @@ pendências e responsáveis.</p>
 <hr />
 <h4>7. Próximos passos</h4>
 <p>As ações priorizadas estão na tabela única de pendências do documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 5).</p>
 <h4>8. Frase de encerramento</h4>
 <blockquote>
 <p>O Raiji entrega um sistema <strong>funcional, observável e testado</strong>, com uma estratégia de qualidade que não se limita a executar testes: mede a eficácia deles, prova a resiliência sob falha e explica o desempenho sob carga.</p>
@@ -10555,7 +10373,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.</p>
 <h4>8. Backlog priorizado (o que faria o projeto “produção-ready”)</h4>
 <p>As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
 Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
-<strong>Entrega, Governança e Rastreabilidade</strong> (seção 6).</p>
+<strong>Entrega, Governança e Rastreabilidade</strong> (seção 5).</p>
 <p>Este backlog complementa aquela lista com o que é específico da avaliação
 técnica:</p>
 <table>

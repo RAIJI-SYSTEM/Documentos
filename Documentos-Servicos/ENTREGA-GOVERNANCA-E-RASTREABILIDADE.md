@@ -59,77 +59,9 @@ commits dos três integrantes.
 | **Alan David** | 55 | 0 | 0 | **55** | Entregas/fretes, usuários/veículos, reservas; 27 merges de PR |
 | **Total** | **108** | **8** | **24** | **140** | — |
 
-**Leitura:** a contribuição é distribuída por domínio — Pablo no front/chat,
-Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
-em Pablo; a concentração é tratada na seção 5.9.
+## 3. Kanban
 
-### 2.1 Evidências por área
-
-| Área | Commits que comprovam | Autor(es) |
-|---|---|---|
-| Monólito — caronas/reservas/pagamentos | `feat(rides): API de publicação de caronas` (21/10), `feat(S2-02..S2-06)` (01–03/11), `feat(payment)` (20/11) | Fabricio, Alan, Pablo |
-| Monólito — entregas/fretes | `feat(entregas): ...` (15–22/11), `test(entregas)` (18–22/11) | Alan |
-| Monólito — usuários/veículos | `feat(users): ...` (31/10–01/11), `Concluindo os 70% de testes no raiji-users` (20/10) | Alan |
-| Chat | `initial models` (06/11), `integração com o monolito` (13/11), `grupo da carona/push` (22/11) | Pablo |
-| Front/BFF | `making login page` (09/10), `integração com o backend` (13/11), `board functionality` (23/11) | Pablo |
-| Infra (Kong/Keycloak/Rabbit/S3) | `implementando kong` (15/10), `adding keycloath dependencies` (09/11), `modifiying s3` (10/11) | Fabricio, Pablo |
-| CI/CD e deploy | `feat(S1-03): pipeline CI/CD + deploy AWS` (01/11), `ci(cd): ...` (22/11) | Fabricio |
-| Testes e cobertura | `test: suite Vitest com cobertura` (25/11), `test: cobertura JaCoCo` (25/11) | openCode |
-| Carga e observabilidade | `test(load): Locust` (25/11), `feat(observabilidade): Prometheus+Grafana` (25/11) | Fabricio, openCode |
-| E2E de reservas (backend) | `test(e2e): cobre fluxo de reservas` (04/11) | Fabricio |
-
-> O agente `openCode` assina commits de testes, cobertura, mutação, E2E e
-> observabilidade. Ele representa **sessões assistidas de qualidade**; o **A**
-> dessas atividades é sempre uma pessoa da equipe, nunca a ferramenta.
-
----
-
-## 3. Pull Requests e code review
-
-### 3.1 Monólito
-
-A consulta `gh pr list --state all` retornou **20 PRs** recentes, todos
-`MERGED`. Exemplos:
-
-| PR | Título | Autor | Reviews |
-|---:|---|---|---:|
-| #81 | testes e documentação de entregas | Alan | 0 |
-| #80 | histórico e acompanhamento de entregas | Alan | 0 |
-| #79 | ciclo de confirmação de entregas | Alan | 0 |
-| #78 | estrutura de confirmação | Alan | 0 |
-| #77 | testes e relatório de cobertura | Alan | 0 |
-| #76 | endpoints de aceite/recusa | Alan | 0 |
-| #75 | aceite e recusa de encomendas | Alan | 0 |
-| #74 | estrutura de aceite e frete | Alan | 0 |
-| #73 | testes da API e regras | Alan | 0 |
-| #72 | API de solicitação e consulta | Alan | 0 |
-
-### 3.2 Chat e integrações
-
-| Evidência | Onde |
-|---|---|
-| PR #2 — estrutura inicial do chat | `MESSAGE-SERVICE` |
-| PRs de integração (chat/Kong, parte 2) | `AVXAE-CORE-MONOLITH` (commits de Pablo) |
-| Merge de `test/coverage-vitest-jacoco` em `test/entrega-final` | Monólito e chat (Fabricio) |
-
-### 3.3 Front
-
-Nenhum PR retornado pela API (`gh pr list` vazio); o histórico é de commits
-diretos.
-
-### 3.4 Leitura
-
-- O fluxo de **Pull Request existe** e foi usado no monólito e no chat.
-- **Não há revisões formais registradas** (`reviews: []` em todos os PRs).
-- O front não tem PRs registrados.
-- A exigência de “code review para compartilhar conhecimento” está
-  **parcialmente atendida**: há PRs, mas não há aprovação/revisão registrada.
-
----
-
-## 4. Kanban
-
-### 4.1 Colunas e critérios
+### 3.1 Colunas e critérios
 
 **Ferramenta:** GitHub Projects (board do repositório).
 
@@ -144,7 +76,7 @@ diretos.
 **Campos do card:** título, descrição, responsável, data de início, data de fim,
 progresso, labels (`feat`, `test`, `infra`, `bug`).
 
-### 4.2 Board reconstruído
+### 3.2 Board reconstruído
 
 O board do GitHub Projects **não está exportado/versionado** no repositório.
 Para não deixar a entrega sem evidência, a tabela abaixo reconstrói as
@@ -167,12 +99,12 @@ status, progresso, datas de início/fim e autor de cada card.
 
 ---
 
-## 5. Matriz RACI por etapa
+## 4. Matriz RACI por etapa
 
 Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 **C** = consultado · **I** = informado.
 
-### 5.1 Como a matriz foi construída
+### 4.1 Como a matriz foi construída
 
 1. **Censo de commits** por autor e por repositório (`git shortlog`, `git log --name-only`).
 2. **Classificação por área** a partir dos caminhos alterados (módulos Maven, `src/` do chat, `src/app`/`src/features` do front, `test/`, `.github/`, `observability/`, `load-tests/`).
@@ -180,7 +112,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 4. **Atribuição de papéis** com base na autoria e na propriedade dos serviços.
 5. **Validação cruzada** com os artefatos de teste produzidos na entrega final (documentos 01–13).
 
-### 5.2 Papéis considerados
+### 4.2 Papéis considerados
 
 | Papel / coluna | Pessoa | Escopo principal |
 |---|---|---|
@@ -194,7 +126,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 > prazos ficam no GitHub Projects). O nome do responsável deve ser preenchido
 > pela equipe na versão de entrega.
 
-### 5.3 Propriedade dos serviços
+### 4.3 Propriedade dos serviços
 
 | Serviço / módulo | Dono (A/R) | Apoio (R) | Consultado (C) | Informado (I) |
 |---|---|---|---|---|
@@ -207,7 +139,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | CI/CD e ambientes AWS | Fabricio | Qualidade | Pablo, Alan | Gestão |
 | Observabilidade (Prometheus/Grafana) | Fabricio | Qualidade | Pablo, Alan | Gestão |
 
-### 5.4 Etapa 0 — Iniciação e gestão contínua
+### 4.4 Etapa 0 — Iniciação e gestão contínua
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -218,7 +150,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Gestão de riscos e plano de contingência | C | R | C | C | **A** |
 | Status semanal e comunicação | I | I | I | I | **A/R** |
 
-### 5.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
+### 4.5 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -236,7 +168,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Casos iniciais — chat/front | **A** | C | C | R | I |
 | Relatório de resultados parciais | I | **A** | C | R | I |
 
-### 5.6 Etapa 2 — Desenvolvimento dos serviços
+### 4.6 Etapa 2 — Desenvolvimento dos serviços
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -249,7 +181,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | CI/CD e deploy AWS | C | **A/R** | I | C | I |
 | Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
 
-### 5.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
+### 4.7 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -272,7 +204,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Resumo de teste | C | **A** | C | R | I |
 | Resumo executivo e custos/riscos | C | R | C | R | **A** |
 
-### 5.8 Etapa 4 — Apresentação final
+### 4.8 Etapa 4 — Apresentação final
 
 | Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
 |---|:---:|:---:|:---:|:---:|:---:|
@@ -282,7 +214,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Apresentar métricas e relatórios | C | R | C | R | **A** |
 | Arguição técnica | R | R | R | C | **A** |
 
-### 5.9 Concentração de conhecimento (bus factor)
+### 4.9 Concentração de conhecimento (bus factor)
 
 | Repositório | Distribuição dos commits | Risco |
 |---|---|---|
@@ -303,7 +235,7 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 4. **Rodízio** na apresentação: cada integrante apresenta a área de outro.
 5. **Nomear formalmente** o responsável de Gestão na coluna RACI.
 
-### 5.10 Resumo por entregável
+### 4.10 Resumo por entregável
 
 | Entregável | A | R principal | C | I |
 |---|---|---|---|---|
@@ -322,13 +254,13 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | RACI | Gestão | Fabricio | Pablo, Alan | Qualidade |
 | Apresentação | Gestão | Todos | — | — |
 
-### 5.11 Log de decisões
+### 4.11 Log de decisões
 
 O registro cronológico de decisões está no **Diário de Bordo e Registro de
 Decisões** (seção 2). O RACI mantém apenas a propriedade e as
 responsabilidades, não o log.
 
-## 6. Pendências e ações para a entrega
+## 5. Pendências e ações para a entrega
 
 | Item | Situação | Ação |
 |---|---|---|
@@ -350,7 +282,7 @@ responsabilidades, não o log.
 
 ---
 
-## 7. Conclusão
+## 6. Conclusão
 
 A documentação do Raiji cobre **planejamento, arquitetura, execução,
 evidências, qualidade, gestão e operação**, com os artefatos organizados em
@@ -362,7 +294,7 @@ domínio e uma matriz RACI com 50 atividades. A entrega tem resiliência
 comprovada (DLQ/reprocessamento), curva 1×N medida e pipeline com
 deploy/rollback; os números ficam no documento 10.
 
-As pendências são **conhecidas, localizadas e com plano de correção** (seção 6) —
+As pendências são **conhecidas, localizadas e com plano de correção** (seção 5) —
 condição adequada para a apresentação final. Os dois pontos de atenção são a
 **concentração de conhecimento** no front e na camada de testes, tratada com
 revisão cruzada e rodízio.

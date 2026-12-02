@@ -126,7 +126,7 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 As pendências correntes — deploy, E2E em produção, pipeline, stubs de teste,
 Kanban, code review, outbox, TLS e compose — estão na tabela única do documento
-**Entrega, Governança e Rastreabilidade** (seção 6).
+**Entrega, Governança e Rastreabilidade** (seção 5).
 
 Este backlog complementa aquela lista com o que é específico da avaliação
 técnica:
