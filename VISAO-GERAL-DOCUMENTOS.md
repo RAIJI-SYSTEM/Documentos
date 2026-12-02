@@ -451,14 +451,6 @@ deploy era bloqueado até a correção.
 
 ## 3. Diário de Bordo e Registro de Decisões
 
-**Data:** 30/11/2026
-**Equipe:** Alan David, Pablo Murilo e Fabricio Guilherme
-**Objetivo:** registrar a evolução do projeto, as decisões tomadas e as mudanças
-em relação ao plano inicial. É uma versão atualizada do diário de setembro de
-2026, alinhada ao código entregue em novembro.
-
----
-
 #### 1. Linha do tempo
 
 ##### Agosto/2026 — do app de caronas ao problema da carga
