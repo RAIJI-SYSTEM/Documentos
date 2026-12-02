@@ -43,7 +43,6 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Push/FCM | Requer dispositivo Android | Teste manual + `FcmSenderTest` |
 | Administração de repasses | Requer role admin e massa | `AutorizacaoAdminApiIT` |
 
-> A ausência é **proposital**: o E2E cobre o que o usuário percebe; o domínio é coberto por testes mais baratos e determinísticos.
 
 ---
 

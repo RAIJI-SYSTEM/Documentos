@@ -4905,9 +4905,6 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>A ausência é <strong>proposital</strong>: o E2E cobre o que o usuário percebe; o domínio é coberto por testes mais baratos e determinísticos.</p>
-</blockquote>
 <hr />
 <h4>5. Conclusão</h4>
 <p>A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com <strong>26/26 execuções verdes</strong> em dois viewports e <strong>nenhum erro de console no smoke de navegação</strong>, o E2E cumpre o papel de <strong>topo enxuto da pirâmide</strong>: barato de rodar (~30 s), estável e integrado ao pipeline.</p>
