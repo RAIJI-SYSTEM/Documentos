@@ -54,7 +54,7 @@ O repositório tem `Dockerfile`, mas **não tem compose de front versionado**.
 | URL pública de produção/homologação | **não disponível** |
 | Front/chat no compose de deploy | **não versionado** |
 | HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver documento 12, seção 8.1) |
+| Pipeline remoto verde | **falhando** (ver documento 12, seção 7.1) |
 
 ## 6. Para a apresentação
 

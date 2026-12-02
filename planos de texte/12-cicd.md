@@ -134,7 +134,7 @@ As branches, a convenção de commits e o fluxo de Pull Request estão no docume
 | `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](../evidencias/ci/) |
 | `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](../evidencias/ci/chat-ci.yml) |
 | `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](../evidencias/ci/front-ci.yml) |
-| Execução no GitHub | Vermelha; ver seção 8.1 | — |
+| Execução no GitHub | Vermelha; ver seção 7.1 | — |
 
 ### 7.1 Últimas execuções remotas (consulta em 30/11/2026)
 
