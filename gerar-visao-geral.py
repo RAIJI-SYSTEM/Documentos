@@ -144,49 +144,39 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         ("Parte I — Visão, requisitos e arquitetura", [
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md",
         ]),
-        ("Parte II — Gestão do projeto e governança", [
+        ("Parte II — Gestão, governança e riscos", [
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
             "Documentos-Servicos/DIARIO-DE-BORDO.md",
             "Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md",
+            "planos de texte/13-custos-e-riscos.md",
         ]),
-        ("Parte III — Planejamento de testes", [
+        ("Parte III — Testes e qualidade", [
             "planos de texte/01-plano-de-teste.md",
             "planos de texte/02-casos-de-teste.md",
             "planos de texte/18-tecnicas-de-teste-por-nivel.md",
-        ]),
-        ("Parte IV — Execução, cobertura e sistema", [
             "planos de texte/03-relatorio-cobertura.md",
             "planos de texte/04-relatorio-e2e.md",
             "planos de texte/05-relatorio-mensageria-resiliencia.md",
-        ]),
-        ("Parte V — Carga, desempenho e escalabilidade", [
             "planos de texte/06-relatorio-carga-escalabilidade.md",
             "planos de texte/19-comparativo-1xN.md",
             "planos de texte/20-analise-gargalos-grafana.md",
-        ]),
-        ("Parte VI — Mutação, regressão e incidentes", [
             "planos de texte/07-relatorio-mutacao.md",
             "planos de texte/08-relatorio-regressao.md",
             "planos de texte/09-relatorio-incidentes.md",
-        ]),
-        ("Parte VII — Resumos e avaliação", [
             "planos de texte/10-resumo-de-teste.md",
             "planos de texte/11-resumo-executivo.md",
             "planos de texte/15-resultados-parciais-licoes-demo.md",
             "planos de texte/16-avaliacao-tecnica-do-projeto.md",
+            "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
         ]),
-        ("Parte VIII — CI/CD, infraestrutura e riscos", [
+        ("Parte IV — CI/CD, deploy e infraestrutura", [
             "planos de texte/12-cicd.md",
-            "planos de texte/13-custos-e-riscos.md",
             "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
         ]),
-        ("Parte IX — Análise estática e qualidade de código", [
+        ("Parte V — Análise estática de código", [
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md",
             "Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md",
             "Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md",
-        ]),
-        ("Parte X — Resultados dos testes", [
-            "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
         ]),
     ]
 
@@ -409,14 +399,14 @@ def build_markdown() -> tuple[str, int, int]:
     part_no = len(parts) + 1
     part_anchor = f"parte-{part_no}"
     sections.append(
-        f'<a id="{part_anchor}"></a>\n\n# Parte XI — Diagramas\n'
+        f'<a id="{part_anchor}"></a>\n\n# Parte VI — Diagramas\n'
     )
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
         "Cada diagrama tem controles de zoom de 10 em 10% e pode ser "
         "arrastado para mover a visualização.\n"
     )
-    index.append(f"\n### [Parte XI — Diagramas](#{part_anchor})\n")
+    index.append(f"\n### [Parte VI — Diagramas](#{part_anchor})\n")
     index.append(
         "Os diagramas estão separados por tipo: **C4**, **sequências** e "
         "**modelo de dados/ER**.\n"
