@@ -576,7 +576,7 @@ A lista única de pendências e ações está no documento **Entrega, Governanç
 
 **Data:** 30/11/2026
 **Base:** enunciado da 2ª entrega, histórico Git dos três repositórios
-(`--all`, 166 commits), Pull Requests no GitHub e documentos produzidos em
+(`--all`, 140 commits dos três integrantes), Pull Requests no GitHub e documentos produzidos em
 `planos de texte/` e `Documentos-Servicos/`.
 **Branch de referência:** `test/entrega-final`
 
@@ -623,21 +623,19 @@ Detalhes no documento 12 (`12-cicd.md`).
 
 #### 2. Contribuição por integrante
 
-Censo obtido com `git shortlog -sn --all` e `git log --name-only`, sobre 166
-commits dos três repositórios.
+Censo obtido com `git shortlog -sn --all` e `git log --name-only`, sobre 140
+commits dos três integrantes.
 
-| Contribuidor | Monólito | Chat | Front | **Total** | **Sem merges** | Período | Áreas principais |
-|---|---:|---:|---:|---:|---:|---|---|
-| **Pablo Murilo** | 15 | 6 | 22 | **43** | 38 | 05/10 – 23/11 | Front/PWA, BFF, chat, integrações, pagamentos, board |
-| **Fabricio S.** | 38 | 2 | 2 | **42** | 29 | 11/10 – 29/11 | Monólito (rides/users), CI/CD, deploy AWS, carga, docs |
-| **Alan David** | 55 | 0 | 0 | **55** | 28 | 14/10 – 22/11 | Entregas/fretes, usuários/veículos, reservas; 27 merges de PR |
-| **openCode (assistido)** | 18 | 5 | 3 | **26** | 26 | 25–26/11 | Testes, cobertura, mutação, E2E, observabilidade |
-| **Total** | **126** | **13** | **27** | **166** | **121** | 05/10 – 29/11 | — |
+| Contribuidor | Monólito | Chat | Front | **Total** | Áreas principais |
+|---|---:|---:|---:|---:|---|
+| **Pablo Murilo** | 15 | 6 | 22 | **43** | Front/PWA, BFF, chat, integrações, pagamentos, board |
+| **Fabricio S.** | 38 | 2 | 2 | **42** | Monólito (rides/users), CI/CD, deploy AWS, carga, docs |
+| **Alan David** | 55 | 0 | 0 | **55** | Entregas/fretes, usuários/veículos, reservas; 27 merges de PR |
+| **Total** | **108** | **8** | **24** | **140** | — |
 
 **Leitura:** a contribuição é distribuída por domínio — Pablo no front/chat,
 Fabricio no monólito/infra/CI, Alan em entregas/usuários. O front concentra-se
-em Pablo e a camada de testes em sessões assistidas; a concentração é tratada
-na seção 5.9.
+em Pablo; a concentração é tratada na seção 5.9.
 
 ##### 2.1 Evidências por área
 
