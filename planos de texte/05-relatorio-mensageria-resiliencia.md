@@ -1,9 +1,5 @@
 # Relatório de Mensageria e Resiliência
 
-**Documento:** 05 · **Data:** 29/11/2026 · **Serviços:** Keycloak → RabbitMQ → Chat → Monólito
-
----
-
 ## 1. Arquitetura de eventos
 
 ```

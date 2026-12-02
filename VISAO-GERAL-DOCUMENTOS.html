@@ -4828,8 +4828,6 @@ mvn -B -ntp test
 </tr>
 </tbody>
 </table>
-<p><strong>Diagnóstico:</strong> nenhuma falha é de código de produção; são <strong>stubs de teste desatualizados</strong> em relação às regras atuais (validade obrigatória da CNH e auditoria de estorno). Estão registradas como INC-02 e INC-09.</p>
-<p>Evidência: <a href="planos de texte/../evidencias/java-it/it-full.log"><code>evidencias/java-it/it-full.log</code></a>.</p>
 <hr />
 <h4>5. Como reproduzir a medição</h4>
 <pre><code class="language-bash"># front
@@ -4861,9 +4859,6 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 <hr />
 <p><a id="doc-9"></a></p>
 <h2>9. Relatório de Testes de Sistema / E2E</h2>
-<p><strong>Documento:</strong> 04 · <strong>Data:</strong> 29/11/2026 · <strong>Ferramenta:</strong> Playwright 1.65.1
-<strong>Suíte:</strong> <code>FRONT-PWA/e2e</code> · <strong>Evidência:</strong> <a href="planos de texte/../evidencias/e2e"><code>evidencias/e2e/</code></a></p>
-<hr />
 <h4>1. Objetivo</h4>
 <p>Demonstrar, no navegador, os fluxos críticos do Raiji <strong>do ponto de vista do usuário</strong>, contra o sistema completo (PWA + BFF + Kong + Keycloak + monólito + chat), em <strong>desktop e mobile</strong>.</p>
 <hr />
@@ -4910,213 +4905,8 @@ mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p>A suíte é parametrizada por <code>E2E_BASE_URL</code>. Para apontar para homolog/produção basta:
-<code>E2E_BASE_URL=http://&lt;host&gt;:&lt;porta&gt; npx playwright test</code>.
-O workflow <code>.github/workflows/ci.yml</code> do front expõe o input <code>base_url</code> para execução manual.</p>
-</blockquote>
 <hr />
-<h4>3. Configuração (<code>playwright.config.ts</code>)</h4>
-<ul>
-<li><code>testDir: ./tests</code>, <code>workers: 1</code>, <code>fullyParallel: false</code> (evita corrida no seed).</li>
-<li><code>timeout: 60 s</code>, <code>expect.timeout: 15 s</code>.</li>
-<li><strong>Retry apenas em CI</strong> (<code>retries: process.env.CI ? 1 : 0</code>).</li>
-<li>Evidências em falha: trace, screenshot e vídeo.</li>
-<li>Relatórios: HTML, JUnit XML e JSON.</li>
-<li>Projetos: <code>desktop-chromium</code> e <code>mobile-chromium</code> (Pixel 7).</li>
-</ul>
-<h5>3.1 Dados e pré-condições</h5>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Usuário</td>
-<td><code>teste</code> / <code>teste123</code> (realm <code>raiji</code>)</td>
-</tr>
-<tr>
-<td>Grupo de carona</td>
-<td>“Grupo carga 46070D” (seed do ambiente)</td>
-</tr>
-<tr>
-<td>Perfil</td>
-<td>“Usuario Teste” / <code>teste@raiji.com</code></td>
-</tr>
-<tr>
-<td>Massa</td>
-<td>notificações e conversas semeadas; nenhum dado real de produção</td>
-</tr>
-<tr>
-<td>Configuração</td>
-<td><code>E2E_USER</code>, <code>E2E_PASSWORD</code> e <code>E2E_BASE_URL</code> por variável de ambiente</td>
-</tr>
-</tbody>
-</table>
-<h5>3.2 Por que Playwright (e não Cypress/Selenium)</h5>
-<table>
-<thead>
-<tr>
-<th>Critério</th>
-<th>Playwright</th>
-<th>Cypress</th>
-<th>Selenium</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Dois projetos (desktop/mobile) com um comando</td>
-<td>✅ nativo</td>
-<td>parcial</td>
-<td>manual</td>
-</tr>
-<tr>
-<td>Trace/vídeo/screenshot automáticos</td>
-<td>✅</td>
-<td>✅</td>
-<td>parcial</td>
-</tr>
-<tr>
-<td>Velocidade (26 execuções em 32 s)</td>
-<td>✅</td>
-<td>médio</td>
-<td>lento</td>
-</tr>
-<tr>
-<td>Integração JUnit/JSON/HTML</td>
-<td>✅ nativo</td>
-<td>plugins</td>
-<td>plugins</td>
-</tr>
-<tr>
-<td>Suporte a múltiplos navegadores</td>
-<td>✅</td>
-<td>limitado</td>
-<td>✅</td>
-</tr>
-</tbody>
-</table>
-<p>A escolha foi por <strong>velocidade, evidências automáticas e suporte a viewports</strong> sem servidor de grid.</p>
-<hr />
-<h4>4. Cenários e resultados</h4>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Arquivo</th>
-<th>Cenário</th>
-<th>Desktop</th>
-<th>Mobile</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><code>01-auth</code></td>
-<td>Rota protegida redireciona para login</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>2</td>
-<td><code>01-auth</code></td>
-<td>Login válido retorna à homepage</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>3</td>
-<td><code>01-auth</code></td>
-<td>Credenciais inválidas não criam sessão</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>4</td>
-<td><code>01-auth</code></td>
-<td>Logout encerra a sessão</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>5</td>
-<td><code>02-navegacao</code></td>
-<td>9 rotas principais sem erro de console</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>6</td>
-<td><code>02-navegacao</code></td>
-<td>Busca exibe as três abas</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>7</td>
-<td><code>03-perfil</code></td>
-<td>Perfil exibe nome, e-mail e telefone</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>8</td>
-<td><code>03-perfil</code></td>
-<td>Notificações (vazio/lista)</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>9</td>
-<td><code>04-chat</code></td>
-<td>Envia mensagem em grupo e vê no log</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>10</td>
-<td><code>04-chat</code></td>
-<td>Composer vazio não permite enviar</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>11</td>
-<td><code>05-validacao</code></td>
-<td>Nova viagem exige rota confirmada</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>12</td>
-<td><code>05-validacao</code></td>
-<td>Nova encomenda exige rota confirmada</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>13</td>
-<td><code>05-validacao</code></td>
-<td>Telefone inválido é rejeitado</td>
-<td>✅</td>
-<td>✅</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Resultado:</strong> <code>26 passed (32,3 s)</code> — 13 cenários × 2 dispositivos, <strong>0 falhas, 0 flaky</strong>.</p>
-<pre><code class="language-json">{
-  &quot;expected&quot;: 26,
-  &quot;unexpected&quot;: 0,
-  &quot;flaky&quot;: 0,
-  &quot;skipped&quot;: 0,
-  &quot;duration&quot;: 32295.59
-}
-</code></pre>
-<hr />
-<h4>5. O que cada fluxo prova</h4>
+<h4>3. O que cada fluxo prova</h4>
 <ol>
 <li><strong>Autenticação real</strong> — o teste navega até o Keycloak, preenche usuário/senha, conclui o Authorization Code + PKCE e valida a sessão no BFF. Não há <em>mock</em> de login.</li>
 <li><strong>Isolamento de rota</strong> — <code>/perfil</code> sem sessão vai para <code>/login</code>; após o login, o usuário retorna ao destino.</li>
@@ -5126,39 +4916,7 @@ O workflow <code>.github/workflows/ci.yml</code> do front expõe o input <code>b
 <li><strong>Validação de dados</strong> — telefone incompleto é rejeitado com mensagem de negócio.</li>
 </ol>
 <hr />
-<h4>6. Evidências</h4>
-<table>
-<thead>
-<tr>
-<th>Arquivo</th>
-<th>Conteúdo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><a href="planos de texte/../evidencias/e2e/index.html"><code>evidencias/e2e/index.html</code></a></td>
-<td>Relatório HTML navegável (passos, tempo, anexos)</td>
-</tr>
-<tr>
-<td><a href="planos de texte/../evidencias/e2e/results.json"><code>evidencias/e2e/results.json</code></a></td>
-<td>Resultado estruturado do Playwright</td>
-</tr>
-<tr>
-<td><a href="planos de texte/../evidencias/e2e/results.xml"><code>evidencias/e2e/results.xml</code></a></td>
-<td>JUnit XML (integração com CI)</td>
-</tr>
-<tr>
-<td><code>FRONT-PWA/e2e/test-results/</code></td>
-<td>Traces/vídeos das execuções com falha (vazio na última rodada)</td>
-</tr>
-</tbody>
-</table>
-<p>Para abrir o relatório:</p>
-<pre><code class="language-bash">cd FRONT-PWA/e2e
-npx playwright show-report report
-</code></pre>
-<hr />
-<h4>7. O que o E2E não cobre</h4>
+<h4>4. O que o E2E não cobre</h4>
 <table>
 <thead>
 <tr>
@@ -5204,71 +4962,11 @@ npx playwright show-report report
 <p>A ausência é <strong>proposital</strong>: o E2E cobre o que o usuário percebe; o domínio é coberto por testes mais baratos e determinísticos.</p>
 </blockquote>
 <hr />
-<h4>8. Limitações e próximos passos</h4>
-<table>
-<thead>
-<tr>
-<th>Limitação</th>
-<th>Impacto</th>
-<th>Próximo passo</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>URLs de produção/staging da AWS não estavam acessíveis nesta execução</td>
-<td>Evidência gerada em ambiente local completo</td>
-<td>Rodar <code>E2E_BASE_URL=&lt;produção&gt;</code> no workflow manual</td>
-</tr>
-<tr>
-<td>Sem fluxo de pagamento real (Stripe) no E2E</td>
-<td>Coberto por testes de integração com fake</td>
-<td>Adicionar Stripe test mode + webhook</td>
-</tr>
-<tr>
-<td>Sem criação de conta nova no E2E</td>
-<td>Usuário <code>teste</code> semeado</td>
-<td>Criar massa efêmera por execução</td>
-</tr>
-<tr>
-<td>Mobile simulado (viewport/devices)</td>
-<td>Não é dispositivo físico</td>
-<td>Rodar em emulador Android via Capacitor (fora do escopo)</td>
-</tr>
-<tr>
-<td>Chat depende de grupo semeado</td>
-<td>Se o seed mudar, o teste quebra</td>
-<td>Criar grupo via API antes do cenário</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h4>9. Execução em produção/homologação</h4>
-<pre><code class="language-bash">cd FRONT-PWA/e2e
-npm ci
-npx playwright install chromium
-
-# ambiente local
-E2E_BASE_URL=http://localhost:3000 npx playwright test
-
-# homologação/produção (exemplo)
-E2E_BASE_URL=https://raiji.exemplo.com \
-E2E_USER=teste E2E_PASSWORD='&lt;senha&gt;' \
-npx playwright test --project=desktop-chromium
-</code></pre>
-<p>No GitHub Actions, o job <code>e2e</code> do workflow do front recebe <code>base_url</code> por <code>workflow_dispatch</code> e usa os secrets <code>E2E_USER</code>/<code>E2E_PASSWORD</code>.</p>
-<blockquote>
-<p><strong>Cuidado em produção:</strong> a suíte de chat envia uma mensagem real. Use um usuário/grupo de demonstração e um ambiente de homologação, ou marque o teste com <code>test.skip</code> quando <code>E2E_BASE_URL</code> for produção.</p>
-</blockquote>
-<p><strong>Reexecução de 30/11/2026:</strong> 26/26 execuções verdes em 36,1 s, com o mesmo
-stack local (front, Kong, Keycloak, PostgreSQL, MongoDB e RabbitMQ).</p>
-<hr />
-<h4>10. Conclusão</h4>
+<h4>5. Conclusão</h4>
 <p>A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com <strong>26/26 execuções verdes</strong> em dois viewports e <strong>nenhum erro de console no smoke de navegação</strong>, o E2E cumpre o papel de <strong>topo enxuto da pirâmide</strong>: barato de rodar (~30 s), estável e integrado ao pipeline.</p>
 <hr />
 <p><a id="doc-10"></a></p>
 <h2>10. Relatório de Mensageria e Resiliência</h2>
-<p><strong>Documento:</strong> 05 · <strong>Data:</strong> 29/11/2026 · <strong>Serviços:</strong> Keycloak → RabbitMQ → Chat → Monólito</p>
-<hr />
 <h4>1. Arquitetura de eventos</h4>
 <pre><code>Keycloak ──user.created/deleted──► raiji.users (topic) ──► chat.user-events ──► Chat
 Monólito ──ride.synced────────────► raiji.rides (topic) ──► chat.ride-events ──► Chat

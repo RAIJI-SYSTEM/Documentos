@@ -142,10 +142,6 @@ O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes re
 | `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 (CNH não aprovada) |
 | **Total** | **14** | 12 por stub de CNH; 2 por stub de Stripe |
 
-**Diagnóstico:** nenhuma falha é de código de produção; são **stubs de teste desatualizados** em relação às regras atuais (validade obrigatória da CNH e auditoria de estorno). Estão registradas como INC-02 e INC-09.
-
-Evidência: [`evidencias/java-it/it-full.log`](../evidencias/java-it/it-full.log).
-
 ---
 
 ## 5. Como reproduzir a medição
