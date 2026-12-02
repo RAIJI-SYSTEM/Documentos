@@ -59,78 +59,78 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 
 ### 4.1 Etapa 0 — Iniciação e gestão contínua
 
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Criar repositórios, branches e proteção | C | **A/R** | C | I | I |
-| Definir Git Flow e convenção de commits | C | **A/R** | C | I | I |
-| Manter board Kanban e cronograma | C | C | C | I | **A/R** |
-| Code review e aprovação de PRs | R | **A** | R | C | I |
-| Gestão de riscos e plano de contingência | C | R | C | C | **A** |
-| Status semanal e comunicação | I | I | I | I | **A/R** |
+| Atividade | Pablo | Fabricio | Alan |
+|---|:---:|:---:|:---:|
+| Criar repositórios, branches e proteção | C | **A/R** | C |
+| Definir Git Flow e convenção de commits | C | **A/R** | C |
+| Manter board Kanban e cronograma | C | C | C |
+| Code review e aprovação de PRs | R | **A** | R |
+| Gestão de riscos e plano de contingência | C | R | C |
+| Status semanal e comunicação | I | I | I |
 
 ### 4.2 Etapa 1 — Planejamento e arquitetura de testes (1ª entrega)
 
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Documento de visão e requisitos | C | **A** | R | R | I |
-| Diagramas C4 (contexto, containers, componentes) | C | **A** | C | R | I |
-| Diagrama de requisitos funcionais | C | **A** | R | C | I |
-| Escopo de teste (in/out) | C | **A** | C | R | I |
-| Pirâmide de testes e justificativa | C | **A** | C | R | I |
-| Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C | R | I |
-| Definir infraestrutura de teste (Docker Compose, CI) | C | **A/R** | I | C | I |
-| Critérios de entrada/saída por nível | C | **A** | C | R | I |
-| Casos iniciais — autenticação/perfil | C | **A** | R | R | I |
-| Casos iniciais — caronas/reservas | C | **A** | R | R | I |
-| Casos iniciais — entregas/fretes | C | C | **A/R** | R | I |
-| Casos iniciais — chat/front | **A** | C | C | R | I |
-| Relatório de resultados parciais | I | **A** | C | R | I |
+| Atividade | Pablo | Fabricio | Alan |
+|---|:---:|:---:|:---:|
+| Documento de visão e requisitos | C | **A** | R |
+| Diagramas C4 (contexto, containers, componentes) | C | **A** | C |
+| Diagrama de requisitos funcionais | C | **A** | R |
+| Escopo de teste (in/out) | C | **A** | C |
+| Pirâmide de testes e justificativa | C | **A** | C |
+| Selecionar stack de testes (Vitest, JUnit, Playwright, Locust, Stryker) | C | **A** | C |
+| Definir infraestrutura de teste (Docker Compose, CI) | C | **A/R** | I |
+| Critérios de entrada/saída por nível | C | **A** | C |
+| Casos iniciais — autenticação/perfil | C | **A** | R |
+| Casos iniciais — caronas/reservas | C | **A** | R |
+| Casos iniciais — entregas/fretes | C | C | **A/R** |
+| Casos iniciais — chat/front | **A** | C | C |
+| Relatório de resultados parciais | I | **A** | C |
 
 ### 4.3 Etapa 2 — Desenvolvimento dos serviços
 
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Monólito — segurança, usuários e veículos | C | **A** | R | I | I |
-| Monólito — caronas, reservas e pagamentos | R | **A** | R | I | I |
-| Monólito — entregas, fretes e mural | C | C | **A/R** | I | I |
-| Chat, grupos e mensageria | **A/R** | C | I | I | I |
-| Front/PWA e BFF | **A/R** | C | I | I | I |
-| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | R | **A** | I | I | I |
-| CI/CD e deploy AWS | C | **A/R** | I | C | I |
-| Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C | C | I |
+| Atividade | Pablo | Fabricio | Alan |
+|---|:---:|:---:|:---:|
+| Monólito — segurança, usuários e veículos | C | **A** | R |
+| Monólito — caronas, reservas e pagamentos | R | **A** | R |
+| Monólito — entregas, fretes e mural | C | C | **A/R** |
+| Chat, grupos e mensageria | **A/R** | C | I |
+| Front/PWA e BFF | **A/R** | C | I |
+| Infraestrutura (Kong, Keycloak, RabbitMQ, Postgres, S3) | R | **A** | I |
+| CI/CD e deploy AWS | C | **A/R** | I |
+| Integração ponta a ponta (PWA ↔ Kong ↔ serviços) | R | **A** | C |
 
 ### 4.4 Etapa 3 — Execução, qualidade, carga e resiliência (2ª entrega)
 
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Testes unitários/integração do monólito | C | **A** | R | R | I |
-| Testes do chat | **A** | C | I | R | I |
-| Testes do front | **A** | C | I | R | I |
-| Relatório de cobertura (Vitest/JaCoCo) | C | **A** | R | R | I |
-| E2E Playwright (desktop + mobile) | **A** | C | I | R | I |
-| Testes de mensageria (AMQP, idempotência) | R | **A** | C | R | I |
-| Simulação de falha, DLQ e reprocessamento | C | **A** | I | R | I |
-| Testes de carga (Locust) | C | **A/R** | I | R | I |
-| Comparativo 1 × N instâncias | C | **A** | I | R | I |
-| Análise de gargalo no Grafana | C | **A** | I | R | I |
-| Dashboards e alertas (Prometheus/Grafana) | C | **A** | I | R | I |
-| Teste de mutação (Stryker) | C | **A** | C | R | I |
-| Análise dos mutantes sobreviventes | C | **A** | C | R | I |
-| Quebra proposital + regressão | R | **A** | C | R | I |
-| Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I | R | I |
-| Relatório de incidentes | R | **A** | R | R | I |
-| Resumo de teste | C | **A** | C | R | I |
-| Resumo executivo e custos/riscos | C | R | C | R | **A** |
+| Atividade | Pablo | Fabricio | Alan |
+|---|:---:|:---:|:---:|
+| Testes unitários/integração do monólito | C | **A** | R |
+| Testes do chat | **A** | C | I |
+| Testes do front | **A** | C | I |
+| Relatório de cobertura (Vitest/JaCoCo) | C | **A** | R |
+| E2E Playwright (desktop + mobile) | **A** | C | I |
+| Testes de mensageria (AMQP, idempotência) | R | **A** | C |
+| Simulação de falha, DLQ e reprocessamento | C | **A** | I |
+| Testes de carga (Locust) | C | **A/R** | I |
+| Comparativo 1 × N instâncias | C | **A** | I |
+| Análise de gargalo no Grafana | C | **A** | I |
+| Dashboards e alertas (Prometheus/Grafana) | C | **A** | I |
+| Teste de mutação (Stryker) | C | **A** | C |
+| Análise dos mutantes sobreviventes | C | **A** | C |
+| Quebra proposital + regressão | R | **A** | C |
+| Pipeline consolidado (build, lint, testes, deploy) | C | **A/R** | I |
+| Relatório de incidentes | R | **A** | R |
+| Resumo de teste | C | **A** | C |
+| Resumo executivo e custos/riscos | C | R | C |
 
 ### 4.5 Etapa 4 — Apresentação final
 
-| Atividade | Pablo | Fabricio | Alan | Qualidade | Gestão |
-|---|:---:|:---:|:---:|:---:|:---:|
-| Roteiro e divisão da apresentação | R | R | R | C | **A** |
-| Preparar e testar o ambiente de demonstração | R | **A/R** | I | C | I |
-| Demonstrar o sistema (fluxos completos) | R | R | R | C | **A** |
-| Apresentar métricas e relatórios | C | R | C | R | **A** |
-| Arguição técnica | R | R | R | C | **A** |
+| Atividade | Pablo | Fabricio | Alan |
+|---|:---:|:---:|:---:|
+| Roteiro e divisão da apresentação | R | R | R |
+| Preparar e testar o ambiente de demonstração | R | **A/R** | I |
+| Demonstrar o sistema (fluxos completos) | R | R | R |
+| Apresentar métricas e relatórios | C | R | C |
+| Arguição técnica | R | R | R |
 
 ### 4.6 Concentração de conhecimento (bus factor)
 
