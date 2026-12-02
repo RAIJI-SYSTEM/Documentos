@@ -313,10 +313,10 @@ s = new_slide("Agenda", "O que vamos apresentar")
 items = [
     ("01", "O problema", "Por que ainda é caro e desorganizado", "O CUSTO DE HOJE"),
     ("02", "A proposta", "Pessoas e carga no mesmo caminho", "O QUE O RAIJI FAZ DIFERENTE"),
-    ("03", "Como funciona", "Da busca ao pagamento, em cinco passos", "A JORNADA"),
-    ("04", "O que já funciona", "Produto, confiança e resultados", "O QUE ESTÁ PRONTO"),
-    ("05", "O que vem depois", "Cuidados, melhorias e próximos passos", "SEM ESCONDER NADA"),
-    ("06", "Perguntas", "O espaço para a banca", "ARGUIÇÃO"),
+    ("03", "O produto", "Como funciona, na prática, e por que é diferente", "JORNADA · HISTÓRIAS · POSICIONAMENTO"),
+    ("04", "O que já funciona", "Produto construído e qualidade medida", "O QUE ESTÁ PRONTO"),
+    ("05", "Negócio e equipe", "Como pode se sustentar e quem construiu", "HIPÓTESES E PESSOAS"),
+    ("06", "O que falta", "Cuidados, melhorias e próximos passos", "SEM ESCONDER NADA"),
 ]
 for i, (num, title, desc, tag) in enumerate(items):
     col = i % 2
@@ -538,7 +538,55 @@ notes(s, "A comparação é com a categoria, não com uma empresa. Um app de car
          "O Raiji leva pessoas e encomendas, conta o espaço de carga, resolve pagamento e código dentro do app e "
          "permite frete de empresa. É o caminho inteiro, não só o assento.")
 
-# ================================================================ 09 · CONFIANÇA
+# ================================================================ 09 · POSICIONAMENTO
+s = new_slide("03 · Posicionamento", "Onde o Raiji se posiciona",
+              "Entre a carona informal e a logística tradicional — com pessoas e carga no mesmo lugar.")
+card(s, 0.62, 1.8, 7.35, 4.55, fill=LIGHT)
+
+# eixos
+arrow(s, 1.4, 5.55, 7.6, 5.55, color=RGBColor(0xA9, 0xB8, 0xC3), width=1.3)
+arrow(s, 1.4, 5.55, 1.4, 1.95, color=RGBColor(0xA9, 0xB8, 0xC3), width=1.3)
+add_text(s, 0.68, 1.95, 0.62, 0.5, "ORGANIZADO\nE SEGURO", size=6.6, color=MUTED, bold=True, line_spacing=1.1)
+add_text(s, 0.68, 5.2, 0.62, 0.25, "INFORMAL", size=6.8, color=MUTED, bold=True)
+add_text(s, 1.4, 5.66, 2.4, 0.22, "SÓ PESSOAS", size=7.4, color=MUTED, bold=True)
+add_text(s, 5.15, 5.66, 2.45, 0.22, "PESSOAS + CARGA", size=7.4, color=MUTED, bold=True, align=PP_ALIGN.RIGHT)
+
+# pontos
+pontos = [
+    ("App de corrida", 2.85, 2.75, 0.18, RGBColor(0x4C, 0x7F, 0xD9), "app organiza, mas só leva pessoas"),
+    ("Carona informal", 2.45, 4.85, 0.18, RGBColor(0x8F, 0xA5, 0xB6), "aproveita o trajeto, mas sem confiança"),
+    ("Motoboy", 5.95, 4.45, 0.18, AMBER, "leva carga, mas de forma informal"),
+    ("Transportadora", 5.15, 2.95, 0.18, RGBColor(0x8F, 0xA5, 0xB6), "leva carga, mas não leva pessoas"),
+]
+for name, x, y, d, color, sub in pontos:
+    shape(s, MSO_SHAPE.OVAL, x, y, d, d, fill=color, line=WHITE, line_w=1.5)
+    add_text(s, x - 0.7, y - 0.27, 1.75, 0.22, name, size=8.2, color=NAVY, bold=True, align=PP_ALIGN.CENTER)
+
+shape(s, MSO_SHAPE.OVAL, 6.5, 2.15, 0.26, 0.26, fill=TEAL, line=WHITE, line_w=2)
+add_text(s, 6.2, 2.45, 1.5, 0.28, "Raiji", size=12, color=TEAL_DARK, bold=True, align=PP_ALIGN.CENTER)
+
+# painel lateral
+add_text(s, 8.2, 1.86, 4.4, 0.25, "O ESPAÇO QUE NINGUÉM OCUPA", size=8.5, color=MUTED, bold=True)
+add_bullets(s, 8.2, 2.22, 4.4, 2.5, [
+    ("App de corrida", " — organiza a viagem, mas só leva pessoas."),
+    ("Motoboy e transportadora", " — levam carga, mas não aproveitam o trajeto de quem já viaja."),
+    ("Carona informal", " — aproveita o trajeto, mas sem confiança nem registro."),
+], size=10, space_after=8)
+
+card(s, 8.2, 4.35, 4.45, 1.3, fill=NAVY, line=None)
+add_text(s, 8.42, 4.5, 4.0, 1.0,
+         [("O Raiji junta o que hoje está separado: ", {"size": 10, "color": RGBColor(0xC3, 0xD2, 0xDC)}),
+          ("confiança de app + capacidade de carga, no mesmo caminho.", {"size": 10, "color": WHITE, "bold": True})],
+         line_spacing=1.35)
+add_text(s, 0.62, 6.45, 12.09, 0.22, "Posicionamento qualitativo, sem dados de mercado.",
+         size=7.8, color=MUTED)
+notes(s, "Este é um mapa qualitativo, não um estudo de mercado. No eixo horizontal, vai de quem só leva pessoas "
+         "a quem leva pessoas e carga. No vertical, do informal ao organizado. O app de corrida está em cima à esquerda: "
+         "organizado, mas só pessoas. Motoboy e transportadora embaixo à direita: carga, mas sem aproveitar o trajeto. "
+         "A carona informal embaixo à esquerda. O canto superior direito — organizado e com pessoas + carga — é o espaço "
+         "que o Raiji quer ocupar.")
+
+# ================================================================ 10 · CONFIANÇA
 s = new_slide("03 · Confiança", "Confiança não é promessa: é regra",
               "Cada parte da proposta tem uma garantia simples de entender e de cobrar.")
 garantias = [
@@ -623,8 +671,75 @@ notes(s, "893 testes, 98,32% de aprovação, 26 jornadas completas e zero defeit
          "ambiente ou de dados simulados. O importante não é o número bonito: é que as jornadas principais foram testadas "
          "como um usuário faria, no computador e no celular.")
 
-# ================================================================ 12 · O QUE FALTA
-s = new_slide("05 · O que falta", "O que ainda precisa melhorar",
+# ================================================================ 13 · NEGÓCIO
+s = new_slide("05 · Negócio", "Como o Raiji pode se sustentar",
+              "Hipóteses de receita para validar — nada disso é cobrado hoje.")
+negocios = [
+    ("Comissão por transação", "Pequena taxa sobre caronas e entregas concluídas.", TEAL),
+    ("Plano para empresas", "Assinatura para contas PJ: equipe, fretes e comprovantes.", TEAL),
+    ("Destaque no mural", "Visibilidade paga para pedidos urgentes ou recorrentes.", AMBER),
+    ("Anúncios locais", "Espaços de comércio da região dentro do app.", AMBER),
+]
+for i, (name, desc, accent) in enumerate(negocios):
+    col, row = i % 2, i // 2
+    x = 0.62 + col * 6.16
+    y = 1.85 + row * 1.55
+    card(s, x, y, 5.93, 1.38)
+    shape(s, MSO_SHAPE.RECTANGLE, x, y + 0.15, 0.05, 1.08, fill=accent, line=None)
+    add_text(s, x + 0.28, y + 0.16, 4.3, 0.3, name, size=13.2, color=NAVY, bold=True)
+    add_text(s, x + 0.28, y + 0.55, 5.0, 0.6, desc, size=9.8, color=MUTED, line_spacing=1.3)
+    add_text(s, x + 4.55, y + 0.18, 1.1, 0.22, "HIPÓTESE", size=7, color=MUTED, bold=True, align=PP_ALIGN.RIGHT)
+
+card(s, 0.62, 5.02, 12.09, 1.25, fill=LIGHT)
+add_text(s, 0.85, 5.14, 2.6, 0.22, "CUSTO DE OPERAÇÃO HOJE", size=7.6, color=MUTED, bold=True)
+add_text(s, 0.85, 5.38, 4.6, 0.55, "~US$ 39–43/mês para dois ambientes.", size=11, color=NAVY, bold=True)
+add_text(s, 6.3, 5.14, 2.6, 0.22, "PRÓXIMO TESTE", size=7.6, color=MUTED, bold=True)
+add_text(s, 6.3, 5.38, 6.1, 0.6, "Conversar com usuários e empresas para medir a disposição a pagar.",
+         size=10.2, color=INK, line_spacing=1.25)
+add_text(s, 0.62, 6.45, 12.09, 0.22,
+         "Nenhuma fonte de receita está implementada; são caminhos a validar com o mercado.",
+         size=8, color=MUTED)
+notes(s, "O projeto não cobra nada hoje. Estas são hipóteses de receita: comissão por transação, plano para empresas, "
+         "destaque no mural e anúncios locais. O custo atual de operação é de cerca de 39 a 43 dólares por mês. "
+         "O próximo passo é conversar com usuários e empresas para saber o que estariam dispostos a pagar.")
+
+# ================================================================ 14 · EQUIPE
+s = new_slide("05 · Equipe", "Quem construiu o Raiji",
+              "Três integrantes, três frentes, um produto integrado.")
+equipe = [
+    ("Alan David", "Entregas, fretes, usuários e reservas", "Cronograma e indicadores"),
+    ("Pablo Murilo", "App, login, chat e pagamentos", "Comunicação e demonstrações"),
+    ("Fabricio Guilherme", "Caronas, estabilidade e qualidade", "Riscos, qualidade e mudanças"),
+]
+for i, (name, frente, gestao) in enumerate(equipe):
+    x = 0.62 + i * 4.06
+    card(s, x, 1.85, 3.88, 2.65)
+    shape(s, MSO_SHAPE.OVAL, x + 0.24, 2.05, 0.5, 0.5, fill=TEAL_SOFT, line=None)
+    add_text(s, x + 0.24, 2.14, 0.5, 0.3, f"0{i+1}", size=10, color=TEAL_DARK, bold=True, align=PP_ALIGN.CENTER)
+    add_text(s, x + 0.24, 2.68, 3.4, 0.32, name, size=15, color=NAVY, bold=True)
+    add_text(s, x + 0.24, 3.08, 3.4, 0.55, frente, size=10.3, color=MUTED, line_spacing=1.3)
+    shape(s, MSO_SHAPE.RECTANGLE, x + 0.24, 3.82, 3.35, 0.012, fill=BORDER, line=None)
+    add_text(s, x + 0.24, 3.96, 3.4, 0.2, "TAMBÉM NA GESTÃO", size=6.8, color=MUTED, bold=True)
+    add_text(s, x + 0.24, 4.18, 3.4, 0.3, gestao, size=8.8, color=TEAL_DARK, bold=True)
+
+# linha do tempo
+shape(s, MSO_SHAPE.RECTANGLE, 0.8, 5.22, 11.75, 0.025, fill=BORDER, line=None)
+fases = [("SET", "Planejamento"), ("OUT", "Construção"), ("NOV", "Qualidade"), ("29–30/11", "Entrega")]
+for i, (when, name) in enumerate(fases):
+    x = 0.7 + i * 3.0
+    shape(s, MSO_SHAPE.OVAL, x + 0.02, 5.13, 0.2, 0.2, fill=(TEAL if i < 3 else LIME), line=WHITE, line_w=1.5)
+    add_text(s, x, 4.86, 2.2, 0.22, when, size=8, color=MUTED, bold=True)
+    add_text(s, x, 5.42, 2.5, 0.25, name, size=10.5, color=NAVY, bold=True)
+
+add_text(s, 0.62, 6.15, 12.09, 0.25,
+         "166 commits  ·  50 atividades de gestão  ·  entrega final em 30/11/2026",
+         size=9, color=MUTED, align=PP_ALIGN.CENTER)
+notes(s, "O projeto foi feito por três pessoas com frentes complementares: Alan em entregas, fretes e usuários; "
+         "Pablo no app, login, chat e pagamentos; Fabricio em caronas, estabilidade e qualidade. A gerência foi "
+         "compartilhada. Foram cerca de três meses, de setembro a 30 de novembro, com 166 commits.")
+
+# ================================================================ 15 · O QUE FALTA
+s = new_slide("06 · O que falta", "O que ainda precisa melhorar",
               "Nada escondido: os pontos conhecidos e o que faremos com eles.")
 faltas = [
     ("Ajustar 15 testes", "Falharam por dados simulados. Nenhum defeito de produto; a correção é pontual.", TEAL),
@@ -651,7 +766,7 @@ notes(s, "Quatro pontos conhecidos: testes a ajustar, proteção para uso públi
          "Nenhum é surpresa e todos têm ação. A postura é de transparência: o que não está pronto está escrito.")
 
 # ================================================================ 13 · PRÓXIMOS PASSOS
-s = new_slide("05 · Próximos passos", "Para onde o Raiji vai",
+s = new_slide("06 · Próximos passos", "Para onde o Raiji vai",
               "A ordem segue o risco: primeiro o que protege, depois o que encanta, por fim o que escala.")
 horizontes = [
     ("AGORA", "Base redonda", "0–3 meses", TEAL, [
