@@ -2446,15 +2446,27 @@ flowchart LR
 </tr>
 </tbody>
 </table>
-<pre><code>            ┌───────────────────────────────┐
-            │  E2E / Playwright (26)        │  topo enxuto: só fluxos de negócio
-            ├───────────────────────────────┤
-            │  Integração de sistema        │  Testcontainers: Keycloak + PostGIS
-            ├───────────────────────────────┤
-            │  Unitários + integração (712) │  base larga: regras, contratos, telas
-            └───────────────────────────────┘
-      + mensageria (DLQ/retry) · carga (1×N) · mutação · observabilidade
-</code></pre>
+<pre class="mermaid">
+block-beta
+  columns 9
+  space:3
+  e2e["E2E · Playwright&lt;br/&gt;13 cenários · 26 execuções"]:3
+  space:3
+  space:2
+  integ["Integração de sistema&lt;br/&gt;Testcontainers · Keycloak + PostGIS"]:5
+  space:2
+  unit["Unitários + integração de serviço&lt;br/&gt;712 testes · regras, contratos, telas"]:9
+
+  classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
+  classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
+  classDef base fill:#2E6295,stroke:#1F4468,color:#FFFFFF
+  class e2e topo
+  class integ meio
+  class unit base
+</pre>
+
+<p><strong>Camadas transversais:</strong> mensageria (DLQ/retry), carga (1×N), mutação e
+observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</p>
 <h5>4.2 Justificativa para a arquitetura distribuída</h5>
 <ul>
 <li><strong>Base unitária larga</strong> porque o domínio é rico em regras (preço, capacidade, códigos, status) e a mudança é frequente; testes rápidos dão feedback em segundos.</li>

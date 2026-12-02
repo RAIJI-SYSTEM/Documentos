@@ -865,16 +865,27 @@ flowchart LR
 | Sistema/E2E | 13 cenários (26 execuções) | Jornada real no navegador (desktop + mobile) |
 | Transversais | mensageria, carga, mutação, observabilidade | Risco sistêmico e operacional |
 
+```mermaid
+block-beta
+  columns 9
+  space:3
+  e2e["E2E · Playwright<br/>13 cenários · 26 execuções"]:3
+  space:3
+  space:2
+  integ["Integração de sistema<br/>Testcontainers · Keycloak + PostGIS"]:5
+  space:2
+  unit["Unitários + integração de serviço<br/>712 testes · regras, contratos, telas"]:9
+
+  classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
+  classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
+  classDef base fill:#2E6295,stroke:#1F4468,color:#FFFFFF
+  class e2e topo
+  class integ meio
+  class unit base
 ```
-            ┌───────────────────────────────┐
-            │  E2E / Playwright (26)        │  topo enxuto: só fluxos de negócio
-            ├───────────────────────────────┤
-            │  Integração de sistema        │  Testcontainers: Keycloak + PostGIS
-            ├───────────────────────────────┤
-            │  Unitários + integração (712) │  base larga: regras, contratos, telas
-            └───────────────────────────────┘
-      + mensageria (DLQ/retry) · carga (1×N) · mutação · observabilidade
-```
+
+**Camadas transversais:** mensageria (DLQ/retry), carga (1×N), mutação e
+observabilidade — cobrem risco sistêmico e operacional em todas as camadas.
 
 ##### 4.2 Justificativa para a arquitetura distribuída
 
