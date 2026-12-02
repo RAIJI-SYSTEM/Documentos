@@ -841,19 +841,6 @@ flowchart LR
 8. **Desempenho** — endpoints críticos, comparação 1×N instâncias, latência e saturação.
 9. **Pipeline** — build, análise estática, testes, cobertura, mutação (manual) e deploy.
 
-##### 3.2 Fora de escopo (nesta versão)
-
-| Item | Justificativa |
-|---|---|
-| Aplicativo Android nativo (Capacitor) | Depende de build/emulador; o mesmo bundle web é coberto no E2E mobile |
-| Integrações reais com Stripe, FCM, Infosimples, Resend e Mapbox | Custo/credenciais; usados *fakes* determinísticos nos testes |
-| Teste de penetração formal | Fora do tempo da disciplina; há validações de segurança nos testes |
-| Carga em múltiplos hosts | Ambiente único; limitação registrada no relatório de carga |
-| Acessibilidade WCAG completa | Apenas verificações pontuais de papéis/labels |
-| Migração de dados / backup | Não há rotina de backup automatizada no compose |
-
----
-
 #### 4. Estratégia e pirâmide de testes
 
 ##### 4.1 Proporção adotada

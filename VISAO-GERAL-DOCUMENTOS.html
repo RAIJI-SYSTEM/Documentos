@@ -2372,42 +2372,6 @@ flowchart LR
 <li><strong>Desempenho</strong> — endpoints críticos, comparação 1×N instâncias, latência e saturação.</li>
 <li><strong>Pipeline</strong> — build, análise estática, testes, cobertura, mutação (manual) e deploy.</li>
 </ol>
-<h5>3.2 Fora de escopo (nesta versão)</h5>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Justificativa</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Aplicativo Android nativo (Capacitor)</td>
-<td>Depende de build/emulador; o mesmo bundle web é coberto no E2E mobile</td>
-</tr>
-<tr>
-<td>Integrações reais com Stripe, FCM, Infosimples, Resend e Mapbox</td>
-<td>Custo/credenciais; usados <em>fakes</em> determinísticos nos testes</td>
-</tr>
-<tr>
-<td>Teste de penetração formal</td>
-<td>Fora do tempo da disciplina; há validações de segurança nos testes</td>
-</tr>
-<tr>
-<td>Carga em múltiplos hosts</td>
-<td>Ambiente único; limitação registrada no relatório de carga</td>
-</tr>
-<tr>
-<td>Acessibilidade WCAG completa</td>
-<td>Apenas verificações pontuais de papéis/labels</td>
-</tr>
-<tr>
-<td>Migração de dados / backup</td>
-<td>Não há rotina de backup automatizada no compose</td>
-</tr>
-</tbody>
-</table>
-<hr />
 <h4>4. Estratégia e pirâmide de testes</h4>
 <h5>4.1 Proporção adotada</h5>
 <table>
