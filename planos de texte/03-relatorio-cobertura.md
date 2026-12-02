@@ -15,15 +15,7 @@
 
 ## 2. FRONT-PWA
 
-### 2.1 Comando
-
-```bash
-cd FRONT-PWA
-npm ci --legacy-peer-deps
-npm run coverage        # vitest run --coverage
-```
-
-### 2.2 Resultado por camada
+### 2.1 Resultado por camada
 
 | Camada | Linhas | Branches | Observação |
 |---|---:|---:|---|
@@ -36,15 +28,7 @@ npm run coverage        # vitest run --coverage
 
 ## 3. MESSAGE-SERVICE
 
-### 3.1 Comando
-
-```bash
-cd MESSAGE-SERVICE
-bun install --frozen-lockfile
-bun run coverage
-```
-
-### 3.2 Resultado por módulo
+### 3.1 Resultado por módulo
 
 | Arquivo | Linhas | Branches |
 |---|---:|---:|
@@ -74,30 +58,7 @@ bun run coverage
 | `raiji-deliveries` | 142 | 1 | Ver INC-01 (mock de `save`) |
 | **Total** | **340** | **1** | 99,7% de sucesso |
 
-Comando:
-
-```bash
-cd AVXAE-CORE-MONOLITH
-mvn -B -ntp test
-```
-
-### 4.2 Gate JaCoCo
-
-O `raiji-app/pom.xml` define:
-
-```xml
-<coverage.minimum>0.80</coverage.minimum>
-<!-- regra: COVEREDRATIO >= 0.80 no bundle -->
-```
-
-O `mvn verify` falha o build se a cobertura consolidada ficar abaixo de **80%**. Na entrega anterior, a cobertura medida foi:
-
-| Módulo | Linhas | Branches |
-|---|---:|---:|
-| `raiji-deliveries` | 93,6% | 83,6% |
-| `raiji-app/web` | 92,9% | 100% |
-
-### 4.3 Integração (Testcontainers)
+### 4.2 Integração (Testcontainers)
 
 O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes reais** (7 estão em classes de apoio). A suíte completa foi executada nesta entrega com PostgreSQL/PostGIS e Keycloak reais:
 
@@ -111,30 +72,7 @@ O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes re
 
 ---
 
-## 5. Como reproduzir a medição
-
-```bash
-# front
-cd FRONT-PWA && npm ci --legacy-peer-deps && npm run coverage
-# abrir coverage/index.html
-
-# chat
-cd MESSAGE-SERVICE && bun install --frozen-lockfile && bun run coverage
-# abrir coverage/index.html
-
-# monólito (unitários)
-cd AVXAE-CORE-MONOLITH && mvn -B -ntp test
-# relatórios em */target/surefire-reports
-
-# monólito (ITs)
-mvn -B -ntp -pl raiji-app -am verify -Dtest=ZzzNone \
-  -Dsurefire.failIfNoSpecifiedTests=false -Dit.test='*IT' \
-  -Dfailsafe.failIfNoSpecifiedTests=false
-```
-
----
-
-## 6. Conclusão
+## 5. Conclusão
 
 - A cobertura **atende ou supera** todos os limites definidos no plano.
 - O número alto do front reflete uma suíte madura de serviços/utils; as telas são cobertas por E2E.

@@ -95,19 +95,3 @@
 **Ferramentas:** StrykerJS, Vitest.
 
 ---
-
-## 7. Critérios de seleção dos dados (resumo)
-
-| Técnica | Critério |
-|---|---|
-| Partição de equivalência | Uma entrada por classe válida e inválida |
-| Valor-limite | Limite − 1, limite, limite + 1 |
-| Tabela de decisão | Uma combinação por regra, incluindo impossíveis |
-| Exceção | Nulo, vazio, tipo errado, formato inválido |
-| Integração | Agregado mínimo + ator de outro tenant |
-| Mensageria | Válido, incompleto, tipo errado, reentrega |
-| E2E | Massa semeada estável, sem dado real |
-| Carga | Massa sintética dimensionada |
-| Mutação | Código puro, sem I/O |
-
----
