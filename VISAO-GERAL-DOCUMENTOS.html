@@ -7093,16 +7093,31 @@ block-beta
 </blockquote>
 <hr />
 <h4>5. Arquitetura e fluxos cobertos</h4>
-<pre><code>PWA (Next.js) ── BFF /api/raiji · /api/chat ──► Kong :8000
-   │                                              │
-   │                                   ┌──────────┼───────────┐
-   ▼                                   ▼          ▼           ▼
-Keycloak (OIDC)                    Monólito     Chat        RustFS/S3
-                                   (Postgres)   (Mongo)
-                                       │           │
-                                       └─ RabbitMQ ┘
-                              raiji.users · raiji.rides · raiji.chat
-</code></pre>
+<pre class="mermaid">
+flowchart LR
+  PWA["PWA&lt;br/&gt;Next.js"]
+  BFF["BFF&lt;br/&gt;/api/raiji · /api/chat"]
+  KONG["Kong :8000"]
+  KC["Keycloak&lt;br/&gt;OIDC"]
+  MONO["Monólito&lt;br/&gt;Spring Boot"]
+  CHAT["Chat&lt;br/&gt;Bun / Fastify"]
+  PG[("PostgreSQL")]
+  MONGO[("MongoDB")]
+  S3[("RustFS / S3")]
+  RMQ{{"RabbitMQ&lt;br/&gt;raiji.users · raiji.rides · raiji.chat"}}
+
+  PWA --&gt;|"OIDC / PKCE"| KC
+  PWA --&gt; BFF
+  BFF --&gt;|"HTTP"| KONG
+  KONG --&gt;|"/api"| MONO
+  KONG --&gt;|"/chat"| CHAT
+  MONO --&gt;|"SQL"| PG
+  CHAT --&gt;|"Mongoose"| MONGO
+  CHAT --&gt;|"links assinados"| S3
+  MONO &lt;--&gt;|"eventos"| RMQ
+  CHAT &lt;--&gt;|"eventos"| RMQ
+</pre>
+
 <p>Fluxos testados/validados:</p>
 <ol>
 <li><strong>Autenticação</strong>: PWA → Keycloak (PKCE) → tokens; chat e monólito validam JWT.</li>

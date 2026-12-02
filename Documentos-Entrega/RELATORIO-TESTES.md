@@ -99,16 +99,29 @@ block-beta
 
 ## 5. Arquitetura e fluxos cobertos
 
-```
-PWA (Next.js) ── BFF /api/raiji · /api/chat ──► Kong :8000
-   │                                              │
-   │                                   ┌──────────┼───────────┐
-   ▼                                   ▼          ▼           ▼
-Keycloak (OIDC)                    Monólito     Chat        RustFS/S3
-                                   (Postgres)   (Mongo)
-                                       │           │
-                                       └─ RabbitMQ ┘
-                              raiji.users · raiji.rides · raiji.chat
+```mermaid
+flowchart LR
+  PWA["PWA<br/>Next.js"]
+  BFF["BFF<br/>/api/raiji · /api/chat"]
+  KONG["Kong :8000"]
+  KC["Keycloak<br/>OIDC"]
+  MONO["Monólito<br/>Spring Boot"]
+  CHAT["Chat<br/>Bun / Fastify"]
+  PG[("PostgreSQL")]
+  MONGO[("MongoDB")]
+  S3[("RustFS / S3")]
+  RMQ{{"RabbitMQ<br/>raiji.users · raiji.rides · raiji.chat"}}
+
+  PWA -->|"OIDC / PKCE"| KC
+  PWA --> BFF
+  BFF -->|"HTTP"| KONG
+  KONG -->|"/api"| MONO
+  KONG -->|"/chat"| CHAT
+  MONO -->|"SQL"| PG
+  CHAT -->|"Mongoose"| MONGO
+  CHAT -->|"links assinados"| S3
+  MONO <-->|"eventos"| RMQ
+  CHAT <-->|"eventos"| RMQ
 ```
 
 Fluxos testados/validados:
