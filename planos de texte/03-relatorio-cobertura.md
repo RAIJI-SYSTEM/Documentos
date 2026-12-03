@@ -11,9 +11,7 @@ Cobertura por serviço:
 | **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% |
 | **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% |
 | **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado¹ | — |
-
-¹ Os módulos não têm gate de cobertura próprio; a medição consolidada depende do `raiji-app` (gate de 80%).
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado | — |
 
 ---
 
