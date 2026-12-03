@@ -68,17 +68,7 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 
 ---
 
-## 5. O que monitorar
-
-| Métrica | Onde | Alerta sugerido |
-|---|---|---|
-| Profundidade de `chat.user-events` / `chat.ride-events` | RabbitMQ Management / Grafana | > 100 por 5 min |
-| Profundidade de `*.dlq` | RabbitMQ / Grafana | > 0 |
-| Consumidores conectados | `rabbitmqctl list_consumers` | 0 em uma fila com tráfego |
-| Falhas de publicação | log do chat (`rabbitmq indisponível`) | qualquer ocorrência |
-| Latência do probe `raiji.chat` | Locust / Grafana | p95 > 500 ms |
-
-## 6. Conclusão
+## 5. Conclusão
 
 Retenção, DLQ, retry e reprocessamento estão implementados e documentados. O
 ponto em aberto é o **outbox**, que evitaria a perda de evento entre o commit e

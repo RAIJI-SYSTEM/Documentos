@@ -3535,44 +3535,7 @@ consumidor parado, o redirecionamento para a DLQ e o reprocessamento.</p>
 </tr>
 </tbody>
 </table>
-<h4>5. O que monitorar</h4>
-<table>
-<thead>
-<tr>
-<th>Métrica</th>
-<th>Onde</th>
-<th>Alerta sugerido</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Profundidade de <code>chat.user-events</code> / <code>chat.ride-events</code></td>
-<td>RabbitMQ Management / Grafana</td>
-<td>&gt; 100 por 5 min</td>
-</tr>
-<tr>
-<td>Profundidade de <code>*.dlq</code></td>
-<td>RabbitMQ / Grafana</td>
-<td>&gt; 0</td>
-</tr>
-<tr>
-<td>Consumidores conectados</td>
-<td><code>rabbitmqctl list_consumers</code></td>
-<td>0 em uma fila com tráfego</td>
-</tr>
-<tr>
-<td>Falhas de publicação</td>
-<td>log do chat (<code>rabbitmq indisponível</code>)</td>
-<td>qualquer ocorrência</td>
-</tr>
-<tr>
-<td>Latência do probe <code>raiji.chat</code></td>
-<td>Locust / Grafana</td>
-<td>p95 &gt; 500 ms</td>
-</tr>
-</tbody>
-</table>
-<h4>6. Conclusão</h4>
+<h4>5. Conclusão</h4>
 <p>Retenção, DLQ, retry e reprocessamento estão implementados e documentados. O
 ponto em aberto é o <strong>outbox</strong>, que evitaria a perda de evento entre o commit e
 o publish.</p>
