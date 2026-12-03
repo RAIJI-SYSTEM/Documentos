@@ -2154,206 +2154,148 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <tr>
 <th>ID</th>
 <th>Descrição</th>
-<th>Pré-condição</th>
-<th>Passos</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-001</td>
-<td>Health da API</td>
-<td>Stack no ar</td>
-<td><code>GET /actuator/health</code></td>
+<td>Health da API — pré-condição: Stack no ar; passos: <code>GET /actuator/health</code>.</td>
 <td>200 + <code>status=UP</code></td>
 </tr>
 <tr>
 <td>CT-002</td>
-<td>Keycloak acessível</td>
-<td>Keycloak no ar</td>
-<td><code>GET /realms/raiji</code> e JWKS</td>
+<td>Keycloak acessível — pré-condição: Keycloak no ar; passos: <code>GET /realms/raiji</code> e JWKS.</td>
 <td>200 com metadados e chaves</td>
 </tr>
 <tr>
 <td>CT-003</td>
-<td>Login válido</td>
-<td>Usuário <code>teste</code></td>
-<td><code>POST /token</code> com senha correta</td>
+<td>Login válido — pré-condição: Usuário <code>teste</code>; passos: <code>POST /token</code> com senha correta.</td>
 <td>200 + <code>access_token</code></td>
 </tr>
 <tr>
 <td>CT-004</td>
-<td>Senha incorreta</td>
-<td>Usuário <code>teste</code></td>
-<td><code>POST /token</code> com senha errada</td>
+<td>Senha incorreta — pré-condição: Usuário <code>teste</code>; passos: <code>POST /token</code> com senha errada.</td>
 <td>401 + <code>invalid_grant</code></td>
 </tr>
 <tr>
 <td>CT-005</td>
-<td>API sem token</td>
-<td>—</td>
-<td><code>GET /api/me</code> sem <code>Authorization</code></td>
+<td>API sem token — passos: <code>GET /api/me</code> sem <code>Authorization</code>.</td>
 <td>401</td>
 </tr>
 <tr>
 <td>CT-006</td>
-<td>Token adulterado (RN21)</td>
-<td>Token válido</td>
-<td>Alterar assinatura e chamar <code>/api/me</code></td>
+<td>Token adulterado (RN21) — pré-condição: Token válido; passos: Alterar assinatura e chamar <code>/api/me</code>.</td>
 <td>401 (validação local via JWKS)</td>
 </tr>
 <tr>
 <td>CT-007</td>
-<td>Claims do token</td>
-<td>Token válido</td>
-<td><code>GET /api/me</code></td>
+<td>Claims do token — pré-condição: Token válido; passos: <code>GET /api/me</code>.</td>
 <td><code>sub</code>, e-mail e <code>realmRoles</code> corretos</td>
 </tr>
 <tr>
 <td>CT-008</td>
-<td>Cadastro via Admin REST</td>
-<td>Admin configurado</td>
-<td><code>POST /admin/realms/raiji/users</code></td>
+<td>Cadastro via Admin REST — pré-condição: Admin configurado; passos: <code>POST /admin/realms/raiji/users</code>.</td>
 <td>201 + <code>id</code></td>
 </tr>
 <tr>
 <td>CT-009</td>
-<td>Primeiro login do cadastrado</td>
-<td>Usuário criado</td>
-<td><code>POST /token</code></td>
+<td>Primeiro login do cadastrado — pré-condição: Usuário criado; passos: <code>POST /token</code>.</td>
 <td>200 + token</td>
 </tr>
 <tr>
 <td>CT-010</td>
-<td>Primeiro acesso (RN20)</td>
-<td>Usuário recém-criado</td>
-<td><code>GET /api/users/me</code></td>
+<td>Primeiro acesso (RN20) — pré-condição: Usuário recém-criado; passos: <code>GET /api/users/me</code>.</td>
 <td>200, <code>profileConfigured=false</code>, passageiro</td>
 </tr>
 <tr>
 <td>CT-011</td>
-<td>Definir PASSENGER + PF (RN01/RF26)</td>
-<td>Usuário autenticado</td>
-<td><code>POST /api/users/me/profile</code></td>
+<td>Definir PASSENGER + PF (RN01/RF26) — pré-condição: Usuário autenticado; passos: <code>POST /api/users/me/profile</code>.</td>
 <td>200 + perfil configurado</td>
 </tr>
 <tr>
 <td>CT-012</td>
-<td>Papéis no novo token (RF26)</td>
-<td>Perfil definido</td>
-<td>Novo login + <code>GET /api/me</code></td>
+<td>Papéis no novo token (RF26) — pré-condição: Perfil definido; passos: Novo login + <code>GET /api/me</code>.</td>
 <td>Token contém <code>PASSENGER</code> e <code>PF</code></td>
 </tr>
 <tr>
 <td>CT-013</td>
-<td>DRIVER sem CNH</td>
-<td>Sem CNH aprovada</td>
-<td><code>POST /profile</code> com <code>DRIVER</code></td>
+<td>DRIVER sem CNH — pré-condição: Sem CNH aprovada; passos: <code>POST /profile</code> com <code>DRIVER</code>.</td>
 <td>409</td>
 </tr>
 <tr>
 <td>CT-014</td>
-<td>409 não altera estado (RF26)</td>
-<td>Após CT-013</td>
-<td><code>GET /api/me</code></td>
+<td>409 não altera estado (RF26) — pré-condição: Após CT-013; passos: <code>GET /api/me</code>.</td>
 <td>Continua apenas passageiro/PF</td>
 </tr>
 <tr>
 <td>CT-015</td>
-<td>Perfil idempotente</td>
-<td>Perfil PASSENGER/PF</td>
-<td>Repetir <code>POST /profile</code></td>
+<td>Perfil idempotente — pré-condição: Perfil PASSENGER/PF; passos: Repetir <code>POST /profile</code>.</td>
 <td>200, sem duplicação</td>
 </tr>
 <tr>
 <td>CT-016</td>
-<td>Papel inválido</td>
-<td>Token válido</td>
-<td>Enviar <code>"PIRATE"</code></td>
+<td>Papel inválido — pré-condição: Token válido; passos: Enviar <code>"PIRATE"</code>.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-017</td>
-<td>Papel nulo</td>
-<td>Token válido</td>
-<td>Enviar <code>role=null</code></td>
+<td>Papel nulo — pré-condição: Token válido; passos: Enviar <code>role=null</code>.</td>
 <td>400 (<code>@NotBlank</code>)</td>
 </tr>
 <tr>
 <td>CT-017b</td>
-<td>Tipo de usuário inválido</td>
-<td>Token válido</td>
-<td>Enviar <code>userType="XX"</code></td>
+<td>Tipo de usuário inválido — pré-condição: Token válido; passos: Enviar <code>userType="XX"</code>.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-018</td>
-<td>Corpo ausente</td>
-<td>Token válido</td>
-<td><code>POST /profile</code> sem corpo</td>
+<td>Corpo ausente — pré-condição: Token válido; passos: <code>POST /profile</code> sem corpo.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-019</td>
-<td>Admin (RN22)</td>
-<td>Usuário sem/com role</td>
-<td><code>GET /api/admin/ping</code></td>
+<td>Admin (RN22) — pré-condição: Usuário sem/com role; passos: <code>GET /api/admin/ping</code>.</td>
 <td>403 sem role; 200 com role</td>
 </tr>
 <tr>
 <td>CT-019b</td>
-<td>Troca de tipo de conta</td>
-<td>Passageiro PF</td>
-<td><code>PUT /account-type</code></td>
+<td>Troca de tipo de conta — pré-condição: Passageiro PF; passos: <code>PUT /account-type</code>.</td>
 <td>200, troca só o tipo</td>
 </tr>
 <tr>
 <td>CT-020</td>
-<td>Admin sem token</td>
-<td>—</td>
-<td><code>GET /api/admin/ping</code></td>
+<td>Admin sem token — passos: <code>GET /api/admin/ping</code>.</td>
 <td>401</td>
 </tr>
 <tr>
 <td>CT-020b</td>
-<td>Tipo de conta inválido</td>
-<td>Passageiro</td>
-<td><code>PUT /account-type</code> inválido</td>
+<td>Tipo de conta inválido — pré-condição: Passageiro; passos: <code>PUT /account-type</code> inválido.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-021</td>
-<td>Remover modo motorista sem ser</td>
-<td>Passageiro</td>
-<td><code>DELETE /driver</code></td>
+<td>Remover modo motorista sem ser — pré-condição: Passageiro; passos: <code>DELETE /driver</code>.</td>
 <td>200, continua passageiro</td>
 </tr>
 <tr>
 <td>CT-021b</td>
-<td>Rota inexistente</td>
-<td>Token válido</td>
-<td><code>GET /api/nao-existe</code></td>
+<td>Rota inexistente — pré-condição: Token válido; passos: <code>GET /api/nao-existe</code>.</td>
 <td>404</td>
 </tr>
 <tr>
 <td>CT-022</td>
-<td>Motorista sem CNH</td>
-<td>Passageiro</td>
-<td><code>POST /driver</code></td>
+<td>Motorista sem CNH — pré-condição: Passageiro; passos: <code>POST /driver</code>.</td>
 <td>409</td>
 </tr>
 <tr>
 <td>CT-022b</td>
-<td>Método não suportado</td>
-<td>Token válido</td>
-<td><code>DELETE /api/users/me</code></td>
+<td>Método não suportado — pré-condição: Token válido; passos: <code>DELETE /api/users/me</code>.</td>
 <td>405</td>
 </tr>
 <tr>
 <td>CT-023</td>
-<td>Jornada completa de cadastro</td>
-<td>Keycloak + API</td>
-<td>Cadastro → login → <code>/me</code> → perfil → novo login</td>
+<td>Jornada completa de cadastro — pré-condição: Keycloak + API; passos: Cadastro → login → <code>/me</code> → perfil → novo login.</td>
 <td>Todos os passos com sucesso e roles sincronizadas</td>
 </tr>
 </tbody>
@@ -2364,192 +2306,138 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <tr>
 <th>ID</th>
 <th>Descrição</th>
-<th>Pré-condição</th>
-<th>Passos</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-030</td>
-<td>Publicar carona paga</td>
-<td>Motorista com veículo</td>
-<td><code>POST /api/rides</code></td>
+<td>Publicar carona paga — pré-condição: Motorista com veículo; passos: <code>POST /api/rides</code>.</td>
 <td>201, <code>PLANNED</code>, <code>availableSeats=totalSeats</code></td>
 </tr>
 <tr>
 <td>CT-031</td>
-<td>Publicar carona gratuita</td>
-<td>Motorista</td>
-<td><code>POST /api/rides</code> com preço zero</td>
+<td>Publicar carona gratuita — pré-condição: Motorista; passos: <code>POST /api/rides</code> com preço zero.</td>
 <td>201, <code>pricePerPassenger=null</code></td>
 </tr>
 <tr>
 <td>CT-032</td>
-<td>Data no passado</td>
-<td>Motorista</td>
-<td><code>POST /api/rides</code> com data passada</td>
+<td>Data no passado — pré-condição: Motorista; passos: <code>POST /api/rides</code> com data passada.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-033</td>
-<td>Data &gt; 3 meses (RN10)</td>
-<td>Motorista</td>
-<td>Data além do limite</td>
+<td>Data &gt; 3 meses (RN10) — pré-condição: Motorista; passos: Data além do limite.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-034</td>
-<td>Assentos acima do veículo (RN03)</td>
-<td>Veículo de 4 lugares</td>
-<td><code>totalSeats=5</code></td>
+<td>Assentos acima do veículo (RN03) — pré-condição: Veículo de 4 lugares; passos: <code>totalSeats=5</code>.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-035</td>
-<td>Veículo de outro motorista</td>
-<td>Motorista B</td>
-<td>Usar <code>vehicleId</code> de A</td>
+<td>Veículo de outro motorista — pré-condição: Motorista B; passos: Usar <code>vehicleId</code> de A.</td>
 <td>403</td>
 </tr>
 <tr>
 <td>CT-036</td>
-<td>CARGO sem detalhes</td>
-<td>Motorista</td>
-<td><code>type=CARGO</code> sem <code>cargoDetails</code></td>
+<td>CARGO sem detalhes — pré-condição: Motorista; passos: <code>type=CARGO</code> sem <code>cargoDetails</code>.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-037</td>
-<td>Alterar preço em PLANNED (RN08)</td>
-<td>Carona publicada</td>
-<td><code>PATCH /price</code></td>
+<td>Alterar preço em PLANNED (RN08) — pré-condição: Carona publicada; passos: <code>PATCH /price</code>.</td>
 <td>200 + preço atualizado</td>
 </tr>
 <tr>
 <td>CT-038</td>
-<td>Dados incompletos (RN02)</td>
-<td>Motorista</td>
-<td>Payload incompleto</td>
+<td>Dados incompletos (RN02) — pré-condição: Motorista; passos: Payload incompleto.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-039</td>
-<td>Busca sem token</td>
-<td>—</td>
-<td><code>GET /api/rides</code></td>
+<td>Busca sem token — passos: <code>GET /api/rides</code>.</td>
 <td>401</td>
 </tr>
 <tr>
 <td>CT-040</td>
-<td>Busca padrão</td>
-<td>Caronas publicadas</td>
-<td><code>GET /api/rides</code></td>
+<td>Busca padrão — pré-condição: Caronas publicadas; passos: <code>GET /api/rides</code>.</td>
 <td>Paginação + só <code>PLANNED</code> com vagas</td>
 </tr>
 <tr>
 <td>CT-041</td>
-<td>Filtro gratuito</td>
-<td>Massa mista</td>
-<td><code>freeOnly=true</code></td>
+<td>Filtro gratuito — pré-condição: Massa mista; passos: <code>freeOnly=true</code>.</td>
 <td>Só caronas gratuitas</td>
 </tr>
 <tr>
 <td>CT-042</td>
-<td>Filtro de preço</td>
-<td>Massa mista</td>
-<td><code>maxPrice=50</code></td>
+<td>Filtro de preço — pré-condição: Massa mista; passos: <code>maxPrice=50</code>.</td>
 <td>Preço ≤ 50</td>
 </tr>
 <tr>
 <td>CT-043</td>
-<td>Filtro de vagas</td>
-<td>Massa mista</td>
-<td><code>minSeats=2</code></td>
+<td>Filtro de vagas — pré-condição: Massa mista; passos: <code>minSeats=2</code>.</td>
 <td>≥ 2 vagas</td>
 </tr>
 <tr>
 <td>CT-044</td>
-<td>Filtros combinados</td>
-<td>Massa mista</td>
-<td>Aplicar todos</td>
+<td>Filtros combinados — pré-condição: Massa mista; passos: Aplicar todos.</td>
 <td>Critérios em AND</td>
 </tr>
 <tr>
 <td>CT-045</td>
-<td>Paginação</td>
-<td>Massa &gt; página</td>
-<td><code>page/size</code></td>
+<td>Paginação — pré-condição: Massa &gt; página; passos: <code>page/size</code>.</td>
 <td><code>content</code>, <code>page</code>, <code>size</code>, <code>totalElements</code>, <code>totalPages</code></td>
 </tr>
 <tr>
 <td>CT-046</td>
-<td>Ordenação padrão</td>
-<td>Massa variada</td>
-<td>Busca sem ordenar</td>
+<td>Ordenação padrão — pré-condição: Massa variada; passos: Busca sem ordenar.</td>
 <td><code>departureDate ASC</code></td>
 </tr>
 <tr>
 <td>CT-047</td>
-<td>Carona lotada/apagada</td>
-<td>Massa com 0 vagas</td>
-<td>Busca</td>
+<td>Carona lotada/apagada — pré-condição: Massa com 0 vagas; passos: Busca.</td>
 <td>Não aparece</td>
 </tr>
 <tr>
 <td>CT-RES-01</td>
-<td>Fluxo feliz de reserva</td>
-<td>Passageiro + carona</td>
-<td>Solicitar → motorista aceita</td>
+<td>Fluxo feliz de reserva — pré-condição: Passageiro + carona; passos: Solicitar → motorista aceita.</td>
 <td>Reserva <code>CONFIRMED</code>, vaga decrementada</td>
 </tr>
 <tr>
 <td>CT-RES-02</td>
-<td>Aceite em carona lotada</td>
-<td>Carona sem vagas</td>
-<td>Motorista aceita</td>
+<td>Aceite em carona lotada — pré-condição: Carona sem vagas; passos: Motorista aceita.</td>
 <td>409, sem reserva</td>
 </tr>
 <tr>
 <td>CT-RES-03</td>
-<td>Cancelamento após início</td>
-<td>Carona <code>IN_PROGRESS</code></td>
-<td>Passageiro cancela</td>
+<td>Cancelamento após início — pré-condição: Carona <code>IN_PROGRESS</code>; passos: Passageiro cancela.</td>
 <td>409</td>
 </tr>
 <tr>
 <td>CT-RES-04</td>
-<td>Estorno em carona gratuita</td>
-<td>Carona gratuita</td>
-<td>Cancelar reserva</td>
+<td>Estorno em carona gratuita — pré-condição: Carona gratuita; passos: Cancelar reserva.</td>
 <td>Sem chamada ao Stripe</td>
 </tr>
 <tr>
 <td>CT-RES-05</td>
-<td>Reserva sem bagagem</td>
-<td>Passageiro</td>
-<td>Solicitar sem bagagem</td>
+<td>Reserva sem bagagem — pré-condição: Passageiro; passos: Solicitar sem bagagem.</td>
 <td>Aceita normalmente</td>
 </tr>
 <tr>
 <td>CT-PAY-01</td>
-<td>Pagamento confirmado</td>
-<td>Reserva + Stripe fake</td>
-<td>Webhook <code>payment_intent.succeeded</code></td>
+<td>Pagamento confirmado — pré-condição: Reserva + Stripe fake; passos: Webhook <code>payment_intent.succeeded</code>.</td>
 <td>Reserva paga, auditoria registrada</td>
 </tr>
 <tr>
 <td>CT-PAY-02</td>
-<td>Estorno</td>
-<td>Reserva paga</td>
-<td>Cancelar + estornar</td>
+<td>Estorno — pré-condição: Reserva paga; passos: Cancelar + estornar.</td>
 <td>Estorno auditado e status atualizado</td>
 </tr>
 <tr>
 <td>CT-PAY-03</td>
-<td>Preço calculado no servidor</td>
-<td>Payload com preço do cliente</td>
-<td>Publicar/reservar</td>
+<td>Preço calculado no servidor — pré-condição: Payload com preço do cliente; passos: Publicar/reservar.</td>
 <td>Servidor ignora valor do cliente</td>
 </tr>
 </tbody>
@@ -2560,122 +2448,88 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <tr>
 <th>ID</th>
 <th>Descrição</th>
-<th>Pré-condição</th>
-<th>Passos</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-DEL-01</td>
-<td>Pedido de encomenda</td>
-<td>Carona que leva encomenda</td>
-<td><code>POST</code> pedido</td>
+<td>Pedido de encomenda — pré-condição: Carona que leva encomenda; passos: <code>POST</code> pedido.</td>
 <td>Encomenda criada com códigos e motorista notificado</td>
 </tr>
 <tr>
 <td>CT-DEL-02</td>
-<td>Aceite confere capacidade</td>
-<td>Carona com carga</td>
-<td>Motorista aceita</td>
+<td>Aceite confere capacidade — pré-condição: Carona com carga; passos: Motorista aceita.</td>
 <td>Capacidade validada + remetente notificado</td>
 </tr>
 <tr>
 <td>CT-DEL-03</td>
-<td>Coleta com código certo</td>
-<td>Encomenda aceita</td>
-<td>Informar código de coleta</td>
+<td>Coleta com código certo — pré-condição: Encomenda aceita; passos: Informar código de coleta.</td>
 <td>Status avança para <code>PICKED_UP</code></td>
 </tr>
 <tr>
 <td>CT-DEL-04</td>
-<td>Coleta com código errado</td>
-<td>Encomenda aceita</td>
-<td>Informar código inválido</td>
+<td>Coleta com código errado — pré-condição: Encomenda aceita; passos: Informar código inválido.</td>
 <td>Erro e contador de tentativas incrementado</td>
 </tr>
 <tr>
 <td>CT-DEL-05</td>
-<td>Entrega com palavra-chave</td>
-<td>Encomenda coletada</td>
-<td>Informar palavra-chave correta</td>
+<td>Entrega com palavra-chave — pré-condição: Encomenda coletada; passos: Informar palavra-chave correta.</td>
 <td>Status <code>DELIVERED</code></td>
 </tr>
 <tr>
 <td>CT-DEL-06</td>
-<td>Limite de tentativas</td>
-<td>Código errado repetido</td>
-<td>Exceder tentativas</td>
+<td>Limite de tentativas — pré-condição: Código errado repetido; passos: Exceder tentativas.</td>
 <td>Bloqueio após o limite</td>
 </tr>
 <tr>
 <td>CT-DEL-07</td>
-<td>Cancelamento pelo remetente</td>
-<td>Encomenda ativa</td>
-<td><code>POST /cancel</code></td>
+<td>Cancelamento pelo remetente — pré-condição: Encomenda ativa; passos: <code>POST /cancel</code>.</td>
 <td>Cancelada + motorista avisado</td>
 </tr>
 <tr>
 <td>CT-DEL-08</td>
-<td>Cancelamento pelo motorista</td>
-<td>Encomenda ativa</td>
-<td><code>POST /cancel</code></td>
+<td>Cancelamento pelo motorista — pré-condição: Encomenda ativa; passos: <code>POST /cancel</code>.</td>
 <td>Cancelada + remetente avisado</td>
 </tr>
 <tr>
 <td>CT-DEL-09</td>
-<td>Encomenda inexistente</td>
-<td>—</td>
-<td>Coletar/entregar id inválido</td>
+<td>Encomenda inexistente — passos: Coletar/entregar id inválido.</td>
 <td>404</td>
 </tr>
 <tr>
 <td>CT-DEL-10</td>
-<td>Outro motorista não acessa</td>
-<td>Encomenda de A</td>
-<td>Motorista B tenta operar</td>
+<td>Outro motorista não acessa — pré-condição: Encomenda de A; passos: Motorista B tenta operar.</td>
 <td>403/404</td>
 </tr>
 <tr>
 <td>CT-DEL-11</td>
-<td>Frete proporcional</td>
-<td>Trecho com rota</td>
-<td>Calcular frete</td>
+<td>Frete proporcional — pré-condição: Trecho com rota; passos: Calcular frete.</td>
 <td>Preço proporcional à distância</td>
 </tr>
 <tr>
 <td>CT-DEL-12</td>
-<td>Trecho sem rota</td>
-<td>Sem rota calculada</td>
-<td>Calcular frete</td>
+<td>Trecho sem rota — pré-condição: Sem rota calculada; passos: Calcular frete.</td>
 <td>Falha explícita</td>
 </tr>
 <tr>
 <td>CT-DEL-13</td>
-<td>Mural por região</td>
-<td>Posição válida</td>
-<td><code>GET /api/board/region</code></td>
+<td>Mural por região — pré-condição: Posição válida; passos: <code>GET /api/board/region</code>.</td>
 <td>Só pedidos da região e visíveis</td>
 </tr>
 <tr>
 <td>CT-DEL-14</td>
-<td>Oferta de frete</td>
-<td>Pedido aberto</td>
-<td>Motorista oferta</td>
+<td>Oferta de frete — pré-condição: Pedido aberto; passos: Motorista oferta.</td>
 <td>Oferta criada; duplicidade bloqueada</td>
 </tr>
 <tr>
 <td>CT-DEL-15</td>
-<td>Aceite de oferta</td>
-<td>Oferta pendente</td>
-<td>Dono aceita</td>
+<td>Aceite de oferta — pré-condição: Oferta pendente; passos: Dono aceita.</td>
 <td>Reserva/encomenda confirmada</td>
 </tr>
 <tr>
 <td>CT-DEL-16</td>
-<td>Empresa sem membro ativo</td>
-<td>Empresa inativa</td>
-<td>Publicar como empresa</td>
+<td>Empresa sem membro ativo — pré-condição: Empresa inativa; passos: Publicar como empresa.</td>
 <td>Bloqueado</td>
 </tr>
 </tbody>
@@ -2686,136 +2540,98 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <tr>
 <th>ID</th>
 <th>Descrição</th>
-<th>Pré-condição</th>
-<th>Passos</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-CHAT-01</td>
-<td>Criar/abrir conversa direta</td>
-<td>Dois usuários</td>
-<td><code>POST /conversations/direct</code></td>
+<td>Criar/abrir conversa direta — pré-condição: Dois usuários; passos: <code>POST /conversations/direct</code>.</td>
 <td>Uma única conversa entre os dois</td>
 </tr>
 <tr>
 <td>CT-CHAT-02</td>
-<td>Conversa consigo mesmo</td>
-<td>Usuário A</td>
-<td><code>POST /conversations/direct</code> com A</td>
+<td>Conversa consigo mesmo — pré-condição: Usuário A; passos: <code>POST /conversations/direct</code> com A.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-CHAT-03</td>
-<td>Listar conversas</td>
-<td>Usuário com conversas</td>
-<td><code>GET /conversations</code></td>
+<td>Listar conversas — pré-condição: Usuário com conversas; passos: <code>GET /conversations</code>.</td>
 <td>Só as suas</td>
 </tr>
 <tr>
 <td>CT-CHAT-04</td>
-<td>Acessar conversa de terceiro</td>
-<td>Usuário B</td>
-<td><code>GET /conversations/:id</code> de A</td>
+<td>Acessar conversa de terceiro — pré-condição: Usuário B; passos: <code>GET /conversations/:id</code> de A.</td>
 <td>404 (não revela existência)</td>
 </tr>
 <tr>
 <td>CT-CHAT-05</td>
-<td>Marcar como lida</td>
-<td>Membro</td>
-<td><code>POST /read</code></td>
+<td>Marcar como lida — pré-condição: Membro; passos: <code>POST /read</code>.</td>
 <td>Contador zerado</td>
 </tr>
 <tr>
 <td>CT-CHAT-06</td>
-<td>Gestão de membros</td>
-<td>Admin do grupo</td>
-<td><code>POST/DELETE members</code></td>
+<td>Gestão de membros — pré-condição: Admin do grupo; passos: <code>POST/DELETE members</code>.</td>
 <td>Permissões respeitadas</td>
 </tr>
 <tr>
 <td>CT-CHAT-07</td>
-<td>Grupo de carona imutável</td>
-<td>Grupo criado por evento</td>
-<td>Alterar membros</td>
+<td>Grupo de carona imutável — pré-condição: Grupo criado por evento; passos: Alterar membros.</td>
 <td>Bloqueado</td>
 </tr>
 <tr>
 <td>CT-CHAT-08</td>
-<td>Enviar mensagem</td>
-<td>Membro</td>
-<td><code>POST /messages</code></td>
+<td>Enviar mensagem — pré-condição: Membro; passos: <code>POST /messages</code>.</td>
 <td>Mensagem persistida + evento <code>message.created</code></td>
 </tr>
 <tr>
 <td>CT-CHAT-09</td>
-<td>Mensagem vazia</td>
-<td>Membro</td>
-<td><code>POST /messages</code> sem texto/anexo</td>
+<td>Mensagem vazia — pré-condição: Membro; passos: <code>POST /messages</code> sem texto/anexo.</td>
 <td>400</td>
 </tr>
 <tr>
 <td>CT-CHAT-10</td>
-<td>Upload de anexo</td>
-<td>Membro</td>
-<td><code>POST /attachments</code></td>
+<td>Upload de anexo — pré-condição: Membro; passos: <code>POST /attachments</code>.</td>
 <td>URL pré-assinada com validade</td>
 </tr>
 <tr>
 <td>CT-CHAT-11</td>
-<td>Tipo de anexo proibido</td>
-<td>Membro</td>
-<td>Enviar <code>image/svg+xml</code>/HTML</td>
+<td>Tipo de anexo proibido — pré-condição: Membro; passos: Enviar <code>image/svg+xml</code>/HTML.</td>
 <td>415</td>
 </tr>
 <tr>
 <td>CT-CHAT-12</td>
-<td>Anexo acima de 10 MB</td>
-<td>Membro</td>
-<td>Enviar arquivo maior</td>
+<td>Anexo acima de 10 MB — pré-condição: Membro; passos: Enviar arquivo maior.</td>
 <td>413/400</td>
 </tr>
 <tr>
 <td>CT-CHAT-13</td>
-<td>Expiração de conversa</td>
-<td>Conversa vencida</td>
-<td>Job de expiração</td>
+<td>Expiração de conversa — pré-condição: Conversa vencida; passos: Job de expiração.</td>
 <td>Conversa removida e contagem retornada</td>
 </tr>
 <tr>
 <td>CT-CHAT-14</td>
-<td>Evento <code>user.created</code></td>
-<td>Exchange <code>raiji.users</code></td>
-<td>Publicar evento</td>
+<td>Evento <code>user.created</code> — pré-condição: Exchange <code>raiji.users</code>; passos: Publicar evento.</td>
 <td>Usuário criado (idempotente)</td>
 </tr>
 <tr>
 <td>CT-CHAT-15</td>
-<td>Evento <code>user.deleted</code></td>
-<td>Usuário existente</td>
-<td>Publicar evento</td>
+<td>Evento <code>user.deleted</code> — pré-condição: Usuário existente; passos: Publicar evento.</td>
 <td>Cascata remove grupos/conversas</td>
 </tr>
 <tr>
 <td>CT-CHAT-16</td>
-<td>Payload inválido</td>
-<td>Exchange <code>raiji.users</code></td>
-<td>Publicar sem <code>userId</code></td>
+<td>Payload inválido — pré-condição: Exchange <code>raiji.users</code>; passos: Publicar sem <code>userId</code>.</td>
 <td>Mensagem vai para a DLQ</td>
 </tr>
 <tr>
 <td>CT-CHAT-17</td>
-<td>Evento de carona fora de ordem</td>
-<td>Grupo existente</td>
-<td>Publicar <code>ride.*</code> repetido</td>
+<td>Evento de carona fora de ordem — pré-condição: Grupo existente; passos: Publicar <code>ride.*</code> repetido.</td>
 <td>Idempotência preservada</td>
 </tr>
 <tr>
 <td>CT-CHAT-18</td>
-<td>Serviço sem RabbitMQ</td>
-<td>Broker fora</td>
-<td>Subir o chat</td>
+<td>Serviço sem RabbitMQ — pré-condição: Broker fora; passos: Subir o chat.</td>
 <td><code>/health</code> 200 e rotas protegidas funcionam</td>
 </tr>
 </tbody>
@@ -2826,102 +2642,74 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <thead>
 <tr>
 <th>ID</th>
-<th>Cenário</th>
-<th>Pré-condição</th>
-<th>Passos</th>
+<th>Descrição</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-E2E-01</td>
-<td>Rota protegida</td>
-<td>Sem sessão</td>
-<td>Abrir <code>/perfil</code></td>
+<td>Rota protegida — pré-condição: Sem sessão; passos: Abrir <code>/perfil</code>.</td>
 <td>Redireciona para <code>/login</code></td>
 </tr>
 <tr>
 <td>CT-E2E-02</td>
-<td>Login válido</td>
-<td>Usuário <code>teste</code></td>
-<td>Login no Keycloak</td>
+<td>Login válido — pré-condição: Usuário <code>teste</code>; passos: Login no Keycloak.</td>
 <td>Retorna autenticado à homepage</td>
 </tr>
 <tr>
 <td>CT-E2E-03</td>
-<td>Credenciais inválidas</td>
-<td>Usuário <code>teste</code></td>
-<td>Senha errada</td>
+<td>Credenciais inválidas — pré-condição: Usuário <code>teste</code>; passos: Senha errada.</td>
 <td>Erro exibido, sem sessão</td>
 </tr>
 <tr>
 <td>CT-E2E-04</td>
-<td>Logout</td>
-<td>Sessão ativa</td>
-<td><code>/mais</code> → “Sair da conta”</td>
+<td>Logout — pré-condição: Sessão ativa; passos: <code>/mais</code> → “Sair da conta”.</td>
 <td>Sessão encerrada, volta ao login</td>
 </tr>
 <tr>
 <td>CT-E2E-05</td>
-<td>Smoke de rotas</td>
-<td>Sessão ativa</td>
-<td>9 rotas principais</td>
+<td>Smoke de rotas — pré-condição: Sessão ativa; passos: 9 rotas principais.</td>
 <td>200, marcador visível, zero erro de console</td>
 </tr>
 <tr>
 <td>CT-E2E-06</td>
-<td>Busca</td>
-<td>Sessão ativa</td>
-<td><code>/buscar</code></td>
+<td>Busca — pré-condição: Sessão ativa; passos: <code>/buscar</code>.</td>
 <td>Abas região/código/cidades</td>
 </tr>
 <tr>
 <td>CT-E2E-07</td>
-<td>Perfil</td>
-<td>Sessão ativa</td>
-<td><code>/perfil</code></td>
+<td>Perfil — pré-condição: Sessão ativa; passos: <code>/perfil</code>.</td>
 <td>Nome, e-mail e telefone</td>
 </tr>
 <tr>
 <td>CT-E2E-08</td>
-<td>Notificações</td>
-<td>Sessão ativa</td>
-<td><code>/notificacoes</code></td>
+<td>Notificações — pré-condição: Sessão ativa; passos: <code>/notificacoes</code>.</td>
 <td>Estado vazio/lista + “marcar como lidas”</td>
 </tr>
 <tr>
 <td>CT-E2E-09</td>
-<td>Enviar mensagem no chat</td>
-<td>Grupo existente</td>
-<td>Abrir grupo, digitar, enviar</td>
+<td>Enviar mensagem no chat — pré-condição: Grupo existente; passos: Abrir grupo, digitar, enviar.</td>
 <td>Mensagem aparece no log</td>
 </tr>
 <tr>
 <td>CT-E2E-10</td>
-<td>Composer vazio</td>
-<td>Grupo aberto</td>
-<td>Sem texto</td>
+<td>Composer vazio — pré-condição: Grupo aberto; passos: Sem texto.</td>
 <td>Botão de enviar ausente (modo áudio)</td>
 </tr>
 <tr>
 <td>CT-E2E-11</td>
-<td>Nova viagem sem rota</td>
-<td>Sessão ativa</td>
-<td><code>/viagem/nova</code></td>
+<td>Nova viagem sem rota — pré-condição: Sessão ativa; passos: <code>/viagem/nova</code>.</td>
 <td>“Confirmar ponto de partida” desabilitado</td>
 </tr>
 <tr>
 <td>CT-E2E-12</td>
-<td>Nova encomenda sem rota</td>
-<td>Sessão ativa</td>
-<td><code>/encomenda/nova</code></td>
+<td>Nova encomenda sem rota — pré-condição: Sessão ativa; passos: <code>/encomenda/nova</code>.</td>
 <td>“Confirmar local de coleta” desabilitado</td>
 </tr>
 <tr>
 <td>CT-E2E-13</td>
-<td>Telefone inválido</td>
-<td>Sessão ativa</td>
-<td><code>/perfil</code>, telefone “119”, salvar</td>
+<td>Telefone inválido — pré-condição: Sessão ativa; passos: <code>/perfil</code>, telefone “119”, salvar.</td>
 <td>Mensagem “Informe o DDD e o número”</td>
 </tr>
 </tbody>
@@ -2931,46 +2719,39 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <thead>
 <tr>
 <th>ID</th>
-<th>Cenário</th>
-<th>Passos</th>
+<th>Descrição</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-MSG-01</td>
-<td>Ingestão de <code>user.*</code></td>
-<td>Publicar <code>user.created</code> válido</td>
+<td>Ingestão de <code>user.*</code> — passos: Publicar <code>user.created</code> válido.</td>
 <td>Usuário criado no chat</td>
 </tr>
 <tr>
 <td>CT-MSG-02</td>
-<td>Ingestão de <code>ride.*</code></td>
-<td>Publicar <code>ride.synced</code></td>
+<td>Ingestão de <code>ride.*</code> — passos: Publicar <code>ride.synced</code>.</td>
 <td>Grupo de carona criado/atualizado</td>
 </tr>
 <tr>
 <td>CT-MSG-03</td>
-<td>Ida e volta no <code>raiji.chat</code></td>
-<td>Publicar e consumir <code>loadtest.probe</code></td>
+<td>Ida e volta no <code>raiji.chat</code> — passos: Publicar e consumir <code>loadtest.probe</code>.</td>
 <td>Latência medida, sem perda</td>
 </tr>
 <tr>
 <td>CT-MSG-04</td>
-<td>Payload inválido → DLQ</td>
-<td>Publicar <code>user.created</code> sem <code>userId</code></td>
+<td>Payload inválido → DLQ — passos: Publicar <code>user.created</code> sem <code>userId</code>.</td>
 <td><code>chat.user-events.dlq</code> +1</td>
 </tr>
 <tr>
 <td>CT-MSG-05</td>
-<td>Consumidor parado</td>
-<td>Parar o chat e publicar evento</td>
+<td>Consumidor parado — passos: Parar o chat e publicar evento.</td>
 <td>Fila retém a mensagem</td>
 </tr>
 <tr>
 <td>CT-MSG-06</td>
-<td>Reprocessamento</td>
-<td>Drenar DLQ, corrigir e republicar</td>
+<td>Reprocessamento — passos: Drenar DLQ, corrigir e republicar.</td>
 <td>Usuário criado, DLQ zerada</td>
 </tr>
 </tbody>
@@ -2980,40 +2761,34 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <thead>
 <tr>
 <th>ID</th>
-<th>Cenário</th>
-<th>Parâmetros</th>
+<th>Descrição</th>
 <th>Resultado esperado</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>CT-LOAD-01</td>
-<td>Smoke</td>
-<td>5 usuários, 20 s</td>
+<td>Smoke — parâmetros: 5 usuários, 20 s.</td>
 <td>0 falhas, p95 baixo</td>
 </tr>
 <tr>
 <td>CT-LOAD-02</td>
-<td>Carga moderada</td>
-<td>50 usuários/instância, 15–20 s</td>
+<td>Carga moderada — parâmetros: 50 usuários/instância, 15–20 s.</td>
 <td>Escala ~linear</td>
 </tr>
 <tr>
 <td>CT-LOAD-03</td>
-<td>Saturação</td>
-<td>100 usuários/instância, 0–5 ms de espera</td>
+<td>Saturação — parâmetros: 100 usuários/instância, 0–5 ms de espera.</td>
 <td>Identificar o limite</td>
 </tr>
 <tr>
 <td>CT-LOAD-04</td>
-<td>1×N</td>
-<td>N = 1, 2, 4</td>
+<td>1×N — parâmetros: N = 1, 2, 4.</td>
 <td>RPS, p95/p99, eficiência</td>
 </tr>
 <tr>
 <td>CT-LOAD-05</td>
-<td>Gargalo</td>
-<td>Locust distribuído (8 processos)</td>
+<td>Gargalo — parâmetros: Locust distribuído (8 processos).</td>
 <td>Identificar recurso saturado</td>
 </tr>
 </tbody>
