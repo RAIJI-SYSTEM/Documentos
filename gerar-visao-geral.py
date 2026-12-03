@@ -144,7 +144,7 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
         ("Parte I — Visão, requisitos e arquitetura", [
             "Documentos-Servicos/AVXAE-CORE-MONOLITH/VISAO-E-REQUISITOS.md",
         ]),
-        ("Parte II — Gestão, governança e riscos", [
+        ("Parte II — Gestão e governança", [
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
             "Documentos-Servicos/DIARIO-DE-BORDO.md",
             "Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md",
@@ -163,10 +163,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "planos de texte/08-relatorio-regressao.md",
             "planos de texte/09-relatorio-incidentes.md",
             "planos de texte/10-resumo-de-teste.md",
-            "planos de texte/11-resumo-executivo.md",
-            "planos de texte/15-resultados-parciais-licoes-demo.md",
-            "planos de texte/16-avaliacao-tecnica-do-projeto.md",
-            "Testes-2026-12-01/RESUMO-GERAL-TESTES.md",
         ]),
         ("Parte IV — CI/CD, deploy e infraestrutura", [
             "planos de texte/12-cicd.md",

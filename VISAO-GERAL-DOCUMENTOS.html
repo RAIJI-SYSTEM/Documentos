@@ -73,7 +73,7 @@
 </tr>
 </tbody>
 </table>
-<h3><a href="#parte-2">Parte II — Gestão, governança e riscos</a></h3>
+<h3><a href="#parte-2">Parte II — Gestão e governança</a></h3>
 <table>
 <thead>
 <tr>
@@ -193,30 +193,6 @@
 <td><code>planos de texte/10-resumo-de-teste.md</code></td>
 <td><a href="#doc-17">abrir</a></td>
 </tr>
-<tr>
-<td style="text-align: right;">18</td>
-<td>Resumo Executivo de Qualidade</td>
-<td><code>planos de texte/11-resumo-executivo.md</code></td>
-<td><a href="#doc-18">abrir</a></td>
-</tr>
-<tr>
-<td style="text-align: right;">19</td>
-<td>Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração</td>
-<td><code>planos de texte/15-resultados-parciais-licoes-demo.md</code></td>
-<td><a href="#doc-19">abrir</a></td>
-</tr>
-<tr>
-<td style="text-align: right;">20</td>
-<td>Avaliação Técnica do Projeto</td>
-<td><code>planos de texte/16-avaliacao-tecnica-do-projeto.md</code></td>
-<td><a href="#doc-20">abrir</a></td>
-</tr>
-<tr>
-<td style="text-align: right;">21</td>
-<td>Relatório de Testes — 01/12/2026</td>
-<td><code>Testes-2026-12-01/RESUMO-GERAL-TESTES.md</code></td>
-<td><a href="#doc-21">abrir</a></td>
-</tr>
 </tbody>
 </table>
 <h3><a href="#parte-4">Parte IV — CI/CD, deploy e infraestrutura</a></h3>
@@ -231,16 +207,16 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">22</td>
+<td style="text-align: right;">18</td>
 <td>Pipeline de CI/CD</td>
 <td><code>planos de texte/12-cicd.md</code></td>
-<td><a href="#doc-22">abrir</a></td>
+<td><a href="#doc-18">abrir</a></td>
 </tr>
 <tr>
-<td style="text-align: right;">23</td>
+<td style="text-align: right;">19</td>
 <td>Deploy dos três serviços — execução local</td>
 <td><code>Documentos-Servicos/DEPLOY-TRES-SERVICOS.md</code></td>
-<td><a href="#doc-23">abrir</a></td>
+<td><a href="#doc-19">abrir</a></td>
 </tr>
 </tbody>
 </table>
@@ -256,22 +232,22 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: right;">24</td>
+<td style="text-align: right;">20</td>
 <td>Análise Estática — AVXAE-CORE-MONOLITH</td>
 <td><code>Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md</code></td>
-<td><a href="#doc-24">abrir</a></td>
+<td><a href="#doc-20">abrir</a></td>
 </tr>
 <tr>
-<td style="text-align: right;">25</td>
+<td style="text-align: right;">21</td>
 <td>Análise Estática — FRONT-PWA</td>
 <td><code>Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md</code></td>
-<td><a href="#doc-25">abrir</a></td>
+<td><a href="#doc-21">abrir</a></td>
 </tr>
 <tr>
-<td style="text-align: right;">26</td>
+<td style="text-align: right;">22</td>
 <td>Análise Estática — MESSAGE-SERVICE</td>
 <td><code>Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md</code></td>
-<td><a href="#doc-26">abrir</a></td>
+<td><a href="#doc-22">abrir</a></td>
 </tr>
 </tbody>
 </table>
@@ -1023,7 +999,7 @@ flowchart TB
 <p>Detalhes em <code>Modelo-C4/</code>, <code>Diagramas-Sequencia-Mermaid/</code> e
 <code>docs/ARQUITETURA.md</code>.</p>
 <p><a id="parte-2"></a></p>
-<h1>Parte II — Gestão, governança e riscos</h1>
+<h1>Parte II — Gestão e governança</h1>
 <p><a id="doc-2"></a></p>
 <h2>2. Plano de Gerenciamento de Projeto</h2>
 <h4>1. Modelo de gestão adotado</h4>
@@ -4629,618 +4605,10 @@ outbox) e está aceito e documentado.</p>
 </tr>
 </tbody>
 </table>
-<p><a id="doc-18"></a></p>
-<h2>18. Resumo Executivo de Qualidade</h2>
-<h4>1. O que foi entregue</h4>
-<p>O Raiji é uma plataforma de <strong>caronas e entregas</strong> com três serviços (PWA, monólito Java e chat em Bun), integrados por HTTP (Kong) e eventos (RabbitMQ). A entrega de qualidade estruturou <strong>quatro camadas</strong> de verificação — unitária, integração, sistema/E2E e transversal (mensageria, carga, mutação) — e as integrou ao pipeline.</p>
-<h4>2. Principais conquistas técnicas</h4>
-<ol>
-<li><strong>Pirâmide real, não teórica</strong> — base larga de unitários, integração com Testcontainers e topo E2E enxuto e estável.</li>
-<li><strong>Evidência, não promessa</strong> — cada número tem relatório, log ou dashboard reproduzível em <code>testes/</code>.</li>
-<li><strong>Resiliência demonstrada</strong> — o chat sobrevive sem broker, retém mensagens com consumidor fora, envia payload inválido para DLQ e reprocessa sem perda.</li>
-<li><strong>Capacidade medida</strong> — a curva 1×N mostra ganho quase linear em carga moderada e identifica corretamente o <strong>gargalo no gerador</strong>, não no serviço.</li>
-<li><strong>Mutação como bússola</strong> — o front executa quase toda a linha, mas a mutação revela defeitos de fronteira que a cobertura sozinha não mostra.</li>
-</ol>
-<h4>3. Por que isso importa para o negócio</h4>
-<ul>
-<li><strong>Dinheiro:</strong> preço, pagamento, estorno e repasse são calculados e validados no servidor, com testes dedicados.</li>
-<li><strong>Segurança:</strong> JWT validado em todas as camadas, isolamento entre conversas e bloqueio de anexos perigosos validado por mutação.</li>
-<li><strong>Operação:</strong> falhas de fila são visíveis e recuperáveis; o deploy tem smoke, guardian e rollback.</li>
-<li><strong>Confiança:</strong> a banca vê não só “passou”, mas <strong>o que passou, como, com qual margem e o que ainda falta</strong>.</li>
-</ul>
-<p><a id="doc-19"></a></p>
-<h2>19. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração</h2>
-<h4>1. Evolução entre as entregas</h4>
-<p>O que mudou entre a 1ª e a 2ª entrega:</p>
-<table>
-<thead>
-<tr>
-<th>Dimensão</th>
-<th>1ª entrega (planejamento)</th>
-<th>2ª entrega (execução)</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Escopo</td>
-<td>Definição de escopo, pirâmide e critérios</td>
-<td>Escopo executado e medido</td>
-</tr>
-<tr>
-<td>Ferramentas</td>
-<td>Escolha da stack</td>
-<td>Stack em uso com evidências</td>
-</tr>
-<tr>
-<td>Casos de teste</td>
-<td>Casos iniciais derivados das histórias</td>
-<td>Suítes automatizadas em execução (doc. 10)</td>
-</tr>
-<tr>
-<td>Cobertura</td>
-<td>Meta definida (80% monólito, 70% front)</td>
-<td>Meta superada nos três serviços (doc. 03)</td>
-</tr>
-<tr>
-<td>Mensageria</td>
-<td>Plano de DLQ/retry</td>
-<td>DLQ, retenção e reprocessamento comprovados</td>
-</tr>
-<tr>
-<td>Carga</td>
-<td>Parâmetros planejados</td>
-<td>Curva 1×N executada e gargalo explicado</td>
-</tr>
-<tr>
-<td>Qualidade avançada</td>
-<td>Métricas previstas</td>
-<td>Mutação e regressão medidas</td>
-</tr>
-<tr>
-<td>CI/CD</td>
-<td>Pipeline inicial</td>
-<td>Build, lint, testes, cobertura, deploy, guardian e rollback</td>
-</tr>
-</tbody>
-</table>
-<h4>2. Lições aprendidas</h4>
-<ol>
-<li><strong>Cobertura não é qualidade.</strong> O front executa quase toda a linha, mas a mutação revelou mutantes sobreviventes; a métrica mudou a priorização dos testes (doc. 07).</li>
-<li><strong>Teste de integração é obrigatório em arquitetura distribuída.</strong> O maior risco não estava na regra isolada, mas no contrato PWA → BFF → Kong → serviço e nos eventos AMQP.</li>
-<li><strong>Stub de teste também é código.</strong> O fake de OCR sem o campo <code>validade</code> derrubou 12 ITs em cascata — o contrato fake × serviço precisa ser versionado junto com a regra de negócio.</li>
-<li><strong>Ambiente reproduzível vale ouro.</strong> Docker Compose + seed + scripts reduziram o “na minha máquina funciona”.</li>
-<li><strong>Observabilidade acelera o diagnóstico.</strong> O Grafana mostrou que o gargalo era o gerador de carga, não o chat — conclusão impossível só com RPS.</li>
-<li><strong>DLQ não basta; é preciso runbook.</strong> Saber que a mensagem vai para a DLQ é metade; a outra metade é drenar, corrigir e reprocessar com segurança.</li>
-<li><strong>Pipeline deve falhar cedo.</strong> Lint + typecheck + unitários em paralelo dão feedback em minutos; E2E e mutação ficam em jobs manuais/noturnos.</li>
-<li><strong>Documentar durante o processo é mais barato.</strong> Reconstruir decisões e números no fim custa tempo e gera inconsistência.</li>
-<li><strong>Concentração de conhecimento é risco.</strong> Front com bus factor 1 e testes concentrados em sessões assistidas exigem revisão cruzada.</li>
-<li><strong>Transparência fortalece a entrega.</strong> Registrar falhas conhecidas (INC-01/02) e metas não atingidas (mutação do front) é mais defensável do que esconder.</li>
-</ol>
-<h4>3. Roteiro de demonstração (20–25 min)</h4>
-<h5>3.1 Antes da apresentação — checklist</h5>
-<ul>
-<li>[ ] <code>docker compose up -d</code> no monólito; chat, Mongo e front no ar</li>
-<li>[ ] <code>curl http://localhost:8000/actuator/health</code> → <code>UP</code></li>
-<li>[ ] Login <code>teste/teste123</code> validado em aba anônima</li>
-<li>[ ] Grupo de carona semeado visível em <code>/mensagens</code></li>
-<li>[ ] Grafana aberto em <code>http://localhost:3300</code></li>
-<li>[ ] Relatório E2E aberto (<code>FRONT-PWA/e2e/report/index.html</code>)</li>
-<li>[ ] Relatórios de mutação abertos (front e chat)</li>
-<li>[ ] Terminal com comandos de DLQ prontos</li>
-<li>[ ] Plano B: prints/vídeos e relatórios HTML caso a rede falhe</li>
-</ul>
-<h5>3.2 Roteiro</h5>
-<table>
-<thead>
-<tr>
-<th style="text-align: right;">Tempo</th>
-<th>Bloco</th>
-<th>Quem</th>
-<th>O que mostrar</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: right;">2 min</td>
-<td>Abertura</td>
-<td>Gestão</td>
-<td>Problema, escopo e arquitetura em 1 slide</td>
-</tr>
-<tr>
-<td style="text-align: right;">3 min</td>
-<td>Login e perfil</td>
-<td>Pablo</td>
-<td>Login OIDC no Keycloak, homepage, perfil</td>
-</tr>
-<tr>
-<td style="text-align: right;">4 min</td>
-<td>Jornada de carona</td>
-<td>Alan</td>
-<td>Busca, detalhe da carona, reserva/aceite</td>
-</tr>
-<tr>
-<td style="text-align: right;">3 min</td>
-<td>Encomenda</td>
-<td>Alan</td>
-<td>Publicar encomenda, mural, código de coleta</td>
-</tr>
-<tr>
-<td style="text-align: right;">3 min</td>
-<td>Chat e push</td>
-<td>Pablo</td>
-<td>Conversa do grupo, envio de mensagem, notificação</td>
-</tr>
-<tr>
-<td style="text-align: right;">3 min</td>
-<td>Administração</td>
-<td>Pablo</td>
-<td>Repasses/pagamentos (se aplicável ao seed)</td>
-</tr>
-<tr>
-<td style="text-align: right;">6 min</td>
-<td>Qualidade ao vivo</td>
-<td>Fabricio</td>
-<td>E2E (1 cenário), cobertura, mutação, DLQ</td>
-</tr>
-<tr>
-<td style="text-align: right;">3 min</td>
-<td>Carga e observabilidade</td>
-<td>Fabricio</td>
-<td>Gráfico 1×N, CPU/memória/latência no Grafana</td>
-</tr>
-<tr>
-<td style="text-align: right;">3 min</td>
-<td>CI/CD</td>
-<td>Fabricio</td>
-<td>Actions: CI, deploy, guardian, rollback</td>
-</tr>
-<tr>
-<td style="text-align: right;">5 min</td>
-<td>Arguição</td>
-<td>Todos</td>
-<td>Perguntas da banca</td>
-</tr>
-</tbody>
-</table>
-<h4>4. Perguntas prováveis da banca (e respostas curtas)</h4>
-<table>
-<thead>
-<tr>
-<th>Pergunta</th>
-<th>Resposta</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>“Por que não 100% de cobertura?”</td>
-<td>Cobertura mede execução, não detecção. Mutação e matriz de risco priorizam o que importa; 100% seria caro e frágil.</td>
-</tr>
-<tr>
-<td>“Por que o E2E é pequeno?”</td>
-<td>Pirâmide: E2E é caro e instável. Cobrimos os fluxos de usuário; o domínio é coberto por unitários/integração.</td>
-</tr>
-<tr>
-<td>“Como provam a DLQ?”</td>
-<td>Evidência real: fila retém com consumidor parado; payload inválido vai para <code>chat.user-events.dlq</code>; reprocessamento cria o usuário e zera a DLQ.</td>
-</tr>
-<tr>
-<td>“Qual o gargalo?”</td>
-<td>No pico, o gerador de carga (8 workers no mesmo host) satura; as réplicas do chat ficam em 68–73% de 1 core.</td>
-</tr>
-<tr>
-<td>“O que falta para produção?”</td>
-<td>Outbox, TLS, backup, RDS, compose completo de front/chat e testes de caos.</td>
-</tr>
-<tr>
-<td>“O que vocês fariam diferente?”</td>
-<td>Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front.</td>
-</tr>
-</tbody>
-</table>
-<h4>5. Plano de contingência da demonstração</h4>
-<table>
-<thead>
-<tr>
-<th>Falha</th>
-<th>Ação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Internet/AWS indisponível</td>
-<td>Usar ambiente local (mesmo compose)</td>
-</tr>
-<tr>
-<td>Keycloak não responde</td>
-<td>Reiniciar container; se persistir, usar vídeo do login</td>
-</tr>
-<tr>
-<td>Chat sem seed</td>
-<td>Rodar script de seed; se falhar, mostrar relatório E2E e mensageria</td>
-</tr>
-<tr>
-<td>Grafana fora</td>
-<td>Mostrar prints e o relatório de escalabilidade</td>
-</tr>
-<tr>
-<td>Projetor sem áudio</td>
-<td>Narrar; vídeos têm legenda/roteiro</td>
-</tr>
-</tbody>
-</table>
-<h4>6. Conclusão</h4>
-<p>A entrega evoluiu de <strong>planejamento documental</strong> para <strong>execução medida</strong>, com
-evidências de resiliência e um pipeline que automatiza o ciclo. As lições
-aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
-foi aprendido e como defender o resultado. Os números consolidados ficam no
-documento 10.</p>
-<p><a id="doc-20"></a></p>
-<h2>20. Avaliação Técnica do Projeto</h2>
-<h4>1. Veredito geral</h4>
-<p>Notas por dimensão (0–5):</p>
-<table>
-<thead>
-<tr>
-<th>Dimensão</th>
-<th style="text-align: right;">Nota (0–5)</th>
-<th>Comentário</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Arquitetura</td>
-<td style="text-align: right;"><strong>4,0</strong></td>
-<td>Serviços bem separados por responsabilidade; falta outbox e HA</td>
-</tr>
-<tr>
-<td>Código e domínio</td>
-<td style="text-align: right;"><strong>4,0</strong></td>
-<td>Regras ricas e testadas; alguns pontos de acoplamento e código morto</td>
-</tr>
-<tr>
-<td>Segurança</td>
-<td style="text-align: right;"><strong>3,5</strong></td>
-<td>JWT/roles/PKCE e anexos bem tratados; faltam TLS, rate limit e gestão de segredos</td>
-</tr>
-<tr>
-<td>Testes</td>
-<td style="text-align: right;"><strong>4,0</strong></td>
-<td>Boa pirâmide; stubs de IT desatualizados</td>
-</tr>
-<tr>
-<td>Observabilidade</td>
-<td style="text-align: right;"><strong>4,0</strong></td>
-<td>Prometheus/Grafana completos; falta tracing/logs centralizados</td>
-</tr>
-<tr>
-<td>DevOps</td>
-<td style="text-align: right;"><strong>4,5</strong></td>
-<td>CI/CD, deploy, smoke, guardian e rollback acima da média</td>
-</tr>
-<tr>
-<td>Documentação</td>
-<td style="text-align: right;"><strong>4,5</strong></td>
-<td>Documentos e evidências completos; ainda sem ADRs formais</td>
-</tr>
-<tr>
-<td><strong>Média</strong></td>
-<td style="text-align: right;"><strong>4,1</strong></td>
-<td>Projeto sólido, com lacunas conhecidas e endereçáveis</td>
-</tr>
-</tbody>
-</table>
-<h4>2. Arquitetura</h4>
-<h5>2.1 Pontos fortes</h5>
-<ul>
-<li><strong>Monólito modular</strong> (6 módulos Maven) em vez de microsserviços prematuros — decisão adequada ao tamanho do time.</li>
-<li><strong>Separação de dados</strong> real: PostgreSQL para o monólito, MongoDB para o chat, S3 para mídia.</li>
-<li><strong>Kong como entrada única</strong>, com JWT validado também nos serviços (defesa em profundidade).</li>
-<li><strong>Keycloak como fonte de identidade</strong>, com listener de eventos via RabbitMQ.</li>
-<li><strong>BFF no Next.js</strong> simplifica o cliente e esconde o gateway.</li>
-<li><strong>Preço/pagamento/repasse no servidor</strong> — o app nunca informa valor pago.</li>
-<li><strong>Idempotência</strong> nos eventos e nas operações de perfil.</li>
-</ul>
-<h5>2.2 Fragilidades</h5>
-<table>
-<thead>
-<tr>
-<th>Fragilidade</th>
-<th>Efeito</th>
-<th>Correção</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Sem <strong>outbox</strong></td>
-<td>Evento pode ser perdido entre commit e publish</td>
-<td>Tabela de outbox + relay</td>
-</tr>
-<tr>
-<td><strong>Acoplamento</strong> <code>raiji-deliveries</code> → <code>raiji-rides</code></td>
-<td>Dificulta extração futura</td>
-<td>Porta/adaptador ou evento</td>
-</tr>
-<tr>
-<td>Chat e front <strong>fora do compose</strong> de deploy</td>
-<td>Deploy manual e divergente</td>
-<td>Compose completo (INC-07)</td>
-</tr>
-<tr>
-<td><strong>Sem HA</strong></td>
-<td>Instância única; indisponibilidade em manutenção</td>
-<td>RDS + multi-AZ ou orquestrador</td>
-</tr>
-<tr>
-<td>Sem <strong>rate limiting</strong></td>
-<td>Risco de abuso/custo</td>
-<td>Plugin do Kong ou bucket no serviço</td>
-</tr>
-</tbody>
-</table>
-<h4>3. Código e domínio</h4>
-<p><strong>Qualidade observada:</strong> uso consistente de records/DTOs, validação declarativa (<code>@NotBlank</code>, Zod), erros de negócio com status HTTP corretos, separação controller → service → repository.</p>
-<p><strong>Dívidas técnicas:</strong> <code>src/models/user.model.ts</code> morto no chat (INC-06), IDs de caso duplicados (INC-05), comentários/identificadores misturando PT/EN.</p>
-<h4>4. Segurança</h4>
-<table>
-<thead>
-<tr>
-<th>Controle</th>
-<th>Situação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>OIDC Authorization Code + PKCE</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>JWT RS256 validado por JWKS</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Papéis (<code>PASSENGER</code>, <code>DRIVER</code>, <code>PF</code>, <code>PJ</code>, <code>admin</code>)</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Isolamento entre usuários/conversas</td>
-<td>✅ testado (404/403)</td>
-</tr>
-<tr>
-<td>URLs pré-assinadas para S3</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Bloqueio de SVG/HTML e limite de 10 MB</td>
-<td>✅ (mutação 100%)</td>
-</tr>
-<tr>
-<td>CORS restrito por origem</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>TLS/HTTPS</td>
-<td>❌ (HTTP na EC2)</td>
-</tr>
-<tr>
-<td>Rate limiting</td>
-<td>❌ não identificado</td>
-</tr>
-<tr>
-<td>Gestão de segredos</td>
-<td>⚠️ compose/realm com senhas de teste</td>
-</tr>
-<tr>
-<td>SSH aberto para 0.0.0.0/0</td>
-<td>⚠️ no bootstrap</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Recomendação prioritária:</strong> TLS + restringir SSH + Secrets Manager antes de qualquer exposição pública.</p>
-<h4>5. Testes e qualidade</h4>
-<p>A avaliação detalhada dos resultados de teste — execuções, cobertura, mutação,
-resiliência e carga — está no <strong>Relatório Resumo de Teste (documento 10)</strong>. Do
-ponto de vista de avaliação técnica, os pontos relevantes são:</p>
-<ul>
-<li>pirâmide real, com unitários, integração e E2E em camadas distintas;</li>
-<li>cobertura acima das metas nos três serviços;</li>
-<li>mutação forte no chat e ponto de atenção no front;</li>
-<li>resiliência e carga comprovadas com evidência.</li>
-</ul>
-<p><strong>Lacuna principal:</strong> 14 ITs falham por stubs desatualizados (CNH/Stripe). Não é
-defeito de produção, mas impede o gate de CI de ficar 100% verde.</p>
-<h4>6. Observabilidade e operação</h4>
-<ul>
-<li>Prometheus + Grafana + node-exporter + probe-exporter, com 90 painéis.</li>
-<li>Alertas para serviço fora, latência, CPU/memória, filas/DLQ, bancos e disco.</li>
-<li>Guardian a cada 10 min com rollback automático.</li>
-<li><strong>Falta:</strong> tracing distribuído (OpenTelemetry/Tempo), logs centralizados (Loki) e métricas JVM/HTTP nativas do monólito.</li>
-</ul>
-<h4>7. DevOps</h4>
-<table>
-<thead>
-<tr>
-<th>Prática</th>
-<th>Situação</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>CI em PR (unit + verify + imagem)</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>CI no chat/front (typecheck, lint, testes, build)</td>
-<td>✅ criado nesta entrega</td>
-</tr>
-<tr>
-<td>Deploy dev/homolog</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Smoke pós-deploy (4 checks)</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Rollback automático/manual</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>Guardian contínuo</td>
-<td>✅</td>
-</tr>
-<tr>
-<td>E2E no pipeline</td>
-<td>✅ manual (<code>base_url</code>)</td>
-</tr>
-<tr>
-<td>Mutação no pipeline</td>
-<td>✅ manual</td>
-</tr>
-<tr>
-<td>Branch protection</td>
-<td>⚠️ recomendada, não confirmada</td>
-</tr>
-</tbody>
-</table>
-<h4>8. Conclusão</h4>
-<p>O Raiji é um projeto <strong>acima da média para o escopo acadêmico</strong>: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são <strong>conhecidas, localizadas e com correção de baixo esforço</strong> — o que torna o projeto não apenas demonstrável, mas <strong>evolutivo</strong>.</p>
-<p><a id="doc-21"></a></p>
-<h2>21. Relatório de Testes — 01/12/2026</h2>
-<h4>1. Stack utilizado</h4>
-<p>Versões usadas nesta rodada:</p>
-<table>
-<thead>
-<tr>
-<th>Componente</th>
-<th>Versão/estado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Java</td>
-<td>OpenJDK 21.0.13</td>
-</tr>
-<tr>
-<td>Maven</td>
-<td>3.8.7</td>
-</tr>
-<tr>
-<td>Node.js</td>
-<td>22.23.4</td>
-</tr>
-<tr>
-<td>Bun</td>
-<td>1.4.5</td>
-</tr>
-<tr>
-<td>Playwright</td>
-<td>1.65.1</td>
-</tr>
-<tr>
-<td>Vitest</td>
-<td>4.1.12 (front) / 5.1 (chat)</td>
-</tr>
-<tr>
-<td>StrykerJS</td>
-<td>10.1.1</td>
-</tr>
-<tr>
-<td>Containers</td>
-<td>monólito, PostgreSQL, Keycloak, Kong, RabbitMQ, RustFS, chat, MongoDB e front <strong>up</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Smoke de infraestrutura:</p>
-<ul>
-<li><code>GET /actuator/health</code> via Kong → <code>200 {"status":"UP"}</code></li>
-<li><code>GET /realms/raiji</code> → <code>200</code></li>
-<li>front <code>http://localhost:3000</code> → <code>200</code></li>
-<li>chat <code>/health</code> → <code>{"status":"ok"}</code></li>
-</ul>
-<h4>2. Detalhe por serviço</h4>
-<table>
-<thead>
-<tr>
-<th>Serviço</th>
-<th>Suíte</th>
-<th style="text-align: right;">Execuções</th>
-<th style="text-align: right;">Duração</th>
-<th>Logs</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>FRONT-PWA</td>
-<td>Vitest (unit/UI)</td>
-<td style="text-align: right;">238</td>
-<td style="text-align: right;">4,52 s</td>
-<td><code>FRONT-PWA/logs/vitest-coverage.log</code></td>
-</tr>
-<tr>
-<td>FRONT-PWA</td>
-<td>Playwright E2E</td>
-<td style="text-align: right;">26</td>
-<td style="text-align: right;">30,6 s</td>
-<td><code>FRONT-PWA/logs/playwright-e2e.log</code></td>
-</tr>
-<tr>
-<td>FRONT-PWA</td>
-<td>Stryker</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">2 min 8 s</td>
-<td><code>FRONT-PWA/logs/stryker-mutation.log</code></td>
-</tr>
-<tr>
-<td>AVXAE-CORE-MONOLITH</td>
-<td>Unitários (Surefire)</td>
-<td style="text-align: right;">340</td>
-<td style="text-align: right;">21,1 s</td>
-<td><code>AVXAE-CORE-MONOLITH/logs/</code></td>
-</tr>
-<tr>
-<td>AVXAE-CORE-MONOLITH</td>
-<td>Integração (Failsafe)</td>
-<td style="text-align: right;">155</td>
-<td style="text-align: right;">~1 min 58 s</td>
-<td><code>AVXAE-CORE-MONOLITH/logs/</code></td>
-</tr>
-<tr>
-<td>MESSAGE-SERVICE</td>
-<td>Vitest</td>
-<td style="text-align: right;">134</td>
-<td style="text-align: right;">14,02 s</td>
-<td><code>MESSAGE-SERVICE/logs/vitest-coverage.log</code></td>
-</tr>
-<tr>
-<td>MESSAGE-SERVICE</td>
-<td>Stryker</td>
-<td style="text-align: right;">—</td>
-<td style="text-align: right;">1 min 58 s</td>
-<td><code>MESSAGE-SERVICE/logs/stryker-mutation.log</code></td>
-</tr>
-</tbody>
-</table>
-<p>Cobertura por arquivo: documento 03. Cenários E2E: documento 04. Mutação por
-arquivo: documento 07. Falhas: documento 09.</p>
-<h4>3. O que não foi reexecutado</h4>
-<ul>
-<li><strong>Carga 1×N</strong> — experimento de desempenho (Locust) que dura vários minutos; evidência anterior em <code>testes/carga/</code> e <code>planos de texte/06</code>, <code>19</code> e <code>20</code>.</li>
-<li><strong>Regressão proposital</strong> — exercício que altera o código de propósito; evidência anterior em <code>planos de texte/08</code> e <code>testes/regressao/</code>.</li>
-<li><strong>Smoke de mensageria AMQP</strong> — foi iniciado, gerou 614 ações e 2 falhas no encerramento (<code>ride.synced</code> e <code>user.deleted</code>), mas o processo não finalizou normalmente; por isso <strong>não é contabilizado</strong> como suíte aprovada. Estatísticas em <code>MESSAGE-SERVICE/logs/messaging-smoke-stats.csv</code>.</li>
-</ul>
-<h4>4. Conclusão</h4>
-<ul>
-<li>As suítes funcionais dos três serviços foram executadas com sucesso —
-  consolidado no documento 10.</li>
-<li>As 15 falhas são <strong>conhecidas e de teste/ambiente</strong> (stubs de CNH/Stripe e
-  mock de <code>save</code>), não defeitos de produção; detalhe no documento 09.</li>
-<li>Cobertura e mutação estão nos documentos 03 e 07.</li>
-<li>E2E, lint, build e typecheck passaram nesta rodada.</li>
-</ul>
 <p><a id="parte-4"></a></p>
 <h1>Parte IV — CI/CD, deploy e infraestrutura</h1>
-<p><a id="doc-22"></a></p>
-<h2>22. Pipeline de CI/CD</h2>
+<p><a id="doc-18"></a></p>
+<h2>18. Pipeline de CI/CD</h2>
 <h4>1. Matriz de execução por evento</h4>
 <p>O pipeline reage a cada evento da seguinte forma:</p>
 <table>
@@ -5526,8 +4894,8 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 <li>Incluir front/chat no deploy AWS (INC-07).</li>
 <li>Proteger <code>main</code>/<code>develop</code> exigindo o status <code>CI</code>.</li>
 </ol>
-<p><a id="doc-23"></a></p>
-<h2>23. Deploy dos três serviços — execução local</h2>
+<p><a id="doc-19"></a></p>
+<h2>19. Deploy dos três serviços — execução local</h2>
 <h4>1. Topologia executada</h4>
 <p>Serviços e portas usados na execução local:</p>
 <table>
@@ -5669,13 +5037,11 @@ vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta ro
 </tbody>
 </table>
 <h4>5. Para a apresentação</h4>
-<p>O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
-contingência) está no documento 15 (seções 3 e 5). A execução do E2E contra outra URL
-está no documento 04.</p>
+<p>A execução do E2E contra outra URL está no documento 04.</p>
 <p><a id="parte-5"></a></p>
 <h1>Parte V — Análise estática de código</h1>
-<p><a id="doc-24"></a></p>
-<h2>24. Análise Estática — AVXAE-CORE-MONOLITH</h2>
+<p><a id="doc-20"></a></p>
+<h2>20. Análise Estática — AVXAE-CORE-MONOLITH</h2>
 <h4>1. Resumo</h4>
 <p>Violações por módulo:</p>
 <table>
@@ -5809,8 +5175,8 @@ está no documento 04.</p>
 <li>Publicar o relatório como artefato do CI.</li>
 <li>Corrigir as 10 violações atuais e definir <code>failOnViolation</code> para novas.</li>
 </ol>
-<p><a id="doc-25"></a></p>
-<h2>25. Análise Estática — FRONT-PWA</h2>
+<p><a id="doc-21"></a></p>
+<h2>21. Análise Estática — FRONT-PWA</h2>
 <h4>1. Resultado</h4>
 <p>Resultado do lint no front:</p>
 <table>
@@ -5873,8 +5239,8 @@ está no documento 04.</p>
 <li>Adicionar <code>npm run typecheck</code> (<code>tsc --noEmit</code>) explícito no CI.</li>
 <li>Opcional: adicionar <code>eslint-plugin-security</code> ou Sonar para análise extra.</li>
 </ol>
-<p><a id="doc-26"></a></p>
-<h2>26. Análise Estática — MESSAGE-SERVICE</h2>
+<p><a id="doc-22"></a></p>
+<h2>22. Análise Estática — MESSAGE-SERVICE</h2>
 <h4>1. Resultado</h4>
 <p>Resultado do typecheck no chat:</p>
 <table>

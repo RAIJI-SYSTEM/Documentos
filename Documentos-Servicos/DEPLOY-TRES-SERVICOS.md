@@ -49,6 +49,4 @@ Serviços e portas usados na execução local:
 
 ## 5. Para a apresentação
 
-O roteiro de demonstração (checklist, tempos, quem apresenta e plano de
-contingência) está no documento 15 (seções 3 e 5). A execução do E2E contra outra URL
-está no documento 04.
+A execução do E2E contra outra URL está no documento 04.
