@@ -55,5 +55,4 @@ editar o `.pptx`, o PowerPoint substitui automaticamente sem quebrar o layout.
 - Casos de uso e públicos: `17-visao-requisitos-arquitetura.md`
 - Execuções e falhas: `planos de texte/10-resumo-de-teste.md`
 - Jornadas completas: `Testes-2026-12-01/FRONT-PWA/`
-- Custos: `planos de texte/13-custos-e-riscos.md`
 - Pendências: `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md`

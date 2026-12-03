@@ -70,7 +70,6 @@ O que mudou entre a 1ª e a 2ª entrega:
 | “Como provam a DLQ?” | Evidência real: fila retém com consumidor parado; payload inválido vai para `chat.user-events.dlq`; reprocessamento cria o usuário e zera a DLQ. |
 | “Qual o gargalo?” | No pico, o gerador de carga (8 workers no mesmo host) satura; as réplicas do chat ficam em 68–73% de 1 core. |
 | “O que falta para produção?” | Outbox, TLS, backup, RDS, compose completo de front/chat e testes de caos. |
-| “Qual o custo?” | Ver a estimativa detalhada no documento 13 (dois ambientes e projeção de 3 meses). |
 | “O que vocês fariam diferente?” | Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front. |
 
 ---

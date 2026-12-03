@@ -148,7 +148,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md",
             "Documentos-Servicos/DIARIO-DE-BORDO.md",
             "Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md",
-            "planos de texte/13-custos-e-riscos.md",
         ]),
         ("Parte III — Testes e qualidade", [
             "planos de texte/01-plano-de-teste.md",
@@ -199,6 +198,8 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
     excluded = {
         "00-LEIA-ME.md",
         "README.md",
+        "Apresentacao/README.md",
+        "Apresentacao/ROTEIRO-DE-APRESENTACAO.md",
         "Documentos-Servicos/README.md",
     }
 

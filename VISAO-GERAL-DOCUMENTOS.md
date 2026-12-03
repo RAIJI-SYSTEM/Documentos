@@ -15,44 +15,43 @@
 | 2 | Plano de Gerenciamento de Projeto | `Documentos-Servicos/PLANO-DE-GERENCIAMENTO-DE-PROJETO.md` | [abrir](#doc-2) |
 | 3 | Diário de Bordo e Registro de Decisões | `Documentos-Servicos/DIARIO-DE-BORDO.md` | [abrir](#doc-3) |
 | 4 | Entrega, Governança e Rastreabilidade | `Documentos-Servicos/ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` | [abrir](#doc-4) |
-| 5 | Estimativa de Custos e Análise de Riscos | `planos de texte/13-custos-e-riscos.md` | [abrir](#doc-5) |
 
 ### [Parte III — Testes e qualidade](#parte-3)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 6 | Plano de Teste | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-6) |
-| 7 | Casos de Teste | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-7) |
-| 8 | Técnicas de Teste por Nível | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-8) |
-| 9 | Relatório de Cobertura de Código | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-9) |
-| 10 | Relatório de Testes de Sistema / E2E | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-10) |
-| 11 | Relatório de Mensageria e Resiliência | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-11) |
-| 12 | Relatório de Carga, Escalabilidade e Gargalos | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-12) |
-| 13 | Comparativo de Escalabilidade 1 × N | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-13) |
-| 14 | Análise de Gargalos com Grafana | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-14) |
-| 15 | Relatório de Teste de Mutação | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-15) |
-| 16 | Relatório de Regressão e Análise de Falhas | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-16) |
-| 17 | Relatório de Incidentes | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-17) |
-| 18 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-18) |
-| 19 | Resumo Executivo de Qualidade | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-19) |
-| 20 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-20) |
-| 21 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-21) |
-| 22 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-22) |
+| 5 | Plano de Teste | `planos de texte/01-plano-de-teste.md` | [abrir](#doc-5) |
+| 6 | Casos de Teste | `planos de texte/02-casos-de-teste.md` | [abrir](#doc-6) |
+| 7 | Técnicas de Teste por Nível | `planos de texte/18-tecnicas-de-teste-por-nivel.md` | [abrir](#doc-7) |
+| 8 | Relatório de Cobertura de Código | `planos de texte/03-relatorio-cobertura.md` | [abrir](#doc-8) |
+| 9 | Relatório de Testes de Sistema / E2E | `planos de texte/04-relatorio-e2e.md` | [abrir](#doc-9) |
+| 10 | Relatório de Mensageria e Resiliência | `planos de texte/05-relatorio-mensageria-resiliencia.md` | [abrir](#doc-10) |
+| 11 | Relatório de Carga, Escalabilidade e Gargalos | `planos de texte/06-relatorio-carga-escalabilidade.md` | [abrir](#doc-11) |
+| 12 | Comparativo de Escalabilidade 1 × N | `planos de texte/19-comparativo-1xN.md` | [abrir](#doc-12) |
+| 13 | Análise de Gargalos com Grafana | `planos de texte/20-analise-gargalos-grafana.md` | [abrir](#doc-13) |
+| 14 | Relatório de Teste de Mutação | `planos de texte/07-relatorio-mutacao.md` | [abrir](#doc-14) |
+| 15 | Relatório de Regressão e Análise de Falhas | `planos de texte/08-relatorio-regressao.md` | [abrir](#doc-15) |
+| 16 | Relatório de Incidentes | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-16) |
+| 17 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-17) |
+| 18 | Resumo Executivo de Qualidade | `planos de texte/11-resumo-executivo.md` | [abrir](#doc-18) |
+| 19 | Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração | `planos de texte/15-resultados-parciais-licoes-demo.md` | [abrir](#doc-19) |
+| 20 | Avaliação Técnica do Projeto | `planos de texte/16-avaliacao-tecnica-do-projeto.md` | [abrir](#doc-20) |
+| 21 | Relatório de Testes — 01/12/2026 | `Testes-2026-12-01/RESUMO-GERAL-TESTES.md` | [abrir](#doc-21) |
 
 ### [Parte IV — CI/CD, deploy e infraestrutura](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 23 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-23) |
-| 24 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-24) |
+| 22 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-22) |
+| 23 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-23) |
 
 ### [Parte V — Análise estática de código](#parte-5)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
-| 25 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-25) |
-| 26 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-26) |
-| 27 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-27) |
+| 24 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-24) |
+| 25 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-25) |
+| 26 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-26) |
 
 ### [Parte VI — Diagramas](#parte-6)
 
@@ -597,146 +596,13 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Apresentar métricas e relatórios | C | **A/R** | C |
 | Arguição técnica | R | R | **A** |
 
-<a id="doc-5"></a>
-
-## 5. Estimativa de Custos e Análise de Riscos
-
-#### 1. Premissas
-
-Premissas da estimativa:
-
-- Região AWS `us-east-1`, preços de referência de 2026 (podem variar).
-- Dois ambientes: **dev** e **homolog**.
-- Banco e broker rodam **em containers na própria EC2** (não há RDS/ElastiCache).
-- GitHub Actions no plano gratuito (repositórios públicos ou franquia de minutos).
-- Câmbio de referência: **US$ 1 ≈ R$ 5,40** (apenas para ordem de grandeza).
-
-#### 2. Estimativa mensal
-
-##### 2.1 Cenário A — dois ambientes em instâncias separadas (recomendado para avaliação)
-
-| Item | Qtde | Custo unitário (US$) | Mensal (US$) |
-|---|---:|---:|---:|
-| EC2 `t3.small` (dev) | 1 | 15,00 | 15,00 |
-| EC2 `t3.small` (homolog) | 1 | 15,00 | 15,00 |
-| EBS `gp3` 30 GB (2×) | 60 GB | 0,08/GB | 4,80 |
-| ECR (imagens) | ~2 GB | 0,10/GB | 0,20 |
-| Transferência de saída | ~5 GB | 0,09/GB | 0,45 |
-| IP público (2×) | 2 | 3,60 | 7,20 |
-| **Total** | | | **≈ 42,65** |
-
-##### 2.2 Cenário B — os dois ambientes na mesma instância (economia)
-
-| Item | Qtde | Custo unitário (US$) | Mensal (US$) |
-|---|---:|---:|---:|
-| EC2 `t3.medium` | 1 | 30,00 | 30,00 |
-| EBS `gp3` 60 GB | 60 GB | 0,08/GB | 4,80 |
-| ECR | ~2 GB | 0,10/GB | 0,20 |
-| IP público | 1 | 3,60 | 3,60 |
-| Transferência | ~5 GB | 0,09/GB | 0,45 |
-| **Total** | | | **≈ 39,05** |
-
-##### 2.3 Opcionais
-
-| Item | Custo (US$/mês) | Quando usar |
-|---|---:|---|
-| ALB + ACM (HTTPS) | ~18,00 + domínio | Produção real |
-| Route 53 (hosted zone) | 0,50 | Domínio próprio |
-| RDS PostgreSQL `db.t4g.micro` | ~15,00 | Produção com backup |
-| ElastiCache/RabbitMQ gerenciado | ~15–30,00 | Alta disponibilidade |
-| Grafana Cloud free tier | 0,00 | Observabilidade externa |
-
-##### 2.4 Custo do projeto (3 meses)
-
-| Cenário | Mensal | 3 meses (US$) | 3 meses (R$ aprox.) |
-|---|---:|---:|---:|
-| B — instância única | 39,05 | 117,15 | ≈ 633 |
-| A — duas instâncias | 42,65 | 127,95 | ≈ 691 |
-| A + ALB/HTTPS | ~61,15 | 183,45 | ≈ 991 |
-
-**Composição do custo (cenário A):**
-
-| Componente | US$/mês | % do total |
-|---|---:|---:|
-| EC2 (2× `t3.small`) | 30,00 | 70,3% |
-| IP público (2×) | 7,20 | 16,9% |
-| EBS (60 GB) | 4,80 | 11,3% |
-| ECR + transferência | 0,65 | 1,5% |
-| **Total** | **42,65** | **100%** |
-
-##### 2.5 Sensibilidade
-
-| Variável | Cenário base | Variação | Impacto mensal |
-|---|---|---:|---:|
-| Câmbio | R$ 5,40 | ±10% | ±US$ 0 (custo em dólar) |
-| Horas ligadas | 730 h | 50% do tempo (dev) | −~US$ 7,50 por instância |
-| Armazenamento EBS | 30 GB/instância | 60 GB/instância | +US$ 2,40 |
-| Transferência | 5 GB | 50 GB | +US$ 4,05 |
-| Instância | `t3.small` | `t3.medium` | +US$ 15,00 |
-| IP público | 2 | 0 (sem IP fixo) | −US$ 7,20 |
-| ALB/HTTPS | não | sim | +US$ 18,00 |
-
-**Conclusão da sensibilidade:** o custo é dominado por **EC2 + IP + EBS**; armazenamento e tráfego têm impacto marginal. O item que mais muda o orçamento é o tipo/número de instâncias e a adoção de ALB.
-
-#### 3. Análise de riscos
-
-##### 3.1 Matriz
-
-| ID | Risco | Prob. | Impacto | Exposição | Mitigação | Dono |
-|---|---|---|---|---|---|---|
-| R-01 | Perda de evento por ausência de outbox | Média | Alto | **Alta** | Outbox transacional + reconciliação | Backend |
-| R-02 | Instância única, sem HA; IP muda em stop/start | Média | Alto | Alta | Elastic IP + snapshot + RDS em produção | DevOps |
-| R-03 | Sem HTTPS/domínio | Alta | Médio | Alta | ALB + ACM ou CloudFront | DevOps |
-| R-04 | SSH aberto para 0.0.0.0/0 | Média | Alto | Alta | Restringir CIDR / SSM Session Manager | DevOps |
-| R-05 | Segredos de desenvolvimento no compose/realm | Alta | Médio | Média | Secrets Manager; trocar senhas em homolog | Segurança |
-| R-06 | Sem backup automatizado de Postgres/Mongo | Média | Alto | Alta | Snapshot EBS + `pg_dump` agendado | DevOps |
-| R-07 | Front/chat fora do compose de deploy | Alta | Médio | Média | Versionar compose completo (INC-07) | DevOps |
-| R-08 | Dependência de terceiros (Stripe, Mapbox, FCM) | Média | Médio | Média | Fakes em teste; fallback e monitoramento | Backend |
-| R-09 | Conflito de dependências no front | Alta | Baixo | Baixa | Alinhar Vitest/jest-dom (INC-03) | Front |
-| R-10 | Testes flaky / stubs desatualizados | Média | Médio | Média | Contrato fake × serviço e revisão (INC-02) | Qualidade |
-| R-11 | Cobertura alta sem detecção | Média | Alto | Média | Mutação + revisão de sobreviventes | Qualidade |
-| R-12 | LGPD: dados pessoais em logs | Média | Alto | Alta | Mascarar PII; política de retenção | Segurança |
-| R-13 | Custo AWS acima do previsto | Baixa | Médio | Baixa | Budget alert + instância única | Gestão |
-| R-14 | Atraso na entrega por ambiente instável | Média | Médio | Média | Smoke antes da suíte; seed reproduzível | Gestão |
-| R-15 | TypeScript 7 incompatível com Stryker | Certa | Baixo | Baixa | Pin TS 5.9.3 no dev (INC-04) | Qualidade |
-
-**Mapa de calor (probabilidade × impacto):**
-
-| | Impacto baixo | Impacto médio | Impacto alto |
-|---|---|---|---|
-| **Prob. alta** | R-09, R-15 | R-03, R-05, R-07 | — |
-| **Prob. média** | — | R-08, R-10, R-14 | **R-01**, R-02, R-04, R-06, R-11, R-12 |
-| **Prob. baixa** | — | R-13 | — |
-
-##### 3.2 Riscos priorizados (top 5)
-
-1. **R-01 — perda de evento:** o maior risco arquitetural. Um usuário criado no Keycloak pode não existir no chat se o broker cair entre o commit e o publish. Mitigação definitiva: outbox.
-2. **R-02/R-06 — indisponibilidade e backup:** instância única e banco local. Para produção real, RDS + snapshot + multi-AZ.
-3. **R-03/R-04 — exposição:** HTTP puro e SSH aberto. Restringir security group e adicionar TLS.
-4. **R-11 — falsa segurança da cobertura:** mitigado por mutação e revisão dos mutantes sobreviventes do front (documento 07).
-5. **R-12 — LGPD:** logs de aplicação podem conter e-mail/telefone. Mascarar e definir retenção.
-
-#### 4. Plano de contingência
-
-| Evento | Ação imediata | Responsável |
-|---|---|---|
-| Deploy falha no smoke | Rollback automático (`<env>-previous`) | Guardian/CD |
-| Fila parada | Verificar consumidor, DLQ e broker; reprocessar | DevOps |
-| Banco corrompido | Restaurar snapshot/`pg_dump` | DevOps |
-| Custo acima do budget | Migrar para instância única / parar homolog | Gestão |
-| Credencial vazada | Rotacionar secrets e revogar tokens | Segurança |
-
-#### 5. Conclusão
-
-O custo do projeto é **baixo para o valor entregue**: ~**US$ 39–43/mês** para dois ambientes, ou ~**US$ 117–128** no período de três meses. Os riscos mais relevantes não são financeiros, e sim **arquiteturais e operacionais** (outbox, backup, TLS, isolamento de deploy) — todos mapeados com mitigação e responsável.
-
 <a id="parte-3"></a>
 
 # Parte III — Testes e qualidade
 
-<a id="doc-6"></a>
+<a id="doc-5"></a>
 
-## 6. Plano de Teste
+## 5. Plano de Teste
 
 #### 1. Objetivo
 
@@ -911,9 +777,9 @@ O teste é considerado concluído quando:
 3. o escore de mutação estiver acima do mínimo;
 4. o pipeline de CI/CD estiver verde.
 
-<a id="doc-7"></a>
+<a id="doc-6"></a>
 
-## 7. Casos de Teste
+## 6. Casos de Teste
 
 #### 1. Autenticação, identidade e perfil
 
@@ -1070,9 +936,9 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 
 Os casos cobrem autenticação, caronas, entregas, chat, E2E, mensageria e carga. A execução de referência está no documento 10 e as falhas conhecidas, no documento 09.
 
-<a id="doc-8"></a>
+<a id="doc-7"></a>
 
-## 8. Técnicas de Teste por Nível
+## 7. Técnicas de Teste por Nível
 
 #### 1. Unitário
 
@@ -1160,9 +1026,9 @@ Técnicas aplicadas nos testes unitários:
 
 **Ferramentas:** StrykerJS, Vitest.
 
-<a id="doc-9"></a>
+<a id="doc-8"></a>
 
-## 9. Relatório de Cobertura de Código
+## 8. Relatório de Cobertura de Código
 
 #### 1. Resumo
 
@@ -1241,9 +1107,9 @@ O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes re
 - O chat tem boa cobertura de domínio; a camada de infraestrutura AMQP é coberta por testes de integração reais (mensageria), não por unitários.
 - **Cobertura não é suficiência**: o documento 07 (mutação) mostra onde a suíte executa linha sem detectar defeito.
 
-<a id="doc-10"></a>
+<a id="doc-9"></a>
 
-## 10. Relatório de Testes de Sistema / E2E
+## 9. Relatório de Testes de Sistema / E2E
 
 #### 1. Objetivo
 
@@ -1284,9 +1150,9 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 
 A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **26/26 execuções verdes** em dois viewports e **nenhum erro de console no smoke de navegação**, o E2E cumpre o papel de **topo enxuto da pirâmide**: barato de rodar (~30 s), estável e integrado ao pipeline.
 
-<a id="doc-11"></a>
+<a id="doc-10"></a>
 
-## 11. Relatório de Mensageria e Resiliência
+## 10. Relatório de Mensageria e Resiliência
 
 #### 1. Arquitetura de eventos
 
@@ -1357,9 +1223,9 @@ Retenção, DLQ, retry e reprocessamento estão implementados e documentados. O
 ponto em aberto é o **outbox**, que evitaria a perda de evento entre o commit e
 o publish.
 
-<a id="doc-12"></a>
+<a id="doc-11"></a>
 
-## 12. Relatório de Carga, Escalabilidade e Gargalos
+## 11. Relatório de Carga, Escalabilidade e Gargalos
 
 #### 1. Objetivo
 
@@ -1448,9 +1314,9 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 3. Em produção, usar orquestrador (HPA/KEDA) com limites de p95/erro.
 4. Adicionar smoke de carga no CI (poucos usuários, limite de p95).
 
-<a id="doc-13"></a>
+<a id="doc-12"></a>
 
-## 13. Comparativo de Escalabilidade 1 × N
+## 12. Comparativo de Escalabilidade 1 × N
 
 #### 1. Objetivo
 
@@ -1489,9 +1355,9 @@ Espera de 50–200 ms, 1 processo Locust.
   falhas.
 - **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
 
-<a id="doc-14"></a>
+<a id="doc-13"></a>
 
-## 14. Análise de Gargalos com Grafana
+## 13. Análise de Gargalos com Grafana
 
 #### 1. Objetivo
 
@@ -1540,9 +1406,9 @@ Os painéis confirmam que o limitante no experimento C foi o **gerador de
 carga**, não o chat: vazão plana, latência crescente e réplicas com folga de
 CPU. A recomendação é distribuir o Locust e repetir com rotas reais.
 
-<a id="doc-15"></a>
+<a id="doc-14"></a>
 
-## 15. Relatório de Teste de Mutação
+## 14. Relatório de Teste de Mutação
 
 #### 1. O que é e por que foi feito
 
@@ -1608,9 +1474,9 @@ A mutação mostra que cobertura alta não garante detecção: o chat fica acima
 meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
 validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
 
-<a id="doc-16"></a>
+<a id="doc-15"></a>
 
-## 16. Relatório de Regressão e Análise de Falhas
+## 15. Relatório de Regressão e Análise de Falhas
 
 #### 1. Objetivo
 
@@ -1711,9 +1577,9 @@ A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamen
 
 O experimento comprova que a suíte de regressão do chat é **sensível a mudanças de regra de negócio** e serve como gate confiável no pipeline.
 
-<a id="doc-17"></a>
+<a id="doc-16"></a>
 
-## 17. Relatório de Incidentes
+## 16. Relatório de Incidentes
 
 #### 1. Resumo
 
@@ -1893,9 +1759,9 @@ Nenhum incidente crítico: as falhas abertas são de teste/ambiente e as
 correções estão priorizadas. O único risco alto é arquitetural (falta de
 outbox) e está aceito e documentado.
 
-<a id="doc-18"></a>
+<a id="doc-17"></a>
 
-## 18. Relatório Resumo de Teste (Test Summary Report)
+## 17. Relatório Resumo de Teste (Test Summary Report)
 
 #### 1. Escopo executado
 
@@ -1949,9 +1815,9 @@ Execuções por nível e serviço:
 | Regressão medida e revertida | ✅ |
 | Pipeline configurado | ✅ (monólito + chat + front) |
 
-<a id="doc-19"></a>
+<a id="doc-18"></a>
 
-## 19. Resumo Executivo de Qualidade
+## 18. Resumo Executivo de Qualidade
 
 #### 1. O que foi entregue
 
@@ -1972,9 +1838,9 @@ O Raiji é uma plataforma de **caronas e entregas** com três serviços (PWA, mo
 - **Operação:** falhas de fila são visíveis e recuperáveis; o deploy tem smoke, guardian e rollback.
 - **Confiança:** a banca vê não só “passou”, mas **o que passou, como, com qual margem e o que ainda falta**.
 
-<a id="doc-20"></a>
+<a id="doc-19"></a>
 
-## 20. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
+## 19. Resultados Parciais, Lições Aprendidas e Roteiro de Demonstração
 
 #### 1. Evolução entre as entregas
 
@@ -2042,7 +1908,6 @@ O que mudou entre a 1ª e a 2ª entrega:
 | “Como provam a DLQ?” | Evidência real: fila retém com consumidor parado; payload inválido vai para `chat.user-events.dlq`; reprocessamento cria o usuário e zera a DLQ. |
 | “Qual o gargalo?” | No pico, o gerador de carga (8 workers no mesmo host) satura; as réplicas do chat ficam em 68–73% de 1 core. |
 | “O que falta para produção?” | Outbox, TLS, backup, RDS, compose completo de front/chat e testes de caos. |
-| “Qual o custo?” | Ver a estimativa detalhada no documento 13 (dois ambientes e projeção de 3 meses). |
 | “O que vocês fariam diferente?” | Isolar massa desde o início, medir mutação mais cedo e distribuir o conhecimento do front. |
 
 #### 5. Plano de contingência da demonstração
@@ -2063,9 +1928,9 @@ aprendidas e o roteiro acima fecham o ciclo de gestão: o que foi feito, o que
 foi aprendido e como defender o resultado. Os números consolidados ficam no
 documento 10.
 
-<a id="doc-21"></a>
+<a id="doc-20"></a>
 
-## 21. Avaliação Técnica do Projeto
+## 20. Avaliação Técnica do Projeto
 
 #### 1. Veredito geral
 
@@ -2167,9 +2032,9 @@ defeito de produção, mas impede o gate de CI de ficar 100% verde.
 
 O Raiji é um projeto **acima da média para o escopo acadêmico**: arquitetura coerente, domínio rico, testes em camadas, observabilidade e um pipeline que poucos trabalhos de graduação têm. As lacunas são **conhecidas, localizadas e com correção de baixo esforço** — o que torna o projeto não apenas demonstrável, mas **evolutivo**.
 
-<a id="doc-22"></a>
+<a id="doc-21"></a>
 
-## 22. Relatório de Testes — 01/12/2026
+## 21. Relatório de Testes — 01/12/2026
 
 #### 1. Stack utilizado
 
@@ -2227,9 +2092,9 @@ arquivo: documento 07. Falhas: documento 09.
 
 # Parte IV — CI/CD, deploy e infraestrutura
 
-<a id="doc-23"></a>
+<a id="doc-22"></a>
 
-## 23. Pipeline de CI/CD
+## 22. Pipeline de CI/CD
 
 #### 1. Matriz de execução por evento
 
@@ -2354,9 +2219,9 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 4. Incluir front/chat no deploy AWS (INC-07).
 5. Proteger `main`/`develop` exigindo o status `CI`.
 
-<a id="doc-24"></a>
+<a id="doc-23"></a>
 
-## 24. Deploy dos três serviços — execução local
+## 23. Deploy dos três serviços — execução local
 
 #### 1. Topologia executada
 
@@ -2415,9 +2280,9 @@ está no documento 04.
 
 # Parte V — Análise estática de código
 
-<a id="doc-25"></a>
+<a id="doc-24"></a>
 
-## 25. Análise Estática — AVXAE-CORE-MONOLITH
+## 24. Análise Estática — AVXAE-CORE-MONOLITH
 
 #### 1. Resumo
 
@@ -2473,9 +2338,9 @@ Violações por módulo:
 3. Publicar o relatório como artefato do CI.
 4. Corrigir as 10 violações atuais e definir `failOnViolation` para novas.
 
-<a id="doc-26"></a>
+<a id="doc-25"></a>
 
-## 26. Análise Estática — FRONT-PWA
+## 25. Análise Estática — FRONT-PWA
 
 #### 1. Resultado
 
@@ -2520,9 +2385,9 @@ Resultado: **sucesso** (ver `_evidencias/front-build.log`).
 2. Adicionar `npm run typecheck` (`tsc --noEmit`) explícito no CI.
 3. Opcional: adicionar `eslint-plugin-security` ou Sonar para análise extra.
 
-<a id="doc-27"></a>
+<a id="doc-26"></a>
 
-## 27. Análise Estática — MESSAGE-SERVICE
+## 26. Análise Estática — MESSAGE-SERVICE
 
 #### 1. Resultado
 

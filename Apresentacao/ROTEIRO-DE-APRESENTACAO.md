@@ -66,7 +66,6 @@
 | Aprovação | 98,32% (877/892) | idem |
 | Jornadas completas | 26/26 | `Testes-2026-12-01/FRONT-PWA/` |
 | Falhas de produto | 0 | idem |
-| Custos estimados | US$ 39–43/mês | `planos de texte/13-custos-e-riscos.md` |
 | Commits | 166 | `planos de texte/21-governanca-gitflow-kanban.md` |
 
 > Se a banca pedir detalhe técnico: cobertura de 98,5% no front e 89,9% no chat;
