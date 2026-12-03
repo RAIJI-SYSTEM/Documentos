@@ -4184,15 +4184,8 @@ validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
 </tr>
 </tbody>
 </table>
-<pre><code class="language-diff">- export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
-+ export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024; // 20 MB
-
-- const IMAGE_TYPES = [... &quot;image/heic&quot;, &quot;image/heif&quot;];
-+ const IMAGE_TYPES = [... &quot;image/heic&quot;, &quot;image/heif&quot;, &quot;image/svg+xml&quot;];
-</code></pre>
 <p>Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).</p>
-<h4>3. Execução da regressão</h4>
-<h5>3.1 Casos que falharam</h5>
+<h4>3. Casos que falharam</h4>
 <table>
 <thead>
 <tr>
@@ -4236,27 +4229,8 @@ validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
 </tbody>
 </table>
 <p><strong>Cobertura da falha:</strong> a quebra foi detectada em <strong>unitário e integração</strong>, em <strong>duas camadas</strong> e <strong>três arquivos</strong> — exatamente o comportamento esperado de uma suíte em pirâmide.</p>
-<h5>3.2 Saída real (trecho)</h5>
-<pre><code>FAIL  test/unit/attachment-rules.test.ts &gt; recusa tipos perigosos ou desconhecidos
-AssertionError: expected 'image' to be null
-
-FAIL  test/unit/attachment-rules.test.ts &gt; mantém os limites combinados com o app
-AssertionError: expected 20971520 to be 10485760
-
-FAIL  test/integration/routes.test.ts &gt; POST /attachments recusa tipo não permitido (415)
-AssertionError: expected 200 to be 415
-
-FAIL  test/integration/message.service.test.ts &gt; recusa tipo não permitido
-FAIL  test/integration/message.service.test.ts &gt; recusa arquivo acima de 10 MB
-</code></pre>
 <h4>4. Reversão e confirmação</h4>
-<pre><code class="language-bash">git checkout -- src/modules/messages/attachment-rules.ts
-bun run test
-</code></pre>
-<pre><code>Test Files  13 passed (13)
-     Tests  134 passed (134)
-</code></pre>
-<p>A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamente pela alteração.</p>
+<p>A suíte volta a <strong>100% (134/134)</strong>, confirmando que as 5 falhas eram causadas exclusivamente pela alteração.</p>
 <h4>5. Análise</h4>
 <ol>
 <li><strong>Detecção rápida:</strong> 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.</li>
@@ -4337,7 +4311,9 @@ bun run test
 <p>O experimento comprova que a suíte de regressão do chat é <strong>sensível a mudanças de regra de negócio</strong> e serve como gate confiável no pipeline.</p>
 <p><a id="doc-16"></a></p>
 <h2>16. Relatório de Incidentes</h2>
-<h4>1. Resumo</h4>
+<h4>1. Objetivo</h4>
+<p>Registrar os incidentes encontrados na entrega, com severidade, componente, status e ação.</p>
+<h4>2. Resumo</h4>
 <p>Distribuição dos incidentes por severidade e status:</p>
 <table>
 <thead>
@@ -4388,316 +4364,84 @@ bun run test
 </tbody>
 </table>
 <p>Nenhum incidente crítico. O único risco alto é <strong>arquitetural</strong> (falta de outbox), aceito e documentado.</p>
-<h4>2. Incidentes</h4>
-<h5>INC-01 — Teste de entrega falha por mock incompleto</h5>
+<h4>3. Incidentes</h4>
 <table>
 <thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
+<th>ID</th>
+<th>Severidade</th>
+<th>Componente</th>
+<th>Status</th>
+<th>Descrição e ação</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Severidade</strong></td>
+<td>INC-01</td>
 <td>Baixa</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
 <td><code>raiji-deliveries</code> / <code>DeliveryServiceTest</code></td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026, execução <code>mvn test</code></td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
 <td>Aberto</td>
+<td>Teste falha com <code>NullPointerException</code> porque o mock de <code>save</code> não devolve a entidade; corrigir o mock e reexecutar o módulo.</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> o teste <code>exigeCaronaQueLevaEncomendaEAceitaPedidos</code> falha com <code>NullPointerException</code> porque o mock de <code>deliveries.save(...)</code> não devolve a entidade salva.</p>
-<p><strong>Impacto:</strong> 1 de 142 testes do módulo fica vermelho e impede o gate.</p>
-<p><strong>Causa raiz:</strong> o teste foi escrito antes do retorno mockado; o <code>save</code> é usado sem <code>when(...).thenAnswer(...)</code>.</p>
-<p><strong>Ação corretiva:</strong> configurar o mock para devolver o argumento recebido e reexecutar o módulo.</p>
-<h5>INC-02 — 12 ITs falham por stub de CNH desatualizado</h5>
-<table>
-<thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-02</td>
 <td>Média</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
-<td><code>raiji-app</code> / <code>DriverVerificationApiIT</code>, <code>ReservaE2EIT</code>, <code>ApiCatalogIT</code></td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026, suíte completa de ITs</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
+<td><code>raiji-app</code> (ITs)</td>
 <td>Aberto</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> o fake de OCR (<code>FakeInfosimples.ocr</code>) devolve nome, CPF, registro e categoria, mas <strong>não devolve a validade</strong> da CNH. Como <code>CnhDecision.fromPhoto</code> exige <code>validade</code> para aprovar, toda verificação feita “só pela foto” retorna <code>REJECTED</code> com a mensagem “Não conseguimos ler a validade da CNH na foto”.</p>
-<p><strong>Efeito em cascata:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Classe</th>
-<th style="text-align: right;">Falhas</th>
-<th>Efeito</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>DriverVerificationApiIT</code></td>
-<td style="text-align: right;">6</td>
-<td>Espera <code>APPROVED</code>/<code>ERROR</code>/<code>SUSPENSA</code>; recebe <code>REJECTED</code></td>
+<td>Fake de OCR sem <code>validade</code> derruba 12 ITs (6 em <code>DriverVerificationApiIT</code>, 5 em <code>ReservaE2EIT</code>, 1 em <code>ApiCatalogIT</code>); adicionar a validade ao fake e reexecutar.</td>
 </tr>
 <tr>
-<td><code>ReservaE2EIT</code></td>
-<td style="text-align: right;">5</td>
-<td>O motorista nunca fica <code>APPROVED</code>, então a reserva não avança</td>
-</tr>
-<tr>
-<td><code>ApiCatalogIT</code></td>
-<td style="text-align: right;">1</td>
-<td><code>POST /api/users/me/driver</code> responde 409 em vez de 2xx</td>
-</tr>
-<tr>
-<td><strong>Total</strong></td>
-<td style="text-align: right;"><strong>12</strong></td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Impacto:</strong> o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.</p>
-<p><strong>Causa raiz:</strong> o stub foi escrito antes da regra que exige a validade da CNH; o contrato entre fake e serviço divergiu.</p>
-<p><strong>Ação corretiva:</strong> adicionar <code>"validade": {"valor": "31/12/2027"}</code> ao fake de OCR e reexecutar os três ITs afetados.</p>
-<h5>INC-03 — Conflito de peer dependency no front</h5>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-03</td>
 <td>Média</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
 <td><code>FRONT-PWA</code> (npm)</td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026, instalação de dependências</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
 <td>Mitigado</td>
+<td><code>ERESOLVE</code> entre <code>jest-dom@8</code> e Vitest 4; CI usa <code>--legacy-peer-deps</code> até alinhar as versões.</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> <code>npm install</code> falha com <code>ERESOLVE</code>: <code>@testing-library/jest-dom@8</code> exige <code>vitest &gt;= 5</code> (peer opcional), mas o projeto usa <code>vitest 4.1.12</code>.</p>
-<p><strong>Impacto:</strong> qualquer pessoa ou pipeline que rode <code>npm ci</code> sem flag falha antes de testar.</p>
-<p><strong>Mitigação:</strong> CI e documentação usam <code>npm ci --legacy-peer-deps</code>. O lock foi atualizado com essa flag.</p>
-<p><strong>Ação definitiva:</strong> alinhar Vitest 5 + jest-dom 8 (ou fixar jest-dom 7) e remover a flag.</p>
-<h5>INC-04 — Stryker incompatível com TypeScript 7 no chat</h5>
-<table>
-<thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-04</td>
 <td>Baixa</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
-<td><code>MESSAGE-SERVICE</code> (ferramenta de mutação)</td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
+<td><code>MESSAGE-SERVICE</code> (Stryker)</td>
 <td>Mitigado</td>
+<td>Stryker 10 incompatível com TypeScript 7; pin <code>typescript@5.9.3</code> apenas no dev.</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> <code>npx stryker run</code> falha com <code>ts.parseConfigFileTextToJson is not a function</code> porque o projeto declara TypeScript 7 e o Stryker 10 espera a API do TypeScript 5.</p>
-<p><strong>Impacto:</strong> apenas a ferramenta de mutação; runtime e testes não são afetados.</p>
-<p><strong>Mitigação:</strong> <code>typescript@5.9.3</code> fixado em <code>devDependencies</code> para a execução do Stryker (documentado no relatório 07).</p>
-<p><strong>Ação definitiva:</strong> acompanhar suporte do Stryker ao TS 7 e remover o pin.</p>
-<h5>INC-05 — IDs de casos de teste duplicados</h5>
-<table>
-<thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-05</td>
 <td>Baixa</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
-<td>Documentação / rastreabilidade</td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026, extração dos <code>@DisplayName</code></td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
+<td>Documentação</td>
 <td>Aberto</td>
+<td>IDs <code>CT-019</code>, <code>CT-020</code>, <code>CT-021</code> e <code>CT-022</code> repetidos em arquivos diferentes; renumerar por domínio.</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> <code>CT-019</code>, <code>CT-020</code>, <code>CT-021</code> e <code>CT-022</code> aparecem em arquivos diferentes (<code>PerfilUsuarioApiIT</code>, <code>AutorizacaoAdminApiIT</code>, <code>TratamentoErrosApiIT</code>) com significados distintos.</p>
-<p><strong>Impacto:</strong> relatórios e métricas por ID podem somar casos errados.</p>
-<p><strong>Ação corretiva:</strong> renumerar por domínio (<code>CT-AUTH-*</code>, <code>CT-PROFILE-*</code>, <code>CT-RIDE-*</code>) ou usar sufixo (<code>CT-019b</code>).</p>
-<h5>INC-06 — Modelo de usuário duplicado e sem cobertura</h5>
-<table>
-<thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-06</td>
 <td>Baixa</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
 <td><code>MESSAGE-SERVICE</code></td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026, análise de cobertura</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
 <td>Aberto</td>
+<td><code>src/models/user.model.ts</code> é código morto e sem cobertura; remover.</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> existem <code>src/models/user.model.ts</code> (0% de cobertura, não importado) e <code>src/modules/users/user.model.ts</code> (usado). O primeiro é código morto.</p>
-<p><strong>Impacto:</strong> confusão de manutenção e queda artificial da cobertura.</p>
-<p><strong>Ação corretiva:</strong> remover o arquivo não utilizado.</p>
-<h5>INC-07 — Front sem compose de produção versionado</h5>
-<table>
-<thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-07</td>
 <td>Média</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
 <td>Implantação</td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>Análise de arquitetura (29/11/2026)</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
 <td>Aberto</td>
+<td>Compose cobre só o monólito; front/chat exigem passos manuais; versionar compose completo no deploy.</td>
 </tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> o <code>docker-compose.yml</code> do monólito sobe Postgres, Keycloak, RabbitMQ, RustFS, Kong e app, mas <strong>não</strong> o chat nem o front. O front roda em container separado (<code>raiji-front</code>) iniciado manualmente; o chat tem Mongo próprio.</p>
-<p><strong>Impacto:</strong> o deploy AWS reproduz apenas o monólito; front/chat exigem passos manuais — risco de divergência entre ambientes.</p>
-<p><strong>Ação corretiva:</strong> versionar um compose completo (ou compose por serviço) e incluí-lo no pipeline de deploy.</p>
-<h5>INC-08 — Ausência de outbox (risco arquitetural)</h5>
-<table>
-<thead>
 <tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-08</td>
 <td>Alta</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
 <td>Integração Keycloak/Monólito → RabbitMQ</td>
+<td>Aceito</td>
+<td>Publicação após o commit sem outbox pode perder evento; adotar outbox ou reconciliação periódica.</td>
 </tr>
 <tr>
-<td><strong>Detectado em</strong></td>
-<td>Análise de arquitetura</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
-<td>Aceito (risco conhecido)</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Descrição:</strong> o evento é publicado <strong>depois</strong> do commit. Se o broker estiver indisponível nesse intervalo, o evento é perdido (o usuário existe no Keycloak/Postgres, mas não no chat).</p>
-<p><strong>Impacto:</strong> inconsistência eventual entre serviços; grupos de carona ou usuários podem não ser criados.</p>
-<p><strong>Mitigação atual:</strong> DLQ, retry e reconexão cobrem falhas do consumidor, não a perda na publicação.</p>
-<p><strong>Ação recomendada:</strong> transactional outbox (tabela de eventos + relay) ou publicação idempotente com reconciliação periódica.</p>
-<h5>INC-09 — 2 ITs de estorno falham por fake de Stripe sem registro</h5>
-<table>
-<thead>
-<tr>
-<th>Campo</th>
-<th>Valor</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Severidade</strong></td>
+<td>INC-09</td>
 <td>Média</td>
-</tr>
-<tr>
-<td><strong>Componente</strong></td>
 <td><code>raiji-app</code> / <code>StripeRefundApiIT</code></td>
-</tr>
-<tr>
-<td><strong>Detectado em</strong></td>
-<td>29/11/2026, suíte completa de ITs</td>
-</tr>
-<tr>
-<td><strong>Status</strong></td>
 <td>Aberto</td>
+<td>Fake de Stripe não registra o estorno em 2 ITs; revisar o wiring e reexecutar.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Descrição:</strong> <code>caronaPagaCanceladaGeraRefund</code> e <code>falhaNoStripeNaoImpedeCancelamento</code> esperam que o fake de Stripe registre a chamada de estorno (<code>pi_IT_pago_1:5000</code>, <code>pi_IT_falha:2500</code>), mas a lista retorna vazia.</p>
-<p><strong>Impacto:</strong> o caminho de estorno automático não é validado ponta a ponta no IT; o comportamento é coberto por testes unitários de <code>RideRefundServiceTest</code>.</p>
-<p><strong>Causa provável:</strong> o fake/wiring de pagamento não está sendo injetado no cenário de cancelamento criado pelo teste (ou a chamada ocorre em outro bean).</p>
-<p><strong>Ação corretiva:</strong> revisar o <code>FakeStripe</code> e o ponto de injeção no <code>RidePaymentService</code>; garantir que a chamada de refund seja registrada antes da asserção.</p>
-<h4>3. Conclusão</h4>
+<h4>4. Conclusão</h4>
 <p>Nenhum incidente crítico: as falhas abertas são de teste/ambiente e as
 correções estão priorizadas. O único risco alto é arquitetural (falta de
 outbox) e está aceito e documentado.</p>

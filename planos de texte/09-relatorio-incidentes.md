@@ -1,6 +1,10 @@
 # Relatório de Incidentes
 
-## 1. Resumo
+## 1. Objetivo
+
+Registrar os incidentes encontrados na entrega, com severidade, componente, status e ação.
+
+## 2. Resumo
 
 Distribuição dos incidentes por severidade e status:
 
@@ -16,183 +20,23 @@ Nenhum incidente crítico. O único risco alto é **arquitetural** (falta de out
 
 ---
 
-## 2. Incidentes
+## 3. Incidentes
 
-### INC-01 — Teste de entrega falha por mock incompleto
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | `raiji-deliveries` / `DeliveryServiceTest` |
-| **Detectado em** | 29/11/2026, execução `mvn test` |
-| **Status** | Aberto |
-
-**Descrição:** o teste `exigeCaronaQueLevaEncomendaEAceitaPedidos` falha com `NullPointerException` porque o mock de `deliveries.save(...)` não devolve a entidade salva.
-
-**Impacto:** 1 de 142 testes do módulo fica vermelho e impede o gate.
-
-**Causa raiz:** o teste foi escrito antes do retorno mockado; o `save` é usado sem `when(...).thenAnswer(...)`.
-
-**Ação corretiva:** configurar o mock para devolver o argumento recebido e reexecutar o módulo.
+| ID | Severidade | Componente | Status | Descrição e ação |
+|---|---|---|---|---|
+| INC-01 | Baixa | `raiji-deliveries` / `DeliveryServiceTest` | Aberto | Teste falha com `NullPointerException` porque o mock de `save` não devolve a entidade; corrigir o mock e reexecutar o módulo. |
+| INC-02 | Média | `raiji-app` (ITs) | Aberto | Fake de OCR sem `validade` derruba 12 ITs (6 em `DriverVerificationApiIT`, 5 em `ReservaE2EIT`, 1 em `ApiCatalogIT`); adicionar a validade ao fake e reexecutar. |
+| INC-03 | Média | `FRONT-PWA` (npm) | Mitigado | `ERESOLVE` entre `jest-dom@8` e Vitest 4; CI usa `--legacy-peer-deps` até alinhar as versões. |
+| INC-04 | Baixa | `MESSAGE-SERVICE` (Stryker) | Mitigado | Stryker 10 incompatível com TypeScript 7; pin `typescript@5.9.3` apenas no dev. |
+| INC-05 | Baixa | Documentação | Aberto | IDs `CT-019`, `CT-020`, `CT-021` e `CT-022` repetidos em arquivos diferentes; renumerar por domínio. |
+| INC-06 | Baixa | `MESSAGE-SERVICE` | Aberto | `src/models/user.model.ts` é código morto e sem cobertura; remover. |
+| INC-07 | Média | Implantação | Aberto | Compose cobre só o monólito; front/chat exigem passos manuais; versionar compose completo no deploy. |
+| INC-08 | Alta | Integração Keycloak/Monólito → RabbitMQ | Aceito | Publicação após o commit sem outbox pode perder evento; adotar outbox ou reconciliação periódica. |
+| INC-09 | Média | `raiji-app` / `StripeRefundApiIT` | Aberto | Fake de Stripe não registra o estorno em 2 ITs; revisar o wiring e reexecutar. |
 
 ---
 
-### INC-02 — 12 ITs falham por stub de CNH desatualizado
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | `raiji-app` / `DriverVerificationApiIT`, `ReservaE2EIT`, `ApiCatalogIT` |
-| **Detectado em** | 29/11/2026, suíte completa de ITs |
-| **Status** | Aberto |
-
-**Descrição:** o fake de OCR (`FakeInfosimples.ocr`) devolve nome, CPF, registro e categoria, mas **não devolve a validade** da CNH. Como `CnhDecision.fromPhoto` exige `validade` para aprovar, toda verificação feita “só pela foto” retorna `REJECTED` com a mensagem “Não conseguimos ler a validade da CNH na foto”.
-
-**Efeito em cascata:**
-
-| Classe | Falhas | Efeito |
-|---|---:|---|
-| `DriverVerificationApiIT` | 6 | Espera `APPROVED`/`ERROR`/`SUSPENSA`; recebe `REJECTED` |
-| `ReservaE2EIT` | 5 | O motorista nunca fica `APPROVED`, então a reserva não avança |
-| `ApiCatalogIT` | 1 | `POST /api/users/me/driver` responde 409 em vez de 2xx |
-| **Total** | **12** | — |
-
-**Impacto:** o onboarding de motorista e o fluxo de reserva não podem ser usados como gate de CI.
-
-**Causa raiz:** o stub foi escrito antes da regra que exige a validade da CNH; o contrato entre fake e serviço divergiu.
-
-**Ação corretiva:** adicionar `"validade": {"valor": "31/12/2027"}` ao fake de OCR e reexecutar os três ITs afetados.
-
----
-
-### INC-03 — Conflito de peer dependency no front
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | `FRONT-PWA` (npm) |
-| **Detectado em** | 29/11/2026, instalação de dependências |
-| **Status** | Mitigado |
-
-**Descrição:** `npm install` falha com `ERESOLVE`: `@testing-library/jest-dom@8` exige `vitest >= 5` (peer opcional), mas o projeto usa `vitest 4.1.12`.
-
-**Impacto:** qualquer pessoa ou pipeline que rode `npm ci` sem flag falha antes de testar.
-
-**Mitigação:** CI e documentação usam `npm ci --legacy-peer-deps`. O lock foi atualizado com essa flag.
-
-**Ação definitiva:** alinhar Vitest 5 + jest-dom 8 (ou fixar jest-dom 7) e remover a flag.
-
----
-
-### INC-04 — Stryker incompatível com TypeScript 7 no chat
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | `MESSAGE-SERVICE` (ferramenta de mutação) |
-| **Detectado em** | 29/11/2026 |
-| **Status** | Mitigado |
-
-**Descrição:** `npx stryker run` falha com `ts.parseConfigFileTextToJson is not a function` porque o projeto declara TypeScript 7 e o Stryker 10 espera a API do TypeScript 5.
-
-**Impacto:** apenas a ferramenta de mutação; runtime e testes não são afetados.
-
-**Mitigação:** `typescript@5.9.3` fixado em `devDependencies` para a execução do Stryker (documentado no relatório 07).
-
-**Ação definitiva:** acompanhar suporte do Stryker ao TS 7 e remover o pin.
-
----
-
-### INC-05 — IDs de casos de teste duplicados
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | Documentação / rastreabilidade |
-| **Detectado em** | 29/11/2026, extração dos `@DisplayName` |
-| **Status** | Aberto |
-
-**Descrição:** `CT-019`, `CT-020`, `CT-021` e `CT-022` aparecem em arquivos diferentes (`PerfilUsuarioApiIT`, `AutorizacaoAdminApiIT`, `TratamentoErrosApiIT`) com significados distintos.
-
-**Impacto:** relatórios e métricas por ID podem somar casos errados.
-
-**Ação corretiva:** renumerar por domínio (`CT-AUTH-*`, `CT-PROFILE-*`, `CT-RIDE-*`) ou usar sufixo (`CT-019b`).
-
----
-
-### INC-06 — Modelo de usuário duplicado e sem cobertura
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Baixa |
-| **Componente** | `MESSAGE-SERVICE` |
-| **Detectado em** | 29/11/2026, análise de cobertura |
-| **Status** | Aberto |
-
-**Descrição:** existem `src/models/user.model.ts` (0% de cobertura, não importado) e `src/modules/users/user.model.ts` (usado). O primeiro é código morto.
-
-**Impacto:** confusão de manutenção e queda artificial da cobertura.
-
-**Ação corretiva:** remover o arquivo não utilizado.
-
----
-
-### INC-07 — Front sem compose de produção versionado
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | Implantação |
-| **Detectado em** | Análise de arquitetura (29/11/2026) |
-| **Status** | Aberto |
-
-**Descrição:** o `docker-compose.yml` do monólito sobe Postgres, Keycloak, RabbitMQ, RustFS, Kong e app, mas **não** o chat nem o front. O front roda em container separado (`raiji-front`) iniciado manualmente; o chat tem Mongo próprio.
-
-**Impacto:** o deploy AWS reproduz apenas o monólito; front/chat exigem passos manuais — risco de divergência entre ambientes.
-
-**Ação corretiva:** versionar um compose completo (ou compose por serviço) e incluí-lo no pipeline de deploy.
-
----
-
-### INC-08 — Ausência de outbox (risco arquitetural)
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Alta |
-| **Componente** | Integração Keycloak/Monólito → RabbitMQ |
-| **Detectado em** | Análise de arquitetura |
-| **Status** | Aceito (risco conhecido) |
-
-**Descrição:** o evento é publicado **depois** do commit. Se o broker estiver indisponível nesse intervalo, o evento é perdido (o usuário existe no Keycloak/Postgres, mas não no chat).
-
-**Impacto:** inconsistência eventual entre serviços; grupos de carona ou usuários podem não ser criados.
-
-**Mitigação atual:** DLQ, retry e reconexão cobrem falhas do consumidor, não a perda na publicação.
-
-**Ação recomendada:** transactional outbox (tabela de eventos + relay) ou publicação idempotente com reconciliação periódica.
-
----
-
-### INC-09 — 2 ITs de estorno falham por fake de Stripe sem registro
-
-| Campo | Valor |
-|---|---|
-| **Severidade** | Média |
-| **Componente** | `raiji-app` / `StripeRefundApiIT` |
-| **Detectado em** | 29/11/2026, suíte completa de ITs |
-| **Status** | Aberto |
-
-**Descrição:** `caronaPagaCanceladaGeraRefund` e `falhaNoStripeNaoImpedeCancelamento` esperam que o fake de Stripe registre a chamada de estorno (`pi_IT_pago_1:5000`, `pi_IT_falha:2500`), mas a lista retorna vazia.
-
-**Impacto:** o caminho de estorno automático não é validado ponta a ponta no IT; o comportamento é coberto por testes unitários de `RideRefundServiceTest`.
-
-**Causa provável:** o fake/wiring de pagamento não está sendo injetado no cenário de cancelamento criado pelo teste (ou a chamada ocorre em outro bean).
-
-**Ação corretiva:** revisar o `FakeStripe` e o ponto de injeção no `RidePaymentService`; garantir que a chamada de refund seja registrada antes da asserção.
-
----
-
-## 3. Conclusão
+## 4. Conclusão
 
 Nenhum incidente crítico: as falhas abertas são de teste/ambiente e as
 correções estão priorizadas. O único risco alto é arquitetural (falta de

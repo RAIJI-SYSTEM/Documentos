@@ -16,21 +16,11 @@ Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcion
 | `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `20 * 1024 * 1024` (20 MB) |
 | `IMAGE_TYPES` | sem SVG | inclui `image/svg+xml` |
 
-```diff
-- export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024; // 10 MB
-+ export const MAX_ATTACHMENT_BYTES = 20 * 1024 * 1024; // 20 MB
-
-- const IMAGE_TYPES = [... "image/heic", "image/heif"];
-+ const IMAGE_TYPES = [... "image/heic", "image/heif", "image/svg+xml"];
-```
-
 Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).
 
 ---
 
-## 3. Execução da regressão
-
-### 3.1 Casos que falharam
+## 3. Casos que falharam
 
 | # | Arquivo | Caso | O que detectou |
 |---|---|---|---|
@@ -42,37 +32,9 @@ Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brec
 
 **Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
 
-### 3.2 Saída real (trecho)
-
-```
-FAIL  test/unit/attachment-rules.test.ts > recusa tipos perigosos ou desconhecidos
-AssertionError: expected 'image' to be null
-
-FAIL  test/unit/attachment-rules.test.ts > mantém os limites combinados com o app
-AssertionError: expected 20971520 to be 10485760
-
-FAIL  test/integration/routes.test.ts > POST /attachments recusa tipo não permitido (415)
-AssertionError: expected 200 to be 415
-
-FAIL  test/integration/message.service.test.ts > recusa tipo não permitido
-FAIL  test/integration/message.service.test.ts > recusa arquivo acima de 10 MB
-```
-
----
-
 ## 4. Reversão e confirmação
 
-```bash
-git checkout -- src/modules/messages/attachment-rules.ts
-bun run test
-```
-
-```
-Test Files  13 passed (13)
-     Tests  134 passed (134)
-```
-
-A suíte volta a 100% — confirmando que as 5 falhas eram causadas exclusivamente pela alteração.
+A suíte volta a **100% (134/134)**, confirmando que as 5 falhas eram causadas exclusivamente pela alteração.
 
 ---
 
