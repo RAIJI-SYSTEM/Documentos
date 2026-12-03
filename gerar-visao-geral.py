@@ -186,10 +186,6 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
     # Documentos removidos do índice/compilação a pedido (os arquivos originais
     # continuam no disco).
     excluded = {
-        "00-LEIA-ME.md",
-        "README.md",
-        "Apresentacao/README.md",
-        "Apresentacao/ROTEIRO-DE-APRESENTACAO.md",
         "Documentos-Servicos/README.md",
     }
 
