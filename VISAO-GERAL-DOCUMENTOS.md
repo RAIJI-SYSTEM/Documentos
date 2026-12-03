@@ -215,51 +215,7 @@ remetentes e empresas, com:
 
 #### 7. Arquitetura (resumo)
 
-```mermaid
-flowchart TB
-  subgraph CLIENTE["Cliente"]
-    direction LR
-    PWA["PWA / Navegador"]
-    AND["App Android"]
-  end
-
-  subgraph BORDA["Borda"]
-    direction LR
-    BFF["Next.js BFF"]
-    KONG["Kong :8000"]
-  end
-
-  subgraph NUCLEO["Núcleo"]
-    direction LR
-    MON["Monólito<br/>Spring Boot"]
-    CHAT["Chat<br/>Bun + Fastify"]
-    KC["Keycloak"]
-  end
-
-  subgraph DADOS["Dados e eventos"]
-    direction LR
-    PG[("PostgreSQL/PostGIS")]
-    MGO[("MongoDB")]
-    RMQ["RabbitMQ"]
-    S3[("S3 / RustFS")]
-  end
-
-  PWA -->|HTTPS/HTTP| BFF
-  AND -->|HTTPS/HTTP| BFF
-  BFF -->|API| KONG
-  BFF -->|OIDC| KC
-  KONG -->|/api| MON
-  KONG -->|/chat| CHAT
-  KONG -->|/realms| KC
-  MON -->|JDBC| PG
-  MON --> KC
-  MON <-->|eventos| RMQ
-  MON -->|mídia/CNH| S3
-  CHAT -->|Mongoose| MGO
-  CHAT --> KC
-  CHAT <-->|eventos| RMQ
-  CHAT -->|mídia| S3
-```
+![Visão — arquitetura](VISAO-GERAL-DIAGRAMAS/visao-arquitetura.png)
 
 | Decisão | Justificativa |
 |---|---|
@@ -608,30 +564,7 @@ O plano é **executável e rastreável**: cada critério aponta para um teste, u
 
 ##### 2.1 Arquitetura
 
-```mermaid
-flowchart LR
-  PWA["PWA<br/>Next.js + BFF"]
-  KONG["Kong :8000"]
-  KC["Keycloak"]
-  MONO["Monólito<br/>Spring Boot"]
-  CHAT["Chat<br/>Bun / Fastify"]
-  PG[("PostgreSQL<br/>PostGIS")]
-  MONGO[("MongoDB")]
-  S3[("S3 / RustFS<br/>anexos e CNH")]
-  RMQ{{"RabbitMQ<br/>raiji.users · raiji.rides · raiji.chat"}}
-
-  PWA -->|"login OIDC"| KC
-  PWA -->|"HTTP"| KONG
-  KONG -->|"/api"| MONO
-  KONG -->|"/chat"| CHAT
-  KONG -.->|"valida JWT"| KC
-  MONO -->|"SQL"| PG
-  CHAT -->|"Mongoose"| MONGO
-  MONO <-->|"eventos"| RMQ
-  CHAT <-->|"eventos"| RMQ
-  CHAT -->|"mídia"| S3
-  MONO -->|"foto CNH"| S3
-```
+![Plano de teste — arquitetura](VISAO-GERAL-DIAGRAMAS/plano-arquitetura.png)
 
 #### 3. Escopo
 
@@ -649,24 +582,7 @@ flowchart LR
 
 ##### 4.1 Proporção adotada
 
-```mermaid
-block-beta
-  columns 9
-  space:3
-  e2e["E2E · Playwright<br/>13 cenários · 26 execuções"]:3
-  space:3
-  space:2
-  integ["Integração de sistema<br/>Testcontainers · Keycloak + PostGIS"]:5
-  space:2
-  unit["Unitários + integração de serviço<br/>712 testes · regras, contratos, telas"]:9
-
-  classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
-  classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
-  classDef base fill:#2E6295,stroke:#1F4468,color:#FFFFFF
-  class e2e topo
-  class integ meio
-  class unit base
-```
+![Plano de teste — pirâmide](VISAO-GERAL-DIAGRAMAS/plano-piramide.png)
 
 **Camadas transversais:** mensageria (DLQ/retry), carga (1×N), mutação e
 observabilidade — cobrem risco sistêmico e operacional em todas as camadas.

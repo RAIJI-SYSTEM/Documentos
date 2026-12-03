@@ -313,6 +313,27 @@ def diagram_groups() -> list[tuple[str, list[Path]]]:
     return groups
 
 
+INLINE_IMAGES = [
+    ("Visão — arquitetura", "VISAO-GERAL-DIAGRAMAS/visao-arquitetura.png"),
+    ("Plano de teste — arquitetura", "VISAO-GERAL-DIAGRAMAS/plano-arquitetura.png"),
+    ("Plano de teste — pirâmide", "VISAO-GERAL-DIAGRAMAS/plano-piramide.png"),
+]
+
+
+def replace_inline_mermaid(text: str) -> str:
+    """Troca os blocos Mermaid embutidos pelas imagens renderizadas."""
+    images = iter(INLINE_IMAGES)
+
+    def repl(match: re.Match[str]) -> str:
+        try:
+            label, src = next(images)
+        except StopIteration:
+            return match.group(0)
+        return f"![{label}]({src})"
+
+    return re.sub(r"```mermaid\n.*?\n```", repl, text, flags=re.S)
+
+
 def strip_rules(text: str) -> str:
     """Remove linhas horizontais (---) fora de blocos de código."""
     out: list[str] = []
@@ -353,7 +374,7 @@ def build_markdown() -> tuple[str, int, int]:
             )
 
     groups = diagram_groups()
-    diagram_total = sum(len(files) for _, files in groups)
+    diagram_total = sum(len(files) for _, files in groups) + len(INLINE_IMAGES)
     part_no = len(parts) + 1
     part_anchor = f"parte-{part_no}"
     sections.append(
@@ -418,6 +439,7 @@ def build_markdown() -> tuple[str, int, int]:
 """
     md_text = header + "\n".join(sections)
     md_text = strip_rules(md_text)
+    md_text = replace_inline_mermaid(md_text)
     return md_text, doc_no, diagram_total
 
 

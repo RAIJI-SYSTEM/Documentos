@@ -875,52 +875,7 @@ remetentes e empresas, com:</p>
 </tbody>
 </table>
 <h4>7. Arquitetura (resumo)</h4>
-<pre class="mermaid">
-flowchart TB
-  subgraph CLIENTE["Cliente"]
-    direction LR
-    PWA["PWA / Navegador"]
-    AND["App Android"]
-  end
-
-  subgraph BORDA["Borda"]
-    direction LR
-    BFF["Next.js BFF"]
-    KONG["Kong :8000"]
-  end
-
-  subgraph NUCLEO["Núcleo"]
-    direction LR
-    MON["Monólito&lt;br/&gt;Spring Boot"]
-    CHAT["Chat&lt;br/&gt;Bun + Fastify"]
-    KC["Keycloak"]
-  end
-
-  subgraph DADOS["Dados e eventos"]
-    direction LR
-    PG[("PostgreSQL/PostGIS")]
-    MGO[("MongoDB")]
-    RMQ["RabbitMQ"]
-    S3[("S3 / RustFS")]
-  end
-
-  PWA --&gt;|HTTPS/HTTP| BFF
-  AND --&gt;|HTTPS/HTTP| BFF
-  BFF --&gt;|API| KONG
-  BFF --&gt;|OIDC| KC
-  KONG --&gt;|/api| MON
-  KONG --&gt;|/chat| CHAT
-  KONG --&gt;|/realms| KC
-  MON --&gt;|JDBC| PG
-  MON --&gt; KC
-  MON &lt;--&gt;|eventos| RMQ
-  MON --&gt;|mídia/CNH| S3
-  CHAT --&gt;|Mongoose| MGO
-  CHAT --&gt; KC
-  CHAT &lt;--&gt;|eventos| RMQ
-  CHAT --&gt;|mídia| S3
-</pre>
-
+<p><img alt="Visão — arquitetura" src="VISAO-GERAL-DIAGRAMAS/visao-arquitetura.png" /></p>
 <table>
 <thead>
 <tr>
@@ -1782,31 +1737,7 @@ commits dos três integrantes.</p>
 <p>O plano é <strong>executável e rastreável</strong>: cada critério aponta para um teste, um comando e uma evidência.</p>
 <h4>2. Sistema sob teste</h4>
 <h5>2.1 Arquitetura</h5>
-<pre class="mermaid">
-flowchart LR
-  PWA["PWA&lt;br/&gt;Next.js + BFF"]
-  KONG["Kong :8000"]
-  KC["Keycloak"]
-  MONO["Monólito&lt;br/&gt;Spring Boot"]
-  CHAT["Chat&lt;br/&gt;Bun / Fastify"]
-  PG[("PostgreSQL&lt;br/&gt;PostGIS")]
-  MONGO[("MongoDB")]
-  S3[("S3 / RustFS&lt;br/&gt;anexos e CNH")]
-  RMQ{{"RabbitMQ&lt;br/&gt;raiji.users · raiji.rides · raiji.chat"}}
-
-  PWA --&gt;|"login OIDC"| KC
-  PWA --&gt;|"HTTP"| KONG
-  KONG --&gt;|"/api"| MONO
-  KONG --&gt;|"/chat"| CHAT
-  KONG -.-&gt;|"valida JWT"| KC
-  MONO --&gt;|"SQL"| PG
-  CHAT --&gt;|"Mongoose"| MONGO
-  MONO &lt;--&gt;|"eventos"| RMQ
-  CHAT &lt;--&gt;|"eventos"| RMQ
-  CHAT --&gt;|"mídia"| S3
-  MONO --&gt;|"foto CNH"| S3
-</pre>
-
+<p><img alt="Plano de teste — arquitetura" src="VISAO-GERAL-DIAGRAMAS/plano-arquitetura.png" /></p>
 <h4>3. Escopo</h4>
 <ol>
 <li><strong>Autenticação e autorização</strong> — login OIDC + PKCE, JWT, papéis (<code>PASSENGER</code>, <code>DRIVER</code>, <code>PF</code>, <code>PJ</code>, <code>admin</code>), isolamento entre usuários.</li>
@@ -1821,25 +1752,7 @@ flowchart LR
 </ol>
 <h4>4. Estratégia e pirâmide de testes</h4>
 <h5>4.1 Proporção adotada</h5>
-<pre class="mermaid">
-block-beta
-  columns 9
-  space:3
-  e2e["E2E · Playwright&lt;br/&gt;13 cenários · 26 execuções"]:3
-  space:3
-  space:2
-  integ["Integração de sistema&lt;br/&gt;Testcontainers · Keycloak + PostGIS"]:5
-  space:2
-  unit["Unitários + integração de serviço&lt;br/&gt;712 testes · regras, contratos, telas"]:9
-
-  classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
-  classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
-  classDef base fill:#2E6295,stroke:#1F4468,color:#FFFFFF
-  class e2e topo
-  class integ meio
-  class unit base
-</pre>
-
+<p><img alt="Plano de teste — pirâmide" src="VISAO-GERAL-DIAGRAMAS/plano-piramide.png" /></p>
 <p><strong>Camadas transversais:</strong> mensageria (DLQ/retry), carga (1×N), mutação e
 observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</p>
 <h5>4.2 Justificativa para a arquitetura distribuída</h5>
