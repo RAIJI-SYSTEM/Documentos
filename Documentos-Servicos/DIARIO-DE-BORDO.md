@@ -81,27 +81,3 @@
 | Modelo de dados | 8 entidades | **22 tabelas PostgreSQL + 6 coleções MongoDB** |
 
 ---
-
-## 3. Funcionalidades que ficaram fora do MVP
-
-Aparecem no documento de visão antigo, mas **não foram implementadas**:
-
-- PIN de embarque;
-- linhas recorrentes (caronas fixas);
-- rastreamento público de encomenda;
-- comprovante de entrega com foto/assinatura (POD);
-- detecção de desvio de rota;
-- filtros com IA e recomendações por histórico;
-- login com Google (depende de IdP externo);
-- chat individual 1:1 (o chat atual é direto/grupo, sem a sala 1:1 por par).
-
----
-
-## 4. Lições aprendidas
-
-As lições consolidadas estão no documento 15 (seção 2), que reúne as dez lições do projeto.
-
-## 5. Pendências e próximos passos
-
-As pendências e riscos estão registrados nos documentos 09 (incidentes) e 13 (custos e riscos).
-
