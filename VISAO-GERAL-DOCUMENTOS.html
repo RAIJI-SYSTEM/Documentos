@@ -5552,93 +5552,6 @@ outbox) e está aceito e documentado.</p>
 </tr>
 </tbody>
 </table>
-<h5>2.1 Detalhe das falhas</h5>
-<table>
-<thead>
-<tr>
-<th>Origem</th>
-<th style="text-align: right;">Falhas</th>
-<th>Causa</th>
-<th>Incidente</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>DeliveryServiceTest</code></td>
-<td style="text-align: right;">1</td>
-<td>Mock de <code>save</code> retorna <code>null</code></td>
-<td>INC-01</td>
-</tr>
-<tr>
-<td><code>DriverVerificationApiIT</code> + <code>ReservaE2EIT</code> + <code>ApiCatalogIT</code></td>
-<td style="text-align: right;">12</td>
-<td>Fake de OCR sem o campo <code>validade</code></td>
-<td>INC-02</td>
-</tr>
-<tr>
-<td><code>StripeRefundApiIT</code></td>
-<td style="text-align: right;">2</td>
-<td>Fake de Stripe não registra a chamada de estorno</td>
-<td>INC-09</td>
-</tr>
-</tbody>
-</table>
-<h5>2.2 Log de execução</h5>
-<table>
-<thead>
-<tr>
-<th>Data</th>
-<th>Suíte</th>
-<th>Comando</th>
-<th>Resultado</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>29/11</td>
-<td>Front</td>
-<td><code>npm run coverage</code></td>
-<td>238/238 · 98,5% linhas</td>
-</tr>
-<tr>
-<td>29/11</td>
-<td>Chat</td>
-<td><code>bun run coverage</code></td>
-<td>134/134 · 89,9% linhas</td>
-</tr>
-<tr>
-<td>29/11</td>
-<td>Monólito unit</td>
-<td><code>mvn test</code></td>
-<td>339/340</td>
-</tr>
-<tr>
-<td>29/11</td>
-<td>Monólito IT</td>
-<td><code>mvn verify -Dit.test='*IT'</code></td>
-<td>140/155 (1 skip)</td>
-</tr>
-<tr>
-<td>29/11</td>
-<td>E2E</td>
-<td><code>npx playwright test</code></td>
-<td>26/26</td>
-</tr>
-<tr>
-<td>29/11</td>
-<td>Mutação</td>
-<td><code>npx stryker run</code></td>
-<td>79,44% / 86,84%</td>
-</tr>
-<tr>
-<td>29/11</td>
-<td>Regressão</td>
-<td><code>bun run test</code> (com quebra)</td>
-<td>5/134 falhas (3,73%)</td>
-</tr>
-</tbody>
-</table>
-<p>Nenhuma falha foi causada por defeito no código de produção.</p>
 <h4>3. Métricas de qualidade</h4>
 <table>
 <thead>
@@ -5743,23 +5656,6 @@ outbox) e está aceito e documentado.</p>
 </tr>
 </tbody>
 </table>
-<h4>5. Desvios e justificativas</h4>
-<ol>
-<li><strong>1 teste unitário vermelho</strong> (INC-01) — defeito do teste, não do produto; correção de uma linha.</li>
-<li><strong>14 ITs vermelhos</strong> — 12 por stub de CNH (INC-02) e 2 por fake de Stripe (INC-09); os fluxos são cobertos por unitários e pelos ITs que passam.</li>
-<li><strong>E2E executado em ambiente local</strong>, não na URL AWS — a suíte é parametrizável e o workflow aceita <code>base_url</code>; a URL de produção não estava acessível na janela de execução.</li>
-<li><strong>Mutação do front em 79,44%</strong> — 0,56 p.p. abaixo da meta; causa mapeada (fronteiras de validação) com ações no documento 07.</li>
-</ol>
-<h4>6. Conclusão</h4>
-<p>O sistema está <strong>apto para a entrega final</strong>, com ressalvas controladas:</p>
-<ul>
-<li><strong>Qualidade funcional:</strong> 98,32% das execuções passam; as 15 falhas são de teste/ambiente; os ITs têm 90,3% de sucesso.</li>
-<li><strong>Qualidade estrutural:</strong> cobertura alta em todos os serviços e mutação forte no chat.</li>
-<li><strong>Resiliência:</strong> DLQ, retenção e reprocessamento comprovados com evidência real.</li>
-<li><strong>Desempenho:</strong> curva 1×N medida, com gargalo identificado (gerador de carga).</li>
-<li><strong>Automação:</strong> pipeline cobre build, lint, testes, cobertura, E2E e mutação (manual).</li>
-</ul>
-<p><strong>Decisão:</strong> aprovado com ressalvas (corrigir INC-01 e INC-02 antes do merge; tratar INC-07 e INC-08 no próximo ciclo).</p>
 <p><a id="doc-19"></a></p>
 <h2>19. Resumo Executivo de Qualidade</h2>
 <h4>1. O que foi entregue</h4>
