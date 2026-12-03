@@ -4757,49 +4757,7 @@ CPU. A recomendação é distribuir o Locust e repetir com rotas reais.</p>
 </ul>
 <p><strong>Escore de mutação</strong> = <code>mortos / (mortos + sobreviventes)</code>.</p>
 <p>Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total <code>282/355 = 79,44%</code>; escore coberto <code>282/354 = 79,66%</code>.</p>
-<h4>2. Configuração</h4>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Front</th>
-<th>Chat</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Runner</td>
-<td>Vitest</td>
-<td>Vitest</td>
-</tr>
-<tr>
-<td><code>ignorePatterns</code></td>
-<td><code>node_modules</code>, <code>.next</code>, <code>coverage</code>, <code>load-tests</code>, <code>e2e</code>, <code>reports</code></td>
-<td><code>node_modules</code>, <code>load-tests</code>, <code>reports</code></td>
-</tr>
-<tr>
-<td>Thresholds</td>
-<td>high 80 / low 60 / break 0</td>
-<td>high 80 / low 60 / break 0</td>
-</tr>
-<tr>
-<td>Timeout por mutante</td>
-<td>20 s</td>
-<td>20 s</td>
-</tr>
-<tr>
-<td>Concorrência</td>
-<td>2</td>
-<td>2</td>
-</tr>
-<tr>
-<td>Relatórios</td>
-<td>HTML + JSON</td>
-<td>HTML + JSON</td>
-</tr>
-</tbody>
-</table>
-<h4>3. Resultado — FRONT-PWA</h4>
+<h4>2. Resultado — FRONT-PWA</h4>
 <table>
 <thead>
 <tr>
@@ -4849,7 +4807,7 @@ CPU. A recomendação é distribuir o Locust e repetir com rotas reais.</p>
 </tbody>
 </table>
 <p>Tempo: 2 min 10 s · 3,52 testes por mutante em média.</p>
-<h5>3.1 Análise dos sobreviventes</h5>
+<h5>2.1 Análise dos sobreviventes</h5>
 <table>
 <thead>
 <tr>
@@ -4899,7 +4857,7 @@ CPU. A recomendação é distribuir o Locust e repetir com rotas reais.</p>
 </tbody>
 </table>
 <p><strong>Leitura:</strong> a suíte é forte em serviços (<code>board</code> 93,75%) e fraca em <strong>fronteiras de validação</strong> (<code>attachments</code> 63,29%). O escore total de <strong>79,44%</strong> fica <strong>abaixo da meta de 80%</strong> por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.</p>
-<h4>4. Resultado — MESSAGE-SERVICE</h4>
+<h4>3. Resultado — MESSAGE-SERVICE</h4>
 <table>
 <thead>
 <tr>
@@ -4937,7 +4895,7 @@ CPU. A recomendação é distribuir o Locust e repetir com rotas reais.</p>
 </tbody>
 </table>
 <p>Tempo: 2 min 17 s · 11,50 testes por mutante em média.</p>
-<h5>4.1 Análise dos sobreviventes</h5>
+<h5>3.1 Análise dos sobreviventes</h5>
 <table>
 <thead>
 <tr>
@@ -4965,7 +4923,7 @@ CPU. A recomendação é distribuir o Locust e repetir com rotas reais.</p>
 </tbody>
 </table>
 <p><strong>Leitura:</strong> as regras de anexo (o ativo de segurança mais sensível do chat) têm <strong>100% de mutação</strong> — ótimo sinal. O ponto fraco é a <strong>configuração de storage</strong> (S3 opcional), que não tem teste de combinações.</p>
-<h4>5. Conclusão</h4>
+<h4>4. Conclusão</h4>
 <p>A mutação mostra que cobertura alta não garante detecção: o chat fica acima da
 meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
 validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.</p>

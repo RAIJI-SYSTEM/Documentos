@@ -13,20 +13,7 @@ Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total
 
 ---
 
-## 2. Configuração
-
-| Item | Front | Chat |
-|---|---|---|
-| Runner | Vitest | Vitest |
-| `ignorePatterns` | `node_modules`, `.next`, `coverage`, `load-tests`, `e2e`, `reports` | `node_modules`, `load-tests`, `reports` |
-| Thresholds | high 80 / low 60 / break 0 | high 80 / low 60 / break 0 |
-| Timeout por mutante | 20 s | 20 s |
-| Concorrência | 2 | 2 |
-| Relatórios | HTML + JSON | HTML + JSON |
-
----
-
-## 3. Resultado — FRONT-PWA
+## 2. Resultado — FRONT-PWA
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
@@ -39,7 +26,7 @@ Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total
 
 Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 
-### 3.1 Análise dos sobreviventes
+### 2.1 Análise dos sobreviventes
 
 | Arquivo | Exemplo de mutante | Por que sobreviveu | Ação recomendada |
 |---|---|---|---|
@@ -54,7 +41,7 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 
 ---
 
-## 4. Resultado — MESSAGE-SERVICE
+## 3. Resultado — MESSAGE-SERVICE
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
@@ -65,7 +52,7 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 
 Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
-### 4.1 Análise dos sobreviventes
+### 3.1 Análise dos sobreviventes
 
 | Arquivo | Mutante | Interpretação |
 |---|---|---|
@@ -77,7 +64,7 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 ---
 
-## 5. Conclusão
+## 4. Conclusão
 
 A mutação mostra que cobertura alta não garante detecção: o chat fica acima da
 meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
