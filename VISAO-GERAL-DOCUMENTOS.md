@@ -1644,8 +1644,6 @@ O pipeline reage a cada evento da seguinte forma:
 | Manual | CI + deploy/rollback | CI + mutação | CI + E2E + mutação |
 | Cron `*/10` | Guardian (smoke + rollback) | — | — |
 
-**Tempo médio de feedback:** unitários por módulo (~1–2 min), `verify` (~5–8 min), front (~3–4 min), chat (~2 min).
-
 #### 2. CI — monólito (`AVXAE-CORE-MONOLITH/.github/workflows/ci.yml`)
 
 **Disparo:** todo Pull Request, push em `main`/`develop` e execução manual.
@@ -1692,13 +1690,6 @@ A cada 10 minutos, para cada ambiente:
 
 O Guardian usa o mesmo *concurrency group* do deploy, então nunca concorre com um deploy em andamento.
 
-##### 3.4 Segredos e variáveis
-
-- **Variables:** `AWS_EC2_HOST_DEV`, `AWS_EC2_HOST_HOMOLOG`.
-- **Secrets de repositório:** `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`.
-- **Secrets por environment:** chave SSH, senha do banco, segredo do client admin, usuário/senha do smoke.
-- Nenhum `.env` real é versionado — apenas `.env.example`.
-
 #### 4. CI — chat (`MESSAGE-SERVICE/.github/workflows/ci.yml`)
 
 Adicionado nesta entrega:
@@ -1721,38 +1712,6 @@ Adicionado nesta entrega:
 | `mutation` | manual → `npx stryker run` → upload do relatório |
 
 **Por que `--legacy-peer-deps`:** ver INC-03 (conflito Vitest 4 × jest-dom 8).
-
-#### 6. Evidências e validação
-
-| Item | Situação | Evidência |
-|---|---|---|
-| `ci.yml` do monólito | Existente e usado nas entregas anteriores | [`evidencias/ci/monolito-ci.yml`](planos de texte/../testes/ci/monolito-ci.yml) |
-| `deploy*.yml`, `guardian.yml` | Existentes, com smoke e rollback | [`evidencias/ci/`](planos de texte/../testes/ci) |
-| `ci.yml` do chat | Criado nesta entrega; comandos validados localmente | [`evidencias/ci/chat-ci.yml`](planos de texte/../testes/ci/chat-ci.yml) |
-| `ci.yml` do front | Criado nesta entrega; lint/test/build/E2E validados localmente | [`evidencias/ci/front-ci.yml`](planos de texte/../testes/ci/front-ci.yml) |
-| Execução no GitHub | Vermelha; ver seção 6.1 | — |
-
-##### 6.1 Últimas execuções remotas (consulta em 30/11/2026)
-
-| Repositório | Workflow · branch | Conclusão | Data |
-|---|---|---|---|
-| Monólito | CI · `deploy/aws-dev` | failure | 30/11 |
-| Monólito | CI · `integracao/testes` | failure | 29/11 |
-| Monólito | CI · `test/evidencias` (2×) | failure | 27/11 |
-| Monólito | Deploy DEV · `develop` | failure | 23/11 |
-| MESSAGE-SERVICE | CI · `test/evidencias` (2×) | failure | 27/11 |
-| FRONT-PWA | CI · `test/evidencias` (2×) | failure | 27/11 |
-
-**Leitura:** o pipeline existe e roda, mas as últimas execuções remotas estão
-vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
-
-#### 7. Melhorias recomendadas
-
-1. Rodar o smoke de carga no CI (poucos usuários, limite de p95).
-2. Publicar os relatórios de cobertura no PR (comentário automático).
-3. Adicionar análise estática Java (SpotBugs/Checkstyle) e SAST (CodeQL).
-4. Incluir front/chat no deploy AWS (INC-07).
-5. Proteger `main`/`develop` exigindo o status `CI`.
 
 <a id="parte-5"></a>
 

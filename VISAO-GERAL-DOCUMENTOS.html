@@ -4622,7 +4622,6 @@ outbox) e está aceito e documentado.</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Tempo médio de feedback:</strong> unitários por módulo (~1–2 min), <code>verify</code> (~5–8 min), front (~3–4 min), chat (~2 min).</p>
 <h4>2. CI — monólito (<code>AVXAE-CORE-MONOLITH/.github/workflows/ci.yml</code>)</h4>
 <p><strong>Disparo:</strong> todo Pull Request, push em <code>main</code>/<code>develop</code> e execução manual.</p>
 <table>
@@ -4708,13 +4707,6 @@ outbox) e está aceito e documentado.</p>
 <li>se não houver histórico ou o rollback falhar, <strong>abre uma issue</strong> de alerta.</li>
 </ol>
 <p>O Guardian usa o mesmo <em>concurrency group</em> do deploy, então nunca concorre com um deploy em andamento.</p>
-<h5>3.4 Segredos e variáveis</h5>
-<ul>
-<li><strong>Variables:</strong> <code>AWS_EC2_HOST_DEV</code>, <code>AWS_EC2_HOST_HOMOLOG</code>.</li>
-<li><strong>Secrets de repositório:</strong> <code>AWS_ACCESS_KEY_ID</code>, <code>AWS_SECRET_ACCESS_KEY</code>.</li>
-<li><strong>Secrets por environment:</strong> chave SSH, senha do banco, segredo do client admin, usuário/senha do smoke.</li>
-<li>Nenhum <code>.env</code> real é versionado — apenas <code>.env.example</code>.</li>
-</ul>
 <h4>4. CI — chat (<code>MESSAGE-SERVICE/.github/workflows/ci.yml</code>)</h4>
 <p>Adicionado nesta entrega:</p>
 <table>
@@ -4761,102 +4753,6 @@ outbox) e está aceito e documentado.</p>
 </tbody>
 </table>
 <p><strong>Por que <code>--legacy-peer-deps</code>:</strong> ver INC-03 (conflito Vitest 4 × jest-dom 8).</p>
-<h4>6. Evidências e validação</h4>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Situação</th>
-<th>Evidência</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>ci.yml</code> do monólito</td>
-<td>Existente e usado nas entregas anteriores</td>
-<td><a href="planos de texte/../testes/ci/monolito-ci.yml"><code>evidencias/ci/monolito-ci.yml</code></a></td>
-</tr>
-<tr>
-<td><code>deploy*.yml</code>, <code>guardian.yml</code></td>
-<td>Existentes, com smoke e rollback</td>
-<td><a href="planos de texte/../testes/ci"><code>evidencias/ci/</code></a></td>
-</tr>
-<tr>
-<td><code>ci.yml</code> do chat</td>
-<td>Criado nesta entrega; comandos validados localmente</td>
-<td><a href="planos de texte/../testes/ci/chat-ci.yml"><code>evidencias/ci/chat-ci.yml</code></a></td>
-</tr>
-<tr>
-<td><code>ci.yml</code> do front</td>
-<td>Criado nesta entrega; lint/test/build/E2E validados localmente</td>
-<td><a href="planos de texte/../testes/ci/front-ci.yml"><code>evidencias/ci/front-ci.yml</code></a></td>
-</tr>
-<tr>
-<td>Execução no GitHub</td>
-<td>Vermelha; ver seção 6.1</td>
-<td>—</td>
-</tr>
-</tbody>
-</table>
-<h5>6.1 Últimas execuções remotas (consulta em 30/11/2026)</h5>
-<table>
-<thead>
-<tr>
-<th>Repositório</th>
-<th>Workflow · branch</th>
-<th>Conclusão</th>
-<th>Data</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Monólito</td>
-<td>CI · <code>deploy/aws-dev</code></td>
-<td>failure</td>
-<td>30/11</td>
-</tr>
-<tr>
-<td>Monólito</td>
-<td>CI · <code>integracao/testes</code></td>
-<td>failure</td>
-<td>29/11</td>
-</tr>
-<tr>
-<td>Monólito</td>
-<td>CI · <code>test/evidencias</code> (2×)</td>
-<td>failure</td>
-<td>27/11</td>
-</tr>
-<tr>
-<td>Monólito</td>
-<td>Deploy DEV · <code>develop</code></td>
-<td>failure</td>
-<td>23/11</td>
-</tr>
-<tr>
-<td>MESSAGE-SERVICE</td>
-<td>CI · <code>test/evidencias</code> (2×)</td>
-<td>failure</td>
-<td>27/11</td>
-</tr>
-<tr>
-<td>FRONT-PWA</td>
-<td>CI · <code>test/evidencias</code> (2×)</td>
-<td>failure</td>
-<td>27/11</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Leitura:</strong> o pipeline existe e roda, mas as últimas execuções remotas estão
-vermelhas e a branch <code>test/entrega-final</code> não foi publicada nesta rodada.</p>
-<h4>7. Melhorias recomendadas</h4>
-<ol>
-<li>Rodar o smoke de carga no CI (poucos usuários, limite de p95).</li>
-<li>Publicar os relatórios de cobertura no PR (comentário automático).</li>
-<li>Adicionar análise estática Java (SpotBugs/Checkstyle) e SAST (CodeQL).</li>
-<li>Incluir front/chat no deploy AWS (INC-07).</li>
-<li>Proteger <code>main</code>/<code>develop</code> exigindo o status <code>CI</code>.</li>
-</ol>
 <p><a id="parte-5"></a></p>
 <h1>Parte V — Diagramas</h1>
 <p>As imagens abaixo são a <strong>renderização das fontes Mermaid</strong>. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.</p>
