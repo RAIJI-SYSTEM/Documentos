@@ -1717,7 +1717,7 @@ Adicionado nesta entrega:
 
 # Parte V — Diagramas
 
-As imagens abaixo são a **renderização das fontes Mermaid**. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.
+As imagens abaixo são a **renderização das fontes Mermaid**. No arquivo HTML, cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado; no Markdown, as imagens são estáticas.
 
 ## C4 completos (6)
 

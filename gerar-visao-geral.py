@@ -365,8 +365,8 @@ def build_markdown() -> tuple[str, int, int]:
     )
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
-        "Cada diagrama tem controles de zoom de 10 em 10% e pode ser "
-        "arrastado para mover a visualização.\n"
+        "No arquivo HTML, cada diagrama tem controles de zoom de 10 em 10% e "
+        "pode ser arrastado; no Markdown, as imagens são estáticas.\n"
     )
     index.append(f"\n### [Parte V — Diagramas](#{part_anchor})\n")
     index.append(
