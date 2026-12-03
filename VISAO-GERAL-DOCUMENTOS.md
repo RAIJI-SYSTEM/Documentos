@@ -597,12 +597,6 @@ Legenda: **R** = executa · **A** = aprova e responde (um por linha) ·
 | Apresentar métricas e relatórios | C | **A/R** | C |
 | Arguição técnica | R | R | **A** |
 
-#### 5. Conclusão
-
-O projeto adotou **Git Flow com Pull Requests**, commits distribuídos por
-domínio e uma **matriz RACI** com responsável por etapa. O Kanban tem critérios
-de saída definidos e as atividades estão atribuídas aos três integrantes.
-
 <a id="doc-5"></a>
 
 ## 5. Estimativa de Custos e Análise de Riscos
