@@ -3366,7 +3366,10 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 <p>A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com <strong>26/26 execuções verdes</strong> em dois viewports e <strong>nenhum erro de console no smoke de navegação</strong>, o E2E cumpre o papel de <strong>topo enxuto da pirâmide</strong>: barato de rodar (~30 s), estável e integrado ao pipeline.</p>
 <p><a id="doc-10"></a></p>
 <h2>10. Relatório de Mensageria e Resiliência</h2>
-<h4>1. Arquitetura de eventos</h4>
+<h4>1. Objetivo</h4>
+<p>Verificar o contrato de eventos entre Keycloak, monólito e chat, a retenção com
+consumidor parado, o redirecionamento para a DLQ e o reprocessamento.</p>
+<h4>2. Arquitetura de eventos</h4>
 <p>O chat troca eventos com o Keycloak e o monólito em três exchanges:</p>
 <table>
 <thead>
@@ -3403,7 +3406,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tbody>
 </table>
 <p>Os exchanges <code>raiji.users</code> e <code>raiji.rides</code> têm <strong>DLX fanout</strong> (<code>raiji.users.dlx</code>, <code>raiji.rides.dlx</code>) que roteia a mensagem rejeitada para a DLQ correspondente; o <code>raiji.chat</code> não tem DLQ.</p>
-<h4>2. Política de tratamento de falhas (implementada)</h4>
+<h4>3. Política de tratamento de falhas (implementada)</h4>
 <p>Cada situação de falha tem um comportamento definido:</p>
 <table>
 <thead>
@@ -3441,7 +3444,8 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<h4>3. Testes automatizados de mensageria</h4>
+<h4>4. Resultados</h4>
+<h5>4.1 Testes automatizados de mensageria</h5>
 <p>A suíte <code>load-tests/messaging_locustfile.py</code> publica eventos reais e mede vazão/latência:</p>
 <table>
 <thead>
@@ -3500,7 +3504,7 @@ observabilidade — cobrem risco sistêmico e operacional em todas as camadas.</
 </tr>
 </tbody>
 </table>
-<h4>4. Testes de resiliência no código</h4>
+<h5>4.2 Testes de resiliência no código</h5>
 <table>
 <thead>
 <tr>

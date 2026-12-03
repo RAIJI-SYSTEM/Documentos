@@ -1,6 +1,11 @@
 # Relatório de Mensageria e Resiliência
 
-## 1. Arquitetura de eventos
+## 1. Objetivo
+
+Verificar o contrato de eventos entre Keycloak, monólito e chat, a retenção com
+consumidor parado, o redirecionamento para a DLQ e o reprocessamento.
+
+## 2. Arquitetura de eventos
 
 O chat troca eventos com o Keycloak e o monólito em três exchanges:
 
@@ -14,7 +19,7 @@ Os exchanges `raiji.users` e `raiji.rides` têm **DLX fanout** (`raiji.users.dlx
 
 ---
 
-## 2. Política de tratamento de falhas (implementada)
+## 3. Política de tratamento de falhas (implementada)
 
 Cada situação de falha tem um comportamento definido:
 
@@ -28,7 +33,9 @@ Cada situação de falha tem um comportamento definido:
 
 ---
 
-## 3. Testes automatizados de mensageria
+## 4. Resultados
+
+### 4.1 Testes automatizados de mensageria
 
 A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazão/latência:
 
@@ -49,7 +56,7 @@ A suíte `load-tests/messaging_locustfile.py` publica eventos reais e mede vazã
 
 ---
 
-## 4. Testes de resiliência no código
+### 4.2 Testes de resiliência no código
 
 | Teste | O que valida |
 |---|---|
