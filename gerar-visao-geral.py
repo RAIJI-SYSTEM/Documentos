@@ -164,14 +164,8 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
             "planos de texte/09-relatorio-incidentes.md",
             "planos de texte/10-resumo-de-teste.md",
         ]),
-        ("Parte IV — CI/CD, deploy e infraestrutura", [
+        ("Parte IV — CI/CD", [
             "planos de texte/12-cicd.md",
-            "Documentos-Servicos/DEPLOY-TRES-SERVICOS.md",
-        ]),
-        ("Parte V — Análise estática de código", [
-            "Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md",
-            "Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md",
-            "Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md",
         ]),
     ]
 
@@ -367,14 +361,14 @@ def build_markdown() -> tuple[str, int, int]:
     part_no = len(parts) + 1
     part_anchor = f"parte-{part_no}"
     sections.append(
-        f'<a id="{part_anchor}"></a>\n\n# Parte VI — Diagramas\n'
+        f'<a id="{part_anchor}"></a>\n\n# Parte V — Diagramas\n'
     )
     sections.append(
         "As imagens abaixo são a **renderização das fontes Mermaid**. "
         "Cada diagrama tem controles de zoom de 10 em 10% e pode ser "
         "arrastado para mover a visualização.\n"
     )
-    index.append(f"\n### [Parte VI — Diagramas](#{part_anchor})\n")
+    index.append(f"\n### [Parte V — Diagramas](#{part_anchor})\n")
     index.append(
         "Os diagramas estão separados por tipo: **C4**, **sequências** e "
         "**modelo de dados/ER**.\n"

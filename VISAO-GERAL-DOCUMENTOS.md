@@ -34,22 +34,13 @@
 | 16 | Relatório de Incidentes | `planos de texte/09-relatorio-incidentes.md` | [abrir](#doc-16) |
 | 17 | Relatório Resumo de Teste (Test Summary Report) | `planos de texte/10-resumo-de-teste.md` | [abrir](#doc-17) |
 
-### [Parte IV — CI/CD, deploy e infraestrutura](#parte-4)
+### [Parte IV — CI/CD](#parte-4)
 
 | # | Documento | Arquivo | Abrir |
 |---:|---|---|---|
 | 18 | Pipeline de CI/CD | `planos de texte/12-cicd.md` | [abrir](#doc-18) |
-| 19 | Deploy dos três serviços — execução local | `Documentos-Servicos/DEPLOY-TRES-SERVICOS.md` | [abrir](#doc-19) |
 
-### [Parte V — Análise estática de código](#parte-5)
-
-| # | Documento | Arquivo | Abrir |
-|---:|---|---|---|
-| 20 | Análise Estática — AVXAE-CORE-MONOLITH | `Documentos-Servicos/AVXAE-CORE-MONOLITH/ANALISE-ESTATICA.md` | [abrir](#doc-20) |
-| 21 | Análise Estática — FRONT-PWA | `Documentos-Servicos/FRONT-PWA/ANALISE-ESTATICA.md` | [abrir](#doc-21) |
-| 22 | Análise Estática — MESSAGE-SERVICE | `Documentos-Servicos/MESSAGE-SERVICE/ANALISE-ESTATICA.md` | [abrir](#doc-22) |
-
-### [Parte VI — Diagramas](#parte-6)
+### [Parte V — Diagramas](#parte-5)
 
 Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
 
@@ -1634,7 +1625,7 @@ Execuções por nível e serviço:
 
 <a id="parte-4"></a>
 
-# Parte IV — CI/CD, deploy e infraestrutura
+# Parte IV — CI/CD
 
 <a id="doc-18"></a>
 
@@ -1763,205 +1754,9 @@ vermelhas e a branch `test/entrega-final` não foi publicada nesta rodada.
 4. Incluir front/chat no deploy AWS (INC-07).
 5. Proteger `main`/`develop` exigindo o status `CI`.
 
-<a id="doc-19"></a>
-
-## 19. Deploy dos três serviços — execução local
-
-#### 1. Topologia executada
-
-Serviços e portas usados na execução local:
-
-| Serviço | Como subiu | Endereço |
-|---|---|---|
-| Monólito (`raiji-app`) | `docker compose up -d` | interno `:8080`, via Kong |
-| PostgreSQL/PostGIS | Compose | `127.0.0.1:5433` |
-| Keycloak | Compose | `127.0.0.1:8180` e via Kong `/realms` |
-| Kong | Compose | `http://localhost:8000` |
-| RabbitMQ | Compose | `127.0.0.1:15672` (painel) |
-| RustFS | Compose | `127.0.0.1:9010/9001` |
-| Chat (`raiji-chat`) | `docker compose --profile chat up -d mongo chat` | interno `:3000`, via Kong `/chat` |
-| MongoDB | Compose (profile chat) | interno `:27017` |
-| Front (`raiji-front`) | container já em execução | `http://localhost:3000` |
-
-#### 2. Verificações
-
-| Verificação | Resultado |
-|---|---|
-| `GET http://localhost:8000/actuator/health` | 200 `{"status":"UP"}` |
-| `GET http://localhost:8000/realms/raiji` | 200 |
-| `POST /realms/raiji/protocol/openid-connect/token` | 200 + token |
-| `GET /api/me` com Bearer | 200 |
-| Smoke script | **4/4 PASS** |
-| Chat `/health` | `{"status":"ok"}` |
-| E2E Playwright | **26/26 PASS** |
-| Front | 200 |
-
-#### 3. O que está comprovado
-
-- Os três serviços conversam entre si: front → BFF → Kong → monólito/chat.
-- O Keycloak emite token e o Kong valida o JWT.
-- O chat conecta em MongoDB e RabbitMQ.
-- O fluxo de login OIDC funciona no navegador (E2E).
-- O monólito responde às rotas de negócio cobertas pelo E2E e pelo smoke.
-
-#### 4. O que não está comprovado
-
-| Item | Situação |
-|---|---|
-| Deploy na AWS (EC2 + ECR) | **não executado nesta rodada** |
-| URL pública de produção/homologação | **não disponível** |
-| Front/chat no compose de deploy | **não versionado** |
-| HTTPS/TLS | **não configurado** |
-| Pipeline remoto verde | **falhando** (ver documento 12, seção 6.1) |
-
-#### 5. Para a apresentação
-
-A execução do E2E contra outra URL está no documento 04.
-
 <a id="parte-5"></a>
 
-# Parte V — Análise estática de código
-
-<a id="doc-20"></a>
-
-## 20. Análise Estática — AVXAE-CORE-MONOLITH
-
-#### 1. Resumo
-
-Violações por módulo:
-
-| Módulo | Violações |
-|---|---:|
-| `raiji-common` | 0 |
-| `raiji-security` | 0 |
-| `raiji-users` | 0 |
-| `raiji-rides` | 6 |
-| `raiji-deliveries` | 4 |
-| `raiji-app` | 0 |
-| **Total** | **10** |
-
-#### 2. Violações encontradas
-
-##### 2.1 `raiji-rides` — 6
-
-| Regra | Arquivo:linha | Descrição |
-|---|---|---|
-| `UnusedPrivateMethod` | `Ride.java:158` | Método privado `validateCargo()` não utilizado |
-| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:85` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:184` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `RidePassenger.java:185` | `java.util.UUID` já está importado |
-| `UnusedFormalParameter` | `PayoutRepository.java:138` | Parâmetro `n` não utilizado |
-| `UnusedFormalParameter` | `CouponRepository.java:111` | Parâmetro `row` não utilizado |
-
-##### 2.2 `raiji-deliveries` — 4
-
-| Regra | Arquivo:linha | Descrição |
-|---|---|---|
-| `UnnecessaryImport` | `BoardService.java:37` | Import de `SegmentPricing` não utilizado |
-| `UnnecessaryFullyQualifiedName` | `Delivery.java:99` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `Delivery.java:190` | `java.util.UUID` já está importado |
-| `UnnecessaryFullyQualifiedName` | `Delivery.java:191` | `java.util.UUID` já está importado |
-
-#### 3. Interpretação
-
-- Nenhuma violação é de **segurança** ou de **correção funcional**; são
-  principalmente estilo (nome totalmente qualificado redundante) e código
-  morto/parâmetros não usados.
-- O método `Ride.validateCargo()` morto pode ser removido ou passar a ser
-  usado; o mesmo vale para o import de `SegmentPricing` em `BoardService`.
-- O projeto **não tem** SpotBugs, Checkstyle, PMD ou Sonar configurados no
-  `pom.xml` nem no CI. Esta execução foi um **diagnóstico avulso** para cobrir
-  a exigência de análise estática da 2ª entrega.
-
-#### 4. Recomendações
-
-1. Fixar o PMD no `pom.xml` com ruleset versionado.
-2. Adicionar SpotBugs para análise de bytecode (bugs de null, concorrência etc.).
-3. Publicar o relatório como artefato do CI.
-4. Corrigir as 10 violações atuais e definir `failOnViolation` para novas.
-
-<a id="doc-21"></a>
-
-## 21. Análise Estática — FRONT-PWA
-
-#### 1. Resultado
-
-Resultado do lint no front:
-
-| Métrica | Resultado |
-|---|---:|
-| Erros | **0** |
-| Avisos | **25** |
-| Arquivos com avisos | testes de UI e serviços |
-
-##### 1.1 Principais avisos
-
-| Regra | Ocorrências | Exemplo |
-|---|---:|---|
-| `@typescript-eslint/no-unused-vars` | 25 | parâmetros `_url`, `_init` em mocks de `mapbox` e `messages` |
-
-Os avisos estão concentrados em **arquivos de teste** (`test/ui/services-mapbox.test.ts`,
-`test/ui/services-messages.test.ts`), não em código de produção.
-
-#### 2. Typecheck e build
-
-O `next build` faz a checagem de tipos e compilou **45 rotas** com sucesso:
-
-```bash
-npm run build
-```
-
-Resultado: **sucesso** (ver `_evidencias/front-build.log`).
-
-#### 3. Interpretação
-
-- Não há erro de lint que impeça o build.
-- Os 25 avisos são de legibilidade em mocks; podem ser eliminados prefixando
-  os parâmetros com `_` ou removendo-os.
-- O front **não tem** análise de complexidade/segurança além do ESLint; para a
-  entrega, o ESLint + `tsc` do build atendem à análise estática do serviço.
-
-#### 4. Recomendação
-
-1. Zerar os 25 avisos para deixar o lint limpo.
-2. Adicionar `npm run typecheck` (`tsc --noEmit`) explícito no CI.
-3. Opcional: adicionar `eslint-plugin-security` ou Sonar para análise extra.
-
-<a id="doc-22"></a>
-
-## 22. Análise Estática — MESSAGE-SERVICE
-
-#### 1. Resultado
-
-Resultado do typecheck no chat:
-
-| Verificação | Resultado |
-|---|---|
-| Erros de tipo | **0** |
-| Arquivos analisados | `src/**/*.ts` |
-| Build/runtime | Bun executa TypeScript direto, sem etapa de build |
-
-O projeto **não possui ESLint configurado**; a análise estática disponível é o
-`tsc --noEmit`, executado no CI e nesta rodada.
-
-#### 2. Interpretação
-
-- O typecheck está limpo, o que reduz risco de contrato de tipos entre rotas,
-  modelos e eventos.
-- A ausência de lint deixa passar padrões de estilo e alguns usos perigosos
-  que o `tsc` não cobre.
-- O arquivo vazio `src/models/user.model.ts` é código morto e já está
-  registrado como INC-06; o modelo efetivo é `src/modules/users/user.model.ts`.
-
-#### 3. Recomendação
-
-1. Adicionar ESLint + `@typescript-eslint` ao CI.
-2. Remover o arquivo morto `src/models/user.model.ts`.
-3. Manter `tsc --noEmit` como gate obrigatório.
-
-<a id="parte-6"></a>
-
-# Parte VI — Diagramas
+# Parte V — Diagramas
 
 As imagens abaixo são a **renderização das fontes Mermaid**. Cada diagrama tem controles de zoom de 10 em 10% e pode ser arrastado para mover a visualização.
 

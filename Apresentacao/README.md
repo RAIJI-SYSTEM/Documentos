@@ -52,7 +52,7 @@ editar o `.pptx`, o PowerPoint substitui automaticamente sem quebrar o layout.
 
 ## Fonte dos números
 
-- Casos de uso e públicos: `17-visao-requisitos-arquitetura.md`
+- Casos de uso e públicos: `VISAO-E-REQUISITOS.md`
 - Execuções e falhas: `planos de texte/10-resumo-de-teste.md`
-- Jornadas completas: `Testes-2026-12-01/FRONT-PWA/`
-- Pendências: `Documentos-Servicos/CHECKLIST-ENTREGA-FINAL.md`
+- Jornadas completas: documento 04
+- Pendências: `documento 09`

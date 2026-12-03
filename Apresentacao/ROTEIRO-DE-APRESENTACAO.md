@@ -60,13 +60,13 @@
 
 | Indicador | Valor | Onde está a evidência |
 |---|---:|---|
-| Públicos conectados | 4 | `17-visao-requisitos-arquitetura.md` |
-| Casos de uso | 42 em 6 módulos | `17-visao...` e catálogo de casos de uso |
+| Públicos conectados | 4 | `VISAO-E-REQUISITOS.md` |
+| Casos de uso | 42 em 6 módulos | `VISAO-E-REQUISITOS.md` e catálogo de casos de uso |
 | Testes realizados | 893 | `planos de texte/10-resumo-de-teste.md` |
 | Aprovação | 98,32% (877/892) | idem |
-| Jornadas completas | 26/26 | `Testes-2026-12-01/FRONT-PWA/` |
+| Jornadas completas | 26/26 | documento 04 |
 | Falhas de produto | 0 | idem |
-| Commits | 166 | `planos de texte/21-governanca-gitflow-kanban.md` |
+| Commits | 166 | `ENTREGA-GOVERNANCA-E-RASTREABILIDADE.md` |
 
 > Se a banca pedir detalhe técnico: cobertura de 98,5% no front e 89,9% no chat;
 > 140/155 testes de integração; mutação de 86,8% no chat e 79,4% no front; curva
@@ -110,9 +110,9 @@
 
 | Bloco | Documentos-fonte |
 |---|---|
-| Problema, proposta, personas | `17-visao-requisitos-arquitetura.md`, `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md`, `DIARIO-DE-BORDO.md` |
-| Jornada e cenários | `17-visao...`, `VISAO-E-REQUISITOS.md`, sequências 02–08 e 21–23 |
-| Diferenciais e confiança | `17-visao...`, `VISAO-E-REQUISITOS.md`, documentos 02 e 18 |
-| O que já funciona | `DEPLOY-TRES-SERVICOS.md`, `E2E-SISTEMA.md`, documentos 03 e 04 |
-| Qualidade | documentos 03, 04 e 10, `Testes-2026-12-01/` |
-| O que falta e próximos passos | `CHECKLIST-ENTREGA-FINAL.md`, documentos 09, 13 e 16 |
+| Problema, proposta, personas | `VISAO-E-REQUISITOS.md`, `PLANO-DE-GERENCIAMENTO-DE-PROJETO.md`, `DIARIO-DE-BORDO.md` |
+| Jornada e cenários | `VISAO-E-REQUISITOS.md`, `VISAO-E-REQUISITOS.md`, sequências 02–08 e 21–23 |
+| Diferenciais e confiança | `VISAO-E-REQUISITOS.md`, `VISAO-E-REQUISITOS.md`, documentos 02 e 18 |
+| O que já funciona | documentos 03 e 04 |
+| Qualidade | documentos 03, 04 e 10, documento 04 |
+| O que falta e próximos passos | documento 09, documento 09 |
