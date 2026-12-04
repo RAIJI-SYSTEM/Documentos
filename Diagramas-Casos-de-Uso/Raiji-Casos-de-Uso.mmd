@@ -1,0 +1,207 @@
+---
+config:
+  theme: base
+  look: classic
+  layout: grid
+  grid:
+    rowGap: 20
+    columnGap: 230
+    cellGap: 50
+    containerPadding: 50
+    titleGap: 30
+    curve: linear
+    edgeCornerRadius: 0
+    lineHops: false
+    placements:
+      Visitante: {row: 1, column: 1}
+      Usuario: {row: 1, column: 1}
+      Passageiro: {row: 1, column: 1}
+      Motorista: {row: 1, column: 1}
+      Remetente: {row: 1, column: 1}
+      Empresa: {row: 1, column: 1}
+      Admin: {row: 1, column: 1}
+      Raiji: {row: 1, column: 2}
+      Keycloak: {row: 1, column: 3}
+      FCM: {row: 1, column: 3}
+      S3RustFS: {row: 1, column: 3}
+      RabbitMQ: {row: 1, column: 3}
+      Stripe: {row: 1, column: 3}
+      Mapbox: {row: 1, column: 3}
+      Infosimples: {row: 1, column: 3}
+      BrasilAPI: {row: 1, column: 3}
+      Autenticar: {row: 1, column: 1}
+      CompletarPerfil: {row: 2, column: 1}
+      AbrirConversa: {row: 3, column: 1}
+      Notificacoes: {row: 4, column: 1}
+      BuscarReservar: {row: 5, column: 1}
+      CancelarReserva: {row: 6, column: 1}
+      PagarReserva: {row: 7, column: 1}
+      SolicitarEstorno: {row: 8, column: 1}
+      GerenciarVeiculo: {row: 9, column: 1}
+      PublicarCarona: {row: 10, column: 1}
+      AceitarRecusar: {row: 11, column: 1}
+      ReceberRepasses: {row: 12, column: 1}
+      OfertarFrete: {row: 13, column: 1}
+      ColetarEncomenda: {row: 14, column: 1}
+      EntregarEncomenda: {row: 15, column: 1}
+      GerenciarGrupo: {row: 16, column: 1}
+      PagarEncomenda: {row: 17, column: 1}
+      CriarEncomenda: {row: 18, column: 1}
+      CancelarEncomenda: {row: 19, column: 1}
+      GerenciarEmpresa: {row: 20, column: 1}
+      AprovarCNH: {row: 21, column: 1}
+      ConsultarPaineis: {row: 22, column: 1}
+  usecase:
+    actorFontSize: 12
+    usecaseFontSize: 10
+    nodeSpacing: 55
+    rankSpacing: 85
+    diagramPadding: 24
+    useMaxWidth: false
+  themeVariables:
+    fontFamily: "DejaVu Sans, Arial, sans-serif"
+    primaryColor: "#ffffff"
+    primaryBorderColor: "#1f2d3d"
+    primaryTextColor: "#1f2d3d"
+    lineColor: "#1f2d3d"
+    textColor: "#1f2d3d"
+    usecaseActorBkg: "#fffcc8"
+    usecaseActorBorder: "#1f2d3d"
+    usecaseBkg: "#fffcc8"
+    usecaseBorder: "#1f2d3d"
+    usecaseBoundaryBkg: "#ffffff"
+    usecaseBoundaryBorder: "#1f2d3d"
+    usecaseIncludeLine: "#1f2d3d"
+    usecaseExtendLine: "#1f2d3d"
+---
+%% Raiji — Diagrama de Casos de Uso (visão completa)
+%% Requer Mermaid 12.4.1+ (usecase-beta + layout grid).
+usecase-beta
+direction LR
+accTitle: Raiji — Diagrama de Casos de Uso
+accDescr {
+  Visão consolidada dos atores, casos de uso e sistemas externos
+  da plataforma Raiji de caronas, encomendas e fretes.
+}
+
+%% Atores humanos
+actor Visitante("Visitante")
+actor Usuario("Usuário autenticado")
+actor Passageiro("Passageiro")
+actor Motorista("Motorista")
+actor Remetente("Remetente")
+actor Empresa("Empresa (PJ)")
+actor Admin("Administrador")
+
+%% Sistemas externos
+actor Keycloak("`«sistema»
+Keycloak`")
+actor FCM("`«sistema»
+FCM`")
+actor S3RustFS("`«sistema»
+S3 / RustFS`")
+actor RabbitMQ("`«sistema»
+RabbitMQ`")
+actor Stripe("`«sistema»
+Stripe`")
+actor Mapbox("`«sistema»
+Mapbox`")
+actor Infosimples("`«sistema»
+Infosimples`")
+actor BrasilAPI("`«sistema»
+BrasilAPI`")
+
+%% Fronteira do sistema
+%% (os NBSPs no título evitam o corte de texto no Mermaid 12.4.1)
+systemBoundary Raiji["Raiji — Caronas e Entregas          "]
+  Autenticar("Autenticar e cadastrar-se")
+  CompletarPerfil("Completar perfil e conta")
+  GerenciarVeiculo("Gerenciar veículo e CNH")
+  AprovarCNH("Aprovar CNH")
+  GerenciarEmpresa("Gerenciar empresa e CNPJ")
+  PublicarCarona("Publicar e gerenciar carona")
+  BuscarReservar("Buscar e reservar carona")
+  AceitarRecusar("Aceitar/recusar solicitação")
+  CancelarReserva("Cancelar reserva e consultar histórico")
+  PagarReserva("Pagar reserva e aplicar cupom")
+  SolicitarEstorno("Solicitar estorno")
+  PagarEncomenda("Pagar encomenda")
+  ReceberRepasses("Receber e gerenciar repasses")
+  CriarEncomenda("Criar e publicar encomenda")
+  OfertarFrete("Ofertar e aceitar frete")
+  ColetarEncomenda("Coletar encomenda e validar código")
+  EntregarEncomenda("Entregar encomenda e validar palavra-chave")
+  CancelarEncomenda("Cancelar encomenda")
+  AbrirConversa("Abrir conversa e enviar mensagem/anexo")
+  GerenciarGrupo("Gerenciar e sincronizar grupo")
+  Notificacoes("Receber e configurar notificações")
+  ConsultarPaineis("Consultar painéis/auditoria")
+end
+
+%% Generalizações de ator
+Passageiro --|> Usuario
+Motorista --|> Passageiro
+Empresa --|> Usuario
+
+%% Associações
+Visitante --> Autenticar
+Usuario --> CompletarPerfil
+Admin --> AprovarCNH
+Motorista --> GerenciarVeiculo
+Motorista --> PublicarCarona
+Passageiro --> BuscarReservar
+Motorista --> AceitarRecusar
+Passageiro --> CancelarReserva
+Passageiro --> PagarReserva
+Passageiro --> SolicitarEstorno
+Remetente --> PagarEncomenda
+Motorista --> ReceberRepasses
+Admin --> ReceberRepasses
+Remetente --> CriarEncomenda
+Empresa --> CriarEncomenda
+Empresa --> OfertarFrete
+Motorista --> OfertarFrete
+Motorista --> ColetarEncomenda
+Remetente --> EntregarEncomenda
+Motorista --> EntregarEncomenda
+Remetente --> CancelarEncomenda
+Empresa --> CancelarEncomenda
+Empresa --> GerenciarEmpresa
+Usuario --> AbrirConversa
+Motorista --> GerenciarGrupo
+Empresa --> GerenciarGrupo
+Admin --> GerenciarGrupo
+Usuario --> Notificacoes
+Admin --> ConsultarPaineis
+
+%% Dependências com sistemas externos
+%% A sintaxe usecase-beta só aceita include entre casos de uso; por isso
+%% as dependências com atores de sistema são associações rotuladas e tracejadas.
+Autenticar inc01@-- "«include»" --> Keycloak
+CompletarPerfil inc02@-- "«include»" --> Keycloak
+GerenciarVeiculo inc03@-- "«include»" --> Infosimples
+AprovarCNH inc04@-- "«include»" --> Infosimples
+GerenciarEmpresa inc05@-- "«include»" --> BrasilAPI
+PublicarCarona inc06@-- "«include»" --> Mapbox
+BuscarReservar inc07@-- "«include»" --> Mapbox
+CriarEncomenda inc08@-- "«include»" --> Mapbox
+OfertarFrete inc09@-- "«include»" --> Mapbox
+PagarReserva inc10@-- "«include»" --> Stripe
+SolicitarEstorno inc11@-- "«include»" --> Stripe
+PagarEncomenda inc12@-- "«include»" --> Stripe
+ReceberRepasses inc13@-- "«include»" --> Stripe
+AbrirConversa inc14@-- "«include»" --> RabbitMQ
+AbrirConversa inc15@-- "«include»" --> S3RustFS
+Notificacoes inc16@-- "«include»" --> FCM
+
+%% Estilo tracejado das dependências
+classDef dependencia stroke-dasharray:5 4,stroke:#1f2d3d,color:#1f2d3d
+class inc01,inc02,inc03,inc04,inc05,inc06,inc07,inc08 dependencia
+class inc09,inc10,inc11,inc12,inc13,inc14,inc15,inc16 dependencia
+%% Ajustes visuais
+classDef uc fill:#fffcc8,stroke:#1f2d3d,stroke-width:1px,color:#1f2d3d
+classDef frontier fill:#ffffff,stroke:#1f2d3d,stroke-width:1.5px,color:#1f2d3d
+class Autenticar,CompletarPerfil,GerenciarVeiculo,AprovarCNH,GerenciarEmpresa,PublicarCarona,BuscarReservar,AceitarRecusar,CancelarReserva uc
+class PagarReserva,SolicitarEstorno,PagarEncomenda,ReceberRepasses,CriarEncomenda,OfertarFrete,ColetarEncomenda,EntregarEncomenda,CancelarEncomenda uc
+class AbrirConversa,GerenciarGrupo,Notificacoes,ConsultarPaineis uc
+class Raiji frontier
