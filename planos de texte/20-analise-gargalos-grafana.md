@@ -2,7 +2,7 @@
 
 ## 1. Objetivo
 
-Correlacionar **CPU, memória e latência** durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.
+Correlacionar **CPU, memória e latência** durante o teste de carga de 1.200 usuários para identificar o recurso saturado e explicar tecnicamente o gargalo.
 
 ---
 
@@ -29,26 +29,27 @@ Acesso local: `http://localhost:3300` (admin/admin).
 
 ---
 
-## 4. Correlação no experimento C (8 geradores)
+## 4. Correlação no chat com 1.200 usuários (1, 2 e 4 réplicas)
 
 | Métrica | N=1 | N=2 | N=4 | Leitura |
 |---|---:|---:|---:|---|
-| RPS | 12.390 | 11.470 | 11.283 | Vazão **plana** com N |
-| p95 | 6 ms | 15 ms | 33 ms | Latência **cresce** com N |
-| CPU/réplica | 100% de 1 core | ~68% | 68–73% | Réplica com folga |
-| CPU/host | — | — | **58,6%** | Gerador consome ~8 cores |
-| Softirq | — | — | **2,3%** | Não é rede |
-| Mem/réplica | 134 MB | ~114 MB | 113–123 MB | Estável |
+| RPS | 1.563 | 1.635 | 1.602 | Vazão **plana** a partir de 2 réplicas |
+| p95 | 510 ms | 480 ms | 490 ms | Latência **estável** com N |
+| CPU/réplica (média da rodada) | ~21% (pico 27,5%) | ~11% | ~8% | Cada réplica com folga |
+| CPU/host (média da rodada) | ~16% | ~24% | ~24% | Gerador e serviço no mesmo host |
+| Mem/réplica | ~124 MB | ~98–110 MB | ~85–105 MB | Estável |
+
+Os valores de CPU e memória são médias da janela de cada rodada, lidas das séries do Grafana (amostragem de 5 s). As janelas foram estimadas pelos horários de início e fim do Locust.
 
 **Interpretação:**
 
-1. A vazão não aumenta com N e a latência sobe → o recurso limitante **não é o chat**.
-2. As réplicas ficam em 68–73% de **um** core (Node é single-thread) → sobra ~30%.
-3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
-4. Softirq baixo e memória estável → não é rede nem memória.
+1. A vazão não aumenta com N e a latência não sobe → o recurso limitante **não é o chat**.
+2. A CPU de cada réplica cai conforme a carga se divide (21% → 11% → 8%) → sobra folga.
+3. O host fica em torno de 24% com 2 e 4 réplicas, com o Locust no mesmo host.
+4. Memória por réplica abaixo de 130 MB em todas as rodadas, sem pressão de memória.
+
+---
 
 ## 5. Conclusão
 
-Os painéis confirmam que o limitante no experimento C foi o **gerador de
-carga**, não o chat: vazão plana, latência crescente e réplicas com folga de
-CPU. A recomendação é distribuir o Locust e repetir com rotas reais.
+Os painéis confirmam que o limitante com 1.200 usuários foi o **gerador de carga**, não o chat: vazão plana a partir de 2 réplicas, latência estável e réplicas com folga de CPU. A recomendação é distribuir o Locust e repetir com rotas reais.

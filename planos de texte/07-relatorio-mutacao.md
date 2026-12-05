@@ -9,7 +9,7 @@ Cobertura de linha responde “o teste executou este código?”. Mutação resp
 
 **Escore de mutação** = `mortos / (mortos + sobreviventes)`.
 
-Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total `282/355 = 79,44%`; escore coberto `282/354 = 79,66%`.
+Exemplo (front, execução completa): 491 mortos, 58 sobreviventes e 1 sem cobertura → escore total `491/550 = 89,27%`; escore coberto `491/549 = 89,44%`.
 
 ---
 
@@ -17,14 +17,14 @@ Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
-| `services/board.ts` | **93,75%** | 45 | 3 |
+| `services/board.ts` | **100%** | 48 | 0 |
 | `utils/formatDate.ts` | **96,15%** | 50 | 2 |
 | `utils/phone.ts` | **91,11%** | 41 | 4 |
-| `utils/driverValidation.ts` | **73,28%** | 96 | 34 |
+| `utils/driverValidation.ts` | **85,50%** | 112 | 18 |
 | `utils/attachments.ts` | **63,29%** | 50 | 29 |
-| **Total** | **79,44%** | **282** | **72** (+1 sem cobertura) |
+| **Total (execução completa)** | **89,27%** | **491** | **58** (+1 sem cobertura) |
 
-Tempo: 2 min 10 s · 3,52 testes por mutante em média.
+Tempo: 39 s · 5,10 testes por mutante em média.
 
 ### 2.1 Análise dos sobreviventes
 
@@ -35,9 +35,8 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 | `driverValidation.ts` | regex de placa sem `^`/`$` | Testes usam placas válidas, não sufixos/prefixos | Testar `ABC1234XYZ`, `XABC1234` |
 | `driverValidation.ts` | repetição `(\d)\1{10}$` | Falta CPF com 11 dígitos iguais | Testar `11111111111` |
 | `phone.ts` | `replace(/\D/g,'')` → literal | Teste não cobre entrada só com letras | Testar `"abc"`, `"11a9999b8888"` |
-| `board.ts` | template `` `${p.name}, ${p.address}` `` | Falta caso com `address` nulo | Testar ponto sem endereço |
 
-**Leitura:** a suíte é forte em serviços (`board` 93,75%) e fraca em **fronteiras de validação** (`attachments` 63,29%). O escore total de **79,44%** fica **abaixo da meta de 80%** por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.
+**Leitura:** a suíte é forte em serviços (`board` 100%) e fraca em **fronteiras de validação** (`attachments` 63,29%). O escore total de **89,27%** fica **acima da meta de 80%**; os sobreviventes restantes concentram-se nas fronteiras de validação, sobretudo em `attachments.ts` (29 de 58).
 
 ---
 
@@ -46,11 +45,11 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
 | `modules/messages/attachment-rules.ts` | **100,00%** | 42 | 0 |
-| `shared/schemas.ts` | **80,00%** | 8 | 2 |
+| `shared/schemas.ts` | **100,00%** | 10 | 0 |
 | `config/storage.ts` | **66,67%** | 16 | 8 |
-| **Total** | **86,84%** | **66** | **10** |
+| **Total (execução completa)** | **97,21%** | **279** | **8** |
 
-Tempo: 2 min 17 s · 11,50 testes por mutante em média.
+Tempo: 50 s · 6,69 testes por mutante em média.
 
 ### 3.1 Análise dos sobreviventes
 
@@ -58,7 +57,6 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 |---|---|---|
 | `storage.ts` | fallback de endpoint/região (`\|\|` → `&&`) | Testes não cobrem S3 sem `endpoint`/`region` |
 | `storage.ts` | literais de bucket/path-style | Configuração é validada por presença, não por valor exato |
-| `schemas.ts` | regex de ObjectId sem `^`/`$` | Falta caso com 24 hex no meio de string maior |
 
 **Leitura:** as regras de anexo (o ativo de segurança mais sensível do chat) têm **100% de mutação** — ótimo sinal. O ponto fraco é a **configuração de storage** (S3 opcional), que não tem teste de combinações.
 
@@ -66,6 +64,6 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 
 ## 4. Conclusão
 
-A mutação mostra que cobertura alta não garante detecção: o chat fica acima da
-meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
-validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
+A mutação mostra que cobertura alta não garante detecção: front (89,27%) e chat
+(97,21%) ficam acima da meta de 80%, com sobreviventes concentrados em fronteiras
+de validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.

@@ -75,7 +75,7 @@ Técnicas aplicadas nos testes unitários:
 | **Carga fechada** | N usuários fixos com espera |
 | **Saturação** | Sem espera, até o limite |
 | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas |
-| **Locust distribuído** | 8 processos para vencer o gerador |
+| **Locust distribuído** | 4 processos para vencer o gerador (monólito) |
 
 **Critério de dados:** massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.
 

@@ -120,7 +120,7 @@ Casos de autenticação, identidade e perfil:
 
 ## 5. Sistema / E2E (Playwright)
 
-Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 = 26 execuções.
+Última execução: **53 cenários** em **desktop (Chrome)**, todos aprovados (53/53). A tabela abaixo lista os casos de referência.
 
 | ID | Descrição | Resultado esperado |
 |---|---|---|
@@ -158,10 +158,10 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 | ID | Descrição | Resultado esperado |
 |---|---|---|
 | CT-LOAD-01 | Smoke — parâmetros: 5 usuários, 20 s. | 0 falhas, p95 baixo |
-| CT-LOAD-02 | Carga moderada — parâmetros: 50 usuários/instância, 15–20 s. | Escala ~linear |
-| CT-LOAD-03 | Saturação — parâmetros: 100 usuários/instância, 0–5 ms de espera. | Identificar o limite |
-| CT-LOAD-04 | 1×N — parâmetros: N = 1, 2, 4. | RPS, p95/p99, eficiência |
-| CT-LOAD-05 | Gargalo — parâmetros: Locust distribuído (8 processos). | Identificar recurso saturado |
+| CT-LOAD-02 | Carga de 1.200 usuários (chat e front) — parâmetros: 1.200 usuários totais, 30 s, spawn de 100/s. | 0 falhas; vazão estável |
+| CT-LOAD-03 | Saturação — parâmetros: 1.200 usuários totais com 1 processo Locust (monólito). | Identificar o limite do gerador |
+| CT-LOAD-04 | 1×N — parâmetros: N = 1, 2, 4 (chat e front). | RPS, p95/p99, eficiência |
+| CT-LOAD-05 | Gargalo — parâmetros: Locust distribuído (4 processos, monólito). | Identificar recurso saturado |
 
 ---
 

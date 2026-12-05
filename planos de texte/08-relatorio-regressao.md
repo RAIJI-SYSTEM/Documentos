@@ -13,10 +13,9 @@ Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcion
 
 | Constante/regra | Original | Alterado |
 |---|---|---|
-| `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `20 * 1024 * 1024` (20 MB) |
-| `IMAGE_TYPES` | sem SVG | inclui `image/svg+xml` |
+| `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `1024` (1 KB) |
 
-Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).
+Essa é uma quebra realista: reduz o limite de anexo de 10 MB para 1 KB, e o app passa a recusar anexos legítimos.
 
 ---
 
@@ -24,34 +23,32 @@ Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brec
 
 | # | Arquivo | Caso | O que detectou |
 |---|---|---|---|
-| 1 | `test/unit/attachment-rules.test.ts` | “recusa tipos perigosos ou desconhecidos” | SVG passou a ser aceito |
-| 2 | `test/unit/attachment-rules.test.ts` | “mantém os limites combinados com o app” | Limite mudou de 10 MB para 20 MB |
-| 3 | `test/integration/routes.test.ts` | “POST /attachments recusa tipo não permitido (415)” | Rota passou a aceitar SVG |
-| 4 | `test/integration/message.service.test.ts` | “recusa tipo não permitido” | Serviço passou a aceitar SVG |
-| 5 | `test/integration/message.service.test.ts` | “recusa arquivo acima de 10 MB” | Serviço aceitou arquivo de 15 MB |
+| 1 | `test/unit/attachment-rules.test.ts` | “[Regressão] attachment-rules mantém os limites usados pelo app” | Limite mudou: esperado 10 MB (10485760 bytes), obtido 1024 bytes |
+| 2 | `test/unit/attachment-rules.coverage.test.ts` | “attachment-rules mantém os limites combinados com o app” | Mesmo desvio do limite de 10 MB |
+| 3 | `test/integration/message.service.test.ts` | “createUpload registra o anexo pendente e devolve o link de upload” | Upload recusado com `file_too_large` (limite de 1 KB) |
 
 **Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
 
 ## 4. Reversão e confirmação
 
-A suíte volta a **100% (134/134)**, confirmando que as 5 falhas eram causadas exclusivamente pela alteração.
+A suíte volta a **100% (244/244)**, confirmando que as 3 falhas eram causadas exclusivamente pela alteração.
 
 ---
 
 ## 5. Análise
 
-1. **Detecção rápida:** 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.
+1. **Detecção rápida:** a própria suíte do serviço (Vitest) apontou a quebra, sem necessidade de subir o stack completo.
 2. **Diagnóstico preciso:** as mensagens de falha indicam o limite e o tipo, não um erro genérico.
-3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no contrato HTTP (integração).
-4. **Ponto de melhoria:** o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.
+3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no serviço de upload (integração).
+4. **Ponto de melhoria:** o caso “recusa arquivo acima de 10 MB” continuou passando com o limite de 1 KB, porque 15 MB também são recusados; um teste no valor-limite (10 MB + 1 byte) tornaria a detecção mais específica.
 
 ### 5.1 O que a regressão não pegou (e por quê)
 
 | Aspecto | Foi detectado? | Motivo |
 |---|---|---|
-| Tipo SVG permitido | ✅ | Teste de MIME proibido |
+| Tipo SVG permitido | — | Não alterado nesta quebra |
 | Limite de 10 MB alterado | ✅ | Teste de tamanho |
-| Contrato HTTP 415 | ✅ | Teste de rota |
+| Contrato HTTP 415 | — | Regra de tipo não alterada nesta quebra |
 | Persistência no Mongo | ❌ | O teste de integração usa serviço com mock de storage; o efeito no banco não é verificado neste cenário |
 | Notificação/push | ❌ | Fora do escopo da regra de anexo |
 | Regressão visual no front | ❌ | Coberta por E2E, não por esta suíte |
@@ -64,9 +61,9 @@ A suíte volta a **100% (134/134)**, confirmando que as 5 falhas eram causadas e
 
 | Pergunta da disciplina | Resposta |
 |---|---|
-| Quantos casos falharam? | **5** |
-| Qual a porcentagem? | **3,73%** (5/134) |
+| Quantos casos falharam? | **3** |
+| Qual a porcentagem? | **1,23%** (3/244) |
 | A suíte detectou a quebra? | **Sim**, em unitário e integração |
-| O sistema voltou ao normal? | **Sim**, 134/134 após reverter |
+| O sistema voltou ao normal? | **Sim**, 244/244 após reverter |
 
 O experimento comprova que a suíte de regressão do chat é **sensível a mudanças de regra de negócio** e serve como gate confiável no pipeline.

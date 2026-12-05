@@ -64,12 +64,12 @@ flowchart LR
 block-beta
   columns 9
   space:3
-  e2e["E2E · Playwright<br/>13 cenários · 26 execuções"]:3
+  e2e["E2E · Playwright<br/>53 cenários · 53 execuções"]:3
   space:3
   space:2
   integ["Integração de sistema<br/>Testcontainers · Keycloak + PostGIS"]:5
   space:2
-  unit["Unitários + integração de serviço<br/>712 testes · regras, contratos, telas"]:9
+  unit["Unitários + integração de serviço<br/>896 testes · regras, contratos, telas"]:9
 
   classDef topo fill:#A9CBE8,stroke:#2E6295,color:#12324F
   classDef meio fill:#438DD5,stroke:#2E6295,color:#FFFFFF
@@ -141,7 +141,7 @@ As técnicas aplicadas em cada nível estão detalhadas no documento 18
 
 | Critério | Definição |
 |---|---|
-| **Entrada** | Endpoints mapeados; volumetria definida (50–400 usuários por instância); métricas coletadas |
+| **Entrada** | Endpoints mapeados; volumetria definida (1.200 usuários totais por configuração); métricas coletadas |
 | **Saída** | Cenários estruturados e executados; curva 1×N; gargalo identificado com CPU/memória/latência |
 | **Evidência** | `../testes/` + relatório de escalabilidade do repositório |
 

@@ -849,7 +849,7 @@ As técnicas aplicadas em cada nível estão detalhadas no documento 18
 
 | Critério | Definição |
 |---|---|
-| **Entrada** | Endpoints mapeados; volumetria definida (50–400 usuários por instância); métricas coletadas |
+| **Entrada** | Endpoints mapeados; volumetria definida (1.200 usuários totais por configuração); métricas coletadas |
 | **Saída** | Cenários estruturados e executados; curva 1×N; gargalo identificado com CPU/memória/latência |
 | **Evidência** | `../testes/` + relatório de escalabilidade do repositório |
 
@@ -999,7 +999,7 @@ Casos de autenticação, identidade e perfil:
 
 #### 5. Sistema / E2E (Playwright)
 
-Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 = 26 execuções.
+Última execução: **53 cenários** em **desktop (Chrome)**, todos aprovados (53/53). A tabela abaixo lista os casos de referência.
 
 | ID | Descrição | Resultado esperado |
 |---|---|---|
@@ -1033,10 +1033,10 @@ Executados em **desktop (Chrome)** e **mobile (Pixel 7)** — 13 cenários × 2 
 | ID | Descrição | Resultado esperado |
 |---|---|---|
 | CT-LOAD-01 | Smoke — parâmetros: 5 usuários, 20 s. | 0 falhas, p95 baixo |
-| CT-LOAD-02 | Carga moderada — parâmetros: 50 usuários/instância, 15–20 s. | Escala ~linear |
-| CT-LOAD-03 | Saturação — parâmetros: 100 usuários/instância, 0–5 ms de espera. | Identificar o limite |
-| CT-LOAD-04 | 1×N — parâmetros: N = 1, 2, 4. | RPS, p95/p99, eficiência |
-| CT-LOAD-05 | Gargalo — parâmetros: Locust distribuído (8 processos). | Identificar recurso saturado |
+| CT-LOAD-02 | Carga de 1.200 usuários (chat e front) — parâmetros: 1.200 usuários totais, 30 s, spawn de 100/s. | 0 falhas; vazão estável |
+| CT-LOAD-03 | Saturação — parâmetros: 1.200 usuários totais com 1 processo Locust (monólito). | Identificar o limite do gerador |
+| CT-LOAD-04 | 1×N — parâmetros: N = 1, 2, 4 (chat e front). | RPS, p95/p99, eficiência |
+| CT-LOAD-05 | Gargalo — parâmetros: Locust distribuído (4 processos, monólito). | Identificar recurso saturado |
 
 #### 8. Conclusão
 
@@ -1113,7 +1113,7 @@ Técnicas aplicadas nos testes unitários:
 | **Carga fechada** | N usuários fixos com espera |
 | **Saturação** | Sem espera, até o limite |
 | **Comparação 1×N** | Mesma carga com 1, 2 e 4 réplicas |
-| **Locust distribuído** | 8 processos para vencer o gerador |
+| **Locust distribuído** | 4 processos para vencer o gerador (monólito) |
 
 **Critério de dados:** massa sintética (50 passageiros + 20 motoristas), requisições idempotentes/descartáveis.
 
@@ -1142,12 +1142,12 @@ Cobertura por serviço:
 
 | Serviço | Ferramenta | Arquivos de teste | Testes | Linhas | Branches |
 |---|---|---:|---:|---:|---:|
-| **FRONT-PWA** | Vitest 4 + V8 | 17 | **238** | **98,50%** | 92,01% |
-| **MESSAGE-SERVICE** | Vitest 5 + V8 | 13 | **134** | **89,88%** | 88,16% |
-| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **142** | **93,6%** | 83,6% |
-| **`raiji-app/web`** | JaCoCo | 2 classes | **9** | **92,9%** | 100% |
-| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **155** | não se aplica | — |
-| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 22 classes | **198** | não consolidado | — |
+| **FRONT-PWA** | Vitest 4 + V8 | 23 | **293** | **94,40%** | 91,14% |
+| **MESSAGE-SERVICE** | Vitest 5 + V8 | 26 | **244** | **94,99%** | 89,73% |
+| **`raiji-deliveries`** | JaCoCo | 11 classes + fixtures | **132** | **85,44%** | 61,84% |
+| **`raiji-app/web`** | JaCoCo | 2 classes | **12** | **100%** | 100% |
+| **`raiji-app` (IT/E2E)** | JUnit + Testcontainers | 24 classes | **156** | não se aplica | — |
+| **`raiji-users` / `raiji-rides`** | JaCoCo (surefire) | 30 classes | **227** | não consolidado | — |
 
 #### 2. FRONT-PWA
 
@@ -1155,12 +1155,12 @@ Cobertura por serviço:
 
 | Camada | Linhas | Branches | Observação |
 |---|---:|---:|---|
-| `src/services` | 99,3% | 92,2% | Contratos com o BFF/Kong e tratamento de erro |
-| `src/utils` | 100% | 97,8% | Dinheiro, telefone, placas, CNH, datas, anexos |
-| `src/components` | 95,3% | 85,5% | Header, Footer, Carousel, RatingDialog… |
-| `src/hooks` | 94,8% | 80,6% | `useQuery`, `usePolling`, listas, sessão |
-| `src/server` | 100% | 100% | Gateway Kong e notificações |
-| **Total** | **98,50%** | **92,01%** | 985/1000 linhas |
+| `src/services` | 92,4% | 90,1% | Contratos com o BFF/Kong e tratamento de erro |
+| `src/utils` | 99,4% | 97,8% | Dinheiro, telefone, placas, CNH, datas, anexos |
+| `src/components` | 89,9% | 81,5% | Header, Footer, Carousel, RatingDialog… |
+| `src/hooks` | 100% | 93,5% | `useQuery`, `usePolling`, listas, sessão |
+| `src/server` | 100% | 98,2% | Gateway Kong e notificações |
+| **Total** | **94,40%** | **91,14%** | 1030/1091 linhas |
 
 #### 3. MESSAGE-SERVICE
 
@@ -1172,16 +1172,16 @@ Cobertura por serviço:
 | `modules/conversations/expiration.job.ts` | 100% | 100% |
 | `modules/messages/attachment-rules.ts` | 100% | 100% |
 | `modules/messages/message-events.ts` | 100% | 100% |
-| `modules/messages/message.service.ts` | 96,7% | 90,2% |
+| `modules/messages/message.service.ts` | 96,7% | 91,8% |
 | `modules/rides/ride-events.ts` | 100% | 100% |
 | `modules/users/user-events.ts` | 100% | 100% |
 | `modules/users/user.service.ts` | 100% | 100% |
 | `plugins/auth.ts` | 100% | 100% |
 | `plugins/mongo.ts` | 100% | 100% |
 | `shared/schemas.ts` | 100% | 100% |
-| `app.ts` | 72,7% | 20% |
-| `plugins/rabbitmq.ts` | 22,2% | 33,3% |
-| **Total** | **89,88%** | **88,16%** |
+| `app.ts` | 100% | 100% |
+| `plugins/rabbitmq.ts` | 74,8% | 73,2% |
+| **Total** | **94,99%** | **89,73%** |
 
 #### 4. Monólito (Java)
 
@@ -1189,10 +1189,10 @@ Cobertura por serviço:
 
 | Módulo | Testes | Falhas | Observação |
 |---|---:|---:|---|
-| `raiji-users` | 67 | 0 | Perfil, veículos, CNH, e-mail |
-| `raiji-rides` | 131 | 0 | Caronas, pagamento, repasse, cupom, push |
-| `raiji-deliveries` | 142 | 1 | Ver INC-01 (mock de `save`) |
-| **Total** | **340** | **1** | 99,7% de sucesso |
+| `raiji-users` | 77 | 0 | Perfil, veículos, CNH, e-mail |
+| `raiji-rides` | 150 | 0 | Caronas, pagamento, repasse, cupom, push |
+| `raiji-deliveries` | 132 | 0 | Sem falhas nesta execução (ver INC-01) |
+| **Total** | **359** | **0** | 100% de sucesso |
 
 ##### 4.2 Integração (Testcontainers)
 
@@ -1200,15 +1200,15 @@ O `raiji-app` possui **162 anotações `@Test`**, das quais **155 são testes re
 
 | Resultado | Quantidade |
 |---|---:|
-| Executados | **155** |
-| Passaram | **140** |
-| Falharam | **14** |
+| Executados | **156** |
+| Passaram | **155** |
+| Falharam | **0** |
 | Ignorados | **1** |
-| Taxa de sucesso | **90,3%** |
+| Taxa de sucesso | **99,4%** |
 
 #### 5. Conclusão
 
-- A cobertura **atende ou supera** todos os limites definidos no plano.
+- A cobertura **atende ou supera** os limites do plano, **exceto** a meta de 80% no monólito: a cobertura agregada é de 78,20% (gate atual de 78%).
 - O número alto do front reflete uma suíte madura de serviços/utils; as telas são cobertas por E2E.
 - O chat tem boa cobertura de domínio; a camada de infraestrutura AMQP é coberta por testes de integração reais (mensageria), não por unitários.
 - **Cobertura não é suficiência**: o documento 07 (mutação) mostra onde a suíte executa linha sem detectar defeito.
@@ -1230,7 +1230,7 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Identidade | Keycloak 26.0.5 (realm `raiji`, usuário `teste`) |
 | Banco | PostgreSQL/PostGIS + MongoDB |
 | Mensageria | RabbitMQ 4 (exchanges `raiji.*`) |
-| Navegadores | Chromium headless (desktop Chrome + Pixel 7) |
+| Navegadores | Chromium headless (desktop Chrome, projetos `ui`, `api` e `journeys`) |
 
 #### 3. O que cada fluxo prova
 
@@ -1254,7 +1254,7 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 
 #### 5. Conclusão
 
-A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **26/26 execuções verdes** em dois viewports e **nenhum erro de console no smoke de navegação**, o E2E cumpre o papel de **topo enxuto da pirâmide**: barato de rodar (~30 s), estável e integrado ao pipeline.
+A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **53/53 execuções verdes** (suíte completa, em cerca de 18 minutos), o E2E cumpre o papel de **topo enxuto da pirâmide**: cobre as jornadas do usuário, é estável e integrado ao pipeline.
 
 <a id="doc-10"></a>
 
@@ -1332,9 +1332,9 @@ o publish.
 
 #### 1. Objetivo
 
-Responder três perguntas:
+Responder três perguntas, com **1.200 usuários totais** por configuração:
 
-1. O chat **aguenta** a carga esperada?
+1. O chat e o front **aguentam** a carga, e a API do monólito também?
 2. **Escalar horizontalmente** (1 → N instâncias) aumenta a vazão de forma proporcional?
 3. Quando satura, **qual recurso é o gargalo** — e como o Grafana comprova?
 
@@ -1342,78 +1342,86 @@ Responder três perguntas:
 
 | Item | Configuração |
 |---|---|
-| Gerador | Locust (`run-scale.sh`), modo single e distribuído (8 processos) |
-| Alvo | Chat (Bun/Fastify) via IP do container (`USE_IPS=1`, sem `docker-proxy`) |
-| Réplicas | 1, 2 e 4 instâncias, mesmos Mongo/Rabbit/portas internas |
-| Rota | `/health` (sem auth; mede o caminho HTTP/Node) |
-| Duração | 15–20 s por rodada, após *spawn* completo |
+| Carga | **1.200 usuários totais** por configuração, carga fixa (spawn de 100 usuários/s), 30 s por rodada |
+| Gerador | Locust 2.47.0 (`run-scale.sh`): 1 processo para chat e front; 1 e 4 processos para o monólito |
+| Alvos | Chat (Bun/Fastify) via IP do container (`USE_IPS=1`); front (PWA); monólito (API Spring Boot) |
+| Réplicas | Chat e front: 1, 2 e 4 instâncias (front: 1.200 / 600 / 300 usuários por instância). Monólito: 1 instância |
+| Rotas | Chat: `GET /health` (sem auth). Front: `GET /login` (peso 6) e `GET /` (peso 4). Monólito: `GET /actuator/health` |
+| Espera entre requisições | Chat e monólito: 50–200 ms. Front: 100–400 ms |
 | Métricas | RPS, p50/p95/p99, falhas (Locust); CPU/memória por container (Docker API); host (node-exporter); filas (RabbitMQ) |
 | Visualização | Grafana `Raiji · Escalabilidade 1×N`, `Raiji · Gargalos`, `Raiji · Visão geral` |
 | Host | 1 máquina, 16 vCPU |
 
 **Eficiência de escala** = `(RPS_N / N) / RPS_1`. Valor 1,0 = escala linear.
 
-#### 3. Experimento A — carga moderada (50 usuários por instância)
+#### 3. Experimento A — chat com 1.200 usuários (1 → N réplicas)
 
 Espera de 50–200 ms entre requisições, 1 processo Locust.
 
-Com 1, 2 e 4 réplicas, a vazão foi de **321 → 632 → 1.225 req/s** (eficiência **1,00 / 0,98 / 0,95**). A escala é praticamente linear e a CPU por réplica fica abaixo de 8% — **não há gargalo neste regime**. A tabela completa está no documento 19.
+| N | Usuários | RPS | p50 | p95 | p99 | Falhas | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.200 | 1.563 | 350 ms | 510 ms | 560 ms | 0 | 1,00 |
+| 2 | 1.200 | 1.635 | 330 ms | 480 ms | 520 ms | 0 | **0,52** |
+| 4 | 1.200 | 1.602 | 340 ms | 490 ms | 550 ms | 0 | **0,26** |
 
-#### 4. Experimento B — saturação com 1 processo Locust
+**Leitura:** a vazão **estabiliza a partir de 2 réplicas** (~1,6 mil req/s), a latência não cresce com N e não há falhas. O Locust chegou a mais de 90% de CPU, o que limita a carga gerada. A tabela e os painéis de CPU estão nos documentos 19 e 20.
 
-Sem espera entre requisições (0–5 ms), 100 usuários por instância.
+#### 4. Experimento B — front com 1.200 usuários (1 → N instâncias)
 
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU máx/réplica | CPU host |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | 2.182 | 32 ms | 46 ms | 54 ms | 0 | 23% | ≤15% |
-| 2 | 200 | 2.098 | 68 ms | 92 ms | 99 ms | 0 | 11% | ≤15% |
-| 4 | 400 | 2.022 | 140 ms | 180 ms | 190 ms | 0 | 5–23% | ≤15% |
+Os 1.200 usuários são divididos entre as instâncias (1.200 / 600 / 300 por instância), com 1 processo Locust.
 
-**Leitura:** a vazão **para de crescer** (~2 mil req/s) e a latência **dobra** a cada aumento de carga, enquanto CPU do serviço e do host ficam baixas. O limitante é o **gerador de carga** (um processo Locust), não o microsserviço.
+| N | Usuários por instância | RPS | p50 | p95 | p99 | Falhas | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.200 | 1.133 | 490 ms | 660 ms | 740 ms | 0 | 1,00 |
+| 2 | 600 | 1.172 | 470 ms | 640 ms | 760 ms | 0 | **0,52** |
+| 4 | 300 | 1.070 | 490 ms | 730 ms | 800 ms | 0 | **0,24** |
 
-#### 5. Experimento C — Locust distribuído (8 processos, IPs dos containers)
+**Leitura:** o front ganha pouco com 2 instâncias e **cai com 4**. Não houve falhas, mas o Locust também chegou a mais de 90% de CPU: o gerador limita o teste.
 
-Mesma carga do B, com 8 workers e conexão direta no IP do container.
+#### 5. Experimento C — monólito com 1.200 usuários (1 × 4 processos Locust)
 
-| N | Usuários | RPS | p50 | p95 | p99 | Falhas | CPU réplica | Mem/réplica | Eficiência |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 100 | **12.390** | 4 ms | 6 ms | 7 ms | 0 | 100% (1 core) | 134 MB | 1,00 |
-| 2 | 200 | **11.470** | 10 ms | 15 ms | 18 ms | 0 | ~68% | ~114 MB | 0,46 |
-| 4 | 400 | **11.283** | 24 ms | 33 ms | 39 ms | 0 | 68–73% | 113–123 MB | 0,23 |
+Esta é a única rodada com o monólito, em 1 instância. O que muda entre as duas configurações é o gerador de carga, não a API.
 
-Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
+| Processos Locust | Usuários | RPS | p50 | p95 | p99 | Falhas |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.200 | 1.422 | 330 ms | 520 ms | 4.700 ms | **178 (0,39%)** |
+| 4 | 1.200 | **3.929** | 64 ms | 120 ms | 150 ms | **0** |
+
+**Leitura:** com 1 processo, o gerador saturou (CPU acima de 90%) e as 178 falhas foram `RemoteDisconnected`: o próprio gerador fechou conexões. Com 4 processos, a vazão subiu 2,8 vezes, a latência caiu e não houve falhas.
 
 #### 6. Gargalo identificado
 
-1. **A vazão não aumenta com N** (12,4k → 11,3k) e o p95 sobe de 6 ms para 33 ms.
-2. **CPU por réplica fica em 68–73% de um core** — Node é single-thread; cada réplica tem folga e a soma do serviço é ~2,8 cores.
-3. **CPU do host em 58,6%** — os 8 workers do Locust consomem ~8 cores; o **gerador de carga** ocupa o host.
-4. **Softirq baixo (2,3%)** e sem aumento relevante de rede → não é a pilha de rede.
-5. Aumentar apenas o número de réplicas **não** melhora a vazão, porque o gerador (master + workers no mesmo host) já está no limite de CPU e na agregação de estatísticas.
+1. **O chat não ganha vazão além de 2 réplicas** (1.563 → 1.635 → 1.602 req/s), enquanto a latência fica estável.
+2. **O front escala até 2 instâncias e cai com 4** (1.133 → 1.172 → 1.070 req/s), sem falhas.
+3. **O monólito sobe de 1.422 para 3.929 req/s só ao distribuir o gerador**: o mesmo serviço responde com p95 de 120 ms quando o gerador não satura.
+4. **CPU das réplicas baixa**: no chat, cada réplica fica abaixo de 21% de CPU, e o host em torno de 24% (ver documento 20).
+5. Aumentar apenas o número de réplicas **não** melhora a vazão, porque o gerador (um processo no mesmo host) já está no limite de CPU.
 
-**Conclusão técnica:** no regime saturado, o gargalo é o **ambiente de geração de carga**, não o chat. Em carga moderada o serviço escala de forma quase linear (eficiência 0,95–0,98) e, no pico, ainda tinha ~30% de folga por réplica.
+**Conclusão técnica:** com 1.200 usuários, o gargalo é o **ambiente de geração de carga**, não os serviços. O chat e o front têm CPU por réplica baixa e latência estável, e o monólito dobra de vazão ao usar 4 processos Locust.
 
 ##### 6.1 O que isso significa para a operação
 
 | Pergunta | Resposta |
 |---|---|
-| Preciso escalar o chat agora? | Em carga moderada, não: 1 réplica sustenta 321 req/s com 6,7% de CPU. |
-| Escalar para 4 resolve o pico? | Só se o gerador também escalar; no experimento C a vazão ficou limitada pelo host. |
-| Qual o primeiro recurso a saturar? | O **gerador de carga** (8 workers no mesmo host), depois a CPU single-thread de cada réplica. |
+| Preciso escalar o chat agora? | Não pelos dados desta rodada: vazão e latência não mudam com mais réplicas e a CPU por réplica fica abaixo de 21%. Os ~500 ms de p95 provavelmente vêm do gerador saturado; refazer a medição com mais processos antes de decidir. |
+| Escalar para 4 resolve o pico? | Não com este gerador: o chat não ganha vazão e o front piora com 4 instâncias. Só faz sentido se o gerador também escalar. |
+| Qual o primeiro recurso a saturar? | O **gerador de carga** (1 processo Locust no mesmo host), depois a CPU single-thread de cada réplica do chat. |
 | O que medir em produção? | p95/p99, CPU por réplica, profundidade das filas e conexões do Mongo. |
 | Quando escalar? | Quando p95 > alvo (ex.: 200 ms) com CPU da réplica > 70% ou fila crescendo. |
 
 #### 7. Limitações
 
 1. **Um host** para geradores e serviço: mede concorrência, não elasticidade real.
-2. **`/health` é trivial**: mede o caminho HTTP/Node, não o custo de Mongo/Rabbit. Para números de negócio, usar `RAIJI_SCALE_TOKEN` e `RAIJI_SCALE_PATH=/conversations`.
-3. **Uma rodada por configuração**, sem repetição estatística.
-4. **Sem autoscaling**: o comparativo é manual (docker compose com N réplicas).
+2. **Rotas triviais**: `/health` e `/actuator/health` medem o caminho HTTP, não o custo de Mongo, Rabbit ou Postgres. O front mediu só páginas públicas (`/` e `/login`), sem BFF autenticado.
+3. **Gerador com 1 processo** no chat e no front: o limite medido é do gerador. Só o monólito foi repetido com 4 processos.
+4. **Uma rodada por configuração**, de 30 s, sem repetição estatística.
+5. **Sem autoscaling**: o comparativo é manual (docker compose com N réplicas).
+6. **Monólito com 1 instância**: não há comparação 1×N para a API.
 
 #### 8. Recomendações
 
-1. Distribuir o Locust (workers em outras máquinas) e repetir o experimento C.
-2. Medir rotas reais (`/conversations`, envio de mensagem) para incluir Mongo/Rabbit.
+1. Distribuir o Locust em 4 ou mais processos (ou hosts) também para chat e front, e repetir as rodadas de 1.200 usuários.
+2. Medir rotas autenticadas e de escrita (`/conversations`, envio de mensagem, `/api/me` do monólito) para incluir Mongo, Rabbit e Postgres.
 3. Em produção, usar orquestrador (HPA/KEDA) com limites de p95/erro.
 4. Adicionar smoke de carga no CI (poucos usuários, limite de p95).
 
@@ -1423,40 +1431,60 @@ Host no pico: **58,6% de CPU** (~9 de 16 cores), softirq máximo **2,3%**.
 
 #### 1. Objetivo
 
-Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e calcular a **eficiência de escala**: `(RPS_N / N) / RPS_1`. O valor 1,0 indica escala linear; abaixo de 1,0, ganho sublinear.
+Medir o ganho de vazão ao passar de **1 para N instâncias** do chat e do front, com **1.200 usuários totais**, e calcular a **eficiência de escala**: `(RPS_N / N) / RPS_1`. O valor 1,0 indica escala linear; abaixo de 1,0, ganho sublinear.
 
 #### 2. Método
 
 | Item | Configuração |
 |---|---|
-| Gerador | Locust (`run-scale.sh`) |
-| Alvo | Chat via IP do container (`USE_IPS=1`) |
+| Carga | 1.200 usuários totais, carga fixa (spawn de 100/s), 30 s por rodada |
+| Gerador | Locust 2.47.0 (`run-scale.sh`); 1 processo no chat e no front; 1 e 4 processos no monólito |
+| Alvo | Chat via IP do container (`USE_IPS=1`); front em 1, 2 e 4 instâncias; monólito em 1 instância |
 | Réplicas | 1, 2 e 4 |
-| Rota | `/health` (sem auth; caminho HTTP/Node) |
-| Duração | 15–20 s por rodada |
+| Rota | Chat: `/health` (sem auth). Front: `/login` e `/`. Monólito: `/actuator/health` |
 | Métricas | RPS, p50/p95/p99, falhas; CPU/memória por container; host; filas |
 | Host | 16 vCPU, Docker bridge |
 
-#### 3. Experimento A — carga moderada (50 usuários/instância)
+#### 3. Experimento A — chat com 1.200 usuários
 
 Espera de 50–200 ms, 1 processo Locust.
 
-| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica | Eficiência |
+| N | Usuários | RPS | p95 | p99 | Falhas | CPU/réplica (Grafana) | Eficiência |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 1 | 50 | 321 | 1 ms | 13 ms | 0 | 6,7% | 1,00 |
-| 2 | 100 | 632 | 2 ms | 4 ms | 0 | 7,8% | **0,98** |
-| 4 | 200 | 1.225 | 4 ms | 14 ms | 0 | 5,2–7,8% | **0,95** |
+| 1 | 1.200 | 1.563 | 510 ms | 560 ms | 0 | ~21% (pico 27,5%) | 1,00 |
+| 2 | 1.200 | 1.635 | 480 ms | 520 ms | 0 | ~11% | **0,52** |
+| 4 | 1.200 | 1.602 | 490 ms | 550 ms | 0 | ~8% | **0,26** |
 
-**Leitura:** escala praticamente linear; latência baixa; CPU por réplica < 8%.
+**Leitura:** a vazão para de crescer a partir de 2 réplicas; a latência não sobe com N e a CPU de cada réplica cai conforme a carga se divide.
 
-#### 4. Conclusão
+#### 4. Experimento B — front com 1.200 usuários
 
-- **Carga moderada:** 1 réplica sustenta 321 req/s com 6,7% de CPU; 4 réplicas chegam a 1.225 req/s com eficiência 0,95.
-- **Saturação:** a vazão estabiliza porque o **gerador de carga** satura; as
-  réplicas do chat ficam com folga (detalhe no documento 06).
-- **Não é gargalo do serviço:** sem saturação de rede, memória estável e sem
-  falhas.
-- **Recomendação:** distribuir o Locust em outros hosts e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
+Espera de 100–400 ms, 1 processo Locust. Usuários divididos entre as instâncias.
+
+| N | Usuários por instância | RPS | p95 | p99 | Falhas | Eficiência |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1.200 | 1.133 | 660 ms | 740 ms | 0 | 1,00 |
+| 2 | 600 | 1.172 | 640 ms | 760 ms | 0 | **0,52** |
+| 4 | 300 | 1.070 | 730 ms | 800 ms | 0 | **0,24** |
+
+**Leitura:** o front ganha pouco com 2 instâncias e cai com 4; o gerador limita o teste.
+
+#### 5. Experimento C — monólito, 1 e 4 processos Locust
+
+| Processos Locust | RPS | p95 | p99 | Falhas |
+|---:|---:|---:|---:|---:|
+| 1 | 1.422 | 520 ms | 4.700 ms | 178 (0,39%) |
+| 4 | 3.929 | 120 ms | 150 ms | 0 |
+
+**Leitura:** com 1 processo o gerador saturou e fechou conexões (`RemoteDisconnected`); com 4 processos a mesma API atende 2,8 vezes mais req/s, sem falhas.
+
+#### 6. Conclusão
+
+- **Chat:** 1.563 → 1.635 → 1.602 req/s; a vazão para de crescer a partir de 2 réplicas, sem falhas.
+- **Front:** 1.133 → 1.172 → 1.070 req/s; ganho pequeno até 2 instâncias e queda com 4.
+- **Monólito:** 1.422 req/s com 1 processo Locust (178 falhas) e 3.929 req/s com 4 processos (0 falhas).
+- **Não é gargalo do serviço:** a latência e as falhas dependem do gerador; a CPU das réplicas do chat fica abaixo de 21%.
+- **Recomendação:** distribuir o Locust também para chat e front e repetir com rotas reais (`/conversations`) para medir a capacidade de produção.
 
 <a id="doc-13"></a>
 
@@ -1464,7 +1492,7 @@ Espera de 50–200 ms, 1 processo Locust.
 
 #### 1. Objetivo
 
-Correlacionar **CPU, memória e latência** durante o teste de carga para identificar o recurso saturado e explicar tecnicamente o gargalo.
+Correlacionar **CPU, memória e latência** durante o teste de carga de 1.200 usuários para identificar o recurso saturado e explicar tecnicamente o gargalo.
 
 #### 2. Painéis utilizados
 
@@ -1485,29 +1513,28 @@ Acesso local: `http://localhost:3300` (admin/admin).
 - **node-exporter** → CPU, RAM, disco, load, rede do host.
 - **Prometheus** → séries e regras de alerta.
 
-#### 4. Correlação no experimento C (8 geradores)
+#### 4. Correlação no chat com 1.200 usuários (1, 2 e 4 réplicas)
 
 | Métrica | N=1 | N=2 | N=4 | Leitura |
 |---|---:|---:|---:|---|
-| RPS | 12.390 | 11.470 | 11.283 | Vazão **plana** com N |
-| p95 | 6 ms | 15 ms | 33 ms | Latência **cresce** com N |
-| CPU/réplica | 100% de 1 core | ~68% | 68–73% | Réplica com folga |
-| CPU/host | — | — | **58,6%** | Gerador consome ~8 cores |
-| Softirq | — | — | **2,3%** | Não é rede |
-| Mem/réplica | 134 MB | ~114 MB | 113–123 MB | Estável |
+| RPS | 1.563 | 1.635 | 1.602 | Vazão **plana** a partir de 2 réplicas |
+| p95 | 510 ms | 480 ms | 490 ms | Latência **estável** com N |
+| CPU/réplica (média da rodada) | ~21% (pico 27,5%) | ~11% | ~8% | Cada réplica com folga |
+| CPU/host (média da rodada) | ~16% | ~24% | ~24% | Gerador e serviço no mesmo host |
+| Mem/réplica | ~124 MB | ~98–110 MB | ~85–105 MB | Estável |
+
+Os valores de CPU e memória são médias da janela de cada rodada, lidas das séries do Grafana (amostragem de 5 s). As janelas foram estimadas pelos horários de início e fim do Locust.
 
 **Interpretação:**
 
-1. A vazão não aumenta com N e a latência sobe → o recurso limitante **não é o chat**.
-2. As réplicas ficam em 68–73% de **um** core (Node é single-thread) → sobra ~30%.
-3. O host em 58,6% com 8 workers do Locust → o **gerador** ocupa ~8 cores.
-4. Softirq baixo e memória estável → não é rede nem memória.
+1. A vazão não aumenta com N e a latência não sobe → o recurso limitante **não é o chat**.
+2. A CPU de cada réplica cai conforme a carga se divide (21% → 11% → 8%) → sobra folga.
+3. O host fica em torno de 24% com 2 e 4 réplicas, com o Locust no mesmo host.
+4. Memória por réplica abaixo de 130 MB em todas as rodadas, sem pressão de memória.
 
 #### 5. Conclusão
 
-Os painéis confirmam que o limitante no experimento C foi o **gerador de
-carga**, não o chat: vazão plana, latência crescente e réplicas com folga de
-CPU. A recomendação é distribuir o Locust e repetir com rotas reais.
+Os painéis confirmam que o limitante com 1.200 usuários foi o **gerador de carga**, não o chat: vazão plana a partir de 2 réplicas, latência estável e réplicas com folga de CPU. A recomendação é distribuir o Locust e repetir com rotas reais.
 
 <a id="doc-14"></a>
 
@@ -1522,20 +1549,20 @@ Cobertura de linha responde “o teste executou este código?”. Mutação resp
 
 **Escore de mutação** = `mortos / (mortos + sobreviventes)`.
 
-Exemplo (front): 282 mortos, 72 sobreviventes e 1 sem cobertura → escore total `282/355 = 79,44%`; escore coberto `282/354 = 79,66%`.
+Exemplo (front, execução completa): 491 mortos, 58 sobreviventes e 1 sem cobertura → escore total `491/550 = 89,27%`; escore coberto `491/549 = 89,44%`.
 
 #### 2. Resultado — FRONT-PWA
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
-| `services/board.ts` | **93,75%** | 45 | 3 |
+| `services/board.ts` | **100%** | 48 | 0 |
 | `utils/formatDate.ts` | **96,15%** | 50 | 2 |
 | `utils/phone.ts` | **91,11%** | 41 | 4 |
-| `utils/driverValidation.ts` | **73,28%** | 96 | 34 |
+| `utils/driverValidation.ts` | **85,50%** | 112 | 18 |
 | `utils/attachments.ts` | **63,29%** | 50 | 29 |
-| **Total** | **79,44%** | **282** | **72** (+1 sem cobertura) |
+| **Total (execução completa)** | **89,27%** | **491** | **58** (+1 sem cobertura) |
 
-Tempo: 2 min 10 s · 3,52 testes por mutante em média.
+Tempo: 39 s · 5,10 testes por mutante em média.
 
 ##### 2.1 Análise dos sobreviventes
 
@@ -1546,20 +1573,19 @@ Tempo: 2 min 10 s · 3,52 testes por mutante em média.
 | `driverValidation.ts` | regex de placa sem `^`/`$` | Testes usam placas válidas, não sufixos/prefixos | Testar `ABC1234XYZ`, `XABC1234` |
 | `driverValidation.ts` | repetição `(\d)\1{10}$` | Falta CPF com 11 dígitos iguais | Testar `11111111111` |
 | `phone.ts` | `replace(/\D/g,'')` → literal | Teste não cobre entrada só com letras | Testar `"abc"`, `"11a9999b8888"` |
-| `board.ts` | template `` `${p.name}, ${p.address}` `` | Falta caso com `address` nulo | Testar ponto sem endereço |
 
-**Leitura:** a suíte é forte em serviços (`board` 93,75%) e fraca em **fronteiras de validação** (`attachments` 63,29%). O escore total de **79,44%** fica **abaixo da meta de 80%** por uma margem pequena — os casos de valor-limite acima devem ultrapassá-la.
+**Leitura:** a suíte é forte em serviços (`board` 100%) e fraca em **fronteiras de validação** (`attachments` 63,29%). O escore total de **89,27%** fica **acima da meta de 80%**; os sobreviventes restantes concentram-se nas fronteiras de validação, sobretudo em `attachments.ts` (29 de 58).
 
 #### 3. Resultado — MESSAGE-SERVICE
 
 | Arquivo | Escore | Mortos | Sobreviventes |
 |---|---:|---:|---:|
 | `modules/messages/attachment-rules.ts` | **100,00%** | 42 | 0 |
-| `shared/schemas.ts` | **80,00%** | 8 | 2 |
+| `shared/schemas.ts` | **100,00%** | 10 | 0 |
 | `config/storage.ts` | **66,67%** | 16 | 8 |
-| **Total** | **86,84%** | **66** | **10** |
+| **Total (execução completa)** | **97,21%** | **279** | **8** |
 
-Tempo: 2 min 17 s · 11,50 testes por mutante em média.
+Tempo: 50 s · 6,69 testes por mutante em média.
 
 ##### 3.1 Análise dos sobreviventes
 
@@ -1567,15 +1593,14 @@ Tempo: 2 min 17 s · 11,50 testes por mutante em média.
 |---|---|---|
 | `storage.ts` | fallback de endpoint/região (`\|\|` → `&&`) | Testes não cobrem S3 sem `endpoint`/`region` |
 | `storage.ts` | literais de bucket/path-style | Configuração é validada por presença, não por valor exato |
-| `schemas.ts` | regex de ObjectId sem `^`/`$` | Falta caso com 24 hex no meio de string maior |
 
 **Leitura:** as regras de anexo (o ativo de segurança mais sensível do chat) têm **100% de mutação** — ótimo sinal. O ponto fraco é a **configuração de storage** (S3 opcional), que não tem teste de combinações.
 
 #### 4. Conclusão
 
-A mutação mostra que cobertura alta não garante detecção: o chat fica acima da
-meta e o front logo abaixo, com sobreviventes concentrados em fronteiras de
-validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
+A mutação mostra que cobertura alta não garante detecção: front (89,27%) e chat
+(97,21%) ficam acima da meta de 80%, com sobreviventes concentrados em fronteiras
+de validação. O escore é suficiente para a entrega e as lacunas estão mapeadas.
 
 <a id="doc-15"></a>
 
@@ -1592,41 +1617,38 @@ Cumprir o exercício formal da disciplina: **quebrar propositalmente uma funcion
 
 | Constante/regra | Original | Alterado |
 |---|---|---|
-| `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `20 * 1024 * 1024` (20 MB) |
-| `IMAGE_TYPES` | sem SVG | inclui `image/svg+xml` |
+| `MAX_ATTACHMENT_BYTES` | `10 * 1024 * 1024` (10 MB) | `1024` (1 KB) |
 
-Essa é uma quebra realista: aumenta o limite de armazenamento e reabre uma brecha de segurança (SVG pode carregar script).
+Essa é uma quebra realista: reduz o limite de anexo de 10 MB para 1 KB, e o app passa a recusar anexos legítimos.
 
 #### 3. Casos que falharam
 
 | # | Arquivo | Caso | O que detectou |
 |---|---|---|---|
-| 1 | `test/unit/attachment-rules.test.ts` | “recusa tipos perigosos ou desconhecidos” | SVG passou a ser aceito |
-| 2 | `test/unit/attachment-rules.test.ts` | “mantém os limites combinados com o app” | Limite mudou de 10 MB para 20 MB |
-| 3 | `test/integration/routes.test.ts` | “POST /attachments recusa tipo não permitido (415)” | Rota passou a aceitar SVG |
-| 4 | `test/integration/message.service.test.ts` | “recusa tipo não permitido” | Serviço passou a aceitar SVG |
-| 5 | `test/integration/message.service.test.ts` | “recusa arquivo acima de 10 MB” | Serviço aceitou arquivo de 15 MB |
+| 1 | `test/unit/attachment-rules.test.ts` | “[Regressão] attachment-rules mantém os limites usados pelo app” | Limite mudou: esperado 10 MB (10485760 bytes), obtido 1024 bytes |
+| 2 | `test/unit/attachment-rules.coverage.test.ts` | “attachment-rules mantém os limites combinados com o app” | Mesmo desvio do limite de 10 MB |
+| 3 | `test/integration/message.service.test.ts` | “createUpload registra o anexo pendente e devolve o link de upload” | Upload recusado com `file_too_large` (limite de 1 KB) |
 
 **Cobertura da falha:** a quebra foi detectada em **unitário e integração**, em **duas camadas** e **três arquivos** — exatamente o comportamento esperado de uma suíte em pirâmide.
 
 #### 4. Reversão e confirmação
 
-A suíte volta a **100% (134/134)**, confirmando que as 5 falhas eram causadas exclusivamente pela alteração.
+A suíte volta a **100% (244/244)**, confirmando que as 3 falhas eram causadas exclusivamente pela alteração.
 
 #### 5. Análise
 
-1. **Detecção rápida:** 4 segundos para apontar a quebra, sem necessidade de subir o stack completo.
+1. **Detecção rápida:** a própria suíte do serviço (Vitest) apontou a quebra, sem necessidade de subir o stack completo.
 2. **Diagnóstico preciso:** as mensagens de falha indicam o limite e o tipo, não um erro genérico.
-3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no contrato HTTP (integração).
-4. **Ponto de melhoria:** o caso “arquivo acima de 10 MB” usava 15 MB; um valor logo acima do limite (10 MB + 1 byte) tornaria a falha mais específica.
+3. **Cobertura em camadas:** a regra é testada isolada (unitário) e no serviço de upload (integração).
+4. **Ponto de melhoria:** o caso “recusa arquivo acima de 10 MB” continuou passando com o limite de 1 KB, porque 15 MB também são recusados; um teste no valor-limite (10 MB + 1 byte) tornaria a detecção mais específica.
 
 ##### 5.1 O que a regressão não pegou (e por quê)
 
 | Aspecto | Foi detectado? | Motivo |
 |---|---|---|
-| Tipo SVG permitido | ✅ | Teste de MIME proibido |
+| Tipo SVG permitido | — | Não alterado nesta quebra |
 | Limite de 10 MB alterado | ✅ | Teste de tamanho |
-| Contrato HTTP 415 | ✅ | Teste de rota |
+| Contrato HTTP 415 | — | Regra de tipo não alterada nesta quebra |
 | Persistência no Mongo | ❌ | O teste de integração usa serviço com mock de storage; o efeito no banco não é verificado neste cenário |
 | Notificação/push | ❌ | Fora do escopo da regra de anexo |
 | Regressão visual no front | ❌ | Coberta por E2E, não por esta suíte |
@@ -1637,10 +1659,10 @@ A suíte volta a **100% (134/134)**, confirmando que as 5 falhas eram causadas e
 
 | Pergunta da disciplina | Resposta |
 |---|---|
-| Quantos casos falharam? | **5** |
-| Qual a porcentagem? | **3,73%** (5/134) |
+| Quantos casos falharam? | **3** |
+| Qual a porcentagem? | **1,23%** (3/244) |
 | A suíte detectou a quebra? | **Sim**, em unitário e integração |
-| O sistema voltou ao normal? | **Sim**, 134/134 após reverter |
+| O sistema voltou ao normal? | **Sim**, 244/244 após reverter |
 
 O experimento comprova que a suíte de regressão do chat é **sensível a mudanças de regra de negócio** e serve como gate confiável no pipeline.
 
@@ -1696,44 +1718,44 @@ Execuções por nível e serviço:
 
 | Nível | Serviço | Execuções |
 |---|---|---:|
-| Unitário + integração | FRONT-PWA (Vitest) | 238 |
-| Unitário + integração | MESSAGE-SERVICE (Vitest) | 134 |
-| Unitário | Monólito (JUnit: users, rides, deliveries) | 340 |
-| Integração/E2E | Monólito (Testcontainers, suíte completa) | 155 |
-| Sistema/E2E | PWA (Playwright desktop + mobile) | 26 |
-| **Total** | | **893** |
+| Unitário + integração | FRONT-PWA (Vitest) | 293 |
+| Unitário + integração | MESSAGE-SERVICE (Vitest) | 244 |
+| Unitário | Monólito (JUnit: users, rides, deliveries) | 359 |
+| Integração/E2E | Monólito (Testcontainers, suíte completa) | 156 |
+| Sistema/E2E | PWA (Playwright, desktop) | 53 |
+| **Total** | | **1105** |
 
 #### 2. Resultados
 
 | Indicador | Valor |
 |---|---:|
-| Execuções com sucesso | **877** |
-| Execuções com falha | **15** |
+| Execuções com sucesso | **1104** |
+| Execuções com falha | **0** |
 | Ignoradas | **1** |
-| **Taxa de sucesso** | **98,32%** (877/892, excluindo 1 ignorado) |
+| **Taxa de sucesso** | **100%** (1104/1104, excluindo 1 ignorado) |
 | Falhas de produto (produção) | **0** |
-| Falhas de teste/ambiente | **15** |
+| Falhas de teste/ambiente | **0** |
 
 #### 3. Métricas de qualidade
 
 | Métrica | Meta | Resultado |
 |---|---|---:|
-| Cobertura de linhas — front | ≥ 70% | 98,50% |
-| Cobertura de linhas — chat | ≥ 70% | 89,88% |
-| Cobertura de linhas — `raiji-deliveries` | ≥ 80% | 93,6% |
-| Gate JaCoCo (`raiji-app`) | ≥ 80% | configurado no `pom.xml` |
-| Mutação — chat | ≥ 60% (meta 80%) | 86,84% |
-| Mutação — front | ≥ 60% (meta 80%) | 79,44% |
-| Regressão (detecção) | 100% da quebra | 5/5 casos falharam |
-| E2E | 100% verde | 26/26 |
+| Cobertura de linhas — front | ≥ 70% | 94,40% |
+| Cobertura de linhas — chat | ≥ 70% | 94,99% |
+| Cobertura de linhas — `raiji-deliveries` | ≥ 80% | 85,44% |
+| Cobertura agregada — monólito (JaCoCo) | ≥ 80% (meta) | 78,20% (gate 78%) |
+| Mutação — chat | ≥ 60% (meta 80%) | 97,21% |
+| Mutação — front | ≥ 60% (meta 80%) | 89,27% |
+| Regressão (detecção) | 100% da quebra | 3/3 (chat), 8/8 (front), 1/1 (monólito) |
+| E2E | 100% verde | 53/53 |
 | Mensageria/DLQ | evidência completa | retenção + DLQ + reprocesso |
 
 #### 4. Critérios de saída — verificação
 
 | Critério do plano | Resultado |
 |---|---|
-| 100% dos unitários passando | ⚠️ 339/340 (1 falha de teste) |
-| ITs com taxa de sucesso ≥ 90% | ✅ 140/155 (90,3%) |
+| 100% dos unitários passando | ✅ 896/896 (front, chat e monólito) |
+| ITs com taxa de sucesso ≥ 90% | ✅ 155/156 (99,4%) |
 | Cobertura mínima | ✅ |
 | Mensageria com DLQ e reprocessamento | ✅ |
 | E2E dos fluxos críticos | ✅ |

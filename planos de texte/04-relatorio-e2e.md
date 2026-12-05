@@ -15,7 +15,7 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 | Identidade | Keycloak 26.0.5 (realm `raiji`, usuário `teste`) |
 | Banco | PostgreSQL/PostGIS + MongoDB |
 | Mensageria | RabbitMQ 4 (exchanges `raiji.*`) |
-| Navegadores | Chromium headless (desktop Chrome + Pixel 7) |
+| Navegadores | Chromium headless (desktop Chrome, projetos `ui`, `api` e `journeys`) |
 
 ---
 
@@ -45,4 +45,4 @@ Demonstrar, no navegador, os fluxos críticos do Raiji **do ponto de vista do us
 
 ## 5. Conclusão
 
-A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **26/26 execuções verdes** em dois viewports e **nenhum erro de console no smoke de navegação**, o E2E cumpre o papel de **topo enxuto da pirâmide**: barato de rodar (~30 s), estável e integrado ao pipeline.
+A suíte cobre os fluxos que o usuário percebe e que já quebraram antes (login, navegação, chat e validação de formulários). Com **53/53 execuções verdes** (suíte completa, em cerca de 18 minutos), o E2E cumpre o papel de **topo enxuto da pirâmide**: cobre as jornadas do usuário, é estável e integrado ao pipeline.
