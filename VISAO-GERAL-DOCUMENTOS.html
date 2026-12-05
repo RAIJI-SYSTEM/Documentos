@@ -92,7 +92,7 @@
 </tr>
 <tr>
 <td style="text-align: right;">3</td>
-<td>Diário de Bordo e Registro de Decisões</td>
+<td>Raiji · Diário de Bordo</td>
 <td><code>Documentos-Servicos/DIARIO-DE-BORDO.md</code></td>
 <td><a href="#doc-3">abrir</a></td>
 </tr>
@@ -1028,164 +1028,280 @@ pendências registradas no repositório.</p>
 testes verdes e documentação atualizada. Quando um gate falhava, o merge ou o
 deploy era bloqueado até a correção.</p>
 <p><a id="doc-3"></a></p>
-<h2>3. Diário de Bordo e Registro de Decisões</h2>
-<h4>1. Linha do tempo</h4>
-<h5>Agosto/2026 — do app de caronas ao problema da carga</h5>
+<h2>3. Raiji · Diário de Bordo</h2>
+<p><strong>Data:</strong> 4 de dezembro de 2026
+<strong>Autor:</strong> Pablo Murilo</p>
+<p>Registro das decisões da equipe (Pablo Murilo, Fabrício Guilherme e Alan David)
+desde a ideia inicial de um app de caronas até a arquitetura, a implementação,
+os testes e a entrega final do Raiji.</p>
+<h4>3 de agosto — Das caronas ao problema das cargas</h4>
+<p>Começamos a pensar nas diversas possibilidades para o Raiji. A primeira ideia era
+um aplicativo apenas de caronas, mas logo percebemos que o tema era limitado: já
+existem várias soluções parecidas e a proposta não tinha um diferencial claro.</p>
+<p>Retomamos então uma ideia que tínhamos descartado no primeiro projeto: o
+transporte pago e a dificuldade do motorista em organizar e cuidar das cargas que
+leva. O exemplo que usamos foi o das vans da região do Alto Oeste Potiguar, que
+transportam passageiros e, junto com eles, encomendas e volumes sem nenhum
+controle organizado.</p>
+<p><strong>Decisão:</strong> o Raiji deixa de ser só caronas e passa a tratar também da carga que
+viaja com as pessoas.</p>
+<h4>18 de agosto — Entregas para outras pessoas</h4>
+<p>Nos reunimos de novo para discutir outros princípios do projeto. A pergunta da
+reunião foi: e se, além da carga que o próprio usuário leva consigo, permitíssemos
+entregas, ou seja, enviar algo para outra pessoa?</p>
+<p>O problema que apareceu foi a segurança: não havia mecanismos suficientes para
+garantir que a encomenda chegasse inteira e à pessoa certa. A solução adotada foi
+combinar rastreio da viagem com envio de fotos da carga.</p>
+<p>Também discutimos como otimizar o caminho de volta dessas pessoas, para que o
+motorista aproveite melhor a viagem e não volte vazio.</p>
+<p><strong>Decisões:</strong> o sistema passa a aceitar entregas para terceiros, com rastreio e
+fotos como garantia; o aproveitamento da volta entra como objetivo do transporte.</p>
+<h4>27 de agosto — Carga por carona e palavra-chave</h4>
+<p>Encontramos uma solução melhor para dois problemas.</p>
+<ol>
+<li>
+<p><strong>Carga ligada a cada carona.</strong> Em vez de trabalhar com uma capacidade fixa
+   baseada no máximo que o carro aguenta, é mais simples anexar a carga a cada
+   carona. Cada viagem é diferente da outra e pode levar mais ou menos carga.
+   Também decidimos que cada item terá detalhes: foto, nome, descrição, medidas
+   (opcionais) e o destinatário.</p>
+</li>
+<li>
+<p><strong>Destinatário fora do sistema e palavra-chave.</strong> Quem recebe a encomenda não
+   precisa ter conta no Raiji. Para garantir que a entrega foi feita, adotamos a
+   palavra-chave, um mecanismo já usado em vários serviços: quem envia e quem
+   recebe conhecem a mesma palavra, mas o motorista não. Ele só a ouve na hora da
+   entrega, dita pelo destinatário.</p>
+</li>
+</ol>
+<p><strong>Decisões:</strong> o espaço de carga é definido por carona; cada item tem fotos,
+descrição, medidas opcionais e destinatário; a entrega é confirmada pela
+palavra-chave, que o motorista não conhece antes.</p>
+<h4>10 de setembro — Estrutura técnica</h4>
+<p>Decidimos a estrutura que o projeto vai usar.</p>
 <ul>
-<li>A primeira ideia era um aplicativo apenas de caronas.</li>
-<li>O diferencial passou a ser o <strong>transporte de carga junto com passageiros</strong>:
-  vans e motoristas levam encomendas sem controle organizado.</li>
-<li>Decisão: o Raiji deixa de ser só caronas e passa a tratar também da carga que
-  viaja com as pessoas.</li>
+<li>
+<p><strong>Chat em Fastify no lugar de Django.</strong> Trocamos o antigo serviço de chat,
+  feito em Django, por Fastify (Node.js). Ele é mais rápido, tem um ecossistema
+  mais rico para esse tipo de aplicação em tempo real e escala melhor.</p>
+</li>
+<li>
+<p><strong>Keycloak para identidade e acesso (IAM).</strong> No primeiro projeto criamos um
+  serviço de autenticação próprio e percebemos o trabalho que isso dá. Por isso
+  escolhemos o Keycloak, que já entrega login, emissão de tokens e controle de
+  papéis prontos.</p>
+</li>
 </ul>
-<h5>Setembro/2026 — entregas, palavra-chave e arquitetura</h5>
+<p><strong>Decisões:</strong> chat em Fastify; autenticação e autorização com Keycloak.</p>
+<h4>29 e 30 de setembro — Diagramas, dados e testes</h4>
+<p>Transformamos as decisões anteriores em documentação.</p>
 <ul>
-<li>O sistema passa a aceitar <strong>entregas para terceiros</strong>, com rastreio e fotos
-  como garantia.</li>
-<li>A carga é vinculada a cada carona, não a uma capacidade fixa do veículo.</li>
-<li>A entrega é confirmada por <strong>palavra-chave</strong> que o motorista não conhece antes.</li>
-<li>Escolha do <strong>Keycloak</strong> para identidade e do <strong>chat separado</strong> do monólito.</li>
-<li>Primeira versão dos diagramas C4, do modelo de dados e do plano de testes.</li>
-<li>Entrega 1 (29–30/09): visão, requisitos funcionais, arquitetura e plano de
-  teste.</li>
+<li>
+<p><strong>Diagrama C4 de containers:</strong> revisamos a versão inicial, adicionamos a
+  fronteira do sistema, os bancos de dados e o Stripe para pagamentos. Depois
+  incluímos o RabbitMQ, que replica no Core os usuários criados no Keycloak, e o
+  Redis, que guarda temporariamente as mensagens do chat.</p>
+</li>
+<li>
+<p><strong>Modelo de dados:</strong> o chat só encaminha mensagens e guarda metadados, sem o
+  conteúdo. Cada item pertence a um usuário e pode ser pessoal ou de entrega, e
+  todos contam como carga da carona. A entrega guarda endereço, dados do
+  destinatário e a palavra-chave. Por fim, simplificamos o modelo para 8
+  entidades.</p>
+</li>
+<li>
+<p><strong>Casos de uso:</strong> Motorista é uma especialização de Cliente, já que todo
+  usuário começa como cliente.</p>
+</li>
+<li>
+<p><strong>Plano de testes (1ª entrega):</strong> pirâmide 70/20/10, CI no GitHub Actions,
+  critérios de entrada e saída com Dead Letter Queue no RabbitMQ e 32 casos de
+  teste derivados de 7 histórias de usuário.</p>
+</li>
 </ul>
-<blockquote>
-<p>O diário original mencionava Redis, Kafka, Node.js/Socket.IO, MinIO e um
-modelo de 8 entidades. Essas decisões foram <strong>substituídas</strong> durante a
-implementação (ver seção 2).</p>
-</blockquote>
-<h5>Outubro/2026 — implementação do núcleo</h5>
+<h4>4 de outubro — Divisão do trabalho e início do código</h4>
+<p>Com a documentação da primeira entrega pronta, passamos para a implementação.
+Criamos a organização RAIJI-SYSTEM no GitHub e dividimos o sistema em repositórios
+por serviço.</p>
 <ul>
-<li>Front/PWA inicia em 05/10.</li>
-<li>Monólito inicia em 11/10.</li>
-<li>Entregas principais: usuários, veículos, CNH, caronas, reservas, bagagem,
-  pagamentos, entregas, mural, frete e empresas.</li>
-<li>Integração com Keycloak, Kong, Stripe, Mapbox, FCM, Resend, Infosimples e
-  BrasilAPI.</li>
-<li>CI/CD e deploy AWS (EC2 + ECR) implementados no monólito.</li>
+<li>
+<p><strong>Pablo:</strong> front-end como PWA em Next.js (FRONT-PWA), começando pela home e pelo
+  login.</p>
+</li>
+<li>
+<p><strong>Fabrício:</strong> monólito Java (AVXAE-CORE-MONOLITH), com os models e a integração
+  com o Keycloak.</p>
+</li>
+<li>
+<p><strong>Alan:</strong> módulo de usuários e cadastro de veículos dentro do monólito.</p>
+</li>
 </ul>
-<h5>Novembro/2026 — chat, qualidade e observabilidade</h5>
+<p><strong>Decisões:</strong> um repositório por serviço; front em Next.js como PWA; o núcleo do
+sistema em um monólito Java modular, separado do chat.</p>
+<h4>14 de outubro — Primeiras telas, models e gateway</h4>
+<p>Revisamos o que cada um tinha enviado. O front já tinha home com ações rápidas,
+login e os fluxos de compra de passagem, envio de encomendas e caronas, além das
+primeiras rotas do chat. Para a navegação não ficar pesada, o Pablo aplicou
+carregamento sob demanda (lazy loading) nas páginas.</p>
+<p>No monólito, o Fabrício subiu os models e passou o cadastro de usuários para o
+Keycloak. Discutimos como expor os serviços para o front e escolhemos o Kong como
+API gateway, na frente do monólito e do chat.</p>
+<p><strong>Decisões:</strong> Kong como gateway único; o Alan começa o cadastro de veículos (RF02)
+com meta de 70% de cobertura de testes no módulo de usuários.</p>
+<h4>23 de outubro — Usuários, veículos e caronas no backend</h4>
+<p>O Alan concluiu o cadastro de veículos, com testes da API e do serviço, e atingiu
+os 70% de cobertura no raiji-users. O Fabrício entregou as APIs de publicação de
+caronas e de busca com filtros.</p>
+<p>Com essa base pronta, planejamos a sprint 2 em torno das reservas, já que é nelas
+que a carga entra de verdade: o passageiro precisa declarar a bagagem ao pedir a
+vaga.</p>
+<p><strong>Decisões:</strong> a sprint 2 cobre o ciclo da reserva (bagagem declarada, aceite,
+capacidade, cancelamento, estorno e bloqueio no horário de saída); o Alan assume a
+edição do perfil e as solicitações de reserva.</p>
+<h4>5 de novembro — Sprint 2: reservas com bagagem e pipeline</h4>
+<p>Fechamos a sprint 2. O Fabrício entregou a declaração obrigatória de bagagem na
+solicitação de vaga, o aceite ou recusa considerando essa bagagem e a trava de
+capacidade de assentos e de carga (RN03/RN12). Também entraram o cancelamento com
+liberação da vaga, o estorno automático pelo Stripe e o bloqueio da reserva no
+horário de saída, com mudança automática de status. O fluxo de reservas ficou
+coberto por um teste E2E de ponta a ponta.</p>
+<p>Na infraestrutura, montamos o pipeline de CI/CD com deploy na AWS em dois
+ambientes (dev e homolog), smoke tests em paralelo e rollback automático.</p>
+<p><strong>Decisões:</strong> o Pablo começa o serviço de mensagens (MESSAGE-SERVICE) em Fastify;
+o Alan prepara o módulo de entregas (RF21, RF25 e RF30).</p>
+<h4>12 de novembro — Integração entre front, monólito e chat</h4>
+<p>A reunião foi sobre ligar as peças. O monólito passou a se comunicar pelo Kong, a
+ouvir o Keycloak pelo RabbitMQ e a guardar arquivos no S3. O chat recebeu os
+usuários do monólito pela mesma fila e a mídia também foi para o S3. No dia
+seguinte, o front foi conectado ao backend: login, caronas, encomendas, empresas e
+fretes.</p>
+<p>Três mudanças de regra saíram daqui:</p>
+<ol>
+<li>
+<p><strong>Motorista também é passageiro.</strong> Ajustamos todas as funcionalidades para que
+   um motorista possa reservar vaga em carona de outra pessoa sem conflito.</p>
+</li>
+<li>
+<p><strong>Verificação de CNH pela Infosimples.</strong> O cadastro de motorista passa a
+   consultar a CNH em um serviço externo.</p>
+</li>
+<li>
+<p><strong>Caronas próximas e intenções de carona.</strong> O Alan implementou a busca por
+   proximidade e o registro de intenção, para quem quer viajar e ainda não achou
+   carona; a resposta mostra a distância calculada.</p>
+</li>
+</ol>
+<p><strong>Decisões:</strong> encomendas passam a ser tratadas como espaço de carga dentro da
+carona; empresas e fretes entram no escopo; as caronas ganham mapa no front.</p>
+<h4>21 de novembro — Entregas, pagamentos e comunidade</h4>
+<p>O Alan apresentou o módulo de entregas: regras de negócio, histórico de status com
+rastreamento, gerenciamento de fretes, aceite e recusa de encomendas e frete
+exclusivo. O Pablo mostrou a gestão de status de pagamento para entregas e
+caronas, o modo de teste para aprovação de motoristas, as telas de perfil, termos
+de uso e privacidade, e o painel de repasses do administrador.</p>
+<p>Discutimos como aproximar as pessoas que viajam juntas e chegamos a três funções
+novas:</p>
 <ul>
-<li>Chat em Bun/Fastify + MongoDB inicia em 06/11.</li>
-<li>RabbitMQ integra Keycloak, monólito e chat (<code>raiji.users</code>, <code>raiji.rides</code>,
-  <code>raiji.chat</code>), com DLQ e retry.</li>
-<li>RustFS/S3 para mídia e documentos.</li>
-<li>Observabilidade: Prometheus, Grafana, probe-exporter, 90 painéis e comparativo
-  1×N.</li>
-<li>Testes: Vitest no front/chat, JaCoCo no monólito, Playwright E2E, Locust,
-  StrykerJS e regressão.</li>
-<li>Documentação final e evidências.</li>
+<li>
+<p><strong>Grupo da carona no chat:</strong> passageiros e motorista conversam no mesmo grupo,
+  com notificações push pelo Firebase.</p>
+</li>
+<li>
+<p><strong>Cupons e recompensas:</strong> desconto aplicado no pagamento.</p>
+</li>
+<li>
+<p><strong>Mural:</strong> um quadro público onde se publicam pedidos e ofertas de entregas e de
+  caronas.</p>
+</li>
 </ul>
-<h5>29–30/11/2026 — entrega final</h5>
-<ul>
-<li>Execução local dos três serviços.</li>
-<li>Smoke e E2E verdes, cobertura alta nos três serviços (números no doc. 10).</li>
-<li>Documentos consolidados e checklist final.</li>
-<li>Pendências registradas: CI remoto vermelho, deploy AWS não comprovado,
-  Kanban não exportado, revisões formais ausentes.</li>
-</ul>
-<h4>2. Decisões efetivamente adotadas</h4>
+<p><strong>Decisões:</strong> o Alan fecha o ciclo de confirmação da entrega (timeline, histórico
+paginado e integração com a corrida); o Fabrício integra os pagamentos de entregas
+ao modelo novo da develop; as conversas diretas substituem o modelo antigo de
+mensagens.</p>
+<h4>24 de novembro — Estratégia de qualidade e observabilidade</h4>
+<p>Com as funcionalidades principais prontas, a prioridade passou a ser provar a
+qualidade dos três serviços. O Fabrício conduziu a reunião e definimos uma bateria
+igual para front, monólito e chat:</p>
 <table>
 <thead>
 <tr>
-<th>Tema</th>
-<th>Decisão inicial (documentos antigos)</th>
-<th>Decisão final (código atual)</th>
+<th>Tipo de teste</th>
+<th>Ferramenta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Identidade</td>
-<td>Keycloak</td>
-<td><strong>Keycloak</strong> (mantido)</td>
-</tr>
-<tr>
-<td>Backend</td>
-<td>Monólito Java/Spring</td>
-<td><strong>Monólito modular Java 21/Spring Boot 3.5</strong></td>
-</tr>
-<tr>
-<td>Chat</td>
-<td>Node.js + Socket.IO + Redis</td>
-<td><strong>Bun + Fastify 5 + MongoDB</strong></td>
-</tr>
-<tr>
-<td>Mensageria</td>
-<td>Kafka / Redis</td>
-<td><strong>RabbitMQ</strong> (sem Kafka/Redis)</td>
-</tr>
-<tr>
-<td>Armazenamento</td>
-<td>MinIO</td>
-<td><strong>RustFS/S3</strong></td>
-</tr>
-<tr>
-<td>Front</td>
-<td>Next.js</td>
-<td><strong>Next.js 16 + React 19 + MUI 9 + Capacitor 8</strong></td>
-</tr>
-<tr>
-<td>Pagamentos</td>
-<td>Stripe</td>
-<td><strong>Stripe</strong> (mantido)</td>
-</tr>
-<tr>
-<td>Mapas</td>
-<td>Mapbox</td>
-<td><strong>Mapbox</strong> (mantido)</td>
-</tr>
-<tr>
-<td>Push</td>
-<td>Firebase</td>
-<td><strong>FCM</strong> (mantido)</td>
-</tr>
-<tr>
-<td>E-mail</td>
-<td>—</td>
-<td><strong>Resend</strong></td>
-</tr>
-<tr>
-<td>CNH</td>
-<td>—</td>
-<td><strong>Infosimples/SENATRAN</strong></td>
-</tr>
-<tr>
-<td>CNPJ</td>
-<td>—</td>
-<td><strong>BrasilAPI</strong></td>
-</tr>
-<tr>
-<td>Anúncios</td>
-<td>—</td>
-<td><strong>AdMob/AdSense</strong></td>
-</tr>
-<tr>
-<td>Testes TS</td>
-<td>Jest</td>
-<td><strong>Vitest</strong></td>
-</tr>
-<tr>
-<td>E2E</td>
-<td>Selenium/Cypress</td>
-<td><strong>Playwright</strong></td>
-</tr>
-<tr>
-<td>Carga</td>
-<td>K6</td>
-<td><strong>Locust</strong></td>
+<td>Unidade e cobertura</td>
+<td>JUnit + JaCoCo (monólito), Vitest (front e chat)</td>
 </tr>
 <tr>
 <td>Mutação</td>
-<td>PIT</td>
-<td><strong>StrykerJS</strong></td>
+<td>PIT (monólito), StrykerJS (front e chat)</td>
 </tr>
 <tr>
-<td>Modelo de dados</td>
-<td>8 entidades</td>
-<td><strong>22 tabelas PostgreSQL + 6 coleções MongoDB</strong></td>
+<td>E2E</td>
+<td>Playwright, com vídeo dos fluxos; no front, uma por tela (45 telas)</td>
+</tr>
+<tr>
+<td>Carga</td>
+<td>Locust, com comparativo de 1 instância contra N</td>
+</tr>
+<tr>
+<td>Mensageria</td>
+<td>Locust sobre AMQP, com evidência de Dead Letter Queue</td>
+</tr>
+<tr>
+<td>Regressão</td>
+<td>Quebra controlada e análise de falhas</td>
 </tr>
 </tbody>
 </table>
+<p>Para acompanhar os resultados, montamos Prometheus e Grafana com um painel por
+serviço, e uma trilha de auditoria com Loki, eventos do Keycloak e o usuário do
+JWT nos logs.</p>
+<p><strong>Decisões:</strong> relatórios em HTML padronizados por tipo e serviço; pipeline de CI
+com cobertura, mutação, E2E, carga e regressão rodando em paralelo, em push de
+qualquer branch; DLQ no consumidor de mensagens do monólito.</p>
+<h4>28 de novembro — Empresas e deploy na AWS</h4>
+<p>O Pablo apresentou a gestão de empresas: painel próprio, telefone, convite de
+membros por código e publicação de frete no mural. Durante os testes apareceu um
+conflito na fila do chat, que foi renomeada para monolith.chat-messages.v2 em todos
+os serviços.</p>
+<p>Discutimos como colocar o sistema no ar sem estourar o Free Tier da AWS.
+Escolhemos separar em três máquinas c7i-flex.large na região de Ohio (us-east-2):</p>
+<ul>
+<li><strong>Borda:</strong> front e gateway.</li>
+<li><strong>Monólito:</strong> núcleo Java, Keycloak e bancos.</li>
+<li><strong>Chat:</strong> serviço de mensagens.</li>
+</ul>
+<p><strong>Decisões:</strong> antes do deploy real, uma prova local com cada serviço em uma
+máquina separada; login com Google e envio de e-mails pela Resend ficam
+opcionais; o deploy de testes tem modos de teste para CNH e pagamento.</p>
+<h4>1º de dezembro — Documentação e apresentação</h4>
+<p>Criamos o repositório Documentos para concentrar a entrega final. O Fabrício
+consolidou visão do produto, requisitos e arquitetura em um único documento, e
+entrega, governança e RACI em outro. Os casos de uso passaram a se chamar
+requisitos funcionais (RF), e os 41 diagramas foram convertidos para Mermaid (C4,
+sequência e ER), com zoom no HTML.</p>
+<p>Fizemos várias passadas de revisão para tirar repetições e seções que não
+agregavam. Registramos a execução completa dos testes dos três serviços em 01/12 e
+montamos a apresentação, com um slide por tipo de teste e as métricas apuradas.</p>
+<p><strong>Decisões:</strong> retrospectivas quinzenais; o CI do front e do chat passa a subir a
+stack de E2E e carga com a develop do monólito; os testes rodam no horário de
+Brasília para não depender do fuso do aparelho.</p>
+<h4>4 de dezembro — Últimos ajustes antes da entrega</h4>
+<p>Revisamos o que ainda faltava ligar na AWS. A verificação de CNH foi ativada com
+Infosimples e S3, com limite de 5 verificações por conta por dia para controlar
+custo. A mídia do chat foi para um bucket S3 privado, criado já no bootstrap da
+infraestrutura.</p>
+<p>No front, três ajustes de uso:</p>
+<ul>
+<li>Anexos do chat guardados no aparelho, com a opção de apagar só dali.</li>
+<li>A seção "Acontecendo agora" da home passou a mostrar apenas dados reais.</li>
+<li>"Silenciar notificações" por aparelho, sem depender do servidor.</li>
+</ul>
+<p><strong>Decisões:</strong> a documentação ganha o diagrama de casos de uso em Mermaid; a versão
+em produção na AWS é a que será apresentada.</p>
 <p><a id="doc-4"></a></p>
 <h2>4. Entrega, Governança e Rastreabilidade</h2>
 <p>Este documento reúne, sem repetições, a governança (Git Flow, Kanban e commits)
