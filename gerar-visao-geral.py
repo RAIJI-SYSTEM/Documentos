@@ -31,7 +31,7 @@ MD_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.md"
 HTML_OUT = ROOT / "VISAO-GERAL-DOCUMENTOS.html"
 
 ZOOM_SCRIPT = """<script>
-document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) => {
+document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"], img[src="Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.png"]').forEach((img) => {
   if (img.closest('.zoom-viewport')) return;
   const file = img.getAttribute('src');
   const alt = img.getAttribute('alt') || '';
@@ -187,6 +187,7 @@ def ordered_markdown() -> list[tuple[str, list[str]]]:
     # continuam no disco).
     excluded = {
         "Documentos-Servicos/README.md",
+        "Diagramas-Casos-de-Uso/README.md",
     }
 
     # Qualquer .md novo que não esteja nas listas acima entra no fim.
@@ -298,10 +299,12 @@ def diagram_groups() -> list[tuple[str, list[Path]]]:
     c4_files.sort(key=lambda p: c4_order.index(p.stem) if p.stem in c4_order else 99)
     er_files = list((ROOT / "Entidade relacionamento").glob("*.mmd"))
     er_files.sort(key=lambda p: er_order.index(p.stem) if p.stem in er_order else 99)
+    uc_files = sorted((ROOT / "Diagramas-Casos-de-Uso").glob("*.mmd"))
     groups = [
         ("C4 completos", c4_files),
         ("Sequências", sorted((ROOT / "Diagramas-Sequencia-Mermaid").glob("*.mmd"))),
         ("Modelo de dados / ER", er_files),
+        ("Casos de uso", uc_files),
     ]
     used = {p for _, files in groups for p in files}
     others = sorted(
@@ -387,14 +390,15 @@ def build_markdown() -> tuple[str, int, int]:
     )
     index.append(f"\n### [Parte V — Diagramas](#{part_anchor})\n")
     index.append(
-        "Os diagramas estão separados por tipo: **C4**, **sequências** e "
-        "**modelo de dados/ER**.\n"
+        "Os diagramas estão separados por tipo: **C4**, **sequências**, "
+        "**modelo de dados/ER** e **casos de uso**.\n"
     )
 
     prefixes = {
         "C4 completos": ("C4", "diag-c4"),
         "Sequências": ("SEQ", "diag-seq"),
         "Modelo de dados / ER": ("ER", "diag-er"),
+        "Casos de uso": ("UC", "diag-uc"),
     }
 
     for group_title, files in groups:
@@ -408,6 +412,11 @@ def build_markdown() -> tuple[str, int, int]:
             rel = str(file.relative_to(ROOT))
             index.append(f"| {label} | {cell(file.stem)} | `{rel}` | [abrir](#{anchor}) |")
 
+    image_overrides = {
+        "Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.mmd":
+            "Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.png",
+    }
+
     for group_title, files in groups:
         prefix, anchor_base = prefixes.get(group_title, ("D", "diag-outros"))
         sections.append(f"## {group_title} ({len(files)})\n")
@@ -416,7 +425,9 @@ def build_markdown() -> tuple[str, int, int]:
             anchor = f"{anchor_base}-{i}"
             rel = str(file.relative_to(ROOT))
             code = file.read_text(encoding="utf-8", errors="replace").strip()
-            image_rel = f"VISAO-GERAL-DIAGRAMAS/{label.lower()}.png"
+            image_rel = image_overrides.get(
+                rel, f"VISAO-GERAL-DIAGRAMAS/{label.lower()}.png"
+            )
             if (ROOT / image_rel).exists():
                 visual = f'![{label} — {file.stem}]({image_rel})\n\n'
                 source = ""

@@ -42,7 +42,7 @@
 
 ### [Parte V — Diagramas](#parte-5)
 
-Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de dados/ER**.
+Os diagramas estão separados por tipo: **C4**, **sequências**, **modelo de dados/ER** e **casos de uso**.
 
 #### C4 completos (6)
 
@@ -99,6 +99,12 @@ Os diagramas estão separados por tipo: **C4**, **sequências** e **modelo de da
 | ER-2 | er-postgres-caronas-dinheiro | `Entidade relacionamento/er-postgres-caronas-dinheiro.mmd` | [abrir](#diag-er-2) |
 | ER-3 | er-postgres-empresas-entregas | `Entidade relacionamento/er-postgres-empresas-entregas.mmd` | [abrir](#diag-er-3) |
 | ER-4 | er-mongodb-keycloak-s3 | `Entidade relacionamento/er-mongodb-keycloak-s3.mmd` | [abrir](#diag-er-4) |
+
+#### Casos de uso (1)
+
+| # | Diagrama | Arquivo | Abrir |
+|---:|---|---|---|
+| UC-1 | Raiji-Casos-de-Uso | `Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.mmd` | [abrir](#diag-uc-1) |
 
 <a id="parte-1"></a>
 
@@ -1886,4 +1892,12 @@ As imagens abaixo são a **renderização das fontes Mermaid**. No arquivo HTML,
 ### ER-4. er-mongodb-keycloak-s3
 
 ![ER-4 — er-mongodb-keycloak-s3](VISAO-GERAL-DIAGRAMAS/er-4.png)
+
+## Casos de uso (1)
+
+<a id="diag-uc-1"></a>
+
+### UC-1. Raiji-Casos-de-Uso
+
+![UC-1 — Raiji-Casos-de-Uso](Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.png)
 

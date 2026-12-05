@@ -215,7 +215,7 @@
 </tbody>
 </table>
 <h3><a href="#parte-5">Parte V — Diagramas</a></h3>
-<p>Os diagramas estão separados por tipo: <strong>C4</strong>, <strong>sequências</strong> e <strong>modelo de dados/ER</strong>.</p>
+<p>Os diagramas estão separados por tipo: <strong>C4</strong>, <strong>sequências</strong>, <strong>modelo de dados/ER</strong> e <strong>casos de uso</strong>.</p>
 <h4>C4 completos (6)</h4>
 <table>
 <thead>
@@ -498,6 +498,25 @@
 <td>er-mongodb-keycloak-s3</td>
 <td><code>Entidade relacionamento/er-mongodb-keycloak-s3.mmd</code></td>
 <td><a href="#diag-er-4">abrir</a></td>
+</tr>
+</tbody>
+</table>
+<h4>Casos de uso (1)</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>Diagrama</th>
+<th>Arquivo</th>
+<th>Abrir</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">UC-1</td>
+<td>Raiji-Casos-de-Uso</td>
+<td><code>Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.mmd</code></td>
+<td><a href="#diag-uc-1">abrir</a></td>
 </tr>
 </tbody>
 </table>
@@ -4795,9 +4814,13 @@ outbox) e está aceito e documentado.</p>
 <p><a id="diag-er-4"></a></p>
 <h3>ER-4. er-mongodb-keycloak-s3</h3>
 <p><img alt="ER-4 — er-mongodb-keycloak-s3" src="VISAO-GERAL-DIAGRAMAS/er-4.png" /></p>
+<h2>Casos de uso (1)</h2>
+<p><a id="diag-uc-1"></a></p>
+<h3>UC-1. Raiji-Casos-de-Uso</h3>
+<p><img alt="UC-1 — Raiji-Casos-de-Uso" src="Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.png" /></p>
 </main>
 <script>
-document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"]').forEach((img) => {
+document.querySelectorAll('img[src^="VISAO-GERAL-DIAGRAMAS/"], img[src="Diagramas-Casos-de-Uso/Raiji-Casos-de-Uso.png"]').forEach((img) => {
   if (img.closest('.zoom-viewport')) return;
   const file = img.getAttribute('src');
   const alt = img.getAttribute('alt') || '';
